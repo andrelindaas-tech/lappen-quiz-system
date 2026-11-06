@@ -1,6 +1,7 @@
 // Interaktiv bremselengde-kalkulator
 import { useState } from 'react'
 import BrakingComparison from './BrakingComparison'
+import { bremselengde, reaksjonslengdeTommel, rund } from '../lib/stopplengde'
 
 interface BrakeResult {
     speed: number
@@ -13,21 +14,25 @@ interface BrakeResult {
     totalIcy: number
 }
 
+// Kalkulatoren viser våt vei som ×2 og is som ×10, slik teksten over kalkulatoren sier.
+const FAKTOR_VAT = 2
+const FAKTOR_IS = 10
+
 function calculate(speed: number): BrakeResult {
-    const reactionDistance = (speed / 10) * 3
-    const brakingDistanceDry = Math.pow(speed / 10, 2) / 2
-    const brakingDistanceWet = brakingDistanceDry * 2
-    const brakingDistanceIcy = brakingDistanceDry * 10
+    const reactionDistance = reaksjonslengdeTommel(speed)
+    const brakingDistanceDry = bremselengde(speed)
+    const brakingDistanceWet = bremselengde(speed, FAKTOR_VAT)
+    const brakingDistanceIcy = bremselengde(speed, FAKTOR_IS)
 
     return {
         speed,
-        reactionDistance: Math.round(reactionDistance * 10) / 10,
-        brakingDistanceDry: Math.round(brakingDistanceDry * 10) / 10,
-        brakingDistanceWet: Math.round(brakingDistanceWet * 10) / 10,
-        brakingDistanceIcy: Math.round(brakingDistanceIcy * 10) / 10,
-        totalDry: Math.round((reactionDistance + brakingDistanceDry) * 10) / 10,
-        totalWet: Math.round((reactionDistance + brakingDistanceWet) * 10) / 10,
-        totalIcy: Math.round((reactionDistance + brakingDistanceIcy) * 10) / 10,
+        reactionDistance: rund(reactionDistance, 1),
+        brakingDistanceDry: rund(brakingDistanceDry, 1),
+        brakingDistanceWet: rund(brakingDistanceWet, 1),
+        brakingDistanceIcy: rund(brakingDistanceIcy, 1),
+        totalDry: rund(reactionDistance + brakingDistanceDry, 1),
+        totalWet: rund(reactionDistance + brakingDistanceWet, 1),
+        totalIcy: rund(reactionDistance + brakingDistanceIcy, 1),
     }
 }
 

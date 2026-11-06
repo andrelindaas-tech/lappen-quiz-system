@@ -1,0 +1,222 @@
+/* Stopplengdespillet med nivåer. Alle klasser har prefiksen sls- (spill) eller slv- (veien). */
+
+.sls {
+  --sls-on: #0f766e;
+  --sls-on-text: #ffffff;
+  --sls-reaksjon: #2563eb;
+  --sls-brems: #ea580c;
+  --sls-ok: #047857;
+  --sls-feil: #b91c1c;
+  --sls-stjerne: #d97706;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md, 16px) var(--spacing-xl, 32px);
+  color: var(--color-text);
+}
+body.dark-mode .sls {
+  --sls-on: #2dd4bf;
+  --sls-on-text: #04201d;
+  --sls-reaksjon: #60a5fa;
+  --sls-brems: #fb923c;
+  --sls-ok: #34d399;
+  --sls-feil: #f87171;
+  --sls-stjerne: #fbbf24;
+}
+
+.sls-brodsmule { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; font-size: .9rem; color: var(--color-text-light); }
+.sls-brodsmule a { color: var(--sls-on); text-decoration: none; font-weight: 600; }
+
+.sls-hode { margin-bottom: 20px; }
+.sls-eyebrow { margin: 0 0 6px; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--sls-on); }
+.sls-hode h1 { margin: 0 0 10px; font-size: clamp(1.65rem, 3.5vw, 2.5rem); line-height: 1.1; }
+.sls-intro { margin: 0; max-width: 62ch; color: var(--color-text-light); font-size: 1.05rem; line-height: 1.55; }
+
+/* Nivåoversikt */
+.sls-nivaer { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.sls-niva {
+  width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6px; text-align: left;
+  padding: 16px; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-bg);
+  color: var(--color-text); font: inherit; cursor: pointer; box-shadow: var(--shadow-sm);
+  transition: border-color .15s, transform .15s;
+}
+.sls-niva:hover:not(:disabled) { border-color: var(--sls-on); transform: translateY(-1px); }
+.sls-niva.is-last { cursor: default; opacity: .65; box-shadow: none; background: var(--color-bg-secondary); }
+.sls-niva-nr { font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--sls-on); }
+.sls-niva.is-last .sls-niva-nr { color: var(--color-text-light); }
+.sls-niva-tittel { font-size: 1.15rem; font-weight: 700; }
+.sls-niva-kort { color: var(--color-text-light); line-height: 1.45; flex: 1; }
+.sls-niva-status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .9rem; color: var(--color-text-light); }
+.sls-stjerner { display: inline-flex; gap: 2px; color: var(--color-border); }
+.sls-stjerner svg { stroke: var(--color-text-light); }
+.sls-stjerner svg.is-på { fill: var(--sls-stjerne); stroke: var(--sls-stjerne); }
+
+/* Spiller */
+.sls-topp { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.sls-pille { padding: 6px 12px; border-radius: 99px; background: var(--sls-on); color: var(--sls-on-text); font-weight: 700; font-size: .9rem; }
+.sls-pille-lys { background: var(--color-bg-secondary); color: var(--color-text); border: 1px solid var(--color-border); }
+.sls-poeng { margin-left: auto; font-weight: 700; }
+.sls-framdrift { height: 6px; border-radius: 99px; background: var(--color-bg-secondary); border: 1px solid var(--color-border); overflow: hidden; margin-bottom: 14px; }
+.sls-framdrift span { display: block; height: 100%; background: var(--sls-on); transition: width .3s; }
+
+.sls-kort { border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-bg); padding: clamp(16px, 3vw, 28px); box-shadow: var(--shadow-md); }
+.sls-niva-navn { margin: 0 0 6px; font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--color-text-light); }
+.sls-sporsmal { margin: 0 0 12px; font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.35; }
+.sls-regnemate { margin: 0 0 14px; padding: 8px 12px; border-radius: 10px; background: var(--color-bg-secondary); border: 1px dashed var(--color-border); font-size: .92rem; }
+.sls-hjelp { margin: 0; color: var(--color-text-light); font-size: .92rem; }
+
+.sls-valg { display: grid; gap: 8px; margin-bottom: 14px; }
+.sls-alt {
+  min-height: 48px; padding: 12px 14px; text-align: left; border-radius: 12px; border: 1.5px solid var(--color-border);
+  background: var(--color-bg-secondary); color: var(--color-text); font: inherit; cursor: pointer; line-height: 1.4;
+}
+.sls-alt:hover:not(:disabled) { border-color: var(--sls-on); }
+.sls-alt.is-valgt { border-color: var(--sls-on); box-shadow: inset 0 0 0 1px var(--sls-on); font-weight: 600; }
+.sls-alt.is-riktig { border-color: var(--sls-ok); box-shadow: inset 0 0 0 1px var(--sls-ok); font-weight: 700; }
+.sls-alt.is-riktig::after { content: ' ✓'; color: var(--sls-ok); }
+.sls-alt.is-feil { border-color: var(--sls-feil); box-shadow: inset 0 0 0 1px var(--sls-feil); }
+.sls-alt.is-dempet { opacity: .6; }
+.sls-alt:disabled { cursor: default; }
+
+.sls-tall { display: grid; gap: 6px; margin-bottom: 14px; font-weight: 600; }
+.sls-tall-felt { display: flex; align-items: center; gap: 8px; }
+.sls-tall input {
+  width: 9rem; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--color-border);
+  background: var(--color-bg-secondary); color: var(--color-text); font: inherit; font-size: 1.2rem;
+}
+.sls-tall .sls-hjelp { font-weight: 400; }
+
+.sls-svar { margin: 4px 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--sls-ok) 45%, transparent); background: color-mix(in srgb, var(--sls-ok) 9%, var(--color-bg)); }
+.sls-svar.is-feil { border-color: color-mix(in srgb, var(--sls-feil) 45%, transparent); background: color-mix(in srgb, var(--sls-feil) 8%, var(--color-bg)); }
+.sls-svar p { margin: 0 0 6px; line-height: 1.5; }
+.sls-svar p:last-child { margin-bottom: 0; }
+.sls-svar-tittel { font-weight: 800; color: var(--sls-ok); }
+.sls-svar.is-feil .sls-svar-tittel { color: var(--sls-feil); }
+.sls-svar a { color: var(--color-text); font-weight: 700; }
+
+.sls-knapper { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sls-knapp {
+  min-height: 44px; padding: 10px 18px; border-radius: 12px; border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary); color: var(--color-text); font: inherit; font-weight: 700; cursor: pointer;
+}
+.sls-knapp-liten { margin-left: auto; }
+.sls-primar { background: var(--sls-on); border-color: var(--sls-on); color: var(--sls-on-text); }
+.sls-knapp:disabled { opacity: .45; cursor: default; }
+.sls button:focus-visible, .sls [role="button"]:focus-visible, .sls input:focus-visible, .sls a:focus-visible { outline: 3px solid var(--sls-on); outline-offset: 2px; }
+
+.sls-resultat { text-align: center; margin-bottom: 24px; }
+.sls-resultat h2 { margin: 0 0 8px; }
+.sls-resultat .sls-stjerner svg { width: 32px; height: 32px; }
+.sls-resultat-tall { font-size: 1.2rem; font-weight: 700; }
+.sls-resultat .sls-knapper { justify-content: center; }
+
+.sls-anslag { margin-bottom: 24px; }
+.sls-anslag .stopping-distance-challenge { padding: 0; }
+
+.sls-laering { margin-top: 24px; padding: 20px; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-bg-secondary); }
+.sls-laering h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.sls-laering p { margin: 0 0 8px; line-height: 1.55; }
+.sls-laering a { color: var(--sls-on); font-weight: 600; }
+
+/* Nivå 1: plassering */
+.sls-plassering { display: grid; gap: 14px; margin-bottom: 14px; }
+.sls-etiketter { display: flex; flex-wrap: wrap; gap: 8px; min-height: 48px; }
+.sls-etikett {
+  min-height: 44px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--sls-on);
+  background: var(--color-bg); color: var(--color-text); font: inherit; font-weight: 700; cursor: grab;
+  touch-action: none; user-select: none;
+}
+.sls-etikett.is-valgt { background: var(--sls-on); color: var(--sls-on-text); }
+.sls-etikett.is-drar { cursor: grabbing; box-shadow: var(--shadow-lg); }
+.sls-veibilde { display: grid; gap: 8px; }
+.sls-vei { position: relative; display: flex; height: 44px; align-items: center; border-radius: 8px; background: #475569; padding: 0 4px; overflow: hidden; }
+.sls-strek { height: 12px; }
+.sls-strek-reaksjon { background: var(--sls-reaksjon); border-radius: 6px 0 0 6px; }
+.sls-strek-brems { background: var(--sls-brems); border-radius: 0 6px 6px 0; }
+.sls-ser, .sls-stopp { position: absolute; top: 3px; font-size: .7rem; font-weight: 700; color: #fff; }
+.sls-ser { left: 6px; }
+.sls-stopp { right: 6px; }
+.sls-felt-rad { display: flex; gap: 8px; }
+.sls-felt-rad > div { min-width: 0; }
+.sls-felt {
+  min-height: 56px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 8px;
+  border-radius: 10px; border: 2px dashed var(--color-border); background: var(--color-bg-secondary); cursor: pointer; font-size: .92rem;
+}
+.sls-felt-reaksjon { border-color: var(--sls-reaksjon); }
+.sls-felt-brems { border-color: var(--sls-brems); }
+.sls-felt-stopp { border-color: var(--color-text-light); }
+.sls-felt.is-mottak { background: var(--color-bg); border-style: solid; }
+.sls-felt.is-riktig { border-style: solid; border-color: var(--sls-ok); }
+.sls-felt.is-feil { border-style: solid; border-color: var(--sls-feil); }
+.sls-felt-tom { color: var(--color-text-light); }
+.sls-felt-innhold { font-weight: 700; overflow-wrap: anywhere; }
+
+/* Veien sett fra siden */
+.slv { --slv-himmel-topp: #dbeafe; --slv-himmel-bunn: #f0f9ff; --slv-as-bak: #cfe3d4; --slv-as: #a7cdb3; --slv-gress: #6fa37e;
+  --slv-vei: #3f4a5a; --slv-linje: #f8fafc; --slv-lakk-lys: #14b8a6; --slv-lakk-mork: #0f766e; --slv-vindu: #cfe8f3;
+  margin: 0 0 8px; padding: 12px; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-bg-secondary); }
+body.dark-mode .slv { --slv-himmel-topp: #0b1220; --slv-himmel-bunn: #172235; --slv-as-bak: #1c2b2a; --slv-as: #22392f; --slv-gress: #2f5a3f;
+  --slv-vei: #2a313c; --slv-linje: #cbd5e1; --slv-lakk-lys: #2dd4bf; --slv-lakk-mork: #0f766e; --slv-vindu: #8fb8cc; }
+.slv-tittel { font-weight: 700; margin-bottom: 4px; }
+.slv-fakta { margin: 0 0 6px; font-size: .88rem; color: var(--color-text-light); }
+.slv svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; border-radius: 12px; overflow: hidden; }
+.slv-himmel-topp { stop-color: var(--slv-himmel-topp); }
+.slv-himmel-bunn { stop-color: var(--slv-himmel-bunn); }
+.slv-lakk-lys { stop-color: var(--slv-lakk-lys); }
+.slv-lakk-mork { stop-color: var(--slv-lakk-mork); }
+.slv-as-bak { fill: var(--slv-as-bak); }
+.slv-as { fill: var(--slv-as); }
+.slv-gress { fill: var(--slv-gress); }
+.slv-stikk { fill: #f8fafc; stroke: #64748b; stroke-width: .5; }
+.slv-stikk-topp { fill: #f59e0b; }
+.slv-vei { fill: var(--slv-vei); }
+.slv-kantlinje { stroke: var(--slv-linje); stroke-width: 1.5; opacity: .85; }
+.slv-vatt ellipse { fill: #93c5fd; opacity: .35; }
+.slv-felt-reaksjon { fill: var(--sls-reaksjon); opacity: .55; }
+.slv-felt-brems { fill: var(--sls-brems); opacity: .6; }
+.slv-spor line { stroke: #0f172a; stroke-width: 3; opacity: .45; stroke-linecap: round; }
+.slv-skala line { stroke: var(--color-text-light); stroke-width: 1; }
+.slv-skala text { fill: var(--color-text-light); font-size: 11px; font-weight: 600; }
+.slv-startlinje { stroke: var(--color-text); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: .7; }
+.slv-varsel { fill: #fbbf24; stroke: #b45309; stroke-width: 1.5; stroke-linejoin: round; }
+.slv-varsel-tegn { fill: #422006; font-size: 11px; font-weight: 900; }
+.slv-etikett { fill: var(--color-text); font-size: 13px; font-weight: 700; }
+.slv-lapp-reaksjon { fill: var(--sls-reaksjon); }
+.slv-lapp-brems { fill: var(--sls-brems); }
+.slv-lapp-tekst { fill: #ffffff; font-size: 13px; font-weight: 800; }
+body.dark-mode .slv-lapp-tekst { fill: #0b1220; }
+.slv-total line { stroke: var(--color-text); stroke-width: 2; }
+.slv-total-tekst { fill: var(--color-text); font-size: 15px; font-weight: 800; }
+.slv-skygge { fill: #0f172a; opacity: .25; }
+.slv-glans { stroke: #ffffff; stroke-width: 1.2; opacity: .35; fill: none; }
+.slv-vindu { fill: var(--slv-vindu); stroke: #0f172a; stroke-width: .6; stroke-opacity: .3; }
+.slv-dor { stroke: #0f172a; stroke-width: 1; opacity: .35; }
+.slv-frontlys { fill: #fef9c3; stroke: #ca8a04; stroke-width: .6; }
+.slv-baklys { fill: #991b1b; }
+.slv-baklys.is-pa { fill: #ef4444; }
+.slv-bremseglod { fill: #ef4444; opacity: .35; }
+.slv-dekk { fill: #111827; }
+.slv-felg { fill: #cbd5e1; stroke: #64748b; stroke-width: .8; }
+.slv-eik { stroke: #475569; stroke-width: 1.4; stroke-linecap: round; }
+.slv-nav { fill: #334155; }
+.slv-ben { fill: #94a3b8; }
+.slv-sperre { fill: #ffffff; stroke: #b91c1c; stroke-width: 1; }
+.slv-sperre-stripe { fill: #dc2626; }
+.slv-varsellys { fill: #f59e0b; stroke: #b45309; stroke-width: 1; }
+.slv-stot line { stroke: #f59e0b; stroke-width: 2.5; stroke-linecap: round; }
+.slv-dult { animation: slv-dult .4s ease-out; }
+.slv-traff { animation: slv-vipp .45s ease-out; }
+@keyframes slv-dult { 0% { translate: 0 0; } 35% { translate: -4px 0; } 100% { translate: 0 0; } }
+@keyframes slv-vipp { 0%, 100% { translate: 0 0; } 40% { translate: 3px 0; } }
+.slv-resultat { margin: 8px 0 0; font-weight: 700; }
+.slv-resultat.is-traff { color: var(--sls-feil); }
+
+@media (prefers-reduced-motion: reduce) {
+  .slv-dult, .slv-traff { animation: none; }
+  .sls-niva, .sls-framdrift span { transition: none; }
+}
+
+@media (max-width: 480px) {
+  .sls-knapper .sls-knapp { flex: 1 1 100%; }
+  .sls-knapp-liten { flex: 0 0 auto; }
+  .sls-felt { font-size: .85rem; }
+}
