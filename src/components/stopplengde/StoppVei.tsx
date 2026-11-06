@@ -55,7 +55,7 @@ function Bil({ hjulVinkel, bremser, lakk }: { hjulVinkel: number; bremser: boole
         <g transform={`translate(${cx} -11)`}>
             <circle r="11" className="slv-dekk" />
             <circle r="6.5" className="slv-felg" />
-            <g transform={`rotate(${hjulVinkel})`}>
+            <g transform={`rotate(${-hjulVinkel})`}>
                 {[0, 72, 144, 216, 288].map(v => <line key={v} x1="0" y1="0" x2="0" y2="-6" transform={`rotate(${v})`} className="slv-eik" />)}
             </g>
             <circle r="1.8" className="slv-nav" />
@@ -64,7 +64,8 @@ function Bil({ hjulVinkel, bremser, lakk }: { hjulVinkel: number; bremser: boole
     return (
         <g>
             <ellipse cx="44" cy="1" rx="44" ry="3.5" className="slv-skygge" />
-            {/* Karosseri: kombi sett fra siden, fronten mot høyre */}
+            {/* Tegnet med fronten mot venstre og speilet, så bilen kjører mot høyre: panseret foran, bagasjen bak. */}
+            <g transform="translate(88 0) scale(-1 1)">
             <path className="slv-karosseri" fill={lakk} d="M3 -16 Q2 -27 10 -29 L24 -31 L36 -46 Q40 -50 47 -50 L64 -50 Q70 -50 74 -45 L82 -33 Q88 -31 88 -24 L88 -15 Q88 -11 84 -11 L77 -11 A11 11 0 0 0 55 -11 L33 -11 A11 11 0 0 0 11 -11 L6 -11 Q3 -11 3 -16 Z" />
             <path className="slv-glans" d="M10 -27 L80 -31" />
             <path className="slv-vindu" d="M29 -32 L39 -45 Q41 -47 44 -47 L52 -47 L52 -32 Z" />
@@ -72,11 +73,12 @@ function Bil({ hjulVinkel, bremser, lakk }: { hjulVinkel: number; bremser: boole
             <line x1="53.5" y1="-31" x2="53.5" y2="-13" className="slv-dor" />
             <line x1="44" y1="-26" x2="49" y2="-26" className="slv-dor" />
             <line x1="62" y1="-26" x2="67" y2="-26" className="slv-dor" />
-            <rect x="82" y="-27" width="6" height="5" rx="1.5" className="slv-frontlys" />
-            <rect x="2.5" y="-27" width="4.5" height="7" rx="1.5" className={`slv-baklys${bremser ? ' is-pa' : ''}`} />
-            {bremser && <circle cx="2" cy="-23.5" r="9" className="slv-bremseglod" />}
+            <rect x="1" y="-26" width="6" height="5" rx="1.5" className="slv-frontlys" />
+            <rect x="83" y="-28" width="4.5" height="7" rx="1.5" className={`slv-baklys${bremser ? ' is-pa' : ''}`} />
+            {bremser && <circle cx="86" cy="-24.5" r="9" className="slv-bremseglod" />}
             {hjul(22)}
             {hjul(66)}
+            </g>
         </g>
     )
 }
