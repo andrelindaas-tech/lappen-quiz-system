@@ -48,7 +48,7 @@ export default function StoppingDistanceChallenge() {
 
     const startNiva = (nr: number) => {
         const niva = NIVAER.find(n => n.nr === nr)
-        if (!niva || !erApen(fremgang, nr)) return
+        if (!niva || !erApen(fremgang, nr, niva.alltidApen)) return
         analytics.current.start(NIVAER.length)
         analytics.current.levelStarted(nr, niva.oppgaver.length || undefined)
         setVisning(v => ({ type: 'spill', nr, runde: (v.type === 'spill' ? v.runde : 0) + 1 }))
@@ -57,7 +57,7 @@ export default function StoppingDistanceChallenge() {
 
     const ferdig = (nr: number, riktig: number, totalt: number) => {
         const r = { riktig, totalt }
-        const nesteApenFor = erApen(fremgang, nr + 1)
+        const nesteApenFor = erApen(fremgang, nr + 1, NIVAER.find(x => x.nr === nr + 1)?.alltidApen)
         setFremgang(f => {
             const ny = registrer(f, nr, r)
             lagreFremgang(ny)
@@ -133,14 +133,14 @@ export default function StoppingDistanceChallenge() {
                 <h1>Stopplengde-utfordringen</h1>
                 <p className="sls-intro">
                     Lær stopplengde i seks nivåer. Du starter med begrepene og ender med å teste om du rekker å stoppe selv.
-                    Få minst {Math.round(BESTATT_ANDEL * 100)} prosent riktig for å åpne neste nivå.
+                    Få minst {Math.round(BESTATT_ANDEL * 100)} prosent riktig for å åpne neste nivå. Anslagsspillet i nivå 5 er alltid åpent.
                 </p>
             </header>
 
             {visning.type === 'oversikt' && (
                 <ol className="sls-nivaer" aria-label="Nivåer">
                     {NIVAER.map(n => {
-                        const apen = erApen(fremgang, n.nr)
+                        const apen = erApen(fremgang, n.nr, n.alltidApen)
                         const r = resultat(fremgang, n.nr)
                         return (
                             <li key={n.nr}>

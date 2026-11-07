@@ -42,6 +42,8 @@ export interface Niva {
     type: 'oppgaver' | 'anslag' | 'reaksjon'
     oppgaver: Oppgave[]
     reaksjon?: ReaksjonOppsett
+    /** Åpent uten at nivået før er bestått. */
+    alltidApen?: boolean
 }
 
 export interface ReaksjonOppsett {
@@ -439,6 +441,8 @@ export const NIVAER: Niva[] = [
         kort: 'Dra slideren til stopplengden du tror passer, på tørr vei eller i ulike føreforhold.',
         type: 'anslag',
         oppgaver: [],
+        // Det opprinnelige anslagsspillet skal være like lett å finne som før.
+        alltidApen: true,
     },
     {
         nr: 6,

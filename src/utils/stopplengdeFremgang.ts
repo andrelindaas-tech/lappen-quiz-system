@@ -48,8 +48,9 @@ export function stjerner(r: NivaResultat | undefined): 0 | 1 | 2 | 3 {
 
 export const resultat = (f: StopplengdeFremgang, nr: number): NivaResultat | undefined => f.nivaer[String(nr)]
 
-/** Nivå 1 er alltid åpent. De andre åpnes når nivået før er bestått. */
-export const erApen = (f: StopplengdeFremgang, nr: number): boolean => nr <= 1 || erBestatt(resultat(f, nr - 1))
+/** Nivå 1 og nivåer merket «alltid åpen» er åpne fra start. De andre åpnes når nivået før er bestått. */
+export const erApen = (f: StopplengdeFremgang, nr: number, alltidApen = false): boolean =>
+    nr <= 1 || alltidApen || erBestatt(resultat(f, nr - 1))
 
 /** Lagrer resultatet hvis det er bedre enn det beste fra før. */
 export function registrer(f: StopplengdeFremgang, nr: number, r: NivaResultat): StopplengdeFremgang {

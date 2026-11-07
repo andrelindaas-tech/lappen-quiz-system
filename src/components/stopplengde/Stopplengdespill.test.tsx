@@ -50,9 +50,11 @@ describe('Nivådataene', () => {
 })
 
 describe('Opplåsing og poeng', () => {
-    it('har bare nivå 1 åpent fra start', () => {
+    it('har nivå 1 og anslagsspillet åpne fra start, og nivå 6 krever bestått nivå 5', () => {
         const f = tomFremgang()
-        expect(NIVAER.map(n => erApen(f, n.nr))).toEqual([true, false, false, false, false, false])
+        expect(NIVAER.map(n => erApen(f, n.nr, n.alltidApen))).toEqual([true, false, false, false, true, false])
+        expect(erApen(registrer(f, 5, { riktig: 5, totalt: 6 }), 6)).toBe(true)
+        expect(erApen(registrer(f, 5, { riktig: 4, totalt: 6 }), 6)).toBe(false)
     })
     it('åpner neste nivå ved minst 80 prosent riktig', () => {
         let f = registrer(tomFremgang(), 1, { riktig: 3, totalt: 5 })
@@ -144,12 +146,13 @@ describe('Siden', () => {
         </HelmetProvider>,
     )
 
-    it('viser nivåoversikten med bare nivå 1 åpent ved første opptegning', () => {
+    it('viser nivåoversikten med nivå 1 og anslagsspillet (nivå 5) åpne ved første opptegning', () => {
         const html = render()
         expect(html).toBe(render())
         expect(html).toContain('Stopplengde-utfordringen')
         for (const n of NIVAER) expect(html).toContain(n.tittel.replace('?', ''))
-        expect(html.match(/disabled=""/g)?.length).toBe(5)
+        expect(html.match(/disabled=""/g)?.length).toBe(4)
+        expect(html).toContain('Anslagsspillet i nivå 5 er alltid åpent.')
     })
     it('virker når localStorage kaster feil', () => {
         expect(lesFremgang(kasterLager)).toEqual(tomFremgang())
