@@ -437,8 +437,9 @@ export const NIVAER: Niva[] = [
     },
     {
         nr: 5,
-        tittel: 'Anslå',
-        kort: 'Dra slideren til stopplengden du tror passer, på tørr vei eller i ulike føreforhold.',
+        // Samme spørsmål som spillet har hatt på spilloversikten, så de som har spilt før, kjenner det igjen.
+        tittel: 'Hvor langt før bilen stopper?',
+        kort: 'Det kjente spillet: dra glidebryteren til stopplengden du tror passer, på tørr vei eller i ulike føreforhold.',
         type: 'anslag',
         oppgaver: [],
         // Det opprinnelige anslagsspillet skal være like lett å finne som før.

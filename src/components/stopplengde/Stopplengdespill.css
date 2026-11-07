@@ -269,3 +269,18 @@ body.dark-mode .slv-lapp-tekst { fill: #0b1220; }
 .sls-sammenligning .is-nei { color: var(--sls-feil); font-weight: 700; }
 .sls-notis { margin-top: 14px; font-size: .85rem; }
 @media (prefers-reduced-motion: reduce) { .slv-dukker-opp { animation: none; } }
+
+/* Snarvei til det kjente glidebryterspillet */
+.sls-snarvei {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; margin: 0 0 16px;
+  padding: 14px 18px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--sls-on) 35%, var(--color-border));
+  background: color-mix(in srgb, var(--sls-on) 7%, var(--color-bg));
+}
+.sls-snarvei-bil { width: 120px; height: auto; object-fit: contain; }
+.sls-snarvei-tekst h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.sls-snarvei-tekst p { margin: 0; color: var(--color-text-light); line-height: 1.45; }
+@media (max-width: 640px) {
+  .sls-snarvei { grid-template-columns: auto 1fr; }
+  .sls-snarvei-bil { width: 84px; }
+  .sls-snarvei .sls-knapp { grid-column: 1 / -1; }
+}

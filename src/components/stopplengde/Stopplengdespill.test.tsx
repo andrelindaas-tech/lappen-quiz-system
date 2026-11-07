@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { HelmetProvider } from 'react-helmet-async'
 import { MemoryRouter } from 'react-router-dom'
-import StoppingDistanceChallenge, { SEO_BESKRIVELSE, SEO_TITTEL } from '../StoppingDistanceChallenge'
+import StoppingDistanceChallenge, { GLIDEBRYTER_LENKE, SEO_BESKRIVELSE, SEO_TITTEL } from '../StoppingDistanceChallenge'
 import { NIVAER } from '../../data/stopplengdeNivaer'
 import {
     STOPPLENGDE_KEY, erApen, erBestatt, erRiktigTall, lagreFremgang, lesFremgang, lesTall, registrer, stjerner, tomFremgang,
@@ -152,7 +152,11 @@ describe('Siden', () => {
         expect(html).toContain('Stopplengde-utfordringen')
         for (const n of NIVAER) expect(html).toContain(n.tittel.replace('?', ''))
         expect(html.match(/disabled=""/g)?.length).toBe(4)
-        expect(html).toContain('Anslagsspillet i nivå 5 er alltid åpent.')
+        expect(GLIDEBRYTER_LENKE).toBe('/laeringsspill/stopplengde/?spill=glidebryter')
+        expect(html).toContain('Det kjente spillet med glidebryteren er alltid åpent.')
+        expect(html).toContain('Har du spilt før?')
+        expect(html).toContain('Spill med glidebryteren')
+        expect(html).toContain('Hvor langt før bilen stopper')
     })
     it('virker når localStorage kaster feil', () => {
         expect(lesFremgang(kasterLager)).toEqual(tomFremgang())

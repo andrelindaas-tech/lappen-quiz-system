@@ -18,7 +18,12 @@ import ReaksjonNiva from './stopplengde/ReaksjonNiva'
 import './stopplengde/Stopplengdespill.css'
 
 export const SEO_TITTEL = 'Stopplengde-spill i 6 nivåer – test om du rekker å stoppe'
-export const SEO_BESKRIVELSE = 'Lær stopplengde i seks nivåer: begreper, tommelfingerregler, fart og fysikk, anslag og en test av reaksjonstiden din. Gratis til teoriprøven.'
+export const SEO_BESKRIVELSE = 'Lær stopplengde i seks nivåer: begreper, tommelfingerregler, fart og fysikk, det kjente glidebryterspillet og en test av reaksjonstiden din.'
+
+/** Lenke som åpner det kjente glidebryterspillet (nivå 5) direkte. */
+export const GLIDEBRYTER_PARAM = 'glidebryter'
+export const GLIDEBRYTER_LENKE = `/laeringsspill/stopplengde/?spill=${GLIDEBRYTER_PARAM}`
+const GLIDEBRYTER_NIVA = NIVAER.find(n => n.type === 'anslag')!.nr
 
 function Stjerner({ antall }: { antall: number }) {
     return (
@@ -39,6 +44,16 @@ export default function StoppingDistanceChallenge() {
     useEffect(() => {
         setFremgang(lesFremgang())
         analytics.current.view(NIVAER.length)
+        // ?spill=glidebryter åpner det kjente spillet med en gang. Leses først etter hydrering.
+        try {
+            if (new URLSearchParams(window.location.search).get('spill') === GLIDEBRYTER_PARAM) {
+                analytics.current.start(NIVAER.length)
+                analytics.current.levelStarted(GLIDEBRYTER_NIVA)
+                setVisning({ type: 'spill', nr: GLIDEBRYTER_NIVA, runde: 1 })
+            }
+        } catch {
+            // Uten tilgang til adressen vises nivåoversikten som vanlig.
+        }
     }, [])
 
     const tilToppen = () => {
@@ -133,9 +148,20 @@ export default function StoppingDistanceChallenge() {
                 <h1>Stopplengde-utfordringen</h1>
                 <p className="sls-intro">
                     Lær stopplengde i seks nivåer. Du starter med begrepene og ender med å teste om du rekker å stoppe selv.
-                    Få minst {Math.round(BESTATT_ANDEL * 100)} prosent riktig for å åpne neste nivå. Anslagsspillet i nivå 5 er alltid åpent.
+                    Få minst {Math.round(BESTATT_ANDEL * 100)} prosent riktig for å åpne neste nivå. Det kjente spillet med glidebryteren er alltid åpent.
                 </p>
             </header>
+
+            {visning.type === 'oversikt' && (
+                <aside className="sls-snarvei" aria-labelledby="sls-snarvei-tittel">
+                    <img src="/images/renault5.png" alt="" width="140" height="80" decoding="async" className="sls-snarvei-bil" />
+                    <div className="sls-snarvei-tekst">
+                        <h2 id="sls-snarvei-tittel">Har du spilt før?</h2>
+                        <p>Det kjente stopplengdespillet med glidebryteren ligger fortsatt her. Dra til stopplengden du tror passer, og se bilen bremse.</p>
+                    </div>
+                    <button type="button" className="sls-knapp sls-primar" onClick={() => startNiva(GLIDEBRYTER_NIVA)}>Spill med glidebryteren</button>
+                </aside>
+            )}
 
             {visning.type === 'oversikt' && (
                 <ol className="sls-nivaer" aria-label="Nivåer">
