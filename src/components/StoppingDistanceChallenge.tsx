@@ -1,7 +1,7 @@
 // /laeringsspill/stopplengde: stopplengdespillet med nivåer.
 // Første opptegning viser alltid nivåoversikten med bare nivå 1 åpent, både på server og klient.
 // Lagret fremdrift leses først i useEffect.
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { konfetti as confetti } from '../utils/konfetti'
 import { Lock, Star } from 'lucide-react'
@@ -9,15 +9,16 @@ import Link from './InternalLink'
 import { NIVAER, type Niva } from '../data/stopplengdeNivaer'
 import { createGameAnalytics } from '../utils/gameAnalytics'
 import {
-    BESTATT_ANDEL, erApen, erBestatt, lagreFremgang, lesFremgang, registrer, resultat, stjerner, tomFremgang,
+    BESTATT_ANDEL, erApen, erBestatt, lagreFremgang, leggTilReaksjonstid, lesFremgang, median, registrer, resultat, stjerner, tomFremgang,
     type NivaResultat, type StopplengdeFremgang,
 } from '../utils/stopplengdeFremgang'
 import NivaSpiller from './stopplengde/NivaSpiller'
 import AnslagNiva from './stopplengde/AnslagNiva'
+import ReaksjonNiva from './stopplengde/ReaksjonNiva'
 import './stopplengde/Stopplengdespill.css'
 
-export const SEO_TITTEL = 'Stopplengde-spill i 5 nivåer – fra begreper til utregning'
-export const SEO_BESKRIVELSE = 'Lær stopplengde i fem nivåer: begrepene, hva som påvirker hva, tommelfingerreglene, fart og fysikk, og anslag med glidebryter. Gratis til teoriprøven.'
+export const SEO_TITTEL = 'Stopplengde-spill i 6 nivåer – test om du rekker å stoppe'
+export const SEO_BESKRIVELSE = 'Lær stopplengde i seks nivåer: begreper, tommelfingerregler, fart og fysikk, anslag og en test av reaksjonstiden din. Gratis til teoriprøven.'
 
 function Stjerner({ antall }: { antall: number }) {
     return (
@@ -57,9 +58,11 @@ export default function StoppingDistanceChallenge() {
     const ferdig = (nr: number, riktig: number, totalt: number) => {
         const r = { riktig, totalt }
         const nesteApenFor = erApen(fremgang, nr + 1)
-        const ny = registrer(fremgang, nr, r)
-        setFremgang(ny)
-        lagreFremgang(ny)
+        setFremgang(f => {
+            const ny = registrer(f, nr, r)
+            lagreFremgang(ny)
+            return ny
+        })
         analytics.current.levelCompleted({ niva: nr, riktig, totalt })
         if (nr === NIVAER[NIVAER.length - 1].nr) analytics.current.complete({ score: riktig, total: totalt })
         setVisning({ type: 'resultat', nr, r, varApen: nesteApenFor })
@@ -72,6 +75,16 @@ export default function StoppingDistanceChallenge() {
         }
         tilToppen()
     }
+
+    const lagreReaksjonstid = useCallback((sekunder: number) => {
+        setFremgang(f => {
+            const ny = leggTilReaksjonstid(f, sekunder)
+            lagreFremgang(ny)
+            return ny
+        })
+    }, [])
+
+    const midtverdi = median(fremgang.reaksjonstider ?? [])
 
     const aktiv: Niva | undefined = visning.type !== 'oversikt' ? NIVAER.find(n => n.nr === visning.nr) : undefined
     const nesteNiva = visning.type === 'resultat' ? NIVAER.find(n => n.nr === visning.nr + 1) : undefined
@@ -89,7 +102,7 @@ export default function StoppingDistanceChallenge() {
                         '@type': 'VideoGame',
                         name: 'Stopplengde-utfordringen',
                         url: 'https://teori-test.no/laeringsspill/stopplengde',
-                        description: 'Læringsspill i fem nivåer om reaksjonslengde, bremselengde og stopplengde. Laget for teoriprøven klasse B.',
+                        description: 'Læringsspill i seks nivåer om reaksjonslengde, bremselengde og stopplengde, med måling av reaksjonstid. Laget for teoriprøven klasse B.',
                         genre: 'Educational',
                         gamePlatform: 'Web browser',
                         applicationCategory: 'Game',
@@ -119,7 +132,7 @@ export default function StoppingDistanceChallenge() {
                 <p className="sls-eyebrow">Gratis læringsspill for klasse B</p>
                 <h1>Stopplengde-utfordringen</h1>
                 <p className="sls-intro">
-                    Lær stopplengde i fem nivåer. Du starter med begrepene og ender med å anslå stopplengden selv.
+                    Lær stopplengde i seks nivåer. Du starter med begrepene og ender med å teste om du rekker å stoppe selv.
                     Få minst {Math.round(BESTATT_ANDEL * 100)} prosent riktig for å åpne neste nivå.
                 </p>
             </header>
@@ -139,7 +152,8 @@ export default function StoppingDistanceChallenge() {
                                         {apen ? (
                                             <>
                                                 <Stjerner antall={stjerner(r)} />
-                                                <span>{r ? `Beste: ${r.riktig} av ${r.totalt}` : n.type === 'anslag' ? '6 eller 10 oppgaver' : `${n.oppgaver.length} oppgaver`}</span>
+                                                <span>{r ? `Beste: ${r.riktig} av ${r.totalt}` : n.type === 'anslag' ? '6 eller 10 oppgaver' : n.type === 'reaksjon' ? `${n.reaksjon?.forsok} forsøk` : `${n.oppgaver.length} oppgaver`}</span>
+                                                {n.type === 'reaksjon' && midtverdi !== null && <span>Din reaksjonstid: ca. {midtverdi.toLocaleString('nb-NO', { maximumFractionDigits: 2 })} s</span>}
                                             </>
                                         ) : (
                                             <><Lock size={16} aria-hidden="true" /> Åpnes når nivå {n.nr - 1} er bestått</>
@@ -153,7 +167,17 @@ export default function StoppingDistanceChallenge() {
             )}
 
             {visning.type === 'spill' && aktiv && (
-                aktiv.type === 'anslag' ? (
+                aktiv.type === 'reaksjon' ? (
+                    <ReaksjonNiva
+                        key={`${aktiv.nr}-${visning.runde}`}
+                        niva={aktiv}
+                        antallNivaer={NIVAER.length}
+                        analytics={analytics.current}
+                        onReaksjonstid={lagreReaksjonstid}
+                        onFerdig={(riktig, totalt) => ferdig(aktiv.nr, riktig, totalt)}
+                        onAvbryt={() => setVisning({ type: 'oversikt' })}
+                    />
+                ) : aktiv.type === 'anslag' ? (
                     <div className="sls-anslag">
                         <div className="sls-topp">
                             <span className="sls-pille">Nivå {aktiv.nr} / {NIVAER.length}</span>
@@ -178,7 +202,8 @@ export default function StoppingDistanceChallenge() {
                     <p className="sls-niva-navn">Nivå {aktiv.nr}: {aktiv.tittel}</p>
                     <h2>{erBestatt(visning.r) ? (visning.r.riktig === visning.r.totalt ? 'Alt riktig!' : 'Bestått!') : 'Nesten. Prøv igjen.'}</h2>
                     <Stjerner antall={stjerner(visning.r)} />
-                    <p className="sls-resultat-tall">{visning.r.riktig} av {visning.r.totalt} riktige</p>
+                    <p className="sls-resultat-tall">{visning.r.riktig} av {visning.r.totalt} {aktiv.type === 'reaksjon' ? 'stopp i tide' : 'riktige'}</p>
+                    {aktiv.type === 'reaksjon' && midtverdi !== null && <p>Reaksjonstiden din er ca. {midtverdi.toLocaleString('nb-NO', { maximumFractionDigits: 2 })} s (midtverdien av forsøkene dine).</p>}
                     <p>
                         {erBestatt(visning.r)
                             ? nesteNiva

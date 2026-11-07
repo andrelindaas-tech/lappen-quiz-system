@@ -220,3 +220,33 @@ body.dark-mode .slv-lapp-tekst { fill: #0b1220; }
   .sls-knapp-liten { flex: 0 0 auto; }
   .sls-felt { font-size: .85rem; }
 }
+
+/* Nivå 6: Rekker du å stoppe? */
+.sls-fartsvalg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.sls-fartsvalg-tittel { font-weight: 700; margin-right: 4px; }
+.sls-chip {
+  min-height: 44px; padding: 8px 16px; border-radius: 99px; border: 1.5px solid var(--color-border);
+  background: var(--color-bg-secondary); color: var(--color-text); font: inherit; font-weight: 700; cursor: pointer;
+}
+.sls-chip[aria-pressed="true"] { background: var(--sls-on); border-color: var(--sls-on); color: var(--sls-on-text); }
+.sls-kjorescene { margin-bottom: 4px; }
+.slv-kjoring { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; border-radius: 12px; }
+.slv-fartsmaler { fill: var(--color-text); font-size: 18px; font-weight: 800; }
+.slv-dukker-opp { animation: slv-dukker-opp .15s ease-out; }
+@keyframes slv-dukker-opp { from { opacity: 0; } to { opacity: 1; } }
+.sls-kjor { min-width: 160px; }
+.sls-brems {
+  flex: 1 1 100%; min-height: 72px; font-size: 1.4rem; letter-spacing: .04em; text-transform: uppercase;
+  background: #b91c1c; border-color: #b91c1c; color: #ffffff; touch-action: manipulation; user-select: none;
+}
+.sls-brems.is-fare { background: #dc2626; box-shadow: 0 0 0 4px color-mix(in srgb, #dc2626 35%, transparent); }
+.sls-sammenligning { margin: 12px 0 4px; }
+.sls-sammenligning-tittel { margin: 0 0 6px; font-weight: 700; }
+.sls-sammenligning table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.sls-sammenligning th, .sls-sammenligning td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-border); }
+.sls-sammenligning th { font-size: .82rem; color: var(--color-text-light); font-weight: 700; }
+.sls-sammenligning tr.is-valgt td { background: color-mix(in srgb, var(--sls-on) 10%, transparent); font-weight: 700; }
+.sls-sammenligning .is-ja { color: var(--sls-ok); font-weight: 700; }
+.sls-sammenligning .is-nei { color: var(--sls-feil); font-weight: 700; }
+.sls-notis { margin-top: 14px; font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) { .slv-dukker-opp { animation: none; } }

@@ -13,8 +13,8 @@ const games = [
     {
         slug: 'stopplengde', name: 'Stopplengde-utfordringen', icon: CircleGauge,
         question: 'Hvor langt før bilen stopper?',
-        description: 'Lær begrepene, regn med tommelfingerreglene og anslå stopplengden selv. Se bilen stoppe, og lær hvordan fart og føre påvirker reaksjons- og bremselengden.',
-        detail: '5 nivåer · Uten tidspress', action: 'Prøv stopplengde',
+        description: 'Lær begrepene, regn med tommelfingerreglene og test om du rekker å stoppe. Se bilen bremse, og lær hvordan fart og føre påvirker reaksjons- og bremselengden.',
+        detail: '6 nivåer · Test reaksjonstiden', action: 'Prøv stopplengde',
     },
     {
         slug: 'skiltduellen', name: 'Skiltduellen', icon: Signpost,

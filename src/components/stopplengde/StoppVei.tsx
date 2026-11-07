@@ -16,6 +16,9 @@ const BIL_LENGDE = 88 * BIL_SKALA
 const REAKSJON_MS = 900
 const BREMS_MS = 1400
 
+/** Mål for veibildet, så kjørescenen i nivå 6 kan tegnes likt. */
+export const VEIMAL = { W, H, X0, X1, VEI_TOPP, VEI_BUNN, BAKKE, BIL_SKALA, BIL_LENGDE } as const
+
 export function beregnScene(scene: Scene) {
     const l = stopplengde(scene.fart, { faktor: scene.faktor ?? 1, reaksjonstidS: scene.reaksjonstidS })
     const hindring = scene.hindringM
@@ -50,7 +53,7 @@ export function plasserMerkelapper(a: { midt: number; bredde: number }, b: { mid
 
 const tekstBredde = (tekst: string, k = 1) => (tekst.length * 7.4 + 22) * k
 
-function Bil({ hjulVinkel, bremser, lakk }: { hjulVinkel: number; bremser: boolean; lakk: string }) {
+export function Bil({ hjulVinkel, bremser, lakk }: { hjulVinkel: number; bremser: boolean; lakk: string }) {
     const hjul = (cx: number) => (
         <g transform={`translate(${cx} -11)`}>
             <circle r="11" className="slv-dekk" />
@@ -83,7 +86,7 @@ function Bil({ hjulVinkel, bremser, lakk }: { hjulVinkel: number; bremser: boole
     )
 }
 
-function Sperring() {
+export function Sperring() {
     return (
         <g>
             <rect x="2" y="-44" width="3" height="44" className="slv-ben" />
@@ -163,7 +166,7 @@ export default function StoppVei({ scene, spillKey, tittel }: Props) {
 
     const fakta = [
         `${scene.fart} km/t`,
-        scene.reaksjonstidS !== undefined ? `reaksjonstid ${meterTekst(scene.reaksjonstidS)} s` : 'reaksjonstid ca. 1 s',
+        scene.reaksjonstidS !== undefined ? `reaksjonstid ${meterTekst(scene.reaksjonstidS, 2)} s` : 'reaksjonstid ca. 1 s',
         scene.faktor && scene.faktor > 1 ? `bremselengde × ${scene.faktor}` : 'tørr asfalt',
     ].join(' · ')
 

@@ -12,9 +12,26 @@ export interface NivaResultat {
 export interface StopplengdeFremgang {
     /** Beste resultat per nivå, nøkkel er nivånummeret. */
     nivaer: Record<string, NivaResultat>
+    /** De siste målte reaksjonstidene i sekunder fra nivå 6, nyeste sist. */
+    reaksjonstider?: number[]
 }
 
 export const tomFremgang = (): StopplengdeFremgang => ({ nivaer: {} })
+
+export const MAKS_LAGREDE_TIDER = 20
+
+export function leggTilReaksjonstid(f: StopplengdeFremgang, sekunder: number): StopplengdeFremgang {
+    const tider = [...(f.reaksjonstider ?? []), Math.round(sekunder * 100) / 100].slice(-MAKS_LAGREDE_TIDER)
+    return { ...f, reaksjonstider: tider }
+}
+
+/** Midtverdien er mer robust enn gjennomsnittet når ett forsøk var uoppmerksomt. */
+export function median(tall: number[]): number | null {
+    if (tall.length === 0) return null
+    const s = [...tall].sort((a, b) => a - b)
+    const m = Math.floor(s.length / 2)
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2
+}
 
 const andel = ({ riktig, totalt }: NivaResultat) => (totalt > 0 ? riktig / totalt : 0)
 
@@ -74,7 +91,10 @@ export function lesFremgang(storage: Lager | null = lager()): StopplengdeFremgan
                 }
             }
         }
-        return { nivaer }
+        const tider = Array.isArray(data?.reaksjonstider)
+            ? data.reaksjonstider.filter((x: unknown): x is number => typeof x === 'number' && Number.isFinite(x) && x > 0 && x <= 10).slice(-MAKS_LAGREDE_TIDER)
+            : []
+        return tider.length ? { nivaer, reaksjonstider: tider } : { nivaer }
     } catch {
         return tomFremgang()
     }

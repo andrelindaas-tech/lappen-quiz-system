@@ -10,6 +10,9 @@ import {
 import { allePlassert, plasser, plasseringRiktig } from './Plassering'
 import { ALL_SCENARIOS, DRY_SCENARIOS, calculate, isGuessCorrect } from './AnslagNiva'
 import { beregnScene, plasserMerkelapper, posisjonVed, VARIGHET_MS } from './StoppVei'
+import { poeng, sammenlign, tidTilHindring, ventetid, vurderForsok } from './reaksjonLogikk'
+import { MAKS_LAGREDE_TIDER, leggTilReaksjonstid, median } from '../../utils/stopplengdeFremgang'
+import { createGameAnalytics } from '../../utils/gameAnalytics'
 
 const kasterLager = {
     getItem: () => { throw new Error('blokkert') },
@@ -17,9 +20,11 @@ const kasterLager = {
 }
 
 describe('Nivådataene', () => {
-    it('har nivå 1–5 i rekkefølge, og nivå 5 er anslagsspillet', () => {
-        expect(NIVAER.map(n => n.nr)).toEqual([1, 2, 3, 4, 5])
+    it('har nivå 1–6 i rekkefølge: nivå 5 er anslagsspillet og nivå 6 måler reaksjonstiden', () => {
+        expect(NIVAER.map(n => n.nr)).toEqual([1, 2, 3, 4, 5, 6])
         expect(NIVAER[4].type).toBe('anslag')
+        expect(NIVAER[5].type).toBe('reaksjon')
+        expect(NIVAER[5].reaksjon?.farter).toContain(NIVAER[5].reaksjon?.startfart)
     })
     it('har gyldige oppgaver med unike id-er og ulike svaralternativer', () => {
         const ider = NIVAER.flatMap(n => n.oppgaver.map(o => o.id))
@@ -47,7 +52,7 @@ describe('Nivådataene', () => {
 describe('Opplåsing og poeng', () => {
     it('har bare nivå 1 åpent fra start', () => {
         const f = tomFremgang()
-        expect(NIVAER.map(n => erApen(f, n.nr))).toEqual([true, false, false, false, false])
+        expect(NIVAER.map(n => erApen(f, n.nr))).toEqual([true, false, false, false, false, false])
     })
     it('åpner neste nivå ved minst 80 prosent riktig', () => {
         let f = registrer(tomFremgang(), 1, { riktig: 3, totalt: 5 })
@@ -144,7 +149,7 @@ describe('Siden', () => {
         expect(html).toBe(render())
         expect(html).toContain('Stopplengde-utfordringen')
         for (const n of NIVAER) expect(html).toContain(n.tittel.replace('?', ''))
-        expect(html.match(/disabled=""/g)?.length).toBe(4)
+        expect(html.match(/disabled=""/g)?.length).toBe(5)
     })
     it('virker når localStorage kaster feil', () => {
         expect(lesFremgang(kasterLager)).toEqual(tomFremgang())
@@ -167,5 +172,52 @@ describe('Siden', () => {
         expect(SEO_TITTEL).toMatch(/nivå/)
         expect(SEO_TITTEL.length).toBeLessThanOrEqual(60)
         expect(SEO_BESKRIVELSE.length).toBeLessThanOrEqual(155)
+    })
+})
+
+describe('Nivå 6: Rekker du å stoppe?', () => {
+    const { hindringM } = NIVAER[5].reaksjon!
+    it('regner nøyaktig reaksjonslengde fra målt tid', () => {
+        const v = vurderForsok(50, 1, hindringM)
+        expect(v.reaksjon).toBeCloseTo(13.89, 1)
+        expect(v.brems).toBe(12.5)
+        expect(v.iTide).toBe(true)
+        expect(vurderForsok(50, 2, hindringM).iTide).toBe(false)
+    })
+    it('viser at 80 km/t aldri rekker å stoppe på 35 m, mens 30 km/t gjør det', () => {
+        const rader = sammenlign(0.3, [30, 50, 60, 80], hindringM)
+        expect(rader.find(r => r.fart === 30)?.iTide).toBe(true)
+        expect(rader.find(r => r.fart === 80)?.iTide).toBe(false)
+    })
+    it('gir ikke poeng for forsøk der eleven ikke bremset', () => {
+        expect(poeng([
+            { fart: 30, reaksjonstidS: 0.5 },
+            { fart: 80, reaksjonstidS: 0.5 },
+            { fart: 30, reaksjonstidS: 3, ikkeBremset: true },
+        ], hindringM)).toBe(1)
+    })
+    it('venter tilfeldig innenfor grensene og regner tiden til sperringen', () => {
+        expect(ventetid(1500, 4000, () => 0)).toBe(1500)
+        expect(ventetid(1500, 4000, () => 1)).toBe(4000)
+        expect(tidTilHindring(36, 10)).toBeCloseTo(1)
+    })
+    it('lagrer reaksjonstider lokalt, begrenset til de siste', () => {
+        let f = tomFremgang()
+        for (let i = 0; i < MAKS_LAGREDE_TIDER + 5; i++) f = leggTilReaksjonstid(f, 0.3 + i / 100)
+        expect(f.reaksjonstider).toHaveLength(MAKS_LAGREDE_TIDER)
+        expect(f.reaksjonstider?.[MAKS_LAGREDE_TIDER - 1]).toBeCloseTo(0.54)
+        const lagret = registrer(f, 1, { riktig: 5, totalt: 5 })
+        expect(lagret.reaksjonstider).toEqual(f.reaksjonstider)
+        expect(median([0.5, 0.3, 2.0])).toBe(0.5)
+        expect(median([])).toBeNull()
+    })
+    it('sender målt reaksjonstid rundet til 0,1 s', () => {
+        const kall: unknown[][] = []
+        createGameAnalytics('stopplengde', (...a) => void kall.push(a)).reactionTime({ niva: 6, sekunder: 0.437 })
+        expect(kall[0]).toEqual(['game_reaction_time', { game_name: 'stopplengde', niva: 6, reaksjonstid_s: 0.4 }])
+    })
+    it('forkaster ugyldige reaksjonstider fra lagringen', () => {
+        const lager = { getItem: () => JSON.stringify({ nivaer: {}, reaksjonstider: [0.4, -1, 'x', 99, 0.6] }), setItem: () => {} }
+        expect(lesFremgang(lager).reaksjonstider).toEqual([0.4, 0.6])
     })
 })

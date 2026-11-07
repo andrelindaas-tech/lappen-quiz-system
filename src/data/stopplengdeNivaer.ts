@@ -38,9 +38,24 @@ export interface Niva {
     nr: number
     tittel: string
     kort: string
-    /** «oppgaver» spilles i nivåspilleren. «anslag» er det opprinnelige anslagsspillet. */
-    type: 'oppgaver' | 'anslag'
+    /** «oppgaver» spilles i nivåspilleren. «anslag» er det opprinnelige anslagsspillet. «reaksjon» måler reaksjonstiden. */
+    type: 'oppgaver' | 'anslag' | 'reaksjon'
     oppgaver: Oppgave[]
+    reaksjon?: ReaksjonOppsett
+}
+
+export interface ReaksjonOppsett {
+    /** Antall forsøk i nivået. Poeng gis når bilen stopper før sperringen. */
+    forsok: number
+    /** Hvor langt foran bilen sperringen dukker opp. */
+    hindringM: number
+    farter: number[]
+    startfart: number
+    /** Tilfeldig ventetid før sperringen dukker opp. */
+    ventMinMs: number
+    ventMaksMs: number
+    /** Trykker eleven ikke, regnes reaksjonstiden som dette. */
+    maksReaksjonS: number
 }
 
 export const ETIKETTER = [
@@ -424,5 +439,15 @@ export const NIVAER: Niva[] = [
         kort: 'Dra slideren til stopplengden du tror passer, på tørr vei eller i ulike føreforhold.',
         type: 'anslag',
         oppgaver: [],
+    },
+    {
+        nr: 6,
+        tittel: 'Rekker du å stoppe?',
+        kort: 'En sperring dukker opp. Trykk Brems så fort du kan, og se om bilen stopper i tide.',
+        type: 'reaksjon',
+        oppgaver: [],
+        // Ved 35 m rekker en opplagt fører å stoppe i 30 og 50 km/t, det er på grensen i 60 km/t,
+        // og i 80 km/t er det umulig: bremselengden alene er 32 m.
+        reaksjon: { forsok: 5, hindringM: 35, farter: [30, 50, 60, 80], startfart: 50, ventMinMs: 1500, ventMaksMs: 4000, maksReaksjonS: 3 },
     },
 ]
