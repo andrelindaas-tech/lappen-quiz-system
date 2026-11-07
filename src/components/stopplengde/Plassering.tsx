@@ -1,6 +1,7 @@
 // Nivå 1: dra etikettene til riktig del av veien.
 // Virker med mus og berøring (dra og slipp), og med tastatur eller trykk: velg en etikett, velg så et felt.
 import { useRef, useState } from 'react'
+import { Check, X } from 'lucide-react'
 import { ETIKETTER, type EtikettId } from '../../data/stopplengdeNivaer'
 import { meterTekst, stopplengde } from '../../lib/stopplengde'
 
@@ -22,6 +23,12 @@ interface Props {
     verdi: Plasseringer
     onChange: (p: Plasseringer) => void
     låst: boolean
+}
+
+const FELT_TITTEL: Record<EtikettId, string> = {
+    reaksjon: 'Før bremsingen',
+    brems: 'Mens bilen bremser',
+    stopp: 'Hele strekningen',
 }
 
 const FELT_NAVN: Record<EtikettId, string> = {
@@ -111,7 +118,18 @@ export default function Plassering({ fart, verdi, onChange, låst }: Props) {
                 onClick={() => legg(id, valgt)}
                 onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); legg(id, valgt) } }}
             >
-                {innhold ? <span className="sls-felt-innhold">{tekst(innhold)}{låst && (innhold === id ? ' ✓' : ` – riktig: ${tekst(id)}`)}</span> : <span className="sls-felt-tom">Slipp her</span>}
+                <span className="sls-felt-hode"><i className={`sls-felt-prikk sls-prikk-${id}`} aria-hidden="true" />{FELT_TITTEL[id]}</span>
+                {!innhold && <span className="sls-felt-tom">{valgt ? `Legg «${tekst(valgt)}» her` : 'Slipp en etikett her'}</span>}
+                {innhold && !låst && <span className="sls-felt-innhold">{tekst(innhold)}</span>}
+                {innhold && låst && innhold === id && (
+                    <span className="sls-felt-innhold sls-felt-ok"><Check size={18} aria-hidden="true" />{tekst(innhold)}</span>
+                )}
+                {innhold && låst && innhold !== id && (
+                    <span className="sls-felt-fasit">
+                        <span className="sls-felt-valgt"><X size={16} aria-hidden="true" />Du valgte {tekst(innhold)}</span>
+                        <span className="sls-felt-riktig"><Check size={16} aria-hidden="true" />Riktig: {tekst(id)}</span>
+                    </span>
+                )}
             </div>
         )
     }
@@ -121,15 +139,19 @@ export default function Plassering({ fart, verdi, onChange, låst }: Props) {
     return (
         <div className="sls-plassering">
             <p className="sls-hjelp">{låst ? `${fart} km/t: ${meterTekst(l.reaksjon)} m reaksjonslengde og ${meterTekst(l.brems)} m bremselengde.` : 'Dra en etikett til et felt. Du kan også trykke på en etikett og så på feltet.'}</p>
-            <div className="sls-etiketter" aria-label="Etiketter">
-                {ledige.length > 0 ? ledige.map(e => etikettKnapp(e.id)) : <span className="sls-hjelp">Alle etikettene er plassert.</span>}
-            </div>
+            {!låst && (
+                <div className="sls-etiketter" aria-label="Etiketter">
+                    {ledige.length > 0 ? ledige.map(e => etikettKnapp(e.id)) : <span className="sls-hjelp">Alle etikettene er plassert. Trykk Sjekk svaret.</span>}
+                </div>
+            )}
             <div className="sls-veibilde">
+                <div className="sls-vei-merker" aria-hidden="true">
+                    <span>Ser faren</span>
+                    <span>Står stille</span>
+                </div>
                 <div className="sls-vei" aria-hidden="true">
-                    <span className="sls-ser">Ser faren</span>
                     <span className="sls-strek sls-strek-reaksjon" style={{ width: `${reaksjonAndel}%` }} />
                     <span className="sls-strek sls-strek-brems" style={{ width: `${100 - reaksjonAndel}%` }} />
-                    <span className="sls-stopp">Står stille</span>
                 </div>
                 <div className="sls-felt-rad">
                     <div style={{ flex: `${reaksjonAndel} 1 0` }}>{felt('reaksjon')}</div>
