@@ -14,6 +14,38 @@ export interface StopplengdeFremgang {
     nivaer: Record<string, NivaResultat>
     /** De siste målte reaksjonstidene i sekunder fra nivå 6, nyeste sist. */
     reaksjonstider?: number[]
+    /** Beste resultat i hvert spill på spillsiden. */
+    rekorder?: Rekorder
+}
+
+export interface Rekorder {
+    /** Laveste median reaksjonstid i én runde av Brems!, i sekunder. */
+    brems?: number
+    /** Flest riktige i én runde av Gjett stopplengden. */
+    gjett?: NivaResultat
+    /** Flest poeng i Lynrunden. */
+    lynrunde?: number
+    /** Flest riktige i én runde av Fart og bremselengde. */
+    fart?: NivaResultat
+}
+
+export type RekordSpill = keyof Rekorder
+
+/** Lagrer resultatet hvis det er ny rekord. Returnerer oppdatert fremgang og om det var rekord. */
+export function oppdaterRekord<K extends RekordSpill>(f: StopplengdeFremgang, spill: K, verdi: NonNullable<Rekorder[K]>): { fremgang: StopplengdeFremgang; nyRekord: boolean } {
+    const gammel = f.rekorder?.[spill]
+    let bedre: boolean
+    if (gammel === undefined) bedre = true
+    else if (spill === 'brems') bedre = (verdi as number) < (gammel as number)
+    else if (spill === 'gjett' || spill === 'fart') {
+        const ny = verdi as NivaResultat
+        const g = gammel as NivaResultat
+        const a = ny.riktig / ny.totalt
+        const b = g.riktig / g.totalt
+        bedre = a > b || (a === b && ny.totalt > g.totalt)
+    } else bedre = (verdi as number) > (gammel as number)
+    if (!bedre) return { fremgang: f, nyRekord: false }
+    return { fremgang: { ...f, rekorder: { ...f.rekorder, [spill]: verdi } }, nyRekord: true }
 }
 
 export const tomFremgang = (): StopplengdeFremgang => ({ nivaer: {} })
@@ -95,7 +127,17 @@ export function lesFremgang(storage: Lager | null = lager()): StopplengdeFremgan
         const tider = Array.isArray(data?.reaksjonstider)
             ? data.reaksjonstider.filter((x: unknown): x is number => typeof x === 'number' && Number.isFinite(x) && x > 0 && x <= 10).slice(-MAKS_LAGREDE_TIDER)
             : []
-        return tider.length ? { nivaer, reaksjonstider: tider } : { nivaer }
+        const rekorder: Rekorder = {}
+        const rk = data?.rekorder
+        const tall = (x: unknown, min: number, maks: number): x is number => typeof x === 'number' && Number.isFinite(x) && x >= min && x <= maks
+        if (tall(rk?.brems, 0.01, 10)) rekorder.brems = rk.brems
+        if (tall(rk?.lynrunde, 0, 1000)) rekorder.lynrunde = rk.lynrunde
+        const resultat = (x: { riktig?: unknown; totalt?: unknown } | undefined): x is NivaResultat =>
+            Number.isInteger(x?.riktig) && Number.isInteger(x?.totalt) && (x!.totalt as number) > 0 && (x!.riktig as number) >= 0 && (x!.riktig as number) <= (x!.totalt as number)
+        if (resultat(rk?.gjett)) rekorder.gjett = { riktig: rk.gjett.riktig, totalt: rk.gjett.totalt }
+        if (resultat(rk?.fart)) rekorder.fart = { riktig: rk.fart.riktig, totalt: rk.fart.totalt }
+        const f: StopplengdeFremgang = tider.length ? { nivaer, reaksjonstider: tider } : { nivaer }
+        return Object.keys(rekorder).length ? { ...f, rekorder } : f
     } catch {
         return tomFremgang()
     }

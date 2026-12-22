@@ -2,7 +2,11 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { HelmetProvider } from 'react-helmet-async'
 import { MemoryRouter } from 'react-router-dom'
-import StoppingDistanceChallenge, { GLIDEBRYTER_LENKE, SEO_BESKRIVELSE, SEO_TITTEL } from '../StoppingDistanceChallenge'
+import StoppingDistanceChallenge, { GLIDEBRYTER_LENKE, SEO_BESKRIVELSE, SEO_TITTEL, formaterPoeng, formaterSekunder, kanSendesBrems } from '../StoppingDistanceChallenge'
+import { LYN_ANTALL, LYN_OPPGAVER, LYN_SEKUNDER, LYN_TRAPP, lynPoeng, trekkOppgaver } from './Lynrunde'
+import { KALLENAVN_MONSTER } from '../../services/toppliste'
+import { FART_ANTALL, FART_OPPGAVER, FART_TRAPP, fasit, feilHint, forklaring, sporsmalTekst, trekkFartOppgaver } from './FartOgBremselengde'
+import { oppdaterRekord } from '../../utils/stopplengdeFremgang'
 import { NIVAER } from '../../data/stopplengdeNivaer'
 import {
     STOPPLENGDE_KEY, erApen, erBestatt, erRiktigTall, lagreFremgang, lesFremgang, lesTall, registrer, stjerner, tomFremgang,
@@ -146,17 +150,14 @@ describe('Siden', () => {
         </HelmetProvider>,
     )
 
-    it('viser nivåoversikten med nivå 1 og anslagsspillet (nivå 5) åpne ved første opptegning', () => {
+    it('viser de fire spillene uten låser og uten rekorder ved første opptegning', () => {
         const html = render()
         expect(html).toBe(render())
-        expect(html).toContain('Stopplengde-utfordringen')
-        for (const n of NIVAER) expect(html).toContain(n.tittel.replace('?', ''))
-        expect(html.match(/disabled=""/g)?.length).toBe(4)
+        expect(html).toContain('Rekker du å stoppe?')
+        for (const tittel of ['Brems!', 'Gjett stopplengden', 'Fart og bremselengde', 'Lynrunde']) expect(html).toContain(tittel)
+        expect(html).not.toContain('disabled=""')
+        expect(html).toContain('Slik regner du stopplengde')
         expect(GLIDEBRYTER_LENKE).toBe('/laeringsspill/stopplengde/?spill=glidebryter')
-        expect(html).toContain('Det kjente spillet med glidebryteren er alltid åpent.')
-        expect(html).toContain('Har du spilt før?')
-        expect(html).toContain('Spill med glidebryteren')
-        expect(html).toContain('Hvor langt før bilen stopper')
     })
     it('virker når localStorage kaster feil', () => {
         expect(lesFremgang(kasterLager)).toEqual(tomFremgang())
@@ -174,9 +175,8 @@ describe('Siden', () => {
         map.set(STOPPLENGDE_KEY, JSON.stringify({ nivaer: { 1: { riktig: 9, totalt: 5 } } }))
         expect(lesFremgang(lager)).toEqual(tomFremgang())
     })
-    it('har tittel som starter med «Stopplengde» og nevner nivåene', () => {
+    it('har tittel som starter med «Stopplengde» og holder seg innenfor lengdene', () => {
         expect(SEO_TITTEL.startsWith('Stopplengde')).toBe(true)
-        expect(SEO_TITTEL).toMatch(/nivå/)
         expect(SEO_TITTEL.length).toBeLessThanOrEqual(60)
         expect(SEO_BESKRIVELSE.length).toBeLessThanOrEqual(155)
     })
@@ -226,5 +226,120 @@ describe('Nivå 6: Rekker du å stoppe?', () => {
     it('forkaster ugyldige reaksjonstider fra lagringen', () => {
         const lager = { getItem: () => JSON.stringify({ nivaer: {}, reaksjonstider: [0.4, -1, 'x', 99, 0.6] }), setItem: () => {} }
         expect(lesFremgang(lager).reaksjonstider).toEqual([0.4, 0.6])
+    })
+})
+
+describe('Lynrunden', () => {
+    it('bruker bare flervalgsoppgaver og trekker ti ulike', () => {
+        expect(LYN_OPPGAVER.length).toBeGreaterThanOrEqual(LYN_ANTALL)
+        const trukket = trekkOppgaver()
+        expect(trukket).toHaveLength(LYN_ANTALL)
+        expect(new Set(trukket.map(o => o.id)).size).toBe(LYN_ANTALL)
+    })
+    it('starter med lette spørsmål og blir vanskeligere', () => {
+        expect(LYN_TRAPP.reduce((sum, t) => sum + t.antall, 0)).toBe(LYN_ANTALL)
+        const nivaFor = (id: string) => NIVAER.find(n => n.type === 'oppgaver' && n.oppgaver.some(o => o.id === id))!.nr
+        for (let runde = 0; runde < 20; runde++) {
+            const nivaer = trekkOppgaver().map(o => nivaFor(o.id))
+            expect(nivaer).toEqual(LYN_TRAPP.flatMap(t => Array(t.antall).fill(t.niva)))
+        }
+    })
+    it('stokker svaralternativene, men beholder riktig fasit', () => {
+        let iterasjon = 0
+        const rand = () => ((iterasjon++ * 0.37) % 1)
+        for (const o of trekkOppgaver(LYN_ANTALL, rand)) {
+            const original = LYN_OPPGAVER.find(x => x.id === o.id)!
+            expect(o.alternativer[o.riktig]).toBe(original.alternativer[original.riktig])
+            expect([...o.alternativer].sort()).toEqual([...original.alternativer].sort())
+        }
+        // Riktig svar ligger ikke alltid først etter stokking.
+        const plasser = new Set(Array.from({ length: 20 }, () => trekkOppgaver()).flat().map(o => o.riktig))
+        expect(plasser.size).toBeGreaterThan(1)
+    })
+    it('gir 10 poeng per riktig og tidsbonus etter andelen riktige', () => {
+        expect(lynPoeng(10, 23.8)).toBe(123)
+        expect(lynPoeng(7, 0)).toBe(70)
+        expect(lynPoeng(10, LYN_SEKUNDER)).toBe(160)
+        expect(lynPoeng(10, 75)).toBe(160)
+        expect(lynPoeng(10, 60)).toBe(160)
+        // Å trykke tilfeldig og fort skal ikke lønne seg.
+        expect(lynPoeng(1, 54)).toBe(15)
+    })
+})
+
+describe('Rekorder og toppliste', () => {
+    it('lagrer lavest tid i Brems! og flest poeng i Lynrunden', () => {
+        let f = tomFremgang()
+        f = oppdaterRekord(f, 'brems', 0.6).fremgang
+        expect(oppdaterRekord(f, 'brems', 0.7).nyRekord).toBe(false)
+        f = oppdaterRekord(f, 'brems', 0.5).fremgang
+        expect(f.rekorder?.brems).toBe(0.5)
+        f = oppdaterRekord(f, 'lynrunde', 80).fremgang
+        expect(oppdaterRekord(f, 'lynrunde', 70).nyRekord).toBe(false)
+        expect(oppdaterRekord(f, 'lynrunde', 90).nyRekord).toBe(true)
+    })
+    it('husker rekordene og forkaster ugyldige verdier', () => {
+        const map = new Map<string, string>()
+        const lager = { getItem: (k: string) => map.get(k) ?? null, setItem: (k: string, v: string) => void map.set(k, v) }
+        const f = oppdaterRekord(oppdaterRekord(tomFremgang(), 'brems', 0.55).fremgang, 'gjett', { riktig: 5, totalt: 6 }).fremgang
+        lagreFremgang(f, lager)
+        expect(lesFremgang(lager).rekorder).toEqual({ brems: 0.55, gjett: { riktig: 5, totalt: 6 } })
+        map.set(STOPPLENGDE_KEY, JSON.stringify({ nivaer: {}, rekorder: { brems: -1, lynrunde: 'x', gjett: { riktig: 9, totalt: 6 } } }))
+        expect(lesFremgang(lager).rekorder).toBeUndefined()
+    })
+    it('sender bare inn reaksjonstider som databasen godtar', () => {
+        expect(kanSendesBrems(0.42, 5)).toBe(true)
+        expect(kanSendesBrems(0.42, 2)).toBe(false)
+        expect(kanSendesBrems(0.1, 5)).toBe(false)
+        expect(kanSendesBrems(1.8, 5)).toBe(false)
+        expect(kanSendesBrems(null, 5)).toBe(false)
+    })
+    it('godtar vanlige kallenavn og avviser tomme eller for lange', () => {
+        expect(KALLENAVN_MONSTER.test('Kari B')).toBe(true)
+        expect(KALLENAVN_MONSTER.test('Øystein_99')).toBe(true)
+        expect(KALLENAVN_MONSTER.test('a')).toBe(false)
+        expect(KALLENAVN_MONSTER.test('<script>')).toBe(false)
+        expect(KALLENAVN_MONSTER.test('x'.repeat(17))).toBe(false)
+    })
+    it('formaterer resultatene på norsk', () => {
+        expect(formaterSekunder(0.5)).toBe('0,50 s')
+        expect(formaterPoeng(123)).toBe('123 p')
+    })
+})
+
+describe('Fart og bremselengde', () => {
+    it('har fasit blant alternativene og fire ulike alternativer i hver oppgave', () => {
+        for (const o of FART_OPPGAVER) {
+            expect(o.alternativer).toContain(fasit(o))
+            expect(new Set(o.alternativer).size).toBe(4)
+        }
+    })
+    it('regner bremselengde med farten i andre og reaksjonslengde rett fram', () => {
+        expect(fasit({ maal: 'brems', fra: 40, til: 80, meter: 8 })).toBe(32)
+        expect(fasit({ maal: 'brems', fra: 60, til: 30, meter: 20 })).toBe(5)
+        expect(fasit({ maal: 'brems', fra: 40, til: 60, meter: 16 })).toBe(36)
+        expect(fasit({ maal: 'brems', fra: 50, til: 70, meter: 25 })).toBe(49)
+        expect(fasit({ maal: 'reaksjon', fra: 40, til: 80, meter: 12 })).toBe(24)
+    })
+    it('går fra lett til middels i hver runde', () => {
+        expect(FART_ANTALL).toBe(8)
+        for (let runde = 0; runde < 20; runde++) {
+            const trinn = trekkFartOppgaver().map(o => o.trinn)
+            expect(trinn).toEqual(FART_TRAPP.flatMap(t => Array(t.antall).fill(t.trinn)))
+            expect(new Set(trekkFartOppgaver().map(o => o.id)).size).toBe(FART_ANTALL)
+        }
+    })
+    it('forklarer svaret med tallene fra oppgaven', () => {
+        const dobbel = FART_OPPGAVER.find(o => o.id === 'd-40-80')!
+        expect(sporsmalTekst(dobbel)).toContain('40 km/t')
+        expect(forklaring(dobbel)).toBe('Farten blir 2 ganger så høy. Da blir bremselengden 2 × 2 = 4 ganger så lang: 8 × 4 = 32 meter.')
+        expect(forklaring(FART_OPPGAVER.find(o => o.id === 'h-60-30')!)).toContain('20 ÷ 4 = 5 meter')
+        expect(forklaring(FART_OPPGAVER.find(o => o.id === 'm-40-60')!)).toContain('1,5 × 1,5 = 2,25')
+    })
+    it('peker på den vanlige feilen når svaret følger farten rett fram', () => {
+        const dobbel = FART_OPPGAVER.find(o => o.id === 'd-40-80')!
+        expect(feilHint(dobbel, 16)).toContain('farten i andre')
+        expect(feilHint(dobbel, 64)).toBeNull()
+        expect(feilHint(FART_OPPGAVER.find(o => o.id === 'r-40-80')!, 48)).toContain('rett fram')
     })
 })

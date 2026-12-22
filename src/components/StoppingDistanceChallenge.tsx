@@ -1,58 +1,77 @@
-// /laeringsspill/stopplengde: stopplengdespillet med nivåer.
-// Første opptegning viser alltid nivåoversikten med bare nivå 1 åpent, både på server og klient.
-// Lagret fremdrift leses først i useEffect.
+// /laeringsspill/stopplengde: fire korte spill om stopplengde med rekord og felles toppliste.
+// Første opptegning viser alltid spilloversikten uten rekorder, både på server og klient.
+// Lagrede rekorder og topplisten leses først i nettleseren.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
+import { ChevronDown, Gauge, Hand, SlidersHorizontal, Zap } from 'lucide-react'
 import { konfetti as confetti } from '../utils/konfetti'
-import { Lock, Star } from 'lucide-react'
 import Link from './InternalLink'
-import { NIVAER, type Niva } from '../data/stopplengdeNivaer'
+import { NIVAER } from '../data/stopplengdeNivaer'
+import { meterTekst, reaksjonslengdeNoyaktig } from '../lib/stopplengde'
 import { createGameAnalytics } from '../utils/gameAnalytics'
 import {
-    BESTATT_ANDEL, erApen, erBestatt, lagreFremgang, leggTilReaksjonstid, lesFremgang, median, registrer, resultat, stjerner, tomFremgang,
-    type NivaResultat, type StopplengdeFremgang,
+    lagreFremgang, leggTilReaksjonstid, lesFremgang, median, oppdaterRekord, tomFremgang,
+    type StopplengdeFremgang,
 } from '../utils/stopplengdeFremgang'
-import NivaSpiller from './stopplengde/NivaSpiller'
 import AnslagNiva from './stopplengde/AnslagNiva'
 import ReaksjonNiva from './stopplengde/ReaksjonNiva'
+import Lynrunde, { LYN_ANTALL, LYN_MAKS_BONUS, LYN_SEKUNDER } from './stopplengde/Lynrunde'
+import Toppliste from './stopplengde/Toppliste'
+import FartOgBremselengde from './stopplengde/FartOgBremselengde'
 import './stopplengde/Stopplengdespill.css'
 
-export const SEO_TITTEL = 'Stopplengde-spill i 6 nivåer – test om du rekker å stoppe'
-export const SEO_BESKRIVELSE = 'Lær stopplengde i seks nivåer: begreper, tommelfingerregler, fart og fysikk, det kjente glidebryterspillet og en test av reaksjonstiden din.'
+export const SEO_TITTEL = 'Stopplengde-spill: rekker du å stoppe? Test reaksjonstiden'
+export const SEO_BESKRIVELSE = 'Fire korte spill om stopplengde: test reaksjonstiden, gjett stopplengden, regn ut bremselengden i ny fart og ta en lynrunde. Med toppliste og forklaringer.'
 
-/** Lenke som åpner det kjente glidebryterspillet (nivå 5) direkte. */
+/** Lenke som åpner det kjente glidebryterspillet direkte. */
 export const GLIDEBRYTER_PARAM = 'glidebryter'
 export const GLIDEBRYTER_LENKE = `/laeringsspill/stopplengde/?spill=${GLIDEBRYTER_PARAM}`
-const GLIDEBRYTER_NIVA = NIVAER.find(n => n.type === 'anslag')!.nr
 
-function Stjerner({ antall }: { antall: number }) {
-    return (
-        <span className="sls-stjerner" role="img" aria-label={`${antall} av 3 stjerner`}>
-            {[1, 2, 3].map(i => <Star key={i} size={18} aria-hidden="true" className={i <= antall ? 'is-på' : ''} />)}
-        </span>
-    )
-}
+const REAKSJON = NIVAER.find(n => n.type === 'reaksjon')!
+/** Farten som brukes for å vise hva reaksjonstiden betyr på veien. */
+const EKSEMPELFART = 80
+/** Minst så mange gyldige forsøk før en runde Brems! kan sendes til topplisten. */
+const MIN_GYLDIGE_FORSOK = 3
 
-type Visning = { type: 'oversikt' } | { type: 'spill'; nr: number; runde: number } | { type: 'resultat'; nr: number; r: NivaResultat; varApen: boolean }
+type SpillId = 'brems' | 'gjett' | 'lyn' | 'fart'
+const SPILLNR: Record<SpillId, number> = { brems: 1, gjett: 2, lyn: 3, fart: 4 }
+
+type Visning =
+    | { type: 'oversikt' }
+    | { type: 'brems'; runde: number }
+    | { type: 'gjett'; runde: number }
+    | { type: 'fart'; runde: number }
+    | { type: 'lyn'; runde: number; resultat?: { poeng: number; riktige: number; nyRekord: boolean } }
+    | { type: 'bremsResultat'; median: number | null; iTide: number; totalt: number; nyRekord: boolean }
+    | { type: 'gjettResultat'; riktig: number; totalt: number; nyRekord: boolean }
+    | { type: 'fartResultat'; riktig: number; totalt: number; nyRekord: boolean }
+
+export const formaterSekunder = (s: number) => `${s.toLocaleString('nb-NO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} s`
+export const formaterPoeng = (p: number) => `${Math.round(p)} p`
+
+/** Topplisten godtar median reaksjonstid mellom 0,15 og 1,5 sekunder (samme grense som i databasen). */
+export const kanSendesBrems = (s: number | null, gyldige: number) => s !== null && gyldige >= MIN_GYLDIGE_FORSOK && s >= 0.15 && s <= 1.5
 
 export default function StoppingDistanceChallenge() {
     const [fremgang, setFremgang] = useState<StopplengdeFremgang>(tomFremgang)
     const [visning, setVisning] = useState<Visning>({ type: 'oversikt' })
     const analytics = useRef(createGameAnalytics('stopplengde'))
     const toppRef = useRef<HTMLDivElement>(null)
+    /** Reaksjonstidene i runden som pågår i Brems!. */
+    const rundeTider = useRef<number[]>([])
 
     useEffect(() => {
         setFremgang(lesFremgang())
-        analytics.current.view(NIVAER.length)
+        analytics.current.view(4)
         // ?spill=glidebryter åpner det kjente spillet med en gang. Leses først etter hydrering.
         try {
             if (new URLSearchParams(window.location.search).get('spill') === GLIDEBRYTER_PARAM) {
-                analytics.current.start(NIVAER.length)
-                analytics.current.levelStarted(GLIDEBRYTER_NIVA)
-                setVisning({ type: 'spill', nr: GLIDEBRYTER_NIVA, runde: 1 })
+                analytics.current.start(3)
+                analytics.current.levelStarted(SPILLNR.gjett)
+                setVisning({ type: 'gjett', runde: 1 })
             }
         } catch {
-            // Uten tilgang til adressen vises nivåoversikten som vanlig.
+            // Uten tilgang til adressen vises oversikten som vanlig.
         }
     }, [])
 
@@ -61,37 +80,39 @@ export default function StoppingDistanceChallenge() {
         requestAnimationFrame(() => toppRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }))
     }
 
-    const startNiva = (nr: number) => {
-        const niva = NIVAER.find(n => n.nr === nr)
-        if (!niva || !erApen(fremgang, nr, niva.alltidApen)) return
-        analytics.current.start(NIVAER.length)
-        analytics.current.levelStarted(nr, niva.oppgaver.length || undefined)
-        setVisning(v => ({ type: 'spill', nr, runde: (v.type === 'spill' ? v.runde : 0) + 1 }))
+    const start = (spill: SpillId) => {
+        analytics.current.start(4)
+        analytics.current.levelStarted(SPILLNR[spill])
+        rundeTider.current = []
+        setVisning(v => {
+            const runde = ('runde' in v ? v.runde : 0) + 1
+            return { type: spill, runde }
+        })
         tilToppen()
     }
 
-    const ferdig = (nr: number, riktig: number, totalt: number) => {
-        const r = { riktig, totalt }
-        const nesteApenFor = erApen(fremgang, nr + 1, NIVAER.find(x => x.nr === nr + 1)?.alltidApen)
-        setFremgang(f => {
-            const ny = registrer(f, nr, r)
-            lagreFremgang(ny)
-            return ny
-        })
-        analytics.current.levelCompleted({ niva: nr, riktig, totalt })
-        if (nr === NIVAER[NIVAER.length - 1].nr) analytics.current.complete({ score: riktig, total: totalt })
-        setVisning({ type: 'resultat', nr, r, varApen: nesteApenFor })
-        if (erBestatt(r)) {
+    const tilOversikt = () => {
+        setVisning({ type: 'oversikt' })
+        tilToppen()
+    }
+
+    /** Lagrer rekorden og returnerer om det ble ny rekord. */
+    const rekord = (oppdater: (f: StopplengdeFremgang) => { fremgang: StopplengdeFremgang; nyRekord: boolean }) => {
+        const r = oppdater(fremgang)
+        if (r.nyRekord) {
+            setFremgang(r.fremgang)
+            lagreFremgang(r.fremgang)
             try {
                 confetti({ particleCount: 80, spread: 65, origin: { y: 0.6 }, colors: ['#0d9488', '#2dd4bf', '#f59e0b'] })
             } catch {
                 // Konfetti er pynt.
             }
         }
-        tilToppen()
+        return r.nyRekord
     }
 
     const lagreReaksjonstid = useCallback((sekunder: number) => {
+        rundeTider.current = [...rundeTider.current, sekunder]
         setFremgang(f => {
             const ny = leggTilReaksjonstid(f, sekunder)
             lagreFremgang(ny)
@@ -99,10 +120,46 @@ export default function StoppingDistanceChallenge() {
         })
     }, [])
 
-    const midtverdi = median(fremgang.reaksjonstider ?? [])
+    const bremsFerdig = (iTide: number, totalt: number) => {
+        const m = median(rundeTider.current)
+        const gyldig = kanSendesBrems(m, rundeTider.current.length)
+        const nyRekord = gyldig && m !== null ? rekord(f => oppdaterRekord(f, 'brems', Math.round(m * 100) / 100)) : false
+        analytics.current.levelCompleted({ niva: SPILLNR.brems, riktig: iTide, totalt })
+        analytics.current.complete({ score: iTide, total: totalt })
+        setVisning({ type: 'bremsResultat', median: gyldig ? Math.round(m! * 100) / 100 : null, iTide, totalt, nyRekord })
+        tilToppen()
+    }
 
-    const aktiv: Niva | undefined = visning.type !== 'oversikt' ? NIVAER.find(n => n.nr === visning.nr) : undefined
-    const nesteNiva = visning.type === 'resultat' ? NIVAER.find(n => n.nr === visning.nr + 1) : undefined
+    const gjettFerdig = (riktig: number, totalt: number) => {
+        const nyRekord = riktig > 0 && rekord(f => oppdaterRekord(f, 'gjett', { riktig, totalt }))
+        analytics.current.levelCompleted({ niva: SPILLNR.gjett, riktig, totalt })
+        setVisning({ type: 'gjettResultat', riktig, totalt, nyRekord })
+        tilToppen()
+    }
+
+    const fartFerdig = (riktig: number, totalt: number) => {
+        // 0 riktige er ingen rekord å feire.
+        const nyRekord = riktig > 0 && rekord(f => oppdaterRekord(f, 'fart', { riktig, totalt }))
+        analytics.current.levelCompleted({ niva: SPILLNR.fart, riktig, totalt })
+        setVisning({ type: 'fartResultat', riktig, totalt, nyRekord })
+        tilToppen()
+    }
+
+    const lynFerdig = (poeng: number, riktige: number) => {
+        const nyRekord = rekord(f => oppdaterRekord(f, 'lynrunde', poeng))
+        analytics.current.levelCompleted({ niva: SPILLNR.lyn, riktig: riktige, totalt: LYN_ANTALL })
+        analytics.current.complete({ score: poeng, total: LYN_ANTALL * 10 + LYN_MAKS_BONUS })
+        setVisning(v => (v.type === 'lyn' ? { ...v, resultat: { poeng, riktige, nyRekord } } : v))
+        tilToppen()
+    }
+
+    const r = fremgang.rekorder ?? {}
+    const kort: { id: SpillId; tittel: string; tekst: string; ikon: typeof Hand; rekord: string | null; topp?: boolean }[] = [
+        { id: 'brems', tittel: 'Brems!', tekst: 'En sperring dukker opp. Trykk Brems så fort du kan.', ikon: Hand, rekord: r.brems !== undefined ? formaterSekunder(r.brems) : null, topp: true },
+        { id: 'gjett', tittel: 'Gjett stopplengden', tekst: 'Det kjente spillet: dra glidebryteren dit du tror bilen stopper.', ikon: SlidersHorizontal, rekord: r.gjett ? `${r.gjett.riktig} av ${r.gjett.totalt}` : null },
+        { id: 'fart', tittel: 'Fart og bremselengde', tekst: 'Hva skjer med bremselengden når farten endres? Fra lette til middels oppgaver.', ikon: Gauge, rekord: r.fart ? `${r.fart.riktig} av ${r.fart.totalt}` : null },
+        { id: 'lyn', tittel: 'Lynrunde', tekst: `${LYN_ANTALL} spørsmål på ${LYN_SEKUNDER} sekunder.`, ikon: Zap, rekord: r.lynrunde !== undefined ? formaterPoeng(r.lynrunde) : null, topp: true },
+    ]
 
     return (
         <div className="sls" ref={toppRef}>
@@ -115,9 +172,9 @@ export default function StoppingDistanceChallenge() {
                     {JSON.stringify({
                         '@context': 'https://schema.org',
                         '@type': 'VideoGame',
-                        name: 'Stopplengde-utfordringen',
-                        url: 'https://teori-test.no/laeringsspill/stopplengde',
-                        description: 'Læringsspill i seks nivåer om reaksjonslengde, bremselengde og stopplengde, med måling av reaksjonstid. Laget for teoriprøven klasse B.',
+                        name: 'Rekker du å stoppe? Stopplengde-spill',
+                        url: 'https://teori-test.no/laeringsspill/stopplengde/',
+                        description: 'Fire korte læringsspill om reaksjonslengde, bremselengde og stopplengde: reaksjonstest, glidebryterspill, regneoppgaver med fart og bremselengde og lynrunde. Laget for teoriprøven klasse B.',
                         genre: 'Educational',
                         gamePlatform: 'Web browser',
                         applicationCategory: 'Game',
@@ -130,129 +187,171 @@ export default function StoppingDistanceChallenge() {
                         '@context': 'https://schema.org',
                         '@type': 'BreadcrumbList',
                         itemListElement: [
-                            { '@type': 'ListItem', position: 1, name: 'Læringsspill', item: 'https://teori-test.no/laeringsspill' },
-                            { '@type': 'ListItem', position: 2, name: 'Stopplengde-utfordringen' },
+                            { '@type': 'ListItem', position: 1, name: 'Læringsspill', item: 'https://teori-test.no/laeringsspill/' },
+                            { '@type': 'ListItem', position: 2, name: 'Stopplengde-spill' },
                         ],
                     })}
                 </script>
             </Helmet>
 
             <nav className="sls-brodsmule" aria-label="Brødsmulesti">
-                <Link to="/laeringsspill">Læringsspill</Link>
+                <Link to="/laeringsspill/">Læringsspill</Link>
                 <span aria-hidden="true">/</span>
-                <span>Stopplengde-utfordringen</span>
+                <span>Stopplengde</span>
             </nav>
 
             <header className="sls-hode">
                 <p className="sls-eyebrow">Gratis læringsspill for klasse B</p>
-                <h1>Stopplengde-utfordringen</h1>
-                <p className="sls-intro">
-                    Lær stopplengde i seks nivåer. Du starter med begrepene og ender med å teste om du rekker å stoppe selv.
-                    Få minst {Math.round(BESTATT_ANDEL * 100)} prosent riktig for å åpne neste nivå. Det kjente spillet med glidebryteren er alltid åpent.
-                </p>
+                <h1>Rekker du å stoppe?</h1>
+                <p className="sls-intro">Fire korte spill om stopplengde. Velg ett og slå rekorden din.</p>
             </header>
 
             {visning.type === 'oversikt' && (
-                <aside className="sls-snarvei" aria-labelledby="sls-snarvei-tittel">
-                    <img src="/images/renault5.png" alt="" width="140" height="80" decoding="async" className="sls-snarvei-bil" />
-                    <div className="sls-snarvei-tekst">
-                        <h2 id="sls-snarvei-tittel">Har du spilt før?</h2>
-                        <p>Det kjente stopplengdespillet med glidebryteren ligger fortsatt her. Dra til stopplengden du tror passer, og se bilen bremse.</p>
+                <ul className="sls-spillkort" aria-label="Spill">
+                    {kort.map(k => (
+                        <li key={k.id}>
+                            <button type="button" className={`sls-spill sls-spill-${k.id}`} onClick={() => start(k.id)}>
+                                <span className="sls-spill-ikon" aria-hidden="true"><k.ikon size={24} /></span>
+                                <span className="sls-spill-tekst">
+                                    <span className="sls-spill-tittel">{k.tittel}</span>
+                                    <span className="sls-spill-kort">{k.tekst}</span>
+                                    {k.topp && <span className="sls-spill-merke">Med toppliste</span>}
+                                </span>
+                                <span className="sls-spill-rekord">
+                                    <span>Din rekord</span>
+                                    <strong>{k.rekord ?? '–'}</strong>
+                                </span>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            )}
+
+            {visning.type === 'brems' && (
+                <ReaksjonNiva
+                    key={visning.runde}
+                    niva={REAKSJON}
+                    antallNivaer={0}
+                    etikett="Brems!"
+                    tilbakeTekst="Til spillene"
+                    analytics={analytics.current}
+                    onReaksjonstid={lagreReaksjonstid}
+                    onFerdig={bremsFerdig}
+                    onAvbryt={tilOversikt}
+                />
+            )}
+
+            {visning.type === 'gjett' && (
+                <div className="sls-anslag">
+                    <div className="sls-topp">
+                        <span className="sls-pille">Gjett stopplengden</span>
+                        <button type="button" className="sls-knapp sls-knapp-liten" onClick={tilOversikt}>Til spillene</button>
                     </div>
-                    <button type="button" className="sls-knapp sls-primar" onClick={() => startNiva(GLIDEBRYTER_NIVA)}>Spill med glidebryteren</button>
-                </aside>
+                    <AnslagNiva key={visning.runde} analytics={analytics.current} onFerdig={gjettFerdig} />
+                </div>
             )}
 
-            {visning.type === 'oversikt' && (
-                <ol className="sls-nivaer" aria-label="Nivåer">
-                    {NIVAER.map(n => {
-                        const apen = erApen(fremgang, n.nr, n.alltidApen)
-                        const r = resultat(fremgang, n.nr)
-                        return (
-                            <li key={n.nr}>
-                                <button type="button" className={`sls-niva${apen ? '' : ' is-last'}`} disabled={!apen} onClick={() => startNiva(n.nr)}>
-                                    <span className="sls-niva-nr">Nivå {n.nr}</span>
-                                    <span className="sls-niva-tittel">{n.tittel}</span>
-                                    <span className="sls-niva-kort">{n.kort}</span>
-                                    <span className="sls-niva-status">
-                                        {apen ? (
-                                            <>
-                                                <Stjerner antall={stjerner(r)} />
-                                                <span>{r ? `Beste: ${r.riktig} av ${r.totalt}` : n.type === 'anslag' ? '6 eller 10 oppgaver' : n.type === 'reaksjon' ? `${n.reaksjon?.forsok} forsøk` : `${n.oppgaver.length} oppgaver`}</span>
-                                                {n.type === 'reaksjon' && midtverdi !== null && <span>Din reaksjonstid: ca. {midtverdi.toLocaleString('nb-NO', { maximumFractionDigits: 2 })} s</span>}
-                                            </>
-                                        ) : (
-                                            <><Lock size={16} aria-hidden="true" /> Åpnes når nivå {n.nr - 1} er bestått</>
-                                        )}
-                                    </span>
-                                </button>
-                            </li>
-                        )
-                    })}
-                </ol>
+            {visning.type === 'fart' && (
+                <FartOgBremselengde key={visning.runde} onFerdig={fartFerdig} onAvbryt={tilOversikt} />
             )}
 
-            {visning.type === 'spill' && aktiv && (
-                aktiv.type === 'reaksjon' ? (
-                    <ReaksjonNiva
-                        key={`${aktiv.nr}-${visning.runde}`}
-                        niva={aktiv}
-                        antallNivaer={NIVAER.length}
-                        analytics={analytics.current}
-                        onReaksjonstid={lagreReaksjonstid}
-                        onFerdig={(riktig, totalt) => ferdig(aktiv.nr, riktig, totalt)}
-                        onAvbryt={() => setVisning({ type: 'oversikt' })}
-                    />
-                ) : aktiv.type === 'anslag' ? (
-                    <div className="sls-anslag">
-                        <div className="sls-topp">
-                            <span className="sls-pille">Nivå {aktiv.nr} / {NIVAER.length}</span>
-                            <span className="sls-pille sls-pille-lys">{aktiv.tittel}</span>
-                            <button type="button" className="sls-knapp sls-knapp-liten" onClick={() => setVisning({ type: 'oversikt' })}>Til nivåene</button>
-                        </div>
-                        <AnslagNiva key={visning.runde} analytics={analytics.current} onFerdig={(riktig, totalt) => ferdig(aktiv.nr, riktig, totalt)} />
-                    </div>
-                ) : (
-                    <NivaSpiller
-                        key={`${aktiv.nr}-${visning.runde}`}
-                        niva={aktiv}
-                        antallNivaer={NIVAER.length}
-                        onFerdig={(riktig, totalt) => ferdig(aktiv.nr, riktig, totalt)}
-                        onAvbryt={() => setVisning({ type: 'oversikt' })}
-                    />
-                )
-            )}
-
-            {visning.type === 'resultat' && aktiv && (
+            {visning.type === 'fartResultat' && (
                 <section className="sls-kort sls-resultat" aria-live="polite">
-                    <p className="sls-niva-navn">Nivå {aktiv.nr}: {aktiv.tittel}</p>
-                    <h2>{erBestatt(visning.r) ? (visning.r.riktig === visning.r.totalt ? 'Alt riktig!' : 'Bestått!') : 'Nesten. Prøv igjen.'}</h2>
-                    <Stjerner antall={stjerner(visning.r)} />
-                    <p className="sls-resultat-tall">{visning.r.riktig} av {visning.r.totalt} {aktiv.type === 'reaksjon' ? 'stopp i tide' : 'riktige'}</p>
-                    {aktiv.type === 'reaksjon' && midtverdi !== null && <p>Reaksjonstiden din er ca. {midtverdi.toLocaleString('nb-NO', { maximumFractionDigits: 2 })} s (midtverdien av forsøkene dine).</p>}
-                    <p>
-                        {erBestatt(visning.r)
-                            ? nesteNiva
-                                ? visning.varApen ? `Nivå ${nesteNiva.nr} er åpent.` : `Du har åpnet nivå ${nesteNiva.nr}: ${nesteNiva.tittel}${/[.?!]$/.test(nesteNiva.tittel) ? '' : '.'}`
-                                : 'Du har klart alle nivåene. Spill dem gjerne igjen.'
-                            : `Du trenger minst ${Math.ceil(visning.r.totalt * BESTATT_ANDEL - 1e-9)} riktige for å ${nesteNiva ? 'åpne neste nivå' : 'bestå nivået'}. Les forklaringene og prøv igjen.`}
-                    </p>
+                    <p className="sls-niva-navn">Fart og bremselengde</p>
+                    <p className="sls-resultat-stort">{visning.riktig} av {visning.totalt}</p>
+                    <p className="sls-resultat-etikett">riktige svar</p>
+                    {visning.nyRekord && <p className="sls-rekord-merke">Ny rekord!</p>}
+                    <p className="sls-laerepunkt">Bremselengden følger farten i andre: dobbel fart gir fire ganger så lang bremselengde. Reaksjonslengden følger farten rett fram.</p>
                     <div className="sls-knapper">
-                        {erBestatt(visning.r) && nesteNiva && (
-                            <button type="button" className="sls-knapp sls-primar" onClick={() => startNiva(nesteNiva.nr)}>Gå til nivå {nesteNiva.nr}</button>
-                        )}
-                        <button type="button" className={`sls-knapp${erBestatt(visning.r) && nesteNiva ? '' : ' sls-primar'}`} onClick={() => startNiva(aktiv.nr)}>Spill nivået igjen</button>
-                        <button type="button" className="sls-knapp" onClick={() => setVisning({ type: 'oversikt' })}>Til nivåene</button>
+                        <button type="button" className="sls-knapp sls-primar" onClick={() => start('fart')}>Prøv igjen</button>
+                        <button type="button" className="sls-knapp" onClick={() => start('lyn')}>Neste spill</button>
+                        <button type="button" className="sls-knapp" onClick={tilOversikt}>Til spillene</button>
                     </div>
                 </section>
             )}
 
-            <section className="sls-laering" aria-labelledby="sls-laering-tittel">
-                <h2 id="sls-laering-tittel">Dette trener du på</h2>
-                <p>Skille reaksjonslengde fra bremselengde, regne med tommelfingerreglene og forstå hvorfor dobbel fart gir fire ganger så lang bremselengde.</p>
-                <p>Teoriprøven bruker tommelfingerreglene: (fart ÷ 10) × 3 for reaksjonslengden og (fart ÷ 10) × (fart ÷ 10) ÷ 2 for bremselengden på tørr vei. Oppgir oppgaven en reaksjonstid, regner du fart ÷ 3,6 × sekunder.</p>
+            {visning.type === 'bremsResultat' && (
+                <section className="sls-kort sls-resultat" aria-live="polite">
+                    <p className="sls-niva-navn">Brems!</p>
+                    {visning.median !== null ? (
+                        <>
+                            <p className="sls-resultat-etikett">Reaksjonstiden din (midtverdien)</p>
+                            <p className="sls-resultat-stort">{formaterSekunder(visning.median)}</p>
+                            {visning.nyRekord && <p className="sls-rekord-merke">Ny rekord!</p>}
+                            <p className="sls-resultat-etikett">I {EKSEMPELFART} km/t rullet bilen</p>
+                            <p className="sls-resultat-middels">{meterTekst(reaksjonslengdeNoyaktig(EKSEMPELFART, visning.median))} meter</p>
+                            <p className="sls-resultat-etikett">før du rakk å bremse</p>
+                            <p className="sls-laerepunkt">
+                                Det er reaksjonslengden. Teoriprøven regner med omtrent 1 sekund: ({EKSEMPELFART} ÷ 10) × 3 = {(EKSEMPELFART / 10) * 3} meter.
+                                I trafikken må du også oppdage faren, så reaksjonstiden blir lengre enn på skjermen.
+                            </p>
+                        </>
+                    ) : (
+                        <p>Du bremset ikke i tide i nok av forsøkene til at vi kan regne ut reaksjonstiden din. Prøv en runde til.</p>
+                    )}
+                    <p className="sls-resultat-tall">{visning.iTide} av {visning.totalt} stopp i tide</p>
+                    <div className="sls-knapper">
+                        <button type="button" className="sls-knapp sls-primar" onClick={() => start('brems')}>Prøv igjen</button>
+                        <button type="button" className="sls-knapp" onClick={() => start('lyn')}>Neste spill</button>
+                        <button type="button" className="sls-knapp" onClick={tilOversikt}>Til spillene</button>
+                    </div>
+                    <Toppliste spill="brems" resultat={visning.median ?? undefined} formater={formaterSekunder} />
+                </section>
+            )}
+
+            {visning.type === 'gjettResultat' && (
+                <section className="sls-kort sls-resultat" aria-live="polite">
+                    <p className="sls-niva-navn">Gjett stopplengden</p>
+                    <p className="sls-resultat-stort">{visning.riktig} av {visning.totalt}</p>
+                    <p className="sls-resultat-etikett">riktige anslag</p>
+                    {visning.nyRekord && <p className="sls-rekord-merke">Ny rekord!</p>}
+                    <p className="sls-laerepunkt">Dobbel fart gir fire ganger så lang bremselengde. Derfor bommer mange mest i høy fart.</p>
+                    <div className="sls-knapper">
+                        <button type="button" className="sls-knapp sls-primar" onClick={() => start('gjett')}>Prøv igjen</button>
+                        <button type="button" className="sls-knapp" onClick={() => start('brems')}>Neste spill</button>
+                        <button type="button" className="sls-knapp" onClick={tilOversikt}>Til spillene</button>
+                    </div>
+                </section>
+            )}
+
+            {visning.type === 'lyn' && (
+                <>
+                    {visning.resultat && (
+                        <section className="sls-kort sls-resultat" aria-live="polite">
+                            <p className="sls-niva-navn">Lynrunde</p>
+                            <p className="sls-resultat-stort">{formaterPoeng(visning.resultat.poeng)}</p>
+                            <p className="sls-resultat-etikett">{visning.resultat.riktige} av {LYN_ANTALL} riktige{visning.resultat.poeng > visning.resultat.riktige * 10 ? ', pluss poeng for tiden du hadde igjen' : ''}</p>
+                            {visning.resultat.nyRekord && <p className="sls-rekord-merke">Ny rekord!</p>}
+                            <div className="sls-knapper">
+                                <button type="button" className="sls-knapp sls-primar" onClick={() => start('lyn')}>Prøv igjen</button>
+                                <button type="button" className="sls-knapp" onClick={() => start('gjett')}>Neste spill</button>
+                                <button type="button" className="sls-knapp" onClick={tilOversikt}>Til spillene</button>
+                            </div>
+                            <Toppliste spill="lynrunde" resultat={visning.resultat.poeng} formater={formaterPoeng} />
+                        </section>
+                    )}
+                    <Lynrunde key={visning.runde} onFerdig={lynFerdig} onAvbryt={tilOversikt} />
+                </>
+            )}
+
+            {visning.type === 'oversikt' && (
+                <section className="sls-toppliste-oversikt" aria-label="Topplister">
+                    <Toppliste spill="brems" formater={formaterSekunder} tittel="Raskest i Brems!" />
+                    <Toppliste spill="lynrunde" formater={formaterPoeng} tittel="Flest poeng i Lynrunden" />
+                </section>
+            )}
+
+            <details className="sls-laering">
+                <summary>Slik regner du stopplengde <ChevronDown size={18} aria-hidden="true" /></summary>
+                <p>Stopplengden er reaksjonslengden pluss bremselengden.</p>
+                <ul>
+                    <li><strong>Reaksjonslengde:</strong> (fart ÷ 10) × 3. I 80 km/t blir det 24 meter.</li>
+                    <li><strong>Bremselengde på tørr vei:</strong> (fart ÷ 10) × (fart ÷ 10) ÷ 2. I 80 km/t blir det 32 meter.</li>
+                    <li><strong>Oppgir oppgaven en reaksjonstid,</strong> regner du fart ÷ 3,6 × sekunder.</li>
+                    <li><strong>Dobbel fart gir fire ganger så lang bremselengde,</strong> fordi bremselengden følger farten i andre.</li>
+                </ul>
                 <p>Les <Link to="/laeringsressurser/bremselengde/">guiden til bremselengde og stopplengde</Link> og <Link to="/laeringsressurser/reaksjonstid/">artikkelen om reaksjonstid</Link>. Test kunnskapen videre i <Link to="/quiz/fartsregler/">quizen om fartsregler</Link>.</p>
-            </section>
+            </details>
         </div>
     )
 }

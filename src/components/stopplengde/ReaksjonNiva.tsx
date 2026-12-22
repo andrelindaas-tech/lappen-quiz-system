@@ -17,6 +17,10 @@ interface Props {
     onReaksjonstid: (sekunder: number) => void
     onFerdig: (riktig: number, totalt: number) => void
     onAvbryt: () => void
+    /** Tekst i den første pillen. Standard: «Nivå x / y». */
+    etikett?: string
+    /** Teksten på avbryt-knappen. Standard: «Til nivåene». */
+    tilbakeTekst?: string
 }
 
 const { W, H, X0, X1, VEI_TOPP, VEI_BUNN, BAKKE, BIL_SKALA, BIL_LENGDE } = VEIMAL
@@ -70,7 +74,7 @@ function KjoreScene({ fart, hindringM, kjortEtterFare, visHindring, tidMs }: {
     )
 }
 
-export default function ReaksjonNiva({ niva, antallNivaer, analytics, onReaksjonstid, onFerdig, onAvbryt }: Props) {
+export default function ReaksjonNiva({ niva, antallNivaer, analytics, onReaksjonstid, onFerdig, onAvbryt, etikett, tilbakeTekst = 'Til nivåene' }: Props) {
     const oppsett = niva.reaksjon!
     const [fart, setFart] = useState(oppsett.startfart)
     const [fase, setFase] = useState<Fase>('klar')
@@ -177,7 +181,7 @@ export default function ReaksjonNiva({ niva, antallNivaer, analytics, onReaksjon
     return (
         <section className="sls-spiller" aria-labelledby="sls-oppgave">
             <div className="sls-topp">
-                <span className="sls-pille">Nivå {niva.nr} / {antallNivaer}</span>
+                <span className="sls-pille">{etikett ?? `Nivå ${niva.nr} / ${antallNivaer}`}</span>
                 <span className="sls-pille sls-pille-lys">Forsøk {Math.min(forsok.length + (fase === 'resultat' ? 0 : 1), oppsett.forsok)} av {oppsett.forsok}</span>
                 <span className="sls-poeng">{riktig} stopp i tide</span>
             </div>
@@ -225,7 +229,7 @@ export default function ReaksjonNiva({ niva, antallNivaer, analytics, onReaksjon
                         ) : (
                             <button type="button" className="sls-knapp sls-primar sls-kjor" onClick={kjor}>{fase === 'forTidlig' ? 'Prøv igjen' : 'Kjør'}</button>
                         )}
-                        {!kjorer && <button type="button" className="sls-knapp" onClick={onAvbryt}>Til nivåene</button>}
+                        {!kjorer && <button type="button" className="sls-knapp" onClick={onAvbryt}>{tilbakeTekst}</button>}
                     </div>
                 )}
 
@@ -283,7 +287,7 @@ export default function ReaksjonNiva({ niva, antallNivaer, analytics, onReaksjon
                             ) : (
                                 <button type="button" className="sls-knapp sls-primar sls-kjor" onClick={kjor}>Neste forsøk</button>
                             )}
-                            <button type="button" className="sls-knapp" onClick={onAvbryt}>Til nivåene</button>
+                            <button type="button" className="sls-knapp" onClick={onAvbryt}>{tilbakeTekst}</button>
                         </div>
                     </>
                 )}

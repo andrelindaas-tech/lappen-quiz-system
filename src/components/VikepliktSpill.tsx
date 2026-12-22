@@ -1245,10 +1245,10 @@ export default function VikepliktSpill() {
                             <button type="button" className="vp-button vp-button--primary" onClick={restartGame}>
                                 Spill igjen
                             </button>
-                            <Link className="vp-button vp-button--secondary" to="/laeringsressurser/vikeplikt">
+                            <Link className="vp-button vp-button--secondary" to="/laeringsressurser/vikeplikt/">
                                 Les vikeplikt-artikkelen
                             </Link>
-                            <Link className="vp-button vp-button--secondary" to="/quiz/vikeplikt">
+                            <Link className="vp-button vp-button--secondary" to="/quiz/vikeplikt/">
                                 Ta vikepliktquizen
                             </Link>
                         </div>
@@ -1269,7 +1269,7 @@ export default function VikepliktSpill() {
                         <li>riktig kjørerekkefølge med flere kjøretøy</li>
                     </ul>
                     <p>
-                        Vil du forstå reglene bedre, kan du lese <Link to="/laeringsressurser/vikeplikt">guiden om vikeplikt</Link>. Når du vil teste kunnskapen med vanlige spørsmål, kan du ta <Link to="/quiz/vikeplikt">vikepliktquizen</Link>.
+                        Vil du forstå reglene bedre, kan du lese <Link to="/laeringsressurser/vikeplikt/">guiden om vikeplikt</Link>. Når du vil teste kunnskapen med vanlige spørsmål, kan du ta <Link to="/quiz/vikeplikt/">vikepliktquizen</Link>.
                     </p>
                 </section>
             )}
