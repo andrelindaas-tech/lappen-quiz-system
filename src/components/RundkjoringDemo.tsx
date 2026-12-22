@@ -22,7 +22,7 @@ export default function RundkjoringDemo() {
             if (event.source !== frame.contentWindow) return
             if (event.data?.type === 'roundabout-ready') syncTheme()
             if (event.data?.type === 'roundabout-height') {
-                const nextHeight = Math.max(360, Math.min(1100, Number(event.data.height) || 0))
+                const nextHeight = Math.max(360, Math.min(1600, Number(event.data.height) || 0))
                 setHeight(nextHeight)
             }
         }
@@ -30,6 +30,9 @@ export default function RundkjoringDemo() {
         window.addEventListener('message', handleMessage)
         window.addEventListener('teori-test-theme-change', syncTheme)
         frame.addEventListener('load', syncTheme)
+        // Rammen kan være ferdig lastet før lytterne er på plass. Meldingen får den
+        // til å oppgi høyden på nytt.
+        syncTheme()
 
         return () => {
             window.removeEventListener('message', handleMessage)

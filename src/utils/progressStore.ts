@@ -82,6 +82,17 @@ export function markArticleRead(articleId: string) {
     }
 }
 
+/** Id-ene til artiklene leseren har åpnet (tom liste hvis lagring mangler). */
+export function getReadArticleIds(): string[] {
+    try {
+        const raw = safeGet(ARTICLES_KEY)
+        const ids = raw ? JSON.parse(raw) : []
+        return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : []
+    } catch {
+        return []
+    }
+}
+
 export function getArticlesReadCount(): number {
     try {
         const raw = safeGet(ARTICLES_KEY)

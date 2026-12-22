@@ -62,14 +62,14 @@ Veiskulder og fortau er andre deler av veien. De regnes ikke med når du skal te
 
 Oppmerkingen gjør feltene lette å se. Men en vei uten midtlinje kan også ha to kjørefelt, hvis den er bred nok til to bilrekker. Se derfor både på oppmerkingen og bredden.
 
-Å kjenne igjen et kjørefelt er noe annet enn å velge riktig felt. Reglene for det finner du i [feltvalg, fletting og kollektivfelt](/laeringsressurser/feltvalg-fletting-kollektivfelt).`
+Å kjenne igjen et kjørefelt er noe annet enn å velge riktig felt. Reglene for det finner du i [feltvalg, fletting og kollektivfelt](/laeringsressurser/feltvalg-fletting-kollektivfelt/).`
         },
         {
             title: 'Hva er veiskulder?',
             type: 'text',
             content: `Veiskulderen ligger utenfor kantlinjen. Den er en del av veien, men den er ikke et kjørefelt for bilen. Asfalt utenfor kantlinjen gjør ikke området til et ekstra felt du kan bruke for å komme forbi en kø.
 
-Skulderen kan være bred eller smal, og ha asfalt eller grus. Den er ikke alltid trygg å kjøre ut på. Skiltet [farlig vegskulder](/trafikkskilt/fareskilt/farlig-vegskulder) varsler om dette.
+Skulderen kan være bred eller smal, og ha asfalt eller grus. Den er ikke alltid trygg å kjøre ut på. Skiltet [farlig vegskulder](/trafikkskilt/fareskilt/farlig-vegskulder/) varsler om dette.
 
 Skulderen er viktig for andre trafikanter: syklende kan bruke høyre skulder, og gående skal bruke gangvei, fortau eller skulderen.`
         },
@@ -139,12 +139,12 @@ I trafikkreglene og på teoriprøven er det **kjørebane**, **kjørefelt** og **
 
 **Syklende og gående bruker skulderen.** Syklende kan bruke høyre skulder ([§ 5](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747#%C2%A75)). Gående skal bruke gangvei, fortau eller skulderen ([§ 19](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747#%C2%A719)). Hold god avstand når du passerer dem.
 
-**Parkering i kjørebanen.** På forkjørsvei med fartsgrense over 50 km/t er det forbudt å parkere i kjørebanen ([§ 17 nr. 3](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747#%C2%A717)). At en plass ligger utenfor kjørebanen, betyr ikke automatisk at parkering er lov der. Les mer om [stans og parkering](/laeringsressurser/stans-og-parkering).`
+**Parkering i kjørebanen.** På forkjørsvei med fartsgrense over 50 km/t er det forbudt å parkere i kjørebanen ([§ 17 nr. 3](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747#%C2%A717)). At en plass ligger utenfor kjørebanen, betyr ikke automatisk at parkering er lov der. Les mer om [stans og parkering](/laeringsressurser/stans-og-parkering/).`
         },
         {
             title: 'Les veien med oppmerkingen',
             type: 'tip',
-            content: 'Kantlinjen viser hvor kjørebanen slutter, og midtlinjen eller kjørefeltlinjen viser hvor feltene går. Vil du lære fargene, linjetypene og når du kan krysse dem, se [veimerking](/laeringsressurser/veimerking) – med film. Test deg etterpå i [veimerkingsspillet](/laeringsspill/veimerking).'
+            content: 'Kantlinjen viser hvor kjørebanen slutter, og midtlinjen eller kjørefeltlinjen viser hvor feltene går. Vil du lære fargene, linjetypene og når du kan krysse dem, se [veimerking](/laeringsressurser/veimerking/) – med film. Test deg etterpå i [veimerkingsspillet](/laeringsspill/veimerking).'
         }
     ],
     faq: [

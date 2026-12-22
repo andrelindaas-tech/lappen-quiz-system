@@ -31,9 +31,9 @@
 /prove                              /quiz/                                         301
 
 # Konsolidering 25.07.2026 — spørsmålssider slått sammen med eiende artikkel
+# 07.11.2026: høyre side-siden gjenopprettet som egen spørsmålsside (søket fant ikke fram til forbikjøring-artikkelen)
 /sporsmal/hvor-langt-fra-gangfelt-kan-du-parkere   /laeringsressurser/stans-og-parkering/   301
 /sporsmal/hva-betyr-blinkende-gult-lys             /laeringsressurser/trafikklys-signaler/  301
-/sporsmal/er-det-lov-a-kjore-forbi-pa-hoyre-side   /laeringsressurser/forbikjoring/         301
 
 # Rydding 25.07.2026 — quiz-URL-er Google indekserte fordi ruta godtok alle kategorier
 /quiz/fareskilt            /quiz/skilt/        301
@@ -46,3 +46,7 @@
 /trafikkskilt/vegvisningsskilt/motortrafikkveg      /trafikkskilt/vegvisningsskilt/motortrafikkveg-vegvisningssymbol/      301
 /trafikkskilt/vegvisningsskilt/parkering             /trafikkskilt/vegvisningsskilt/parkering-vegvisningssymbol/             301
 /trafikkskilt/serviceskilt/bensinstasjon             /trafikkskilt/serviceskilt/drivstoff/                                  301
+
+# 2026-12: Artikkelen om høyreregelen er satt på pause. Vikepliktartikkelen har egen seksjon om høyreregelen.
+/laeringsressurser/hoyreregelen   /laeringsressurser/vikeplikt/   301
+/laeringsressurser/hoyreregelen/  /laeringsressurser/vikeplikt/   301

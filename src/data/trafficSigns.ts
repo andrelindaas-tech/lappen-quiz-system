@@ -329,7 +329,7 @@ export const trafficSigns: TrafficSign[] = [
       'Følg anvisninger fra skilt, lys eller vakter på stedet.',
       'Vis hensyn til de som jobber på vegen.'
     ],
-    confusedWith: [],
+    confusedWith: ['108', '112', '743.1'],
     sources: [{ name: 'Statens vegvesen', url: 'https://www.vegvesen.no' }],
     aliases: ['veiarbeid', 'arbeid', 'vegarbeid'],
     visualDescription: 'Trekantet skilt med spissen opp, rød kant, gul bunn og et svart symbol av en person som graver.',
@@ -350,7 +350,7 @@ export const trafficSigns: TrafficSign[] = [
       'Senk farten ved møting for å redusere kraften i steinsprut.',
       'Kjør rolig uten hjulspinn.'
     ],
-    confusedWith: [],
+    confusedWith: ['114.1'],
     sources: [{ name: 'Statens vegvesen', url: 'https://www.vegvesen.no' }],
     aliases: ['grus', 'løs grus', 'stein', 'steinsprut']
   },
@@ -370,7 +370,7 @@ export const trafficSigns: TrafficSign[] = [
       'Øk sikkerhetsavstanden til kjøretøyet foran.',
       'Sjekk veigrepet forsiktig der det er trygt og oversiktlig.'
     ],
-    confusedWith: [],
+    confusedWith: ['117'],
     sources: [{ name: 'Statens vegvesen', url: 'https://www.vegvesen.no' }],
     aliases: ['glatt', 'is', 'glatt kjørebane', 'såpeglatt', 'hålke'],
     visualDescription: 'Trekantet skilt med spissen opp, rød kant, hvit bunn og et svart symbol av en bil som sklir og lager svingete spor.',
@@ -498,13 +498,13 @@ export const trafficSigns: TrafficSign[] = [
   {
     id: '140',
     code: '140',
-    name: 'Fotgjengere',
-    displayName: 'Fotgjengere',
+    name: 'Avstand til gangfelt',
+    displayName: 'Avstand til gangfelt',
     slug: 'fotgjengere',
     category: 'fareskilt',
     imagePath: '/signs/fareskilt/skilt-140-avstand-til-gangfelt.jpg',
-    shortExplanation: 'Varsler om et sted der fotgjengere ofte krysser eller oppholder seg i kjørebanen.',
-    longExplanation: 'Settes opp i forkant av gangfelt som ligger uoversiktlig til, eller på steder der fotgjengere jevnlig krysser uten at det er merket gangfelt.',
+    shortExplanation: 'Varsler om at det kommer et gangfelt lenger fram.',
+    longExplanation: 'Fareskiltet står i forkant av gangfeltet, slik at du rekker å senke farten og se etter gående før du kommer fram. Selve gangfeltet er merket med skilt 516 «Gangfelt».',
     theoryTrap: 'Skiltet markerer ikke selve gangfeltets nøyaktige plassering, men varsler deg i god tid før slik at du kan senke farten.',
     whatToDo: [
       'Senk farten og vær klar til å vike for fotgjengere.',
@@ -513,7 +513,7 @@ export const trafficSigns: TrafficSign[] = [
     ],
     confusedWith: ['516'],
     sources: [{ name: 'Statens vegvesen', url: 'https://www.vegvesen.no' }],
-    aliases: ['fotgjenger', 'gangfelt', 'gå', 'fotgjengere']
+    aliases: ['fotgjenger', 'gangfelt', 'gå', 'fotgjengere', 'avstand til gangfelt', 'gangfelt forut']
   },
   {
     id: '142',
@@ -1469,14 +1469,14 @@ export const trafficSigns: TrafficSign[] = [
     category: 'forbudsskilt',
     imagePath: '/signs/forbudsskilt/skilt-366-fartsgrensesone.jpg',
     shortExplanation: 'Viser grense for et område der høyeste tillatte fart er angitt på skiltet (her 30 km/t).',
-    longExplanation: 'Dette skiltet markerer inngangen til en fartsgrensesone (for eksempel i et boligstrøk). Den angitte fartsgrensen gjelder for alle veger innenfor sonen, og oppheves ikke av kryss slik som vanlige fartsgrenseskilt gjør.',
-    theoryTrap: 'Vanlige fartsgrenseskilt oppheves normalt ved neste kryss, men en fartsgrensesone gjelder HELT til du passerer et skilt for slutt på fartsgrensesone (368).',
+    longExplanation: 'Dette skiltet markerer inngangen til en fartsgrensesone, for eksempel i et boligstrøk. Fartsgrensen gjelder på alle veier inne i sonen, også når du svinger inn på en ny vei. Skiltet varsler også at det kan være fartshumper i sonen.',
+    theoryTrap: 'Fartsgrensen gjelder i hele sonen helt til du passerer skilt 368 Slutt på fartsgrensesone, eller skilt for gatetun eller gågate. Den slutter ikke ved et kryss.',
     whatToDo: [
       'Hold farten under sonens grense på alle veger du svinger inn på innenfor dette området.',
       'Se etter skilt 368 for å vite når sonen avsluttes.'
     ],
     confusedWith: ['362', '368'],
-    sources: [{ name: 'Statens vegvesen', url: 'https://www.vegvesen.no' }],
+    sources: [{ name: 'Skiltforskriften § 8 (Lovdata)', url: 'https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219' }],
     aliases: ['sone', 'fartssone', 'fartsgrensesone', 'fartsone'],
     visualDescription: 'Firkantet hvitt skilt med svart kant, som viser teksten SONE over et rundt fartsgrenseskilt med rød kant og tallet 30.',
   },
@@ -2681,15 +2681,15 @@ export const trafficSigns: TrafficSign[] = [
     category: 'opplysningsskilt',
     imagePath: '/signs/opplysningsskilt/skilt-540-gatetun.jpg',
     shortExplanation: 'Viser at du kjører inn i et område med spesielle regler for fart og lek.',
-    longExplanation: 'Et gatetun er et område tilrettelagt for opphold og lek. Her gjelder særskilte regler: All kjøring må skje i gangfart (under 10 km/t), du har vikeplikt for alle fotgjengere, og det er forbudt å parkere utenom spesielt oppmerkede plasser.',
-    theoryTrap: 'Fartsgrensen i et gatetun er ikke 30 eller 50 km/t – den er «gangfart», noe som i praksis tolkes som under 10 km/t. Husk også at du har vikeplikt (høyreregelen) når du kjører inne i et gatetun, men når du kjører UT av et gatetun har du vikeplikt for all trafikk på kryssende veg (vegtrafikkloven § 7 nr. 4).',
+    longExplanation: 'Et gatetun er et område for opphold og lek. Her må du kjøre i gangfart, du har vikeplikt for gående, og du kan bare parkere på plasser som er merket for det.',
+    theoryTrap: 'Fartsgrensen i et gatetun er ikke 30 km/t, men gangfart. Når du kjører ut av et gatetun, har du vikeplikt for all annen trafikk (trafikkreglene § 7 nr. 4).',
     whatToDo: [
-      'Kjør i gangfart (under 10 km/t) når du befinner deg i et gatetun.',
+      'Kjør i gangfart når du er i et gatetun.',
       'Vis ekstrem aktsomhet overfor lekende barn og fotgjengere som kan bruke hele gata.',
       'Parkere kun på oppmerkede plasser, og husk vikeplikten når du skal kjøre ut av gatetunet.'
     ],
     confusedWith: ['542', '548'],
-    sources: [{ name: 'Statens vegvesen', url: 'https://www.vegvesen.no' }],
+    sources: [{ name: 'Trafikkreglene §§ 7, 9, 13 og 17 (Lovdata)', url: 'https://lovdata.no/dokument/SF/forskrift/1986-03-21-747' }],
     aliases: ['gatetun', 'gangfart', 'lekeområde', 'parkering gatetun', 'ut av gatetun']
   },
   {
@@ -2775,7 +2775,7 @@ export const trafficSigns: TrafficSign[] = [
       'Unngå brå nedbremsing ved kameraet; tilpass farten jevnt og tidlig.',
       'Hold god avstand og la ikke oppmerksomheten på kameraene gå utover trafikkbildet.'
     ],
-    confusedWith: ['556'],
+    confusedWith: ['556.1'],
     sources: [
       { name: 'Statens vegvesen – offisielle skiltfiler', url: 'https://www.vegvesen.no/fag/veg-og-gate/trafikkskilt-og-vegoppmerking/filer-og-fargekoder-for-trafikkskilt/' },
       { name: 'Lovdata – skiltforskriften', url: 'https://lovdata.no/forskrift/2005-10-07-1219' }
@@ -2978,7 +2978,7 @@ export const trafficSigns: TrafficSign[] = [
     category: 'underskilt',
     imagePath: '/signs/underskilt/skilt-806-tid.jpg',
     shortExplanation: 'Viser de spesifikke klokkeslettene og dagene hovedskiltets regulering er gyldig.',
-    longExplanation: 'Dette underskiltet angir når reguleringen på hovedskiltet gjelder. Tall uten parenteser gjelder hverdager (mandag til fredag). Tall i parentes gjelder lørdager (og andre dager før søndag/helligdag). Røde tall gjelder søndager, helligdager og offentlige høytidsdager.',
+    longExplanation: 'Dette underskiltet angir når reguleringen på hovedskiltet gjelder. Tall uten parenteser gjelder hverdager (mandag til fredag). Tall i parentes gjelder lørdager. Røde tall gjelder søndager, helligdager og offentlige høytidsdager.',
     theoryTrap: 'Husk parentes-regelen: Klokkeslett uten parentes gjelder mandag-fredag, i parentes gjelder lørdager, og røde tall gjelder søndager/helligdager. Parkerer eller kjører du utenom disse tidene, gjelder ikke hovedskiltet.',
     whatToDo: [
       'Sjekk ukedag og klokkeslett for å vurdere om hovedskiltet er aktivt.',
@@ -3295,7 +3295,7 @@ export const trafficSigns: TrafficSign[] = [
       'Begynn å senke farten kontrollert etter at du har passert skiltet.',
       'Forbered deg på å stanse kjøretøyet fullstendig foran stopplinjen i neste kryss.'
     ],
-    confusedWith: ['802'],
+    confusedWith: ['802', '202', '204'],
     sources: [
       { name: 'Statens vegvesen', url: 'https://www.vegvesen.no' },
       { name: 'Lovdata', url: 'https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219' }

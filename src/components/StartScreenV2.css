@@ -186,54 +186,6 @@ body.dark-mode .tt-v2-start {
   border-radius: 9px;
 }
 
-.tt-v2-start-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 15px 16px;
-  border-bottom: 1px solid var(--tt-line);
-  font-size: 12px;
-}
-
-.tt-v2-start-head span {
-  color: var(--tt-accent-text);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
-
-.tt-v2-start-facts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 10px 0;
-}
-
-.tt-v2-start-facts > span {
-  min-width: 0;
-  display: grid;
-  place-items: center;
-  gap: 2px;
-  padding: 9px 5px;
-  border-right: 1px solid var(--tt-line);
-}
-
-.tt-v2-start-facts > span:last-child {
-  border-right: 0;
-}
-
-.tt-v2-start-facts strong {
-  font-size: 29px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -.04em;
-}
-
-.tt-v2-start-facts small {
-  color: var(--tt-muted);
-  font-size: 9px;
-}
-
 .tt-v2-hero-action .tt-v2-button {
   width: calc(100% - 32px);
   margin: 6px 16px 16px;
@@ -513,58 +465,6 @@ body.dark-mode .tt-v2-feature-card {
   padding-bottom: 64px;
 }
 
-.tt-v2-trial-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.tt-v2-trial-card {
-  min-height: 360px;
-  display: grid;
-  grid-template-columns: 34px 1fr;
-  gap: 12px;
-  padding: 26px;
-  background: var(--tt-surface);
-  border: 1px solid var(--tt-line);
-  border-radius: 12px;
-}
-
-.tt-v2-trial-card-full {
-  min-height: 310px;
-  grid-column: 1 / -1;
-  padding: 32px;
-}
-
-.tt-v2-trial-number {
-  color: var(--tt-accent-text);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .08em;
-}
-
-.tt-v2-trial-copy {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.tt-v2-trial-title-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.tt-v2-trial-title-row h3 {
-  margin: 0;
-  font-size: 27px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -.038em;
-}
-
 .tt-v2-trial-badge {
   padding: 5px 8px;
   color: var(--tt-accent-text);
@@ -572,48 +472,6 @@ body.dark-mode .tt-v2-feature-card {
   border-radius: 999px;
   font-size: 9px;
   font-weight: 700;
-}
-
-.tt-v2-trial-copy > p {
-  margin: 18px 0 0;
-  color: var(--tt-muted);
-  font-size: 13px;
-  line-height: 1.62;
-}
-
-.tt-v2-trial-card-full .tt-v2-trial-copy > p {
-  max-width: 850px;
-}
-
-.tt-v2-trial-bottom {
-  width: 100%;
-  display: flex;
-  align-items: end;
-  gap: 18px;
-  margin-top: auto;
-  padding-top: 28px;
-}
-
-.tt-v2-trial-meta {
-  display: flex;
-  align-items: end;
-  gap: 22px;
-  margin-right: auto;
-  color: var(--tt-muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.tt-v2-trial-meta > span {
-  display: grid;
-  gap: 4px;
-}
-
-.tt-v2-trial-meta small {
-  color: var(--tt-accent-text);
-  font-size: 9px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
 }
 
 .tt-v2-time-toggle {
@@ -663,93 +521,10 @@ body.dark-mode .tt-v2-feature-card {
   border-block: 1px solid var(--tt-line);
 }
 
-.tt-v2-roundabout-feature {
-  margin-bottom: 14px;
-  overflow: hidden;
-  background: var(--tt-bg);
-  border: 1px solid var(--tt-line);
-  border-radius: 12px;
-}
-
-.tt-v2-roundabout-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 28px;
-  align-items: end;
-  padding: 22px 24px;
-  border-bottom: 1px solid var(--tt-line);
-}
-
 .tt-v2-roundabout-label {
   display: block;
   margin-bottom: 8px;
   font-size: 10px;
-}
-
-.tt-v2-roundabout-head h3,
-.tt-v2-sign-guide h3 {
-  margin: 0;
-  font-size: 27px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -.035em;
-}
-
-.tt-v2-roundabout-head p,
-.tt-v2-sign-guide p {
-  max-width: 680px;
-  margin: 9px 0 0;
-  color: var(--tt-muted);
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-.tt-v2-roundabout-frame {
-  width: 100%;
-  display: block;
-  background: var(--tt-bg);
-  border: 0;
-}
-
-.tt-v2-sign-guide {
-  min-height: 184px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 56px;
-  padding: 28px 30px;
-  overflow: hidden;
-  background: var(--tt-surface);
-  border: 1px solid var(--tt-line);
-  border-radius: 12px;
-}
-
-.tt-v2-sign-guide-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.tt-v2-sign-guide p {
-  max-width: 48ch;
-  margin-bottom: 15px;
-}
-
-.tt-v2-stage-signs {
-  display: grid;
-  grid-template-columns: repeat(4, 64px);
-  gap: 24px;
-  align-items: center;
-}
-
-.tt-v2-stage-signs img {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-}
-
-.tt-v2-stage-signs img:last-child {
-  border-radius: 50%;
 }
 
 /* «Mer enn spørsmål»: faner med ett forhåndsvisningsfelt */
@@ -933,425 +708,14 @@ body.dark-mode .tt-v2-feature-card {
 }
 
 /* Core theory topics */
-.tt-v2-topics {
-  padding: 72px 0;
-  background: var(--tt-surface);
-  border-top: 1px solid var(--tt-line);
-  border-bottom: 1px solid var(--tt-line);
-}
-
-.tt-v2-topics-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: 30px;
-}
-
-.tt-v2-topics-heading h2 {
-  margin: 0;
-  font-size: 38px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0;
-}
-
-.tt-v2-topics-heading > p {
-  max-width: 410px;
-  margin: 0;
-  color: var(--tt-muted);
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-.tt-v2-topic-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 36px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--tt-line-strong);
-}
-
-.tt-v2-topic-list li {
-  border-bottom: 1px solid var(--tt-line);
-}
-
-.tt-v2-topic-list a {
-  min-height: 59px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  color: var(--tt-ink);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.35;
-  text-decoration: none;
-  transition: color .16s ease, padding-left .16s ease;
-}
-
-.tt-v2-topic-list a:hover {
-  padding-left: 5px;
-  color: var(--tt-accent-text);
-}
-
-.tt-v2-topic-list svg {
-  flex: 0 0 auto;
-  color: var(--tt-muted);
-}
-
-.tt-v2-topics-all {
-  margin-top: 22px;
-}
 
 /* Compact timeline */
-.tt-v2-how {
-  padding: 50px 0 54px;
-}
-
-.tt-v2-how-heading {
-  margin-bottom: 25px;
-}
-
-.tt-v2-how-heading h2 {
-  margin: 0;
-  font-size: 34px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -.04em;
-}
-
-.tt-v2-how-track {
-  max-width: 760px;
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tt-v2-how-step {
-  position: relative;
-  display: grid;
-  grid-template-columns: 34px 1fr;
-  gap: 4px 18px;
-  padding-bottom: 20px;
-}
-
-.tt-v2-how-step:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  top: 34px;
-  bottom: 0;
-  left: 16px;
-  width: 1px;
-  background: var(--tt-line-strong);
-}
-
-.tt-v2-how-dot {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  grid-row: 1 / 3;
-  color: var(--tt-accent-text);
-  background: var(--tt-surface);
-  border: 1px solid var(--tt-line-strong);
-  border-radius: 50%;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.tt-v2-how-step h3 {
-  margin: 6px 0 0;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -.025em;
-}
-
-.tt-v2-how-step p {
-  margin: 5px 0 0;
-  color: var(--tt-muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
 
 /* Trust */
-.tt-v2-trust {
-  padding: 56px 0 60px;
-  background: var(--tt-surface);
-  border-block: 1px solid var(--tt-line);
-}
-
-.tt-v2-trust-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 40px;
-  align-items: start;
-}
-
-.tt-v2-trust-method h2 {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -.034em;
-}
-
-.tt-v2-method-list {
-  display: grid;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tt-v2-method-list li {
-  display: grid;
-  grid-template-columns: 26px 1fr;
-  gap: 4px 14px;
-  padding: 15px 0;
-  border-top: 1px solid var(--tt-line);
-}
-
-.tt-v2-method-list li:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.tt-v2-method-list i {
-  grid-row: 1 / 3;
-  padding-top: 3px;
-  color: var(--tt-accent-text);
-  font-size: 10px;
-  font-style: normal;
-  font-weight: 700;
-}
-
-.tt-v2-method-list strong {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.tt-v2-method-list span {
-  color: var(--tt-muted);
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-.tt-v2-trust-facts {
-  display: grid;
-  border-top: 1px solid var(--tt-line-strong);
-}
-
-.tt-v2-trust-facts div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--tt-line);
-  font-size: 13px;
-}
-
-.tt-v2-trust-facts span:first-child {
-  color: var(--tt-muted);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
-.tt-v2-trust-facts span:last-child {
-  text-align: right;
-  font-weight: 500;
-}
-
-.tt-v2-trust-sources {
-  margin-top: 18px;
-  color: var(--tt-muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.tt-v2-trust-sources a,
-.tt-v2-seo a {
-  color: var(--tt-accent-text);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--tt-line-strong);
-  text-underline-offset: 3px;
-}
 
 /* Search-focused copy retained from the existing homepage */
-.tt-v2-seo {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr);
-  gap: 56px;
-  align-items: start;
-  padding-top: 62px;
-  padding-bottom: 66px;
-}
-
-.tt-v2-seo-intro h2 {
-  margin: 0;
-  font-size: 34px;
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -.04em;
-}
-
-.tt-v2-seo-intro > p:not(.tt-v2-eyebrow) {
-  max-width: 690px;
-  margin: 18px 0 0;
-  color: var(--tt-muted);
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.tt-v2-seo-links {
-  display: grid;
-  gap: 7px;
-  margin-top: 20px;
-}
-
-.tt-v2-seo-links p {
-  margin: 0;
-  color: var(--tt-muted);
-  font-size: 12px;
-  line-height: 1.65;
-}
-
-.tt-v2-exam-facts {
-  padding: 22px 24px;
-  background: var(--tt-surface);
-  border: 1px solid var(--tt-line);
-  border-radius: 10px;
-}
-
-.tt-v2-exam-facts h3 {
-  margin: 0 0 12px;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -.025em;
-}
-
-.tt-v2-exam-facts ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tt-v2-exam-facts li {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 14px;
-  background: var(--tt-bg);
-  border: 1px solid var(--tt-line);
-  border-radius: 8px;
-}
-
-.tt-v2-exam-facts li strong {
-  color: var(--tt-accent-text);
-  font-size: 24px;
-  line-height: 1.1;
-  font-weight: 600;
-}
-
-.tt-v2-exam-facts li span {
-  color: var(--tt-muted);
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-.tt-v2-exam-facts > p {
-  margin: 16px 0 0;
-  font-size: 12px;
-  line-height: 1.55;
-}
-
-.tt-v2-exam-facts > small {
-  display: block;
-  margin-top: 10px;
-  color: var(--tt-muted);
-  font-size: 10px;
-  line-height: 1.5;
-}
 
 /* Fakta og sjekkliste under prøvevalget */
-.tt-v2-exam-strip {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 18px;
-  margin-top: 18px;
-}
-
-.tt-v2-seo.tt-v2-seo-single { grid-template-columns: minmax(0, 1fr); }
-
-.tt-v2-exam-checklist {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 22px 24px;
-  background: var(--tt-surface);
-  border: 1px solid var(--tt-line);
-  border-radius: 10px;
-}
-
-.tt-v2-exam-checklist h3 {
-  margin: 0 0 12px;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -.025em;
-}
-
-.tt-v2-exam-checklist ul {
-  display: grid;
-  gap: 10px;
-  margin: 0 0 14px;
-  padding: 0;
-  list-style: none;
-}
-
-.tt-v2-exam-checklist li {
-  position: relative;
-  padding-left: 28px;
-  color: var(--tt-muted);
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-.tt-v2-exam-checklist li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 20px;
-  height: 20px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background: var(--tt-accent-strong);
-  border-radius: 50%;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.tt-v2-exam-checklist li a { color: var(--tt-accent-text); font-weight: 600; }
-
-@media (max-width: 900px) {
-  .tt-v2-exam-strip { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 420px) {
-  .tt-v2-exam-facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tt-v2-exam-checklist { padding: 19px 18px; }
-}
 
 /* FAQ */
 .tt-v2-faq {
@@ -1449,40 +813,12 @@ body.dark-mode .tt-v2-feature-card {
 }
 
 @media (max-width: 900px) {
-  .tt-v2-feature-stage,
-  .tt-v2-trust-grid,
-  .tt-v2-seo {
+  .tt-v2-feature-stage {
     grid-template-columns: 1fr;
   }
 
   .tt-v2-progress-card {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .tt-v2-trial-card-full {
-    min-height: 0;
-  }
-
-  .tt-v2-stage-signs {
-    grid-template-columns: repeat(4, 54px);
-    gap: 16px;
-  }
-
-  .tt-v2-stage-signs img {
-    width: 54px;
-    height: 54px;
-  }
-}
-
-@media (max-width: 850px) {
-  .tt-v2-trial-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .tt-v2-trial-card,
-  .tt-v2-trial-card-full {
-    min-height: 0;
   }
 }
 
@@ -1503,29 +839,6 @@ body.dark-mode .tt-v2-feature-card {
 
   .tt-v2-section-heading > p {
     margin-top: 12px;
-  }
-
-  .tt-v2-topics {
-    padding: 50px 0;
-  }
-
-  .tt-v2-topics-heading {
-    display: block;
-    margin-bottom: 23px;
-  }
-
-  .tt-v2-topics-heading h2 {
-    font-size: 32px;
-  }
-
-  .tt-v2-topics-heading > p {
-    max-width: none;
-    margin-top: 14px;
-  }
-
-  .tt-v2-topic-list {
-    grid-template-columns: 1fr;
-    gap: 0;
   }
 
   .tt-v2-hero {
@@ -1638,150 +951,12 @@ body.dark-mode .tt-v2-feature-card {
     padding-bottom: 48px;
   }
 
-  .tt-v2-trial-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .tt-v2-trial-card,
-  .tt-v2-trial-card-full {
-    min-height: 0;
-    grid-template-columns: 28px 1fr;
-    padding: 21px 18px;
-  }
-
-  .tt-v2-trial-title-row h3 {
-    font-size: 24px;
-  }
-
-  .tt-v2-trial-copy > p {
-    margin-top: 13px;
-  }
-
-  .tt-v2-trial-bottom {
-    align-items: stretch;
-    flex-wrap: wrap;
-    gap: 14px;
-    padding-top: 22px;
-  }
-
-  .tt-v2-trial-card:not(.tt-v2-trial-card-full) .tt-v2-trial-bottom {
-    align-items: end;
-    flex-wrap: nowrap;
-  }
-
-  .tt-v2-trial-card-full .tt-v2-button,
-  .tt-v2-trial-card-full .tt-v2-time-toggle {
-    width: 100%;
-  }
-
   .tt-v2-time-toggle {
     order: 2;
   }
 
-  .tt-v2-trial-card-full .tt-v2-button {
-    order: 3;
-  }
-
   .tt-v2-interactive {
     padding: 42px 0 46px;
-  }
-
-  .tt-v2-roundabout-head {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 20px 18px;
-  }
-
-  .tt-v2-roundabout-head h3 {
-    font-size: 24px;
-  }
-
-  .tt-v2-roundabout-head .tt-v2-button {
-    width: 100%;
-  }
-
-  .tt-v2-roundabout-frame {
-    min-height: 720px;
-  }
-
-  .tt-v2-sign-guide {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 23px 20px;
-  }
-
-  .tt-v2-sign-guide h3 {
-    font-size: 25px;
-  }
-
-  .tt-v2-stage-signs {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-  }
-
-  .tt-v2-stage-signs img {
-    width: min(100%, 52px);
-    height: 52px;
-    margin-inline: auto;
-  }
-
-  .tt-v2-how {
-    padding: 43px 0 45px;
-  }
-
-  .tt-v2-how-heading h2 {
-    font-size: 29px;
-  }
-
-  .tt-v2-how-step {
-    grid-template-columns: 30px 1fr;
-    gap: 2px 14px;
-    padding-bottom: 19px;
-  }
-
-  .tt-v2-how-dot {
-    width: 30px;
-    height: 30px;
-  }
-
-  .tt-v2-how-step:not(:last-child)::before {
-    top: 30px;
-    left: 14px;
-  }
-
-  .tt-v2-how-step h3 {
-    font-size: 18px;
-  }
-
-  .tt-v2-trust {
-    padding: 42px 0 46px;
-  }
-
-  .tt-v2-trust-grid {
-    gap: 28px;
-  }
-
-  .tt-v2-trust-method h2 {
-    font-size: 22px;
-  }
-
-  .tt-v2-trust-facts div {
-    align-items: flex-start;
-  }
-
-  .tt-v2-seo {
-    gap: 28px;
-    padding-top: 44px;
-    padding-bottom: 48px;
-  }
-
-  .tt-v2-seo-intro h2 {
-    font-size: 29px;
-  }
-
-  .tt-v2-exam-facts {
-    padding: 19px 18px;
   }
 
   .tt-v2-faq {
@@ -1855,12 +1030,6 @@ body.dark-mode .tt-v2-feature-card {
   .tt-v2-progress-activity dd {
     font-size: 9px;
   }
-
-  .tt-v2-trial-card,
-  .tt-v2-trial-card-full {
-    grid-template-columns: 24px 1fr;
-    padding-inline: 15px;
-  }
 }
 
 @media (min-width: 1440px) {
@@ -1890,79 +1059,8 @@ body.dark-mode .tt-v2-feature-card {
 }
 
 /* Kortene under «Mer enn spørsmål» */
-.tt-v2-more-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.tt-v2-more-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--tt-surface);
-  border: 1px solid var(--tt-line);
-  border-radius: 12px;
-}
-
-.tt-v2-more-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: var(--tt-bg);
-  border-bottom: 1px solid var(--tt-line);
-}
-
-.tt-v2-more-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 20px 22px 22px;
-}
-
-.tt-v2-more-body h3 {
-  margin: 0;
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -.02em;
-}
-
-.tt-v2-more-body p {
-  margin: 8px 0 12px;
-  color: var(--tt-muted);
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-.tt-v2-more-body ul {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: auto 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tt-v2-more-body .tt-v2-text-link {
-  min-height: 32px;
-  display: inline-flex;
-  align-items: center;
-}
-
-@media (max-width: 1100px) {
-  .tt-v2-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 
 @media (max-width: 560px) {
-  .tt-v2-more-grid { grid-template-columns: 1fr; }
-  .tt-v2-more-card img { aspect-ratio: 21 / 9; }
-  .tt-v2-more-body { padding: 16px 18px 18px; }
-  .tt-v2-more-body ul { flex-direction: row; flex-wrap: wrap; column-gap: 18px; row-gap: 2px; }
   .tt-v2-proof-number { font-size: 26px; }
 }
 
@@ -2016,5 +1114,689 @@ body.dark-mode .tt-v2-feature-card {
 }
 
 /* Mørkt tema: hvit tekst på --tt-accent-strong (#20a99a) gir bare 2,9:1. Mørk tekst gir 6:1. */
-body.dark-mode .tt-v2-showcase-tab[aria-selected="true"],
-body.dark-mode .tt-v2-exam-checklist li::before { color: #061d1a; }
+body.dark-mode .tt-v2-showcase-tab[aria-selected="true"] { color: #061d1a; }
+
+/* ===== Forside etter utkast A (desember 2026) ===== */
+.tt-v2-start {
+  --tt-mint: #e3f1ee;
+  --tt-noytral: #edf1f5;
+  --tt-sirkel: #ffffff;
+  --tt-skygge: rgba(15, 23, 42, .08);
+}
+body.dark-mode .tt-v2-start {
+  --tt-mint: color-mix(in srgb, var(--color-primary) 12%, var(--color-bg));
+  --tt-noytral: color-mix(in srgb, var(--color-text) 6%, var(--color-bg));
+  --tt-sirkel: var(--color-bg-secondary);
+  --tt-skygge: rgba(0, 0, 0, .35);
+}
+
+/* Hero-knapper */
+.tt-v2-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.tt-v2-button-stor {
+  min-height: 48px;
+  padding: 13px 20px;
+  font-size: 14px;
+}
+
+/* Velg prøvetype: tall og ekte skilt i stedet for bilder og ikoner. Scene kit-bildene står bare i «Oppgaver som ligner prøvedagen». */
+.tt-v2-prover {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.tt-v2-provekort {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--tt-line);
+  border-radius: 14px;
+  background: var(--tt-surface);
+}
+.tt-v2-provekort-full {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: 36px 40px;
+}
+.tt-v2-provekort-visuell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 132px;
+  border-bottom: 1px solid var(--tt-line);
+  background: var(--tt-bg);
+}
+.tt-v2-skiltrad {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.tt-v2-skiltrad img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+.tt-v2-provekort-stort-tall {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--tt-accent-text);
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.tt-v2-provekort-stort-tall small {
+  color: var(--tt-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.tt-v2-provekort-tall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+.tt-v2-provekort-tall > div {
+  padding: 4px 0 4px 20px;
+  border-left: 1px solid var(--tt-line);
+}
+.tt-v2-provekort-tall dt {
+  color: var(--tt-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.tt-v2-provekort-tall dd {
+  margin: 6px 0 0;
+  color: var(--tt-accent-text);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.tt-v2-provekort-tekst {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px 22px 18px;
+}
+.tt-v2-provekort-full .tt-v2-provekort-tekst { padding: 0; }
+.tt-v2-provekort-tittel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.tt-v2-provekort h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -.03em;
+}
+.tt-v2-provekort-tekst p {
+  margin: 0;
+  color: var(--tt-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+.tt-v2-provekort-full .tt-v2-provekort-tekst p {
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 24px;
+}
+.tt-v2-provekort-meta {
+  color: var(--tt-accent-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.tt-v2-provekort-handling {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+.tt-v2-provekort-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 6px 0 0;
+  border: 0;
+  background: none;
+  color: var(--tt-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tt-v2-provekort-start:hover { color: var(--tt-accent-text); }
+.tt-v2-provekort-rad {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 18px;
+}
+.tt-v2-trials { padding-bottom: 56px; }
+@media (max-width: 760px) {
+  .tt-v2-provekort-full {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 22px 20px;
+  }
+  .tt-v2-provekort-tall { order: -1; }
+  .tt-v2-provekort-tall > div:first-child { padding-left: 0; border-left: 0; }
+  .tt-v2-provekort-tall > div { padding-left: 14px; }
+  .tt-v2-provekort-tall dd { font-size: 40px; }
+  .tt-v2-provekort-rad { gap: 12px; }
+  /* Kompakte rader: skilt eller tall til venstre, tekst til høyre. */
+  .tt-v2-provekort-rad .tt-v2-provekort {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .tt-v2-provekort-rad .tt-v2-provekort-visuell {
+    height: auto;
+    border-right: 1px solid var(--tt-line);
+    border-bottom: 0;
+  }
+  .tt-v2-provekort-rad .tt-v2-skiltrad { flex-direction: column; gap: 8px; }
+  .tt-v2-provekort-rad .tt-v2-skiltrad img { width: 34px; height: 34px; }
+  .tt-v2-provekort-rad .tt-v2-provekort-stort-tall { flex-direction: column; align-items: center; gap: 2px; font-size: 40px; }
+  .tt-v2-provekort-rad .tt-v2-provekort-stort-tall small { font-size: 10px; }
+  .tt-v2-provekort-rad .tt-v2-provekort-tekst { gap: 4px; padding: 12px 14px; }
+  .tt-v2-provekort-rad .tt-v2-provekort h3 { font-size: 18px; line-height: 22px; }
+  .tt-v2-provekort-rad .tt-v2-provekort-tekst p { font-size: 13px; line-height: 19px; }
+  .tt-v2-provekort-rad .tt-v2-provekort-start { min-height: 36px; padding-top: 2px; }
+}
+
+/* Oppgaver som ligner prøvedagen */
+.tt-v2-likeprove {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-block: 56px;
+}
+.tt-v2-likeprove h2 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 38px;
+  letter-spacing: -.035em;
+}
+.tt-v2-likeprove-tekst p {
+  max-width: 760px;
+  margin: 14px 0 0;
+  color: var(--tt-muted);
+  font-size: 15px;
+  line-height: 27px;
+}
+.tt-v2-likeprove-bilder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 18px;
+}
+.tt-v2-likeprove-bilder img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Min fremgang: eksempelmerke, feillinje og to handlinger */
+.tt-v2-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+.tt-v2-feature-actions .tt-v2-text-link { margin: 0; padding: 0; font-size: 14px; }
+.tt-v2-progress-meta > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--tt-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.tt-v2-progress-eksempel {
+  padding: 2px 8px;
+  border: 1px solid var(--tt-line);
+  border-radius: 999px;
+  letter-spacing: .04em;
+}
+.tt-v2-progress-feil {
+  margin: 10px 0 0;
+  color: var(--tt-muted);
+  font-size: 12px;
+}
+.tt-v2-bar-list-tittel {
+  color: var(--tt-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+/* Temaer */
+.tt-v2-temaer {
+  padding: 56px 0;
+  background: var(--tt-surface);
+  border-block: 1px solid var(--tt-line);
+}
+.tt-v2-temaer h2 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 42px;
+  letter-spacing: -.03em;
+}
+.tt-v2-temaer p.tt-v2-temaer-ingress {
+  max-width: 620px;
+  margin: 14px 0 30px;
+  color: var(--tt-muted);
+  font-size: 15px;
+  line-height: 25px;
+}
+.tt-v2-temaer-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 0 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tt-v2-temaer-liste a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--tt-line);
+  color: var(--tt-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tt-v2-temaer-liste a:hover { color: var(--tt-accent-text); }
+.tt-v2-ikon { display: inline-flex; flex: none; color: var(--tt-accent-text); }
+.tt-v2-temaer-pil { margin-left: auto; color: var(--tt-muted); }
+.tt-v2-temaer-alle { margin-top: 22px; font-size: 14px; }
+
+/* Skiltguide */
+.tt-v2-skiltseksjon { padding-block: 56px; }
+.tt-v2-skiltkort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--tt-noytral);
+}
+.tt-v2-skiltkort-tekst {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px;
+}
+.tt-v2-skiltkort-tekst h2 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 38px;
+  letter-spacing: -.04em;
+}
+.tt-v2-skiltkort-tekst > p:not(.tt-v2-eyebrow):not(.tt-v2-hjelp-tittel) {
+  max-width: 470px;
+  margin: 0;
+  color: var(--tt-muted);
+  font-size: 15px;
+  line-height: 24px;
+}
+.tt-v2-hjelp-tittel {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.tt-v2-prikkliste {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 470px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tt-v2-prikkliste li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--tt-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+.tt-v2-prikkliste li::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tt-accent);
+}
+.tt-v2-skiltkort-lenker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 18px;
+}
+.tt-v2-skiltkort-lenker .tt-v2-text-link { font-size: 14px; }
+.tt-v2-skiltkort-bilde {
+  display: flex;
+  flex: 1 1 420px;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+.tt-v2-skiltkort-skilt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  min-height: 230px;
+  padding: 32px 24px;
+}
+.tt-v2-skiltkort-skilt img {
+  display: block;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+
+/* Fakta om prøven */
+.tt-v2-fakta-seksjon { padding-block: 56px; }
+.tt-v2-fakta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  align-items: start;
+  gap: 40px;
+  padding: 32px;
+  border-radius: 16px;
+  background: var(--tt-surface);
+}
+.tt-v2-fakta-kort {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.tt-v2-fakta-kort h3 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.038em;
+}
+.tt-v2-fakta-kort > p:not(.tt-v2-eyebrow) {
+  max-width: 420px;
+  margin: 12px 0 0;
+  color: var(--tt-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.tt-v2-fakta-kort > p.tt-v2-fakta-tall {
+  margin-top: 16px;
+  color: var(--tt-accent-text);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+.tt-v2-fakta-kort .tt-v2-text-link { margin-top: 18px; min-height: 44px; font-size: 14px; }
+.tt-v2-fakta-kort small {
+  display: block;
+  margin-top: 6px;
+  color: var(--tt-muted);
+  font-size: 10px;
+  line-height: 15px;
+}
+.tt-v2-fakta h4 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -.02em;
+}
+.tt-v2-fakta-sjekk ul,
+.tt-v2-fakta-les ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tt-v2-fakta-sjekk ul {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tt-v2-fakta-sjekk li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--tt-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.tt-v2-fakta-sjekk a { color: var(--tt-accent-text); font-weight: 600; }
+.tt-v2-hake {
+  display: flex;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--tt-accent);
+  color: #ffffff;
+}
+.tt-v2-fakta-les {
+  grid-column: 1 / -1;
+  padding-top: 24px;
+  border-top: 1px solid var(--tt-line);
+}
+.tt-v2-fakta-les ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 0 32px;
+}
+.tt-v2-fakta-les a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--tt-line);
+  color: var(--tt-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tt-v2-fakta-les a:hover { color: var(--tt-accent-text); }
+
+/* Om innholdet */
+.tt-v2-om {
+  padding: 56px 0;
+  background: var(--tt-surface);
+  border-block: 1px solid var(--tt-line);
+}
+.tt-v2-om-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 40px;
+}
+.tt-v2-om h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: -.034em;
+}
+.tt-v2-om-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 700px;
+}
+.tt-v2-om p {
+  margin: 0;
+  color: var(--tt-muted);
+  font-size: 15px;
+  line-height: 25px;
+}
+.tt-v2-om a { color: var(--tt-accent-text); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .tt-v2-skiltkort-tekst { padding: 24px 20px; }
+  .tt-v2-provekort-full h3,
+  .tt-v2-skiltkort-tekst h2 { font-size: 30px; line-height: 32px; }
+  .tt-v2-likeprove h2,
+  .tt-v2-temaer h2 { font-size: 28px; line-height: 32px; }
+  .tt-v2-likeprove,
+  .tt-v2-skiltseksjon,
+  .tt-v2-fakta-seksjon { padding-block: 40px; }
+  .tt-v2-temaer,
+  .tt-v2-om { padding: 40px 0; }
+  .tt-v2-skiltkort-bilde { padding: 0 20px 24px; }
+  .tt-v2-skiltkort-skilt { gap: 18px; min-height: 0; padding: 24px 16px; }
+  .tt-v2-skiltkort-skilt img { width: 64px; height: 64px; }
+  .tt-v2-fakta { padding: 24px 20px; gap: 28px; }
+  .tt-v2-om-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+
+/* ===== Jevn rytme på forsiden =====
+   Seksjonsoverskrifter: én størrelse (40 px, 30 px på mobil).
+   Korttitler (Min fremgang, Fokusmodus, Skiltguide, Full prøve): 34 px.
+   Overskrift til ingress: 14 px. Overskriftsblokk til innhold: 32 px.
+   Mellom seksjoner: 56 px over og under, også over FAQ. */
+.tt-v2-start .tt-v2-section-heading h2,
+.tt-v2-start .tt-v2-likeprove h2,
+.tt-v2-start .tt-v2-temaer h2,
+.tt-v2-start .tt-v2-faq-heading h2 {
+  font-size: 40px;
+  line-height: 44px;
+  letter-spacing: -.035em;
+}
+.tt-v2-start .tt-v2-feature-copy h2,
+.tt-v2-start .tt-v2-focus-card h2,
+.tt-v2-start .tt-v2-skiltkort-tekst h2,
+.tt-v2-start .tt-v2-provekort-full h3 {
+  font-size: 34px;
+  line-height: 38px;
+  letter-spacing: -.035em;
+}
+.tt-v2-start .tt-v2-om h2 { font-size: 30px; line-height: 34px; }
+.tt-v2-start .tt-v2-section-heading,
+.tt-v2-start .tt-v2-faq-heading { margin-bottom: 32px; }
+.tt-v2-start .tt-v2-temaer p.tt-v2-temaer-ingress { margin-bottom: 32px; }
+.tt-v2-start .tt-v2-skiltkort-tekst > h2 + p:not(.tt-v2-eyebrow) { margin-top: 6px; }
+.tt-v2-start .tt-v2-faq { padding-top: 56px; }
+
+@media (max-width: 760px) {
+  .tt-v2-start .tt-v2-section-heading h2,
+  .tt-v2-start .tt-v2-likeprove h2,
+  .tt-v2-start .tt-v2-temaer h2,
+  .tt-v2-start .tt-v2-faq-heading h2 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+  .tt-v2-start .tt-v2-feature-copy h2,
+  .tt-v2-start .tt-v2-focus-card h2,
+  .tt-v2-start .tt-v2-skiltkort-tekst h2,
+  .tt-v2-start .tt-v2-provekort-full h3 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+  .tt-v2-start .tt-v2-om h2 { font-size: 26px; line-height: 30px; }
+  .tt-v2-start .tt-v2-section-heading,
+  .tt-v2-start .tt-v2-faq-heading { margin-bottom: 24px; }
+  .tt-v2-start .tt-v2-temaer p.tt-v2-temaer-ingress { margin-bottom: 24px; }
+  .tt-v2-start .tt-v2-faq { padding-top: 40px; }
+  .tt-v2-start .tt-v2-likeprove { gap: 24px; }
+  .tt-v2-start .tt-v2-trials,
+  .tt-v2-start .tt-v2-feature-stage,
+  .tt-v2-start .tt-v2-interactive { padding-top: 40px; padding-bottom: 40px; }
+}
+
+/* Fokusmodus uten lagrede feilsvar: forklaring og lenke i stedet for en grå knapp. */
+.tt-v2-start .tt-v2-focus-card p.tt-v2-focus-tom {
+  margin-top: auto;
+  padding-top: 24px;
+  color: var(--tt-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.tt-v2-focus-tom .tt-v2-text-link { font-size: 13px; }
+
+/* Nettbrett og PC: de tre små prøvekortene alltid side om side, så ingen blir alene på en ny rad. */
+@media (min-width: 761px) {
+  .tt-v2-provekort-rad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Små prøvekort som Full prøve: én jevn flate. Skilt og tall står rett på kortet,
+   venstrejustert med teksten, uten eget felt eller skillestrek. */
+.tt-v2-provekort-rad .tt-v2-provekort-visuell {
+  justify-content: flex-start;
+  height: auto;
+  min-height: 96px;
+  padding: 24px 22px 0;
+  border: 0;
+  background: transparent;
+}
+.tt-v2-provekort-rad .tt-v2-provekort-tekst { padding-top: 16px; }
+@media (max-width: 760px) {
+  .tt-v2-provekort-rad .tt-v2-provekort-visuell {
+    justify-content: center;
+    min-height: 0;
+    padding: 12px 0 12px 14px;
+    border-right: 0;
+  }
+  .tt-v2-provekort-rad .tt-v2-provekort-tekst { padding-top: 12px; }
+}
+
+/* Skiltguide uten hvit boks: ingen ekstra høyde, så skiltene ikke får tom luft rundt seg når kortet brytes. */
+.tt-v2-skiltkort-skilt { min-height: 0; padding: 8px 0; }
+.tt-v2-skiltkort-bilde { padding: 24px 40px 40px; }
+@media (max-width: 760px) {
+  .tt-v2-skiltkort-bilde { padding: 0 20px 24px; }
+}
+
+/* Skiltguide-kortet med samme flate og kant som de andre kortene på forsiden. */
+.tt-v2-skiltkort {
+  border: 1px solid var(--tt-line);
+  border-radius: 14px;
+  background: var(--tt-surface);
+}

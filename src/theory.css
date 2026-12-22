@@ -216,6 +216,36 @@ body.dark-mode .theory-topic-header {
     margin: 0 0 var(--spacing-xl);
 }
 
+.theory-marker {
+    display: inline-grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 50%;
+    color: #102334;
+    font: 700 1rem/1 system-ui, sans-serif;
+    box-shadow: 0 0 0 2px #102334;
+}
+
+.theory-article-image .theory-legend {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1rem;
+    text-align: left;
+}
+
+.theory-legend > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.8rem;
+    color: var(--color-text);
+    font-size: 1rem;
+}
+
+.theory-legend strong {
+    display: block;
+}
+
 .theory-article-image img {
     display: block;
     width: 100%;
@@ -378,9 +408,9 @@ body.dark-mode .theory-section {
 
 /* Formel-seksjons og Eksempel-seksjons typography benytter standard font */
 
-/* Alle seksjonstyper har samme nøytrale kort i begge moduser.
-   Typen styrer innholdet, ikke bakgrunnsfargen. Artikler som trenger egne
-   farger (f.eks. rundkjøring) setter dem selv. */
+/* STANDARD (desember 2026): Alle seksjonstyper har samme nøytrale kort i begge moduser, i alle artikler.
+   Typen styrer innholdet, ikke bakgrunnsfargen, og overskriften sier hva boksen er.
+   Ikke legg inn egne farger for enkeltartikler. Unntak: databoksen i vikepliktartikkelen (godkjent). */
 
 /* Ensure dark mode definitely forces raw backgrounds */
 body.dark-mode .theory-section-info,
@@ -391,57 +421,6 @@ body.dark-mode .theory-section-example {
     background: var(--color-bg);
 }
 
-/* Rundkjøring: samme rolige fargesystem som forsiden.
-   Fire fargefamilier: nøytral, marine tekst, teal og amber. */
-.theory-topic-rundkjoring {
-    --roundabout-card-bg: var(--color-bg);
-    --roundabout-teal-bg: #eef9f6;
-    --roundabout-teal-border: rgba(13, 148, 136, 0.28);
-    --roundabout-amber-bg: #fff8e7;
-    --roundabout-amber-border: rgba(180, 83, 9, 0.34);
-    --roundabout-card-shadow: 0 18px 44px rgba(15, 23, 42, 0.055);
-}
-
-body.dark-mode .theory-topic-rundkjoring {
-    --roundabout-card-bg: var(--color-bg);
-    --roundabout-teal-bg: #10231f;
-    --roundabout-teal-border: rgba(45, 212, 191, 0.3);
-    --roundabout-amber-bg: #2b2415;
-    --roundabout-amber-border: rgba(245, 158, 11, 0.32);
-    --roundabout-card-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
-}
-
-body .theory-topic-rundkjoring .theory-section {
-    background: var(--roundabout-card-bg);
-    border-color: var(--color-border);
-    box-shadow: var(--roundabout-card-shadow);
-}
-
-body .theory-topic-rundkjoring .theory-section-info {
-    background: var(--roundabout-teal-bg);
-    border-color: var(--roundabout-teal-border);
-}
-
-body .theory-topic-rundkjoring .theory-section-warning {
-    background: var(--roundabout-card-bg);
-    border-color: var(--roundabout-amber-border);
-    box-shadow: var(--roundabout-card-shadow);
-}
-
-body .theory-topic-rundkjoring .theory-section-tip {
-    background: var(--roundabout-amber-bg);
-    border-color: var(--roundabout-amber-border);
-    box-shadow: var(--roundabout-card-shadow);
-}
-
-body .theory-topic-rundkjoring .theory-section-component {
-    background: var(--roundabout-card-bg);
-    border-color: var(--color-border);
-}
-
-body.dark-mode .theory-topic-rundkjoring .theory-section::before {
-    display: none;
-}
 
 /* Skilt-seksjon med bilder */
 .theory-section-signs {
@@ -1156,10 +1135,6 @@ body.dark-mode .theory-inline-code {
     .roundabout-demo-controls {
         display: none !important;
     }
-
-    .roundabout-demo-frame {
-        height: 640px !important;
-    }
 }
 
 /* Automatlappen: readable, responsive comparison. */
@@ -1181,15 +1156,6 @@ body.dark-mode .theory-inline-code {
   .gear-comparison-grid { grid-template-columns: 1fr; }
   .gear-comparison-card { padding: 1.25rem; }
 }
-/* Varsellamper: white backgrounds for the three highlighted article sections. */
-body:not(.dark-mode) .theory-topic-varsellamper-i-bilen .theory-section:has(> #kort-forklart-fargene-styrer-alvoret),
-body:not(.dark-mode) .theory-topic-varsellamper-i-bilen .theory-section:has(> #de-rode-stopp-sa-snart-det-er-trygt),
-body:not(.dark-mode) .theory-topic-varsellamper-i-bilen .theory-section:has(> #slik-bruker-du-dette-pa-proven) {
-    background: #fff;
-}
-
-/* Neutral article surfaces for the reversing and turning guide. */
-body:not(.dark-mode) .theory-topic-rygging-og-vending .theory-section { background: #fff; }
 
 /* Topic question groups: native disclosure keeps answers in the prerendered HTML. */
 .theory-question-group { border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); overflow: hidden; }
@@ -1204,3 +1170,74 @@ body:not(.dark-mode) .theory-topic-rygging-og-vending .theory-section { backgrou
 .theory-question-group .theory-section-subtitle-inner { margin-top: 28px; font-size: 1.05rem; line-height: 1.5; }
 @media(max-width: 600px) { .theory-question-group > summary { padding: 18px; } .theory-question-group > .theory-section-content { padding: 4px 18px 18px; } }
 @media print { .theory-question-group::details-content { display: block; } }
+
+/* Huskeregel for skilt som forveksles (skiltsider, src/data/signPairs.ts) */
+.sign-pair-rule {
+    margin: 0 0 var(--spacing-md);
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: #eef8f4;
+    border: 1px solid #cfe9df;
+}
+.sign-pair-rule p { margin: 0; }
+/* De to skiltene side om side med «eller» mellom */
+.sign-pair-compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.sign-pair-sign {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-text);
+    border-radius: var(--radius-md);
+    padding: 6px;
+}
+a.sign-pair-sign:hover .sign-pair-name strong { text-decoration: underline; }
+.sign-pair-sign img {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+.sign-pair-name { font-size: 0.92rem; line-height: 1.35; }
+.sign-pair-name > span { color: var(--color-text-light); white-space: nowrap; }
+.sign-pair-or {
+    align-self: center;
+    margin-top: -24px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #0f766e;
+}
+@media (max-width: 420px) {
+    .sign-pair-sign img { width: 72px; height: 72px; }
+    .sign-pair-name { font-size: 0.85rem; }
+}
+.sign-pair-rule-text {
+    margin-top: 0 !important;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-text);
+}
+.sign-pair-rule-explanation {
+    margin-top: 6px !important;
+    color: var(--color-text-light);
+    line-height: 1.6;
+}
+body.dark-mode .sign-pair-rule {
+    background: rgba(45, 212, 191, 0.1);
+    border-color: rgba(45, 212, 191, 0.28);
+}
+body.dark-mode .sign-pair-or { color: #5eead4; }

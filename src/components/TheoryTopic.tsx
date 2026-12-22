@@ -161,10 +161,33 @@ function renderContent(text: string) {
 }
 
 function ArticleImage({ image, hero = false }: { image: NonNullable<TopicType['heroImage']>; hero?: boolean }) {
+    const picture = <img src={image.src} srcSet={image.srcSet} sizes={image.sizes} width={image.width} height={image.height} alt={image.alt} loading={hero ? 'eager' : 'lazy'}
+        style={image.panel ? { aspectRatio: `${image.width} / ${image.height}`, objectFit: 'cover', objectPosition: image.panel } : undefined} />
     return (
-        <figure className={`theory-article-image${hero ? ' theory-article-image-hero' : ''}`}>
-            <img src={image.src} srcSet={image.srcSet} sizes={image.sizes} width={image.width} height={image.height} alt={image.alt} loading={hero ? 'eager' : 'lazy'} />
-            {image.caption && <figcaption>{image.caption}</figcaption>}
+        <figure
+            className={`theory-article-image${hero ? ' theory-article-image-hero' : ''}`}
+            style={image.maxWidth ? { maxWidth: image.maxWidth, marginLeft: 'auto', marginRight: 'auto' } : undefined}
+        >
+            {image.legend ? <>
+                <div style={{ position: 'relative' }}>
+                    {picture}
+                    {image.legend.map((item, index) => item.positions.map(([x, y]) => (
+                        <span key={`${x}-${y}`} aria-hidden="true" className="theory-marker" style={{ backgroundColor: item.color, position: 'absolute', left: x + '%', top: y + '%', transform: 'translate(-50%, -50%)' }}>{index + 1}</span>
+                    )))}
+                </div>
+                <figcaption className="theory-legend">
+                    {image.legend.map((item, index) => (
+                        <div key={item.title}>
+                            <span className="theory-marker" style={{ backgroundColor: item.color }}>{index + 1}</span>
+                            <span><strong>{item.title}</strong> {item.description}</span>
+                        </div>
+                    ))}
+                    {image.caption}
+                </figcaption>
+            </> : <>
+                {picture}
+                {image.caption && <figcaption>{image.caption}</figcaption>}
+            </>}
         </figure>
     )
 }
@@ -428,6 +451,7 @@ export default function TheoryTopic({ topic, onBack }: TheoryTopicProps) {
                                 {section.component === 'MorkekjoringSjekk' && <MorkekjoringSjekk />}
                                 {section.component === 'OvelseskjoringSjekk' && <OvelseskjoringSjekk />}
                                 {section.image && <ArticleImage image={section.image} />}
+                                {section.images?.map(image => <ArticleImage key={image.src + image.panel} image={image} />)}
                             </div>
                         )}
                     </section>

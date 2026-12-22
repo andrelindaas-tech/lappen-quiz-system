@@ -138,7 +138,7 @@ export function TrafficSignLookPage() {
                     </span>
                 ))}
                 {' · '}
-                <Link to="/trafikkskilt/skiltnummer" style={{ color: 'var(--color-primary)', textDecoration: 'none' }}>Alle skilt etter nummer</Link>
+                <Link to="/trafikkskilt/skiltnummer/" style={{ color: 'var(--color-primary)', textDecoration: 'none' }}>Alle skilt etter nummer</Link>
             </div>
         </div>
     )

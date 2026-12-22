@@ -25,21 +25,28 @@
   --rk-feil:          #dc2626;
 
   /* --- Kartfarger (SPEC §5.2, nedre tabell) --- */
-  --rk-terreng:       #eef2f0;
-  --rk-terreng-mork:  #e3eae5;
+  --rk-terreng:       #cfe0c3;
+  --rk-terreng-mork:  #bdd3b0;
   --rk-asfalt:        #4a5057;
   --rk-asfalt-lys:    #565d65;
   --rk-oppmerking:    #f5f7f8;
-  --rk-midtoy:        #a8c9a3;
-  --rk-midtoy-mork:   #90b98c;
-  --rk-midtoy-lys:    #bcd7b7;
-  --rk-fortau:        #dde4e0;
-  --rk-oy:            #c9d2ce;
+  --rk-oppmerking-gul:#e9b93a;
+  --rk-midtoy:        #a9ca98;
+  --rk-midtoy-mork:   #8fb780;
+  --rk-midtoy-lys:    #c2dcb1;
+  --rk-fortau:        #dcdfdc;
+  --rk-fortau-fuge:   #c3c9c6;
+  --rk-kantstein:     #f1f3f1;
+  --rk-stein:         #b9bdba;
+  --rk-lov-mork:      #4c8050;
+  --rk-lov:           #659c62;
+  --rk-lov-lys:       #8bbb7c;
+  --rk-slagskygge:    #14251c;
   --rk-bil-bruker:    #2f6fed;
   --rk-bil-bruker-m:  #245bc9;
-  --rk-bil-annen:     #8b93a0;
-  --rk-bil-annen-m:   #767e8b;
-  --rk-glass:         #cfe0ef;
+  --rk-bil-annen:     #c3c9d1;
+  --rk-bil-annen-m:   #a2aab5;
+  --rk-glass:         #22303f;
   --rk-blink:         #ffb020;
   --rk-spor:          #e8622c;
   --rk-brems:         #e0483d;
@@ -114,7 +121,10 @@
   overflow:hidden;
   position:relative;
 }
-.rk-demo .rk-svg{ display:block; width:100%; height:auto; }
+.rk-demo .rk-svg{ display:block; width:100%; height:auto; position:relative; }
+/* Bakken ligger i en egen SVG. Den tegnes én gang og blir ikke malt på nytt
+   når bilene beveger seg.                                                   */
+.rk-demo .rk-svg-bakke{ position:absolute; inset:0; will-change:transform; }
 .rk-demo .rk-scene-brand{
   position:absolute;
   right:16px;
@@ -338,7 +348,9 @@
   font-family:'IBM Plex Sans Variable','IBM Plex Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   font-size:15px; font-weight:700;
 }
-.rk-demo .rk-ikke-her{ fill:var(--rk-tekst-dempet); }
+.rk-demo .rk-ikke-her,
+.rk-demo .rk-blinkmerke{ paint-order:stroke; stroke:#fff; stroke-width:4px; stroke-linejoin:round; }
+.rk-demo .rk-ikke-her{ fill:#475569; }
 .rk-demo .rk-blinkmerke{ fill:#8a5a00; }
 
 /* ------------------------------------------------------ blinklys-animasjon */
@@ -367,7 +379,12 @@
 }
 .rk-demo .rk-kart-etikett-liten{
   font-family:'IBM Plex Sans Variable','IBM Plex Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  font-size:15px; font-weight:600; fill:var(--rk-tekst-dempet);
+  font-size:15px; font-weight:600; fill:var(--rk-tekst);
+  paint-order:stroke; stroke:var(--rk-bg); stroke-width:4px; stroke-linejoin:round;
+}
+.rk-demo .rk-kart-maal{
+  font-family:'IBM Plex Sans Variable','IBM Plex Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:19px; font-weight:600; fill:var(--rk-tekst);
 }
 .rk-demo .rk-kart-nr{
   font-family:'IBM Plex Sans Variable','IBM Plex Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
@@ -392,13 +409,19 @@ body.dark-mode .rk-demo{
   --rk-kant:#2b374a;
   --rk-riktig:#34d399;
   --rk-feil:#f87171;
-  --rk-terreng:#202b40;
-  --rk-terreng-mork:#263349;
-  --rk-midtoy:#527c70;
-  --rk-midtoy-mork:#456c62;
-  --rk-midtoy-lys:#638f82;
-  --rk-fortau:#3a4659;
-  --rk-oy:#465267;
+  --rk-terreng:#22382f;
+  --rk-terreng-mork:#1c3029;
+  --rk-midtoy:#3b6249;
+  --rk-midtoy-mork:#315640;
+  --rk-midtoy-lys:#4b7758;
+  --rk-fortau:#5b6570;
+  --rk-fortau-fuge:#4a535e;
+  --rk-kantstein:#8a949e;
+  --rk-stein:#6d767f;
+  --rk-lov-mork:#24483a;
+  --rk-lov:#356349;
+  --rk-lov-lys:#4f835c;
+  --rk-slagskygge:#050b12;
   --rk-skygge:0 1px 2px rgba(0,0,0,.16),0 8px 24px -12px rgba(0,0,0,.42);
 }
 body.dark-mode .rk-demo .rk-dest button[aria-pressed="true"],
@@ -577,8 +600,12 @@ body.embed-mode .rk-tastehint{
   };
 
   window.addEventListener('message', event => {
-    if (event.data?.type === 'teori-test-theme') applyTheme(event.data.theme);
+    if (event.data?.type !== 'teori-test-theme') return;
+    applyTheme(event.data.theme);
+    meldHoyde();
   });
+
+  let meldHoyde = () => {};
 
   if (window.parent !== window) {
     window.parent.postMessage({ type: 'roundabout-ready' }, '*');
@@ -594,6 +621,8 @@ body.embed-mode .rk-tastehint{
         height
       }, '*');
     };
+
+    meldHoyde = () => { lastReportedHeight = 0; reportHeight(); };
 
     window.addEventListener('load', reportHeight);
     window.addEventListener('resize', reportHeight);
@@ -755,12 +784,11 @@ const GEO = {
                           // slik det gjerne er inn mot en rundkjøring.
   oyBredde: 20,           // trafikkøya mellom inn- og utkjøring (2,0 m)
   armLengde: 452,         // ut til lerretkanten
-  oyNese: 266,            // hvor langt ut trafikkøyas spiss ligger. Den slutter
-                          // der gangfeltet slutter, så den fungerer som
-                          // trafikkøy for fotgjengere som krysser.
+  oyNese: 308,            // hvor langt ut trafikkøyas spiss ligger. Øya går forbi
+                          // gangfeltet, med en passasje i gangfeltets bredde.
   flareRadius: 34,        // avrundingen der armen møter rundkjøringen
-  fortauBredde: 15,
-  fortauKlaring: 10,
+  kantstein: 3.5,         // granittkanten mellom asfalt og fortau
+  fortauBredde: 25,       // fra kantsteinen og ut til gresset
 
   /* Plassering i kjørefeltet.
      Verdiene er avstand fra armens midtlinje, og de er satt eksplisitt fordi
@@ -796,11 +824,11 @@ const GEO = {
   vikelinjeRadius: 176,
 
   /* skilt */
-  skiltVerge: -84,        // lateral plassering på høyre skulder (negativ = innkjøringssiden).
-                          // Vikepliktskiltet er 47 bredt, så det trengs minst
-                          // 80 for at det skal stå helt utenfor vegkanten.
-  skiltVikeplikt: 212,
-  skiltPaabud: 254,
+  skiltVerge: -106,       // lateral plassering på høyre side (negativ = innkjøringssiden).
+                          // Skiltene deler én stolpe på gresset, klar av fortauet
+                          // og av gangfeltet, der fotgjengerne skal gå.
+  skiltVikeplikt: 172,
+  skiltPaabud: 214,
 
   /* baner */
   entryTurnGrader: 30,    // hvor mange grader inn i sirkelen innkjøringskurven slutter
@@ -996,10 +1024,6 @@ const V = n => 'var(--rk-' + n + ')';
 /* ------------------------------------------------------------------ defs */
 function lagDefs(){
   return el('defs', null,
-    /* myk skygge under biler og skilt */
-    el('filter', {id:'rk-skygge-myk', x:'-60%', y:'-60%', width:'220%', height:'220%'},
-      el('feDropShadow', {dx:0, dy:2.5, stdDeviation:2.6,
-        'flood-color':'#0f172a', 'flood-opacity':.30})),
     el('filter', {id:'rk-skygge-skilt', x:'-60%', y:'-60%', width:'220%', height:'220%'},
       el('feDropShadow', {dx:0, dy:3, stdDeviation:3.2,
         'flood-color':'#0f172a', 'flood-opacity':.28})),
@@ -1010,6 +1034,25 @@ function lagDefs(){
     el('filter', {id:'rk-glod-brems', x:'-300%', y:'-300%', width:'700%', height:'700%'},
       el('feDropShadow', {dx:0, dy:0, stdDeviation:2.8,
         'flood-color':'#e0483d', 'flood-opacity':.9})),
+    /* Overflater. Mønstrene er små fliser som gjentas, med faste tall. */
+    lagMonster('rk-korn', 74, 70, (x, y, t) => el('circle', {cx:x, cy:y,
+      r:f2(.3 + t * .3), fill:t > .6 ? '#fff' : '#000', 'fill-opacity':t > .6 ? .045 : .13})),
+    lagMonster('rk-gress', 68, 34, (x, y, t) => el('path', {
+      d:'M ' + x + ' ' + y + ' l -1.5 -3.4 m 1.5 3.4 l .3 -4.2 m -.3 4.2 l 1.9 -3',
+      fill:'none', stroke:t > .55 ? V('lov-lys') : V('lov'), 'stroke-width':.8,
+      'stroke-linecap':'round', 'stroke-opacity':.24})),
+    el('pattern', {id:'rk-heller', width:14, height:14, patternUnits:'userSpaceOnUse'},
+      el('path', {d:'M 0 .5 H 14 M 0 7.5 H 14 M .5 0 V 7 M 7.5 7 V 14', fill:'none',
+        stroke:V('fortau-fuge'), 'stroke-width':.8, 'stroke-opacity':.6})),
+    el('pattern', {id:'rk-brostein', width:7, height:6, patternUnits:'userSpaceOnUse'},
+      el('path', {d:'M 0 .4 H 7 M 0 3.4 H 7 M .4 0 V 3 M 3.9 3 V 6', fill:'none',
+        stroke:V('slagskygge'), 'stroke-width':.6, 'stroke-opacity':.28})),
+    lagBilGrad('rk-lakk-bruker', '#1d4fb8', '#3f80f7'),
+    lagBilGrad('rk-lakk-annen', '#98a1ad', '#dde1e6'),
+    el('linearGradient', {id:'rk-rute', x1:0, y1:0, x2:1, y2:1},
+      el('stop', {offset:'0%', 'stop-color':'#7f9bb3'}),
+      el('stop', {offset:'45%', 'stop-color':'#33465a'}),
+      el('stop', {offset:'100%', 'stop-color':V('glass')})),
     /* svak dybde i asfalten inn mot midtøya */
     el('radialGradient', {id:'rk-asfalt-grad', cx:'50%', cy:'50%', r:'50%'},
       el('stop', {offset:'0%',   'stop-color':V('asfalt-lys')}),
@@ -1024,8 +1067,8 @@ function lagDefs(){
     /* Svak vignett i terrenget, så tegningen får et lyst midtparti i stedet for
        å være helt flat. Bruker tekstfargen fra paletten på lav dekkevne.      */
     el('radialGradient', {id:'rk-vignett', cx:'50%', cy:'50%', r:'60%'},
-      el('stop', {offset:'52%',  'stop-color':V('tekst'), 'stop-opacity':0}),
-      el('stop', {offset:'100%', 'stop-color':V('tekst'), 'stop-opacity':.06})),
+      el('stop', {offset:'52%',  'stop-color':V('slagskygge'), 'stop-opacity':0}),
+      el('stop', {offset:'100%', 'stop-color':V('slagskygge'), 'stop-opacity':.12})),
     /* pilspiss på rutelinja */
     el('marker', {id:'rk-pil-spor', viewBox:'0 0 10 10', refX:7, refY:5,
       markerWidth:5.5, markerHeight:5.5, orient:'auto-start-reverse'},
@@ -1035,61 +1078,104 @@ function lagDefs(){
 
 /* ------------------------------------------------------- terreng og fortau */
 
-/* Trekrone sett ovenfra: en myk skygge forskjøvet ned mot høyre, kronen, og et
-   lysere felt oppe til venstre der lyset kommer fra. Samme funksjon brukes både
-   på midtøya og i terrenget, slik at lyset faller likt i hele tegningen.
-   Skyggen bruker tekstfargen fra paletten på lav dekkevne, ikke en ny farge.  */
-function lagTre(x, y, r, dekk){
-  const d = dekk != null ? dekk : 1;
-  return g({opacity:d},
-    el('circle', {cx:f2(x + r * .17), cy:f2(y + r * .21), r:f2(r),
-      fill:V('tekst'), 'fill-opacity':.13}),
-    el('circle', {cx:f2(x), cy:f2(y), r:f2(r), fill:V('midtoy-mork')}),
-    el('circle', {cx:f2(x - r * .25), cy:f2(y - r * .27), r:f2(r * .58),
-      fill:V('midtoy-lys'), 'fill-opacity':.75})
+/* Fast «tilfeldig» tallrekke: samme frø gir samme tegning hver gang. */
+function tallrekke(fro){
+  let n = Math.floor(Math.abs(fro)) % 2147483646 + 1;
+  return () => (n = n * 16807 % 2147483647) / 2147483647;
+}
+function lagMonster(id, str, antall, tegn){
+  const t = tallrekke(id.length * 7919 + str);
+  return el('pattern', {id, width:str, height:str, patternUnits:'userSpaceOnUse'},
+    Array.from({length:antall}, () =>
+      tegn(f2(4 + t() * (str - 8)), f2(5 + t() * (str - 8)), t())));
+}
+/* Lakk: mørkere langs sidene enn over panser og tak, så bilen virker buet. */
+function lagBilGrad(id, kant, midt){
+  return el('linearGradient', {id, x1:0, y1:0, x2:1, y2:0},
+    el('stop', {offset:'0%',   'stop-color':kant}),
+    el('stop', {offset:'24%',  'stop-color':midt}),
+    el('stop', {offset:'70%',  'stop-color':midt}),
+    el('stop', {offset:'100%', 'stop-color':kant}));
+}
+
+/* Ujevn, avrundet krone. Bladklyngene langs kanten gir et naturlig omriss. */
+function krone(x, y, r, bukter, t){
+  const pkt = Array.from({length:bukter}, (_, i) => {
+    const v = (i + t() * .35) / bukter * Math.PI * 2, R = r * (.84 + t() * .16);
+    return {x:x + Math.cos(v) * R, y:y + Math.sin(v) * R};
+  });
+  return pkt.reduce((d, p, i) => {
+    const q = pkt[(i + 1) % bukter], bue = avstand(p, q) * .56;
+    return d + ' A ' + f2(bue) + ' ' + f2(bue) + ' 0 0 1 ' + P(q);
+  }, 'M ' + P(pkt[0])) + ' Z';
+}
+
+/* Tre sett ovenfra: slagskygge, så tre lag løv som blir lysere opp mot venstre.
+   Samme lysretning brukes i hele tegningen.                                 */
+function lagTre(x, y, r){
+  const t = tallrekke(x * 31 + y * 17 + r * 101);
+  const n = Math.max(7, Math.round(r / 2.6));
+  const ytre = krone(x, y, r, n, t);
+  const klynger = Array.from({length:Math.round(r * .6)}, () => {
+    const v = t() * Math.PI * 2, R = Math.sqrt(t()) * r * .68;
+    return el('circle', {cx:f2(x + Math.cos(v) * R - r * .1),
+      cy:f2(y + Math.sin(v) * R - r * .1), r:f2(1.3 + t() * r * .07),
+      fill:V(t() > .45 ? 'lov-lys' : 'lov-mork'), 'fill-opacity':.42});
+  });
+  return g(null,
+    el('path', {d:ytre, fill:V('slagskygge'), 'fill-opacity':.2,
+      transform:'translate(' + f2(r * .22) + ' ' + f2(r * .28) + ')'}),
+    el('path', {d:ytre, fill:V('lov-mork')}),
+    el('path', {d:krone(x - r * .09, y - r * .1, r * .82, n, t), fill:V('lov')}),
+    el('path', {d:krone(x - r * .22, y - r * .24, r * .5, Math.max(6, n - 3), t),
+      fill:V('lov-lys'), 'fill-opacity':.75}),
+    klynger
   );
 }
 
 function lagTerreng(){
-  /* Store, myke flater i de fire hjørnene, og noen trekroner sett ovenfra.
-     Alt er faste tall, slik at tegningen ser identisk ut hver gang.         */
-  const blobber = [
-    [45, 310, 158, 126], [135, 310, 158, 126],
-    [225, 310, 158, 126], [315, 310, 158, 126]
-  ];
+  /* Alle mål er regnet fra senteret. Trærne holdes unna fortau, skilt,
+     etikettene ved armene og logoen nede til høyre.                         */
+  const plen = [[-275,-265,175,125,-28], [280,-255,170,120,24],
+                [-270,265,170,125,25],  [270,270,175,120,-24]];
   const trær = [
-    [ 42, 262, 26], [ 58, 350, 19], [ 33, 372, 15],
-    [138, 262, 26], [122, 356, 18], [147, 378, 14],
-    [222, 268, 24], [238, 352, 18], [213, 376, 15],
-    [318, 268, 24], [302, 358, 17], [327, 372, 14]
+    [ 205,-212,31], [ 258,-176,19], [ 334,-248,37], [ 356,-164,22], [ 176,-292,16], [ 374,-332,24],
+    [ 198, 212,28], [ 250, 250,20], [ 338, 214,33], [ 172, 326,21], [ 230, 342,27], [ 372, 268,15],
+    [-208, 206,34], [-268, 166,18], [-334, 236,36], [-362, 150,20], [-172, 276,17], [-364, 318,23], [-266, 290,15],
+    [-203,-212,29], [-166,-300,23], [-254,-254,18], [-330,-212,32], [-346,-326,34], [-226,-352,21], [-276,-318,13]
   ];
+  const alt = {x:0, y:0, width:GEO.viewW, height:GEO.viewH};
   return g({'aria-hidden':'true'},
-    el('rect', {x:0, y:0, width:GEO.viewW, height:GEO.viewH, fill:V('terreng')}),
-    blobber.map(([v, r, rx, ry]) => {
-      const p = sirkPunkt(r, v);
-      return el('ellipse', {cx:f2(p.x), cy:f2(p.y), rx, ry,
-        fill:V('terreng-mork'), opacity:.9});
-    }),
-    el('rect', {x:0, y:0, width:GEO.viewW, height:GEO.viewH, fill:'url(#rk-vignett)'}),
-    trær.map(([v, r, rr]) => {
-      const p = sirkPunkt(r, v);
-      return lagTre(p.x, p.y, rr, .5);
-    })
+    el('rect', {...alt, fill:V('terreng')}),
+    plen.map(([dx, dy, rx, ry, v]) => el('ellipse', {cx:GEO.senterX + dx, cy:GEO.senterY + dy,
+      rx, ry, fill:V('terreng-mork'), opacity:.6,
+      transform:'rotate(' + v + ' ' + (GEO.senterX + dx) + ' ' + (GEO.senterY + dy) + ')'})),
+    el('rect', {...alt, fill:'url(#rk-gress)'}),
+    el('rect', {...alt, fill:'url(#rk-vignett)'}),
+    trær.map(([dx, dy, r]) => lagTre(GEO.senterX + dx, GEO.senterY + dy, r))
   );
 }
 
+/* Kantstein og fortau følger veikanten hele veien rundt: samme form som
+   asfalten, bare bredere, lagt under den.                                   */
 function lagFortau(){
-  const w = GEO.armHalvbredde + GEO.fortauKlaring + GEO.fortauBredde / 2;
-  return g({'aria-hidden':'true'}, ARMER.map(a => {
-    const lag = [];
-    [-1, 1].forEach(side => {
-      const p1 = armPunkt(a.vinkel, GEO.ytreRadius + 14, side * w);
-      const p2 = armPunkt(a.vinkel, GEO.armLengde, side * w);
-      lag.push(el('line', {x1:f2(p1.x), y1:f2(p1.y), x2:f2(p2.x), y2:f2(p2.y),
-        stroke:V('fortau'), 'stroke-width':GEO.fortauBredde, 'stroke-linecap':'round'}));
-    });
-    return lag;
+  const k = GEO.kantstein, ut = k + GEO.fortauBredde;
+  /* Varselheller i fortauet der gangfeltet begynner. */
+  const varsel = ARMER.map(a => [-1, 1].map(side => {
+    const w = side * (GEO.armHalvbredde + k + 5);
+    const p1 = armPunkt(a.vinkel, GEO.gangfeltInn, w), p2 = armPunkt(a.vinkel, GEO.gangfeltUt, w);
+    const linje = attrs => el('line', {x1:f2(p1.x), y1:f2(p1.y), x2:f2(p2.x), y2:f2(p2.y), ...attrs});
+    return [linje({stroke:V('kantstein'), 'stroke-width':8}),
+      linje({stroke:V('stein'), 'stroke-width':5, 'stroke-dasharray':'1.6 2.4'})];
   }));
+  return g({'aria-hidden':'true'},
+    g({opacity:.13}, veiflate(ut + 2.5, V('slagskygge'))),
+    veiflate(ut, V('fortau')),
+    veiflate(ut, 'url(#rk-heller)'),
+    veiflate(k + 1, V('stein')),
+    veiflate(k, V('kantstein')),
+    varsel
+  );
 }
 
 /* ------------------------------------------------------------------- asfalt */
@@ -1114,63 +1200,82 @@ function flare(vinkel, side, inset){
     T1: armPunkt(vinkel, uC, side * hb),              // tangerer armens kant
     T2: armPunkt(vinkel, uC * skala, wC * skala),     // tangerer rundkjøringen
     K:  armPunkt(vinkel, Math.sqrt(R * R - hb * hb), side * hb), // det spisse hjørnet
-    sweep: side > 0 ? 1 : 0,
+    sweep: side > 0 ? 1 : 0,   // gjelder fra T2 til T1; motsatt vei blir det 1 - sweep
     /* global vinkel til T2, altså hvor på rundkjøringen munningen slutter */
     vinkelT2: vinkel + side * grader(Math.atan2(hb + f, uC))
   };
 }
 
-function lagAsfalt(){
-  const armer = ARMER.map(a => {
+/* Hele veiflaten i én farge. `ekstra` gjør den like mye bredere overalt. */
+function veiflate(ekstra, farge){
+  const deler = ARMER.map(a => {
     const p1 = armPunkt(a.vinkel, GEO.indreRadius, 0);
     const p2 = armPunkt(a.vinkel, GEO.armLengde, 0);
     return el('line', {x1:f2(p1.x), y1:f2(p1.y), x2:f2(p2.x), y2:f2(p2.y),
-      stroke:V('asfalt'), 'stroke-width':GEO.armHalvbredde * 2});
+      stroke:farge, 'stroke-width':(GEO.armHalvbredde + ekstra) * 2});
   });
-  /* kilene som fyller de fire hjørnene ved hver arm */
-  const kiler = [];
+  /* kilene som fyller de to hjørnene ved hver arm */
   ARMER.forEach(a => [1, -1].forEach(side => {
     const fl = flare(a.vinkel, side, 0);
-    kiler.push(el('path', {d:
+    deler.push(el('path', {d:
       'M ' + P(fl.T1) + ' L ' + P(fl.K) + ' L ' + P(fl.T2) +
       ' A ' + fl.f + ' ' + fl.f + ' 0 0 ' + fl.sweep + ' ' + P(fl.T1) + ' Z',
-      fill:V('asfalt')}));
+      fill:farge, stroke:ekstra ? farge : 'none', 'stroke-width':ekstra * 2,
+      'stroke-linejoin':'round'}));
   }));
+  deler.push(el('circle', {cx:GEO.senterX, cy:GEO.senterY, r:GEO.ytreRadius + ekstra,
+    fill:farge}));
+  return deler;
+}
+
+function lagAsfalt(){
+  /* Svake, mørke hjulspor der bilene kjører. */
+  const spor = ARMER.map(a => [-1, 1].map(side => [-7, 7].map(d => {
+    const w = side * GEO.feltSenterOffset + d;
+    const p1 = armPunkt(a.vinkel, GEO.ytreRadius + 8, w), p2 = armPunkt(a.vinkel, GEO.armLengde, w);
+    return el('line', {x1:f2(p1.x), y1:f2(p1.y), x2:f2(p2.x), y2:f2(p2.y),
+      stroke:'#000', 'stroke-width':6, 'stroke-opacity':.07, 'stroke-linecap':'round'});
+  })));
+  const ring = [-8, 8].map(d => el('circle', {cx:GEO.senterX, cy:GEO.senterY,
+    r:GEO.sirkSenterRadius + d, fill:'none', stroke:'#000', 'stroke-width':7, 'stroke-opacity':.07}));
   return g({'aria-hidden':'true'},
-    armer, kiler,
+    veiflate(0, V('asfalt')),
     el('circle', {cx:GEO.senterX, cy:GEO.senterY, r:GEO.ytreRadius,
-      fill:'url(#rk-asfalt-grad)'})
+      fill:'url(#rk-asfalt-grad)'}),
+    veiflate(0, 'url(#rk-korn)'),
+    spor, ring
   );
 }
 
 /* ---------------------------------------------------------------- midtøya */
 function lagMidtoy(){
-  const cx = GEO.senterX, cy = GEO.senterY;
-  /* Vegetasjon: myke gressflater under, trekroner over. Faste tall, så
-     tegningen ser identisk ut hver gang. Formene er spredt utover øya i stedet
-     for samlet i midten, slik at den ikke får en tom grønn ring rundt seg.   */
-  const gress = [
-    [-30, -34, 44, 34, .5], [ 30, -20, 48, 36, .42],
-    [ -6,  36, 46, 32, .46], [-52,  16, 26, 22, .36],
-    [ 50,  34, 26, 20, .38]
-  ];
-  const trær = [
-    [-34, -32, 18], [ 20, -44, 13], [ 44, -12, 16],
-    [ -6,  30, 17], [ 46,  36, 11], [-52,  14, 12], [-18, 58, 10]
-  ];
+  const cx = GEO.senterX, cy = GEO.senterY, R = GEO.indreRadius;
+  const trær = [[-26, -28, 27], [24, -34, 19], [34, 10, 23], [-8, 30, 22], [-46, 12, 14]];
+  /* Lave busker og blomster i en krans innenfor steinkanten. */
+  const t = tallrekke(4211);
+  const busker = Array.from({length:22}, (_, i) => {
+    const p = sirkPunkt(69 + t() * 5, i * 360 / 22 + t() * 6);
+    return lagTre(p.x, p.y, 5 + t() * 3);
+  });
+  const blomster = Array.from({length:54}, (_, i) => {
+    const p = sirkPunkt(60 + t() * 19, t() * 360);
+    return el('circle', {cx:f2(p.x), cy:f2(p.y), r:f2(1.1 + t() * .8),
+      fill:['#fff6dc', '#f3c64e', '#e58aa0'][i % 3], 'fill-opacity':.9});
+  });
   return g({'aria-hidden':'true'},
-    /* Slagskygge ut på asfalten. Kantsteinen er opphøyd, så den kaster skygge
-       — det er dette som gir tegningen dybde. Øya tegnes oppå, så bare den
-       ytre halvparten av ringen blir synlig.                                  */
-    el('circle', {cx, cy, r:GEO.indreRadius + 4, fill:'none', stroke:V('tekst'),
-      'stroke-width':10, 'stroke-opacity':.14, filter:'url(#rk-blur-mykt)'}),
-    el('circle', {cx, cy, r:GEO.indreRadius, fill:'url(#rk-oy-grad)'}),
-    /* kantstein */
-    el('circle', {cx, cy, r:GEO.indreRadius - 2.2,
-      fill:'none', stroke:V('oppmerking'), 'stroke-width':4.4, opacity:.92}),
-    gress.map(([dx, dy, rx, ry, op]) =>
-      el('ellipse', {cx:cx + dx, cy:cy + dy, rx, ry,
-        fill:V('midtoy-mork'), opacity:op})),
+    /* Slagskygge ut på asfalten. Kantsteinen er opphøyd. */
+    el('circle', {cx:cx + 3, cy:cy + 4, r:R + 1, fill:V('slagskygge'),
+      'fill-opacity':.34, filter:'url(#rk-blur-mykt)'}),
+    el('circle', {cx, cy, r:R, fill:V('kantstein')}),
+    /* brosteinsring innenfor kantsteinen */
+    el('circle', {cx, cy, r:R - 4.4, fill:V('fortau-fuge')}),
+    [R - 7.6, R - 13].map((r, i) => el('circle', {cx, cy, r, fill:'none', stroke:V('stein'),
+      'stroke-width':4.4, 'stroke-dasharray':'6.4 1.2', 'stroke-dashoffset':i * 3.7})),
+    el('circle', {cx, cy, r:R - 16, fill:'url(#rk-oy-grad)'}),
+    el('circle', {cx, cy, r:R - 16, fill:'url(#rk-gress)'}),
+    el('circle', {cx, cy, r:R - 16, fill:'none', stroke:V('lov-mork'),
+      'stroke-width':1.4, 'stroke-opacity':.5}),
+    blomster, busker,
     trær.map(([dx, dy, r]) => lagTre(cx + dx, cy + dy, r))
   );
 }
@@ -1191,7 +1296,7 @@ function lagOppmerking(){
     const ut = armPunkt(a.vinkel, GEO.armLengde, side * fl.hb);
     deler.push(el('path', {d:
       'M ' + P(ut) + ' L ' + P(fl.T1) +
-      ' A ' + fl.f + ' ' + fl.f + ' 0 0 ' + fl.sweep + ' ' + P(fl.T2),
+      ' A ' + fl.f + ' ' + fl.f + ' 0 0 ' + (1 - fl.sweep) + ' ' + P(fl.T2),
       fill:'none', stroke:V('oppmerking'), 'stroke-width':3.6,
       'stroke-linecap':'round', opacity:.94}));
   }));
@@ -1210,39 +1315,62 @@ function lagOppmerking(){
       fill:'none', stroke:V('oppmerking'), 'stroke-width':3.6, opacity:.94}));
   });
 
-  /* Midtlinje utenfor trafikkøya: heltrukken, den skal ikke krysses. */
+  /* Midtlinje utenfor trafikkøya: heltrukken, den skal ikke krysses. Gul fordi
+     den skiller trafikk i motsatte retninger. Den deler seg rundt øyas spiss. */
   ARMER.forEach(a => {
-    const m1 = armPunkt(a.vinkel, GEO.oyNese + 12, 0);
-    const m2 = armPunkt(a.vinkel, GEO.armLengde, 0);
-    deler.push(el('line', {x1:f2(m1.x), y1:f2(m1.y), x2:f2(m2.x), y2:f2(m2.y),
-      stroke:V('oppmerking'), 'stroke-width':3.4, opacity:.75}));
+    const p = (u, w) => P(armPunkt(a.vinkel, u, w));
+    const n = GEO.oyNese;
+    /* Linjene følger øya fram til gangfeltet, med en smal glipe til kantsteinen. */
+    deler.push(el('path', {d:'M ' + p(GEO.armLengde, 0) + ' L ' + p(n + 46, 0) +
+      [-1, 1].map(k => ' M ' + p(n + 46, 0) + ' C ' + p(n + 28, 0) + ' ' + p(n + 10, k * 5.6) +
+        ' ' + p(n - 8, k * 7.8) + ' L ' + p(GEO.gangfeltUt + 5, k * 11.8)).join(''),
+      fill:'none', stroke:V('oppmerking-gul'), 'stroke-width':2.4, 'stroke-linejoin':'round'}));
   });
 
   return g({'aria-hidden':'true'}, deler);
 }
 
-/* Dråpeformet trafikkøy mellom inn- og utkjøring. Den butte enden ligger mot
-   rundkjøringen, spissen peker mot trafikken som kommer.                    */
+/* Trafikkøy mellom inn- og utkjøring: bredest mot rundkjøringen, smalere utover.
+   Gangfeltet deler den i to brosteinsbelagte deler med kantstein, og imellom
+   ligger en passasje i gatenivå der fotgjengeren kan stoppe.
+   Øya må holde seg innenfor 11 fra armens midtlinje utenfor vikelinja, ellers
+   kommer den i veien for biler med venstre plassering.                      */
 function lagTrafikkoyer(){
-  const halv = GEO.oyBredde / 2;
-  const u0 = GEO.ytreRadius + 12, u1 = GEO.oyNese, L = u1 - u0;
+  const u0 = GEO.ytreRadius + 5, p1 = GEO.gangfeltInn - 1, p2 = GEO.gangfeltUt + 1;
+  const nese = GEO.oyNese;
   return g({'aria-hidden':'true'}, ARMER.map(a => {
     const p = (u, w) => P(armPunkt(a.vinkel, u, w));
-    const d = [
-      'M ' + p(u0, -halv - .5),
-      'C ' + p(u0 + L * .34, -halv - 1.2) + ' ' + p(u0 + L * .74, -halv * .6) +
-             ' ' + p(u1, 0),
-      'C ' + p(u0 + L * .74,  halv * .6) + ' ' + p(u0 + L * .34,  halv + 1.2) +
-             ' ' + p(u0, halv + .5),
-      'Q ' + p(GEO.ytreRadius + 4, 0) + ' ' + p(u0, -halv - .5),
-      'Z'
-    ].join(' ');
+    /* i = hvor langt innenfor kantsteinens ytterkant omrisset ligger */
+    const indre = i =>
+      'M ' + p(u0 + 3 + i, -13 + i) + ' Q ' + p(u0 + i, -13 + i) + ' ' + p(u0 + i, -10 + i) +
+      ' L ' + p(u0 + i, 10 - i) + ' Q ' + p(u0 + i, 13 - i) + ' ' + p(u0 + 3 + i, 13 - i) +
+      ' Q ' + p(u0 + 14, 10.4 - i) + ' ' + p(p1 - 2 - i, 10 - i) +
+      ' Q ' + p(p1 - i, 10 - i) + ' ' + p(p1 - i, 8 - i) +
+      ' L ' + p(p1 - i, -8 + i) + ' Q ' + p(p1 - i, -10 + i) + ' ' + p(p1 - 2 - i, -10 + i) +
+      ' Q ' + p(u0 + 14, -10.4 + i) + ' ' + p(u0 + 3 + i, -13 + i) + ' Z';
+    const ytre = i =>
+      'M ' + p(p2 + i, -8 + i) + ' L ' + p(p2 + i, 8 - i) +
+      ' Q ' + p(p2 + i, 10 - i) + ' ' + p(p2 + 2 + i, 9.9 - i) +
+      ' L ' + p(nese - 6, 5.6 - i) + ' Q ' + p(nese - i, 4.6 - i) + ' ' + p(nese - i, 0) +
+      ' Q ' + p(nese - i, -4.6 + i) + ' ' + p(nese - 6, -5.6 + i) +
+      ' L ' + p(p2 + 2 + i, -9.9 + i) + ' Q ' + p(p2 + i, -10 + i) + ' ' + p(p2 + i, -8 + i) + ' Z';
+    const flate = (d, attrs) => el('path', {d, ...attrs});
+    const strek = (w, attrs) => {
+      const q1 = armPunkt(a.vinkel, p1 + 2, w), q2 = armPunkt(a.vinkel, p2 - 2, w);
+      return el('line', {x1:f2(q1.x), y1:f2(q1.y), x2:f2(q2.x), y2:f2(q2.y), ...attrs});
+    };
     return g(null,
-      /* Øya er opphøyd, så den får en hårfin skygge på nedsiden. */
-      el('path', {d, fill:V('tekst'), 'fill-opacity':.1,
-        transform:'translate(1.6 1.8)'}),
-      el('path', {d, fill:V('oy'), stroke:V('oppmerking'),
-        'stroke-width':1.8, 'stroke-linejoin':'round', opacity:.92}));
+      /* passasjen i gangfeltet, med varselheller mot begge kjørefeltene */
+      strek(0, {stroke:V('fortau'), 'stroke-width':19}),
+      strek(0, {stroke:'url(#rk-heller)', 'stroke-width':19}),
+      [-6.6, 6.6].map(w => strek(w, {stroke:V('stein'), 'stroke-width':4.4,
+        'stroke-dasharray':'1.6 2.4'})),
+      [indre, ytre].map(form => [
+        flate(form(0), {fill:V('slagskygge'), 'fill-opacity':.34, transform:'translate(1.6 2.2)'}),
+        flate(form(0), {fill:V('kantstein')}),
+        flate(form(2.3), {fill:V('stein')}),
+        flate(form(2.3), {fill:'url(#rk-brostein)'})
+      ]));
   }));
 }
 
@@ -1284,16 +1412,26 @@ function lagVikelinje(a){
 
 /* ----------------------------------------------------------------- skiltene */
 
-/* Skilt 202, vikeplikt: trekant på spissen, hvit med rød ramme. */
+/* Skilt 202, vikeplikt: trekant på spissen, hvit med rød ramme. Målene er tatt
+   fra skiltbildet i skiltguiden (600 x 525) og skalert ned.                 */
 function lagVikepliktskilt(){
-  const r = 21, h = r * 1.62;
-  const d = 'M ' + (-r) + ' ' + (-h / 2) + ' L ' + r + ' ' + (-h / 2) +
-            ' L 0 ' + (h / 2) + ' Z';
+  const d = 'M 22 22 L 578 22 L 300 503 Z';
   return g({class:'rk-skilt-vikeplikt', filter:'url(#rk-skygge-skilt)'},
-    el('path', {d, fill:V('skilt-rod'), 'stroke-linejoin':'round',
-      stroke:V('skilt-rod'), 'stroke-width':5}),
-    el('path', {d, fill:'#fff', transform:'scale(.63)'})
+    g({transform:'scale(.082) translate(-300 -262)'},
+      el('path', {d, fill:'#fff', stroke:'#fff', 'stroke-width':46, 'stroke-linejoin':'round'}),
+      el('path', {d, fill:V('skilt-rod'), stroke:V('skilt-rod'), 'stroke-width':24,
+        'stroke-linejoin':'round'}),
+      el('path', {d:'M 122 79 L 478 79 L 300 387 Z', fill:'#fff'}))
   );
+}
+
+/* Stolpen skiltene henger på, med et lite fundament nederst. */
+function lagSkiltstolpe(lengde){
+  return g(null,
+    el('ellipse', {cx:2, cy:lengde + 1, rx:6, ry:3.2, fill:V('slagskygge'), 'fill-opacity':.28}),
+    el('line', {x1:0, y1:0, x2:0, y2:lengde, stroke:'#6b7480', 'stroke-width':3.6,
+      'stroke-linecap':'round'}),
+    el('line', {x1:-.8, y1:0, x2:-.8, y2:lengde, stroke:'#c4cad1', 'stroke-width':1}));
 }
 
 /* Skilt 406, påbudt kjøreretning i rundkjøring: blå sirkel med tre piler
@@ -1406,6 +1544,7 @@ function lagSkilt(a, opts){
      siden av (se lagVegvisningsskilt), der det er stort nok til å leses.     */
   if (!a.brukerensInngang) return g({class:'rk-skilt-' + a.id});
   const deler = [
+    plasser(GEO.skiltVikeplikt, GEO.skiltVerge, lagSkiltstolpe(76)),
     plasser(GEO.skiltVikeplikt, GEO.skiltVerge, lagVikepliktskilt()),
     plasser(GEO.skiltPaabud,    GEO.skiltVerge, lagPaabudsskilt())
   ];
@@ -1419,82 +1558,91 @@ function lagSkilt(a, opts){
    kan styles og animeres (SPEC §2 og §5.4).                                 */
 function lagBil(opts){
   const o = opts || {};
-  const L = GEO.bilLengde, B = GEO.bilBredde;
-  const hl = L / 2, hb = B / 2;
-  const kropp = o.bruker ? V('bil-bruker') : V('bil-annen');
-  const mork  = o.bruker ? V('bil-bruker-m') : V('bil-annen-m');
+  const hl = GEO.bilLengde / 2, hb = GEO.bilBredde / 2;
+  const lakk = 'url(#rk-lakk-' + (o.bruker ? 'bruker' : 'annen') + ')';
+  const mork = o.bruker ? V('bil-bruker-m') : V('bil-annen-m');
+  const strek = o.bruker ? '#123a8c' : '#69727e';
 
-  /* karosseri med litt smalere front enn bak */
+  /* Symmetrisk form: `h` er høyre halvdel fra midten foran til midten bak. */
   const karosseri =
-    'M ' + (-hb + 1.4) + ' ' + (-hl + 7) +
-    ' C ' + (-hb + 1) + ' ' + (-hl + 2.2) + ' ' + (-hb + 3.4) + ' ' + (-hl) + ' 0 ' + (-hl) +
-    ' C ' + (hb - 3.4) + ' ' + (-hl) + ' ' + (hb - 1) + ' ' + (-hl + 2.2) + ' ' +
-            (hb - 1.4) + ' ' + (-hl + 7) +
-    ' L ' + (hb) + ' ' + (hl - 8) +
-    ' C ' + (hb) + ' ' + (hl - 1.6) + ' ' + (hb - 2.6) + ' ' + (hl) + ' 0 ' + (hl) +
-    ' C ' + (-hb + 2.6) + ' ' + (hl) + ' ' + (-hb) + ' ' + (hl - 1.6) + ' ' +
-            (-hb) + ' ' + (hl - 8) + ' Z';
+    'M 0 ' + (-hl) + ' C 5 ' + (-hl) + ' 7.6 ' + (-hl + .9) + ' 8.5 ' + (-hl + 4.4) +
+    ' C 9.1 ' + (-hl + 7) + ' ' + hb + ' ' + (-hl + 10) + ' ' + hb + ' ' + (-hl + 14) +
+    ' L ' + hb + ' ' + (hl - 9) + ' C ' + hb + ' ' + (hl - 3) + ' 8.4 ' + (hl - .4) + ' 5 ' + hl +
+    ' L -5 ' + hl + ' C -8.4 ' + (hl - .4) + ' ' + (-hb) + ' ' + (hl - 3) + ' ' + (-hb) + ' ' + (hl - 9) +
+    ' L ' + (-hb) + ' ' + (-hl + 14) + ' C ' + (-hb) + ' ' + (-hl + 10) + ' -9.1 ' + (-hl + 7) +
+    ' -8.5 ' + (-hl + 4.4) + ' C -7.6 ' + (-hl + .9) + ' -5 ' + (-hl) + ' 0 ' + (-hl) + ' Z';
 
-  const hjul = [[-hb - .6, -hl + 8.5], [hb - 3.4, -hl + 8.5],
-                [-hb - .6,  hl - 17.5], [hb - 3.4,  hl - 17.5]]
-    .map(([x, y]) => el('rect', {x, y, width:4, height:9, rx:1.6,
-      fill:'#22272e', opacity:.9}));
-
+  const hjul = [-hl + 7, hl - 15].map(y => [-hb - .7, hb - 2.3].map(x =>
+    el('rect', {x, y, width:3, height:8.5, rx:1.2, fill:'#171b20'})));
+  const rute = d => el('path', {d, fill:'url(#rk-rute)', stroke:'#0f172a',
+    'stroke-width':.4, 'stroke-opacity':.5, 'stroke-linejoin':'round'});
+  const par = (y, b, h, attrs) => [-1, 1].map(side => el('rect', {
+    x:f2(side * 6 - b / 2), y, width:b, height:h, rx:1.1, ...attrs}));
   const blinkerNode = (x, y, w, h) => el('rect', {x:x - w / 2, y:y - h / 2,
     width:w, height:h, rx:1.5, fill:V('blink')});
 
-  return g({class:'rk-bil' + (o.bruker ? ' rk-bil-bruker' : ''),
-            filter:'url(#rk-skygge-myk)'},
+  return g({class:'rk-bil' + (o.bruker ? ' rk-bil-bruker' : '')},
+    lagSlagskygge(karosseri),
     /* hjulene under karosseriet */
     g({'aria-hidden':'true'}, hjul),
-    /* Hårfin kontur, ellers flyter bilen sammen med asfalten. */
-    el('path', {d:karosseri, fill:kropp, stroke:V('tekst'),
-      'stroke-opacity':.16, 'stroke-width':1}),
-    /* tak / kupé */
-    el('rect', {x:-hb + 2.6, y:-hl + 11, width:B - 5.2, height:L - 24, rx:4,
-      fill:mork, opacity:.85}),
-    /* lysstripe langs venstre kant, samme lysretning som trærne */
-    el('rect', {x:-hb + 1.4, y:-hl + 9, width:1.6, height:L - 20, rx:.8,
-      fill:'#fff', 'fill-opacity':.16}),
-    /* frontrute og bakrute */
-    el('path', {d:'M ' + (-hb + 3.4) + ' ' + (-hl + 12.4) +
-                  ' L ' + (hb - 3.4) + ' ' + (-hl + 12.4) +
-                  ' L ' + (hb - 5.2) + ' ' + (-hl + 17.6) +
-                  ' L ' + (-hb + 5.2) + ' ' + (-hl + 17.6) + ' Z',
-      fill:V('glass')}),
-    el('path', {d:'M ' + (-hb + 4.4) + ' ' + (hl - 15.4) +
-                  ' L ' + (hb - 4.4) + ' ' + (hl - 15.4) +
-                  ' L ' + (hb - 3) + ' ' + (hl - 10.8) +
-                  ' L ' + (-hb + 3) + ' ' + (hl - 10.8) + ' Z',
-      fill:V('glass'), opacity:.85}),
     /* speil. De er bilens bredeste punkt, så bredden her bestemmer hvor nær
        kantlinja bilen kan legges — se GEO.innPlasseringHoyre.               */
-    el('rect', {x:-hb - 1.8, y:-hl + 13.4, width:2.4, height:4.2, rx:1.1, fill:mork}),
-    el('rect', {x: hb - .6,  y:-hl + 13.4, width:2.4, height:4.2, rx:1.1, fill:mork}),
-    /* frontlys */
-    el('rect', {x:-hb + 3, y:-hl + 1.4, width:4.6, height:2.6, rx:1.2,
-      fill:'#fdf6e0', opacity:.95}),
-    el('rect', {x: hb - 7.6, y:-hl + 1.4, width:4.6, height:2.6, rx:1.2,
-      fill:'#fdf6e0', opacity:.95}),
+    el('rect', {x:-hb - 1.8, y:-hl + 14, width:3, height:3.6, rx:1.3, fill:mork}),
+    el('rect', {x: hb - 1.2, y:-hl + 14, width:3, height:3.6, rx:1.3, fill:mork}),
+    el('path', {d:karosseri, fill:lakk, stroke:strek, 'stroke-width':.8}),
+    /* panserets brettekanter og skillet mot bagasjelokket */
+    el('path', {d:'M -5.4 ' + (-hl + 11) + ' L -4.4 ' + (-hl + 2.6) +
+                  ' M 5.4 ' + (-hl + 11) + ' L 4.4 ' + (-hl + 2.6) +
+                  ' M -6.6 ' + (hl - 5.6) + ' Q 0 ' + (hl - 4.8) + ' 6.6 ' + (hl - 5.6),
+      fill:'none', stroke:strek, 'stroke-width':.6, 'stroke-opacity':.55}),
+    /* frontrute, bakrute og sideruter */
+    rute('M -7.4 ' + (-hl + 14.4) + ' Q 0 ' + (-hl + 10.4) + ' 7.4 ' + (-hl + 14.4) +
+         ' L 6 ' + (-hl + 19.4) + ' Q 0 ' + (-hl + 17.4) + ' -6 ' + (-hl + 19.4) + ' Z'),
+    rute('M -5.9 ' + (hl - 12.4) + ' Q 0 ' + (hl - 11.4) + ' 5.9 ' + (hl - 12.4) +
+         ' L 7 ' + (hl - 8) + ' Q 0 ' + (hl - 6) + ' -7 ' + (hl - 8) + ' Z'),
+    [-1, 1].map(k => rute('M ' + k * 8.1 + ' ' + (-hl + 16.4) + ' L ' + k * 6.9 + ' ' + (-hl + 20.6) +
+         ' L ' + k * 6.9 + ' ' + (hl - 13) + ' L ' + k * 8 + ' ' + (hl - 9.6) + ' Z')),
+    /* tak med lysskjær */
+    el('rect', {x:-6.2, y:-hl + 19, width:12.4, height:GEO.bilLengde - 31.2, rx:2.6, fill:lakk,
+      stroke:strek, 'stroke-width':.4, 'stroke-opacity':.5}),
+    el('rect', {x:-4.6, y:-hl + 20.6, width:3.6, height:GEO.bilLengde - 34.4, rx:1.8,
+      fill:'#fff', 'fill-opacity':.28}),
+    /* frontlys og baklys som ikke er tent */
+    par(-hl + 1.7, 4.2, 2.5, {fill:'#fffbe8', stroke:strek, 'stroke-width':.3}),
+    par(hl - 2.9, 4.6, 2, {fill:'#8f2a2a'}),
     /* bremselys */
-    g({class:'rk-bremselys'},
-      el('rect', {x:-hb + 2.6, y:hl - 3.4, width:4.8, height:2.6, rx:1.2, fill:V('brems')}),
-      el('rect', {x: hb - 7.4, y:hl - 3.4, width:4.8, height:2.6, rx:1.2, fill:V('brems')})),
+    g({class:'rk-bremselys'}, par(hl - 3.2, 4.8, 2.6, {fill:'#ff5145'})),
     /* blinklys: to foran, to bak, på hver side */
     g({class:'rk-blinker rk-blink-venstre'},
-      blinkerNode(-hb + 2.2, -hl + 3.6, 4.4, 3),
-      blinkerNode(-hb + 2.2,  hl - 5.6, 4.4, 3)),
+      blinkerNode(-hb + 2.2, -hl + 4.6, 4.4, 3),
+      blinkerNode(-hb + 2.2,  hl - 5.2, 4.4, 3)),
     g({class:'rk-blinker rk-blink-hoyre'},
-      blinkerNode(hb - 2.2, -hl + 3.6, 4.4, 3),
-      blinkerNode(hb - 2.2,  hl - 5.6, 4.4, 3))
+      blinkerNode(hb - 2.2, -hl + 4.6, 4.4, 3),
+      blinkerNode(hb - 2.2,  hl - 5.2, 4.4, 3))
   );
 }
 
-/* Fotgjenger sett ovenfra: hode og skuldre. */
+/* Slagskygge uten filter: to gjennomsiktige kopier av omrisset, der den ytterste
+   er litt større. settPose holder den på samme side uansett kjøreretning.   */
+function lagSlagskygge(d){
+  return g({class:'rk-slagskygge', 'aria-hidden':'true', fill:V('slagskygge'),
+            stroke:V('slagskygge')},
+    el('path', {d, 'fill-opacity':.2, 'stroke-width':3.4, 'stroke-opacity':.14}),
+    el('path', {d, 'fill-opacity':.24, stroke:'none'}));
+}
+
+/* Fotgjenger sett ovenfra, med ansiktet mot -y: sko, armer, skuldre og hode. */
 function lagFotgjenger(){
-  return g({class:'rk-fotgjenger', filter:'url(#rk-skygge-myk)'},
-    el('rect', {x:-7, y:-4.4, width:14, height:8.8, rx:4.4, fill:'#5b6472'}),
-    el('circle', {cx:0, cy:0, r:4.4, fill:'#e8c7a6'})
+  const fot = (klasse, x) => el('rect', {class:klasse, x:x - 1.7, y:-3.6, width:3.4,
+    height:7.2, rx:1.7, fill:'#1f2937'});
+  const skuldre = 'M -7.6 0 C -7.6 -3.6 -4 -4.2 0 -4.2 C 4 -4.2 7.6 -3.6 7.6 0' +
+                  ' C 7.6 3.4 4 4 0 4 C -4 4 -7.6 3.4 -7.6 0 Z';
+  return g({class:'rk-fotgjenger'},
+    lagSlagskygge(skuldre),
+    fot('rk-fot-v', -3), fot('rk-fot-h', 3),
+    el('path', {d:skuldre, fill:'#e2553f', stroke:'#8f2d20', 'stroke-width':.7}),
+    el('circle', {cx:0, cy:-1.2, r:3.6, fill:'#e8c7a6'}),
+    el('path', {d:'M -3.9 -1.2 A 3.9 3.9 0 0 0 3.9 -1.2 Q 0 -3.6 -3.9 -1.2 Z', fill:'#4a3426'})
   );
 }
 
@@ -1502,6 +1650,13 @@ function lagFotgjenger(){
 function settPose(node, p, retningGrader){
   node.setAttribute('transform',
     'translate(' + f2(p.x) + ' ' + f2(p.y) + ') rotate(' + f2(retningGrader) + ')');
+  /* Lyset kommer fra samme kant hele tiden, så skyggen dreies motsatt vei. */
+  const skygge = node.querySelector('.rk-slagskygge');
+  if (skygge){
+    const c = Math.cos(rad(retningGrader)), n = Math.sin(rad(retningGrader));
+    skygge.setAttribute('transform',
+      'translate(' + f2(2.2 * c + 3 * n) + ' ' + f2(3 * c - 2.2 * n) + ')');
+  }
 }
 /* Retning i grader for en bil som skal peke langs vektoren (dx,dy).
    Bilen er tegnet pekende oppover, altså mot -y, derfor +90.               */
@@ -1699,15 +1854,19 @@ let svg, lagRuteLinje, lagBiler, lagSkiltGruppe, maalLag,
     bilBruker, fotgjengerNode, sirkulerende = [];
 
 function byggScene(){
+  const viewBox = (GEO.senterX - GEO.utsnitt) + ' ' + (GEO.senterY - GEO.utsnitt) + ' ' +
+                  (GEO.utsnitt * 2) + ' ' + (GEO.utsnitt * 2);
   svg = el('svg', {
     class:'rk-svg',
-    viewBox:(GEO.senterX - GEO.utsnitt) + ' ' + (GEO.senterY - GEO.utsnitt) + ' ' +
-            (GEO.utsnitt * 2) + ' ' + (GEO.utsnitt * 2),
+    viewBox,
     preserveAspectRatio:'xMidYMid meet',
     role:'img', 'aria-labelledby':'rk-svg-tittel rk-svg-desc'
   },
     el('title', {id:'rk-svg-tittel'}),
-    el('desc',  {id:'rk-svg-desc'}),
+    el('desc',  {id:'rk-svg-desc'})
+  );
+  scene.appendChild(el('svg', {class:'rk-svg rk-svg-bakke', viewBox, 'aria-hidden':'true',
+    focusable:'false'},
     lagDefs(),
     lagTerreng(),
     lagFortau(),
@@ -1719,7 +1878,7 @@ function byggScene(){
     lagTrafikkoyer(),
     lagMidtoy(),
     lagVikelinje(INNGANG)
-  );
+  ));
   svg.querySelector('title').textContent =
     'Firearmet rundkjøring sett ovenfra, med brukerens bil på vei inn fra sør.';
   svg.querySelector('desc').textContent =
@@ -1764,25 +1923,23 @@ function byggScene(){
   lagBiler.appendChild(fotgjengerNode);
 
   /* armetiketter: hvilken avkjøring er hvilken */
-  /* Nummerbadge og manøvertekst ved hver arm. Begge må ligge innenfor
-     utsnittet, og teksten legges nærmere senteret enn badgen slik at den
-     aldri skyves ut av bildet.                                              */
+  /* Nummer og manøver samlet i ett merke ved hver arm. Merket vokser bort fra
+     veien i nord og sør, og innover fra bildekanten i øst og vest.          */
   const etiketter = g({class:'rk-etiketter'});
   DESTINASJONER.forEach(dst => {
-    const a  = arm(dst.arm);
-    const w  = GEO.armHalvbredde + 62;
-    const p  = armPunkt(a.vinkel, GEO.utsnitt - 33, w);
-    const pt = armPunkt(a.vinkel, GEO.utsnitt - 103, w);
-    const kule = g(null,
-      el('circle', {cx:f2(p.x), cy:f2(p.y), r:17, fill:V('aksent'), opacity:.94}),
-      el('text', {x:f2(p.x), y:f2(p.y) + 6, class:'rk-kart-nr', 'text-anchor':'middle'})
-    );
-    kule.querySelector('text').textContent = dst.nr;
-    const t = el('text', {x:f2(pt.x), y:f2(pt.y) + 6, class:'rk-kart-etikett-liten',
-      'text-anchor':'middle'});
+    const a = arm(dst.arm);
+    const p = armPunkt(a.vinkel, GEO.utsnitt - 33, GEO.armHalvbredde + 62);
+    const mot = dst.arm === 'N' || dst.arm === 'V' ? 1 : -1;
+    const b = dst.manover.length * 9.4 + 58;
+    const nr = el('text', {x:f2(p.x), y:f2(p.y + 6), class:'rk-kart-nr', 'text-anchor':'middle'});
+    nr.textContent = dst.nr;
+    const t = el('text', {x:f2(p.x + mot * 25), y:f2(p.y + 6.5), class:'rk-kart-maal',
+      'text-anchor':mot > 0 ? 'start' : 'end'});
     t.textContent = dst.manover;
-    etiketter.appendChild(kule);
-    etiketter.appendChild(t);
+    etiketter.appendChild(g(null,
+      el('rect', {x:f2(mot > 0 ? p.x - 20 : p.x + 20 - b), y:f2(p.y - 20), width:f2(b), height:40,
+        rx:20, fill:V('bg'), 'fill-opacity':.94, stroke:V('slagskygge'), 'stroke-opacity':.14}),
+      el('circle', {cx:f2(p.x), cy:f2(p.y), r:16, fill:'#0f766e'}), nr, t));
   });
   svg.appendChild(etiketter);
 
@@ -2082,7 +2239,8 @@ function tegnFremheving(){
   if (f === 4 && nr >= 3) {
     for (let k = 1; k < nr; k++) {
       const ua = utkjoringArm(k);
-      const p  = armPunkt(ua.vinkel, 232, GEO.armHalvbredde + 38);
+      const p  = armPunkt(ua.vinkel, 232,
+        GEO.armHalvbredde + (ua.id === 'Ø' || ua.id === 'V' ? 17 : 38));
       const t  = el('text', {x:f2(p.x), y:f2(p.y) + 5, class:'rk-ikke-her',
         'text-anchor':'middle'});
       t.textContent = 'ikke her';
@@ -2222,7 +2380,11 @@ function tegnFotgjenger(){
   }
   const w  = 78 - 92 * andel;
   const pt = armPunkt(ua.vinkel, (GEO.gangfeltInn + GEO.gangfeltUt) / 2, w);
-  settPose(fotgjengerNode, pt, ua.vinkel + 90);
+  /* Fotgjengeren går mot synkende w, og ansiktet peker den veien. */
+  settPose(fotgjengerNode, pt, ua.vinkel);
+  const skritt = andel > 0 && andel < 1 ? Math.sin(andel * 92 / 13 * Math.PI) * 3.6 : 0;
+  fotgjengerNode.querySelector('.rk-fot-v').setAttribute('y', f2(-3.6 + skritt));
+  fotgjengerNode.querySelector('.rk-fot-h').setAttribute('y', f2(-3.6 - skritt));
 }
 
 /* ------------------------------------------------------------- ett bilde */

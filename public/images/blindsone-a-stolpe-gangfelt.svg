@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="ttl dsc"><title id="ttl">A-stolpen skjuler en fotgjenger ved gangfeltet</title><desc id="dsc">Øverst: utsikten fra førerplassen gjennom frontruten. Venstre A-stolpe, mellom frontruten og sidevinduet, skjuler en person ved gangfeltet. Nederst: samme situasjon sett ovenfra, med siktlinjene fra føreren. Personen står i det skjulte området bak A-stolpen. Flytt hodet litt og se på nytt.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5fbf9"/><stop offset="1" stop-color="#e6f2ee"/></linearGradient>
+<linearGradient id="asfalt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d6672"/><stop offset="1" stop-color="#4b535e"/></linearGradient>
+<linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
+<linearGradient id="stolpe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#111827"/><stop offset=".6" stop-color="#1f2937"/><stop offset="1" stop-color="#374151"/></linearGradient>
+<linearGradient id="dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2937"/><stop offset="1" stop-color="#0b1120"/></linearGradient>
+<linearGradient id="lakk-teal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset=".5" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#475569"/></linearGradient>
+<linearGradient id="skygge-kile" gradientUnits="userSpaceOnUse" x1="370" y1="530" x2="280" y2="360"><stop offset="0" stop-color="#0f172a" stop-opacity=".55"/><stop offset="1" stop-color="#0f172a" stop-opacity=".25"/></linearGradient>
+<filter id="skygge" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="2" dy="4" stdDeviation="3.5" flood-color="#0f172a" flood-opacity=".35"/></filter>
+<filter id="myk" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity=".18"/></filter>
+<g id="bil-teal"><rect x="-21" y="-40" width="42" height="80" rx="15" fill="url(#lakk-teal)" stroke="#134e4a" stroke-width="1"/><path d="M-17 -18 Q0 -22 17 -18 L13 -5 L-13 -5 Z" fill="url(#glass)"/><rect x="-14" y="-3" width="28" height="21" rx="6" fill="#ccfbf1" opacity=".45"/><path d="M-13 21 L13 21 L15 29 Q0 32 -15 29 Z" fill="url(#glass)"/><rect x="-26" y="-14" width="6" height="8" rx="2.5" fill="#134e4a"/><rect x="20" y="-14" width="6" height="8" rx="2.5" fill="#134e4a"/><rect x="-16" y="-39" width="9" height="4" rx="2" fill="#fefce8"/><rect x="7" y="-39" width="9" height="4" rx="2" fill="#fefce8"/></g>
+<clipPath id="rute"><path d="M40 126 Q320 106 600 126 L600 300 L40 300 Z"/></clipPath>
+<clipPath id="ovenfra"><rect x="24" y="356" width="592" height="264" rx="14"/></clipPath>
+</defs>
+<rect width="640" height="640" rx="18" fill="url(#bg)"/>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<text x="32" y="46" fill="#0f3d38" font-size="26" font-weight="800">A-stolpen og gangfeltet</text>
+<text x="32" y="74" fill="#475569" font-size="17" font-weight="500">Du nærmer deg et gangfelt i lav fart</text>
+<g transform="translate(32 92)"><rect width="168" height="26" rx="13" fill="#0f3d38"/><text x="84" y="18" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">1. FRA FØRERPLASSEN</text></g>
+</g>
+
+<!-- Utsikt gjennom frontruten -->
+<g clip-path="url(#rute)">
+<rect x="40" y="110" width="560" height="190" fill="url(#himmel)"/>
+<path d="M40 196 Q320 184 600 196 L600 300 L40 300 Z" fill="#a8d5b5"/>
+<path d="M40 214 L280 196 L370 196 L600 232 L600 300 L40 300 Z" fill="#e5e7eb"/>
+<path d="M290 196 L360 196 L560 300 L60 300 Z" fill="url(#asfalt)"/>
+<g fill="#f8fafc"><path d="M250 226 L268 226 L250 242 L228 242 Z"/><path d="M290 226 L306 226 L300 242 L280 242 Z"/><path d="M328 226 L344 226 L350 242 L332 242 Z"/><path d="M366 226 L382 226 L400 242 L384 242 Z"/><path d="M404 226 L420 226 L448 242 L432 242 Z"/></g>
+<line x1="325" y1="246" x2="325" y2="300" stroke="#f8fafc" stroke-width="3" stroke-dasharray="12 10" opacity=".7"/>
+<g fill="#5fa877"><circle cx="470" cy="184" r="14"/><circle cx="520" cy="180" r="18"/><circle cx="560" cy="186" r="12"/></g>
+<!-- Personen står bak stolpen: bare kanten synes -->
+<g transform="translate(222 244)"><circle cx="0" cy="-48" r="7" fill="#7c3aed"/><rect x="-8" y="-40" width="16" height="30" rx="6" fill="#7c3aed"/><rect x="-7" y="-12" width="5" height="16" rx="2" fill="#4c1d95"/><rect x="2" y="-12" width="5" height="16" rx="2" fill="#4c1d95"/></g>
+<!-- Venstre A-stolpe -->
+<path d="M160 110 L214 110 L258 300 L188 300 Z" fill="url(#stolpe)"/>
+<path d="M40 110 L160 110 L188 300 L40 300 Z" fill="#0f172a" opacity=".12"/>
+<!-- Personens omriss bak stolpen -->
+<g transform="translate(222 244)" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="4 3"><circle cx="0" cy="-48" r="7"/><rect x="-8" y="-40" width="16" height="30" rx="6"/><path d="M-5 -10 L-5 4 M5 -10 L5 4"/></g>
+<!-- Dashbord -->
+<path d="M40 270 Q320 244 600 270 L600 300 L40 300 Z" fill="url(#dash)"/>
+</g>
+<path d="M40 126 Q320 106 600 126 L600 300 L40 300 Z" fill="none" stroke="#1f2937" stroke-width="6" stroke-linejoin="round"/>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<g transform="translate(376 128)" filter="url(#myk)"><rect width="214" height="56" rx="14" fill="#ffffff"/><text x="16" y="24" fill="#0f3d38" font-size="16" font-weight="800">Ser tomt ut, men</text><text x="16" y="44" fill="#0f3d38" font-size="16" font-weight="800">stolpen skjuler noen</text></g>
+<g transform="translate(32 322)"><rect width="140" height="26" rx="13" fill="#0f3d38"/><text x="70" y="18" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">2. SETT OVENFRA</text></g>
+</g>
+
+<!-- Sett ovenfra -->
+<g clip-path="url(#ovenfra)">
+<rect x="24" y="356" width="592" height="264" fill="#e5e7eb"/>
+<rect x="24" y="356" width="176" height="264" fill="#cfe6d5"/>
+<rect x="476" y="356" width="140" height="264" fill="#cfe6d5"/>
+<rect x="228" y="356" width="220" height="264" fill="url(#asfalt)"/>
+<g stroke="#f8fafc" stroke-width="3" opacity=".8"><line x1="232" y1="356" x2="232" y2="620"/><line x1="444" y1="356" x2="444" y2="620"/></g>
+<line x1="338" y1="440" x2="338" y2="620" stroke="#f8fafc" stroke-width="3" stroke-dasharray="20 16" opacity=".7"/>
+<g fill="#f8fafc"><rect x="236" y="392" width="16" height="40"/><rect x="262" y="392" width="16" height="40"/><rect x="288" y="392" width="16" height="40"/><rect x="314" y="392" width="16" height="40"/><rect x="340" y="392" width="16" height="40"/><rect x="366" y="392" width="16" height="40"/><rect x="392" y="392" width="16" height="40"/><rect x="418" y="392" width="16" height="40"/></g>
+<!-- Det skjulte området bak A-stolpen -->
+<path d="M378 552 L205 300 L290 300 Z" fill="url(#skygge-kile)"/>
+<g stroke="#0f172a" stroke-width="2" stroke-dasharray="5 5" opacity=".7"><line x1="378" y1="552" x2="226" y2="330"/><line x1="378" y1="552" x2="300" y2="330"/></g>
+<g transform="translate(302 412)" filter="url(#skygge)"><circle r="12" fill="#7c3aed"/><circle r="6" cy="-1" fill="#ede9fe"/></g>
+<use href="#bil-teal" transform="translate(390 570)" filter="url(#skygge)"/>
+<circle cx="378" cy="552" r="5" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+</g>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="800">
+<g transform="translate(36 380)" filter="url(#myk)"><rect width="150" height="58" rx="14" fill="#ffffff"/><circle cx="20" cy="21" r="9" fill="#475569"/><text x="36" y="27" fill="#0f172a" font-size="16">Skjult område</text><text x="16" y="47" fill="#475569" font-size="14" font-weight="600">bak A-stolpen</text></g>
+<g transform="translate(36 456)" filter="url(#myk)"><rect width="150" height="34" rx="17" fill="#ffffff"/><circle cx="19" cy="17" r="8" fill="#fbbf24"/><text x="34" y="23" fill="#0f3d38" font-size="15">Øynene dine</text></g>
+<g transform="translate(468 492)" filter="url(#myk)"><rect width="140" height="80" rx="14" fill="#ffffff"/><text x="14" y="26" fill="#0f3d38" font-size="15">Flytt hodet</text><text x="14" y="46" fill="#0f3d38" font-size="15">litt, og se</text><text x="14" y="66" fill="#0f3d38" font-size="15">på nytt</text></g>
+</g>
+</svg>

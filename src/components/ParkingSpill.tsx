@@ -647,7 +647,7 @@ export default function ParkingSpill() {
                             <li>forskjellen på «Parkering forbudt» og «Stans forbudt»</li>
                         </ul>
                         <p>
-                            Vil du lese reglene først, finner du dem i <Link to="/laeringsressurser/stans-og-parkering">artikkelen om stans og parkering</Link>. Du kan også øve på <Link to="/laeringsspill/veimerking">veimerking</Link> og <Link to="/laeringsspill/vikeplikt">vikeplikt</Link>.
+                            Vil du lese reglene først, finner du dem i <Link to="/laeringsressurser/stans-og-parkering/">artikkelen om stans og parkering</Link>. Du kan også øve på <Link to="/laeringsspill/veimerking">veimerking</Link> og <Link to="/laeringsspill/vikeplikt">vikeplikt</Link>.
                         </p>
                         <button type="button" className="pk-button pk-button--primary" onClick={() => setStarted(true)}>
                             Start spillet
@@ -783,7 +783,7 @@ export default function ParkingSpill() {
                             <button type="button" className="pk-button pk-button--primary" onClick={restartGame}>
                                 Spill igjen
                             </button>
-                            <Link className="pk-button pk-button--secondary" to="/laeringsressurser/stans-og-parkering">
+                            <Link className="pk-button pk-button--secondary" to="/laeringsressurser/stans-og-parkering/">
                                 Les artikkelen om stans og parkering
                             </Link>
                             <Link className="pk-button pk-button--secondary" to="/quiz">

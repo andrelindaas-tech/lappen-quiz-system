@@ -401,9 +401,10 @@ h2 {
   transform: scale(1.01);
 }
 
+/* Riktig svar i samme turkis som resten av siden, men mørkere enn Neste-knappen. */
 .answer-button.correct {
-  border-color: var(--color-success);
-  background-color: var(--color-success);
+  border-color: var(--color-primary-dark);
+  background-color: var(--color-primary-dark);
   color: white;
 }
 
@@ -421,7 +422,6 @@ h2 {
 
 .explanation-box {
   background-color: var(--color-bg-secondary);
-  border-left: 4px solid var(--color-primary);
   padding: var(--spacing-md);
   border-radius: var(--radius-sm);
   margin-top: var(--spacing-lg);
@@ -443,7 +443,7 @@ h2 {
 .explanation-box strong {
   display: block;
   margin-bottom: var(--spacing-xs);
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .explanation-box p {
@@ -702,7 +702,6 @@ body.dark-mode .review-answer-row.correct {
 
 .review-explanation {
   background-color: var(--color-bg-secondary);
-  border-left: 4px solid var(--color-primary);
   padding: var(--spacing-md);
   border-radius: var(--radius-sm);
   margin-top: var(--spacing-lg);

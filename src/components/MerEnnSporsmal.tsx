@@ -35,7 +35,7 @@ const FANER: Fane[] = [
     {
         id: 'filmer', fane: 'Filmer', label: '7 forklaringsfilmer', title: 'Se det forklart',
         image: '/images/forside/forklaringsfilm.webp', alt: 'Forklaringsfilmen om rundkjøring',
-        text: 'Korte animasjoner på to til tre minutter, med forteller og skjermtekst. Du ser situasjonen i bevegelse og forstår hvorfor regelen er som den er.',
+        text: 'Korte animasjoner på rundt to minutter, med forteller og skjermtekst. Du ser situasjonen i bevegelse og forstår hvorfor regelen er som den er.',
         punkter: [
             'Mange oppgaver på prøven viser et bilde av en trafikksituasjon. Filmene trener deg i å lese slike situasjoner.',
             'Hver film tar for seg feil som går igjen, som vikeplikt for buss og feltvalg i rundkjøring.',

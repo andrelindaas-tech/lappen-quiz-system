@@ -5,6 +5,7 @@ import { trafficSigns, type TrafficSign } from '../../data/trafficSigns';
 import type { TrafficSignCategory } from '../../data/trafficSignCategories';
 import type { TrafficSignGuide as Guide } from '../../data/trafficSignGuides';
 import { trackEvent } from '../../utils/analytics';
+import SignPairRules from './SignPairRules';
 import './TrafficSignGuide.css';
 import { signTitleTest, signTestTitle, signTestDescription } from '../../data/trafficSignTitleTest';
 
@@ -104,7 +105,7 @@ export default function TrafficSignGuide({ sign, category, guide }: { sign: Traf
       const supplement = trafficSigns.find(s => s.code === code);
       return supplement && <p key={code}><Link to={`/trafikkskilt/${supplement.category}/${supplement.slug}/`}>{code} {supplement.name}</Link>: {explanation}</p>;
     })}</section>}
-    <section><h2>Skill dette fra andre skilt</h2><div className="sign-guide-comparisons">{guide.comparisons.map(([code, distinction]) => {
+    <section><h2>Skill dette fra andre skilt</h2><SignPairRules sign={sign} /><div className="sign-guide-comparisons">{guide.comparisons.map(([code, distinction]) => {
       const other = trafficSigns.find(s => s.code === code);
       return other && <Link key={code} to={`/trafikkskilt/${other.category}/${other.slug}/`}><img src={other.imagePath} alt={`Skilt ${code} ${other.name}`} width="64" height="64" loading="lazy" /><span><strong>{code} {other.displayName || other.name}</strong><span>{distinction}</span></span></Link>;
     })}</div></section>

@@ -48,7 +48,7 @@
   <meta name="theme-color" content="#0f172a" />
 
   <!-- Primary SEO Meta Tags -->
-  <title>Gratis teoriprøve klasse B 2026 – 45 spørsmål og fasit | Teori-test.no</title>
+  <title>Gratis teoriprøve klasse B – 45 spørsmål og fasit | Teori-test.no</title>
   <meta name="keywords"
     content="teoriprøve, førerkort, klasse B, øvingsprøve, trafikkregler, skilt, førerkort Norge, lappen, teori bil" />
   <meta name="author" content="Teori-test.no" />
@@ -101,15 +101,21 @@
 
 </head>
 
-<body class="dark-mode">
+<body>
   <script>
-    try {
-      if (localStorage.getItem('darkMode') === 'false') {
-        document.body.classList.remove('dark-mode');
+    // Tema før siden tegnes: eget valg, ellers enhetens innstilling, ellers lyst. Samme regel som src/utils/tema.ts.
+    (function () {
+      var mork = false;
+      try {
+        var tema = localStorage.getItem('tema');
+        if (tema === 'mork') mork = true;
+        else if (tema === 'lys' || localStorage.getItem('darkMode') === 'false') mork = false;
+        else mork = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      } catch (e) {
+        try { mork = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e2) { mork = false; }
       }
-    } catch {
-      // Dark mode remains the safe default when storage is unavailable.
-    }
+      if (mork) document.body.classList.add('dark-mode');
+    })();
   </script>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>

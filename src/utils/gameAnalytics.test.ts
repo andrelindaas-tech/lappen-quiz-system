@@ -92,4 +92,13 @@ describe('createGameAnalytics', () => {
             total: 15,
         })
     })
+
+    it('sender nivåhendelser med nivå og resultat', () => {
+        const emit = vi.fn()
+        const analytics = createGameAnalytics('stopplengde', emit)
+        analytics.levelStarted(2, 8)
+        analytics.levelCompleted({ niva: 2, riktig: 7, totalt: 8 })
+        expect(emit).toHaveBeenNthCalledWith(1, 'game_level_started', { game_name: 'stopplengde', niva: 2, total: 8 })
+        expect(emit).toHaveBeenNthCalledWith(2, 'game_level_completed', { game_name: 'stopplengde', niva: 2, riktig: 7, totalt: 8 })
+    })
 })

@@ -34,6 +34,7 @@ import './design-v2.css'
 import ScrollToTop from './components/ScrollToTop'
 import { Helmet } from 'react-helmet-async'
 import { Menu, X } from 'lucide-react'
+import { lagreTema, lagretTema, startTema, systemetErMorkt } from './utils/tema'
 
 function LegacyTeoriRedirect() {
     const { articleId } = useParams()
@@ -75,12 +76,19 @@ export default function App() {
         setStreakBounce(false)
     }, [])
 
+    // Tema: brukerens eget valg, ellers innstillingen på telefonen/PC-en, ellers lyst (se utils/tema.ts).
     useEffect(() => {
-        const saved = localStorage.getItem('darkMode')
+        const tema = startTema()
         startTransition(() => {
-            setIsDarkMode(saved !== 'false') // Default to dark (Antigravity theme)
+            setIsDarkMode(tema === 'mork')
             setThemeInitialized(true)
         })
+        // Uten eget valg følger siden med når brukeren bytter lys/mørk på enheten.
+        let media: MediaQueryList | null = null
+        try { media = window.matchMedia('(prefers-color-scheme: dark)') } catch { /* gammel nettleser */ }
+        const vedEndring = () => { if (lagretTema() === null) setIsDarkMode(systemetErMorkt()) }
+        media?.addEventListener?.('change', vedEndring)
+        return () => media?.removeEventListener?.('change', vedEndring)
     }, [])
 
     useEffect(() => {
@@ -91,12 +99,14 @@ export default function App() {
         } else {
             document.body.classList.remove('dark-mode')
         }
-        localStorage.setItem('darkMode', isDarkMode.toString())
         window.dispatchEvent(new Event('teori-test-theme-change'))
     }, [isDarkMode, themeInitialized])
 
+    // Bare et eget valg lagres, så siden ellers kan følge enhetens innstilling.
     const toggleDarkMode = () => {
-        setIsDarkMode(prev => !prev)
+        const nyMork = !isDarkMode
+        lagreTema(nyMork ? 'mork' : 'lys')
+        setIsDarkMode(nyMork)
     }
 
     const handleReturnHome = () => {

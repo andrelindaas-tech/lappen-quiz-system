@@ -10,16 +10,18 @@ import {
     getQuizResults,
     getTotals,
     getCountsByType,
-    getArticlesReadCount,
+    getReadArticleIds,
     getDisplayName,
     setDisplayName,
 } from '../utils/progressStore'
 import { getWrongAnswersCount } from '../utils/wrongAnswersStore'
 import { trackEvent } from '../utils/analytics'
 import { useCountUp } from '../hooks/useCountUp'
-import { theoryTopics, theoryArticles } from '../data/theoryData'
+import { pensumArtikkelIds, temaFremgang } from '../data/temaliste'
 
-const TOTAL_ARTICLES = theoryTopics.length + theoryArticles.length
+// Fremgangen regnes bare av artiklene i de ti temaene i temalisten (pensum).
+const TOTAL_ARTICLES = pensumArtikkelIds.length
+const TEMALISTE_URL = '/laeringsressurser/temaliste-teoriproven-klasse-b/'
 
 function typeIcon(name: string) {
     const n = name.toLowerCase()
@@ -58,7 +60,9 @@ export default function MinFremgang() {
     const [results, setResults] = useState<ReturnType<typeof getQuizResults>>([])
     const [totals, setTotals] = useState({ tests: 0, questions: 0 })
     const [byType, setByType] = useState<ReturnType<typeof getCountsByType>>([])
-    const [articlesRead, setArticlesRead] = useState(0)
+    const [readIds, setReadIds] = useState<Set<string>>(() => new Set())
+    const articlesRead = pensumArtikkelIds.filter(id => readIds.has(id)).length
+    const temaer = temaFremgang(readIds)
     const articleProgress = Math.min(100, Math.round((articlesRead / TOTAL_ARTICLES) * 100))
 
     // Levende tall og linjer (teller mykt opp ved åpning)
@@ -74,14 +78,14 @@ export default function MinFremgang() {
         const storedResults = getQuizResults()
         const storedTotals = getTotals()
         const storedByType = getCountsByType()
-        const storedArticlesRead = getArticlesReadCount()
+        const storedReadIds = getReadArticleIds()
 
         setName(storedName)
         setStreak(storedStreak)
         setResults(storedResults)
         setTotals(storedTotals)
         setByType(storedByType)
-        setArticlesRead(storedArticlesRead)
+        setReadIds(new Set(storedReadIds))
         setFokusCount(getWrongAnswersCount())
 
         trackEvent('progress_viewed', {
@@ -240,8 +244,8 @@ export default function MinFremgang() {
 
                 {/* Artikler + prøver totalt */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '13px' }}>
-                    <div style={cardStyle}>
-                        <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-light)' }}>Artikler lest</span>
+                    <Link to={TEMALISTE_URL} aria-label={`Artikler lest: ${articlesRead} av ${TOTAL_ARTICLES}. Åpne temalisten`} style={{ ...cardStyle, display: 'block', color: 'inherit', textDecoration: 'none' }}>
+                        <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-light)' }}>Artikler lest i pensum</span>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px', margin: '5px 0 9px' }}>
                             <span style={{ fontSize: '1.75rem', fontWeight: 800, lineHeight: 1 }}>{animArticles}</span>
                             <span style={{ fontSize: '0.85rem', color: 'var(--color-text-light)' }}>/ {TOTAL_ARTICLES}</span>
@@ -249,7 +253,8 @@ export default function MinFremgang() {
                         <div style={{ height: '6px', backgroundColor: 'var(--color-bg-secondary)', borderRadius: '100px', overflow: 'hidden' }}>
                             <div style={{ width: `${animProgress}%`, height: '100%', backgroundColor: 'var(--color-primary)', borderRadius: '100px' }} />
                         </div>
-                    </div>
+                        <span style={{ display: 'block', marginTop: '8px', fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-primary)' }}>Se temalisten →</span>
+                    </Link>
                     <div style={cardStyle}>
                         <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-light)' }}>Prøver totalt</span>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px', marginTop: '5px' }}>
@@ -260,6 +265,29 @@ export default function MinFremgang() {
                             {new Intl.NumberFormat('nb-NO').format(animQuestions)} spørsmål
                         </span>
                     </div>
+                </div>
+
+                {/* Fremgang per tema (samme utregning som i temalisten) */}
+                <div style={cardStyle}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', marginBottom: '12px' }}>
+                        <div style={{ fontSize: '0.9rem', fontWeight: 700 }}>Lest per tema</div>
+                        <Link to={TEMALISTE_URL} style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-primary)' }}>Åpne temalisten</Link>
+                    </div>
+                    <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                        {temaer.map((tema, i) => (
+                            <li key={tema.title}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '0.85rem' }}>
+                                    <span><span style={{ color: 'var(--color-text-light)', marginRight: '6px' }}>{i + 1}.</span>{tema.title}</span>
+                                    <span style={{ flex: 'none', fontWeight: 600, color: tema.ferdig ? 'var(--color-primary)' : 'var(--color-text-light)' }}>
+                                        {tema.ferdig ? 'Alle lest ✓' : `${tema.lest} av ${tema.totalt}`}
+                                    </span>
+                                </div>
+                                <div style={{ height: '5px', marginTop: '5px', backgroundColor: 'var(--color-bg-secondary)', borderRadius: '100px', overflow: 'hidden' }}>
+                                    <div style={{ width: `${Math.round((tema.lest / tema.totalt) * 100)}%`, height: '100%', backgroundColor: 'var(--color-primary)', borderRadius: '100px' }} />
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
 
                 {/* Prøver per type */}

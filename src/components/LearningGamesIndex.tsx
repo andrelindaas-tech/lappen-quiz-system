@@ -11,10 +11,10 @@ const games = [
         detail: '15 situasjoner · Animert fasit', action: 'Tren på vikeplikt',
     },
     {
-        slug: 'stopplengde', name: 'Stopplengde-utfordringen', icon: CircleGauge,
-        question: 'Hvor langt før bilen stopper?',
-        description: 'Anslå stopplengden med en skyveknapp. Sammenlign med utregningen og se hvordan fart og føre påvirker reaksjons- og bremselengden.',
-        detail: '6 eller 10 oppgaver · Uten tidspress', action: 'Prøv stopplengde',
+        slug: 'stopplengde', name: 'Rekker du å stoppe?', icon: CircleGauge,
+        question: 'Hvor fort reagerer du?',
+        description: 'Fire korte spill om stopplengde: test reaksjonstiden din, gjett hvor langt bilen trenger for å stoppe, regn ut bremselengden i ny fart og ta en lynrunde på 90 sekunder.',
+        detail: '4 spill · Toppliste', action: 'Prøv stopplengde',
     },
     {
         slug: 'skiltduellen', name: 'Skiltduellen', icon: Signpost,
