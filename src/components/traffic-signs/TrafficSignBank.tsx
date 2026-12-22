@@ -358,6 +358,8 @@ export default function TrafficSignBank() {
             );
           })}
         </div>
+
+        {/* Kort animasjon som viser de ni gruppene med ett eksempelskilt fra hver */}
       </section>
 
       {/* Compact Sign Quiz CTA Band */}
@@ -368,7 +370,7 @@ export default function TrafficSignBank() {
           <p><Link to="/laeringsressurser/skilt/">Slik lærer du skiltene til teoriprøven</Link>. Du kan også ta en <Link to="/">gratis teoriprøve</Link>.</p>
         </div>
         <Link
-          to="/quiz/skilt"
+          to="/quiz/skilt/"
           className="button"
           style={{ textDecoration: 'none' }}
         >

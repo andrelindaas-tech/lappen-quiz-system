@@ -88,7 +88,7 @@ export const trafficSignCategories: TrafficSignCategory[] = [
       },
       {
         question: 'Hvor lenge gjelder et forbudsskilt?',
-        answer: 'Et forbudsskilt gjelder som hovedregel frem til neste kryss, eller til et opphevelsesskilt eller nytt skilt endrer reguleringen. Underskilt kan angi en bestemt strekning.'
+        answer: 'Som hovedregel gjelder et forbudsskilt fram til nærmeste kryss. Men noen viktige skilt gjelder lenger: En fartsgrense gjelder til neste fartsgrenseskilt, og forbikjøring forbudt gjelder til skiltet for slutt på forbikjøringsforbud. Underskilt kan også angi en bestemt strekning.'
       }
     ],
     commonMistakes: [

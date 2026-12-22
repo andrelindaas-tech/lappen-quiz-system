@@ -103,7 +103,7 @@ export default function TrafficSignCategoryPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Skiltguiden', item: 'https://teori-test.no/trafikkskilt' },
+      { '@type': 'ListItem', position: 1, name: 'Skiltguiden', item: 'https://teori-test.no/trafikkskilt/' },
       { '@type': 'ListItem', position: 2, name: category.name },
     ],
   };
@@ -307,7 +307,7 @@ export default function TrafficSignCategoryPage() {
           Ta en kort skiltquiz og se hvor mange du kjenner igjen.
         </p>
         <Link
-          to="/quiz/skilt"
+          to="/quiz/skilt/"
           style={{
             display: 'inline-block',
             padding: '12px 28px',

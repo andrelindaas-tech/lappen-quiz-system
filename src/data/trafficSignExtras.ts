@@ -3,6 +3,8 @@
 // Faktagrunnlag: skiltforskriften/trafikkreglene + eksisterende kvalitetssikrede felt i trafficSigns.ts.
 
 export interface TrafficSignExtra {
+    /** Valgfri tittel/H1 og første setning, samme mønster som tittel-testen (trafficSignTitleTest.ts) */
+    heading?: { name: string; lead: string }
     /** Kort avsnitt: hvor i trafikken møter du typisk skiltet */
     whereYouMeetIt: string
     /** Vises som synlig FAQ + legges til FAQPage-schema */
@@ -71,7 +73,7 @@ export const trafficSignExtras: Record<string, TrafficSignExtra> = {
     'gatetun': {
         whereYouMeetIt: 'Gatetun-skiltet står ved innkjøringen til boliggater og bykvartaler som er bygget for opphold og lek — ofte med fartsdempere, beplantning og felles areal for gående og kjørende.',
         faq: [
-            { question: 'Hvor fort kan jeg kjøre i et gatetun?', answer: 'Bare i gangfart — i praksis under 10 km/t. Det finnes ingen «vanlig» fartsgrense i gatetun; du skal kjøre så sakte at lekende barn og gående ikke utsettes for fare.' },
+            { question: 'Hvor fort kan jeg kjøre i et gatetun?', answer: 'Bare i gangfart. Det finnes ingen fartsgrense i km/t i gatetun. Kjør så sakte at lekende barn og gående ikke utsettes for fare.' },
             { question: 'Kan jeg parkere i et gatetun?', answer: 'Kun på plasser som er særskilt anvist for parkering. All annen parkering er forbudt, selv om det «ser ledig ut».' },
             { question: 'Hvem har vikeplikt når jeg kjører ut av et gatetun?', answer: 'Du. Når du kjører ut fra gatetun (eller gågate) har du vikeplikt for all annen trafikk — både kjørende, syklende og gående. Høyreregelen gjelder ikke til din fordel her.' },
         ],
@@ -230,6 +232,10 @@ export const trafficSignExtras: Record<string, TrafficSignExtra> = {
         ],
     },
     'automatisk-trafikkontroll-strekningsmaling': {
+        heading: {
+            name: 'Strekningsmåling (skilt 556.2 Automatisk trafikkontroll)',
+            lead: 'Strekningsmåling (skilt 556.2 Automatisk trafikkontroll) betyr at gjennomsnittsfarten måles mellom to punkter.',
+        },
         whereYouMeetIt: 'Strekningsmåling brukes blant annet i tunneler og på ulykkesutsatte vegstrekninger. Kameraer registrerer passering ved starten og slutten, slik at gjennomsnittsfarten kan beregnes.',
         faq: [
             { question: 'Hvordan virker strekningsmåling?', answer: 'Systemet måler tiden kjøretøyet bruker mellom to kontrollpunkter og beregner gjennomsnittsfarten. Overstiger gjennomsnittet fartsgrensen, kan kontrollen gi reaksjon.' },
@@ -397,6 +403,19 @@ export const trafficSignExtras: Record<string, TrafficSignExtra> = {
             { question: 'Hvordan vurderes et vogntog ved skilt 318.1?', answer: 'Hvert kjøretøy vurderes for seg. Både trekkjøretøyet og tilhengeren må hver for seg ha aktuell totalvekt innenfor skiltets grense.' },
         ],
     },
+    'vegarbeid': {
+        heading: {
+            name: 'Veiarbeid (skilt 110 Vegarbeid)',
+            lead: 'Veiarbeid (skilt 110 Vegarbeid) varsler arbeid på eller ved veien lenger fram. Senk farten og se etter arbeidere, maskiner og endret kjøremønster.',
+        },
+        whereYouMeetIt: 'Skiltet står foran asfaltering, graving, oppmerking, montering av rekkverk og annet vedlikehold på eller ved veien. Ved midlertidig arbeid har skiltet gul bunn og er en del av en egen arbeidsvarsling, ofte sammen med midlertidig fartsgrense, innsnevret kjørefelt, trafikkjegler, lyssignal eller en person som dirigerer trafikken. Underskilt kan vise hvor langt det er til arbeidet, eller hvor lang strekningen er.',
+        faq: [
+            { question: 'Er veiarbeid og vegarbeid det samme skiltet?', answer: 'Ja. Det offisielle navnet i skiltforskriften er «Vegarbeid», men de fleste skriver «veiarbeid». Begge viser til skilt 110.' },
+            { question: 'Gjelder fartsgrensen ved veiarbeid når ingen jobber der?', answer: 'Ja. En skiltet fartsgrense gjelder til neste fartsgrenseskilt, uansett om det er folk eller maskiner på stedet akkurat da. Veien kan fortsatt ha løs grus, kanter, hull eller smalere felt.' },
+            { question: 'Hva gjelder hvis skilt og oppmerking ved veiarbeid sier forskjellige ting?', answer: 'Midlertidige skilt med gul bunn gjelder foran de faste skiltene, og gul oppmerking gjelder foran hvit. Gir en person som dirigerer trafikken tegn, skal du følge tegnene foran både skilt og lyssignal.' },
+            { question: 'Må jeg vente på rødt lys ved veiarbeid selv om det ikke kommer noen?', answer: 'Ja. Midlertidige lyssignal brukes ofte der bare ett felt er åpent, og styrer trafikken fra begge retninger. Møtende kan komme gjennom arbeidsområdet selv om du ikke ser dem ennå.' },
+        ],
+    },
     'totalvektgrense-for-vogntog': {
         whereYouMeetIt: 'Skilt 318.2 brukes før veger og bruer der den samlede belastningen fra trekkjøretøy og tilhenger må begrenses. Vogntogsymbolet viser at vektene skal ses i sammenheng.',
         faq: [
@@ -409,6 +428,77 @@ export const trafficSignExtras: Record<string, TrafficSignExtra> = {
         faq: [
             { question: 'Hva er forskjellen på skilt 613.1 og 613.2?', answer: 'Begge viser rasteplass. Variant 613.2 har i tillegg WC-symbol og opplyser dermed at rasteplassen har toalett.' },
             { question: 'Betyr skiltet at rasteplassen har bensinstasjon eller matservering?', answer: 'Nei. Skiltet lover bare rasteplass og toalett. Drivstoff, lading og servering vises med egne servicesymboler.' },
+        ],
+    },
+    // Skiltsider på side 1 i Google (GSC 90 dager til 5.11.2026). Tittel og første setning følger samme form som skilt 110.
+    // Faktagrunnlag: skiltforskriften § 4 (fareskilt), trafikkreglene § 4 nr. 1 og eksisterende felt i trafficSigns.ts.
+    'parkeringsskive': {
+        heading: {
+            name: 'Parkeringsskive (underskilt 831)',
+            lead: 'Parkeringsskive (underskilt 831) betyr at du må ha parkeringsskive eller gratisbillett godt synlig bak frontruten.',
+        },
+        // «Godt synlig bak frontruten» står ordrett i skiltforskriften § 18, skilt 831 (kontrollert på Lovdata 19.11.2026).
+        whereYouMeetIt: 'Underskiltet henger under et parkeringsskilt der du kan parkere gratis i en begrenset tid. Tidsgrensen står på hovedskiltet eller på et annet underskilt. Du møter det ofte ved butikker, i sentrum og på parkeringsplasser.',
+        faq: [
+            { question: 'Hvor skal parkeringsskiven ligge?', answer: 'Godt synlig bak frontruten, slik at den kan leses utenfra.' },
+            { question: 'Må jeg stille parkeringsskiven selv om parkeringen er gratis?', answer: 'Ja. Skiven viser når du parkerte. Uten den kan du få gebyr, selv om det ikke koster noe å stå der.' },
+            { question: 'Kan jeg registrere parkeringen i en app i stedet?', answer: 'Noen steder kan du registrere ankomsttiden i en app eller hente en gratisbillett i automaten. Les skiltene på stedet for å se hva som gjelder der.' },
+        ],
+    },
+    'forvarsling-av-stopp': {
+        heading: {
+            name: 'Forvarsling av stopp (underskilt 824)',
+            lead: 'Forvarsling av stopp (underskilt 824) varsler at det kommer et stoppskilt lenger fram. Her skal du ikke stoppe ennå.',
+        },
+        whereYouMeetIt: 'Underskiltet henger under et vikepliktskilt (202) et stykke før et kryss med stoppskilt (204). Tallet på underskiltet viser hvor mange meter det er fram til stoppskiltet.',
+        faq: [
+            { question: 'Må jeg stoppe ved forvarsling av stopp?', answer: 'Nei. Skiltet er et forvarsel. Du stanser helt først ved stoppskiltet og stopplinjen lenger fram.' },
+            { question: 'Hvorfor henger skiltet under et vikepliktskilt?', answer: 'Vikepliktskiltet (202) og underskiltet varsler sammen at krysset lenger fram har stoppskilt (204). Når du kommer dit, skal du stanse helt og vike for trafikken på veien du kjører inn på.' },
+            { question: 'Hva er forskjellen på underskilt 824 og 802 Avstand?', answer: 'Begge viser en avstand i meter. Forvarsling av stopp (824) varsler et stoppskilt. Avstand (802) viser hvor langt det er til faren eller reguleringen på hovedskiltet.' },
+        ],
+    },
+    'bomveg-brukerbetaling': {
+        heading: {
+            name: 'Bomvei (skilt 765 Bomveg)',
+            lead: 'Bomvei (skilt 765 Bomveg) viser at du må betale bompenger for å bruke veien. Betalingen skjer som regel automatisk.',
+        },
+        whereYouMeetIt: 'Skiltet står foran veier og bomstasjoner med bompenger. Ofte står det sammen med skilt som viser betalingsmåten, for eksempel 792.30 for en helautomatisk AutoPASS-bomstasjon.',
+        faq: [
+            { question: 'Må jeg stoppe for å betale bompenger?', answer: 'Nei, ikke ved helautomatiske bomstasjoner. Passeringen registreres mens du kjører, enten med bombrikke eller ved at kameraet leser bilskiltet.' },
+            { question: 'Hva er forskjellen på skilt 765 og 792.30?', answer: 'Skilt 765 viser at veien har bompenger. Skilt 792.30 varsler at du nærmer deg en helautomatisk AutoPASS-bomstasjon.' },
+        ],
+    },
+    'ujevn-veg': {
+        heading: {
+            name: 'Ujevn vei (skilt 108 Ujevn veg)',
+            lead: 'Ujevn vei (skilt 108 Ujevn veg) varsler hull, humper eller andre ujevnheter i veien lenger fram. Senk farten.',
+        },
+        whereYouMeetIt: 'Skiltet står foran strekninger der veidekket har hull, humper eller skader. Ujevnhetene kan skade dekk, felger og hjuloppheng, eller kaste bilen ut av kurs hvis du kjører for fort.',
+        faq: [
+            { question: 'Hva er forskjellen på ujevn vei og fartshump?', answer: 'Ujevn vei (108) varsler skader eller ujevnheter i veidekket. Fartshump (109) varsler en hump som er bygget for å holde farten nede.' },
+            { question: 'Hvor mye skal jeg senke farten?', answer: 'Skiltet oppgir ingen fart. Senk farten så mye at du har full kontroll over bilen og ikke skader dekk og hjuloppheng.' },
+        ],
+    },
+    'sykkelveg': {
+        heading: {
+            name: 'Sykkelvei (skilt 520 Sykkelveg)',
+            lead: 'Sykkelvei (skilt 520 Sykkelveg) viser en vei for syklende og små elektriske kjøretøy. Bil og moped skal ikke kjøre der.',
+        },
+        whereYouMeetIt: 'Skiltet står der en vei eller et felt er laget for sykling. Er veien også beregnet for gående, brukes i stedet skilt 522 Gang- og sykkelveg.',
+        faq: [
+            { question: 'Kan jeg kjøre moped eller el-sparkesykkel på sykkelvei?', answer: 'El-sparkesykkel og andre små elektriske kjøretøy kan bruke sykkelveien. Moped, motorsykkel og bil skal ikke kjøre der (trafikkreglene § 4 nr. 1).' },
+            { question: 'Hva er forskjellen på sykkelvei og gang- og sykkelvei?', answer: 'Sykkelvei (520) er for syklende og små elektriske kjøretøy. Gang- og sykkelvei (522) er også for gående, og der må du dele plassen med dem.' },
+        ],
+    },
+    'glatt-kjorebane': {
+        heading: {
+            name: 'Glatt kjørebane (skilt 116)',
+            lead: 'Glatt kjørebane (skilt 116) varsler at veien kan bli glatt på grunn av særlige forhold. Senk farten og øk avstanden.',
+        },
+        whereYouMeetIt: 'Skiltet står på strekninger der veien lettere blir glatt enn ellers, for eksempel ved regn, rim, is eller nylagt asfalt. Veien kan også bli glatt om sommeren, når lett regn kommer etter en tørr periode.',
+        faq: [
+            { question: 'Betyr skiltet at veien alltid er glatt?', answer: 'Nei. Skiltet varsler at veien kan bli glatt under særlige forhold. Vurder føret selv, og kjør forsiktig når det er vått eller kaldt.' },
+            { question: 'Hva er forskjellen på glatt kjørebane og farlig vegskulder?', answer: 'Glatt kjørebane (116) varsler dårlig veigrep i selve kjørebanen. Farlig vegskulder (117) varsler at skulderen ved siden av er svak, bratt eller ligger lavere enn asfalten.' },
         ],
     },
 }

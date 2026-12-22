@@ -8,6 +8,8 @@ import { getSignExtra } from '../../data/trafficSignExtras';
 import { trafficSignGuides } from '../../data/trafficSignGuides';
 import TrafficSignGuide from './TrafficSignGuide';
 import { signTitleTest, signTestTitle, signTestDescription } from '../../data/trafficSignTitleTest';
+import { pairsForSign } from '../../data/signPairs';
+import SignPairRules from './SignPairRules';
 import '../../theory.css';
 
 // Standard gyldighets-/rekkeviddeforklaring per skiltgruppe (vises i FAQ på alle skiltsider)
@@ -55,10 +57,17 @@ export default function TrafficSignDetailPage() {
   }, [sign]);
 
   // Fetch signs that this sign might be confused with
+  // Forvekslingspar med huskeregel (src/data/signPairs.ts). Partneren vises også
+  // når den ikke står i confusedWith, slik at paret alltid vises på begge sidene.
+  const signPairList = useMemo(() => (sign ? pairsForSign(sign.id) : []), [sign]);
   const confusedWithSigns = useMemo(() => {
-    if (!sign || !sign.confusedWith) return [];
-    return trafficSigns.filter((s) => sign.confusedWith?.includes(s.id));
-  }, [sign]);
+    if (!sign) return [];
+    const ids = new Set([...(sign.confusedWith ?? []), ...signPairList.map((p) => p.other)]);
+    const list = trafficSigns.filter((s) => ids.has(s.id));
+    // Skilt med huskeregel vises i sammenligningsboksen, ikke som eget kort
+    const harRegel = new Set(signPairList.map((p) => p.other));
+    return list.filter((s) => !harRegel.has(s.id));
+  }, [sign, signPairList]);
 
   if (!sign || !category || !category.isActive) {
     return (
@@ -112,7 +121,7 @@ export default function TrafficSignDetailPage() {
   // Same pattern as the guide pages. Drop the question when the title would pass 60 characters.
   const titleBase = `${isUnderskilt ? 'Underskilt' : 'Skilt'} ${sign.code} ${signTitleName}`;
   const titleFull = `${titleBase} – hva betyr skiltet?`;
-  const titleTest = signTitleTest[sign.code];
+  const titleTest = signTitleTest[sign.code] ?? getSignExtra(sign.slug)?.heading;
   const seoTitle = titleTest ? signTestTitle(titleTest) : titleFull.length <= 60 ? titleFull : titleBase;
   const seoDesc = titleTest ? signTestDescription(titleTest) : isUnderskilt
     ? `Lær hva ${signTitleName.toLowerCase()}-underskiltet betyr, hvordan det presiserer hovedskiltet, og hvilken vanlig misforståelse du må passe på til teoriprøven.`
@@ -123,7 +132,7 @@ export default function TrafficSignDetailPage() {
     '@context': 'https://schema.org',
     '@type': 'ImageObject',
     contentUrl: `https://teori-test.no${sign.imagePath}`,
-    url: `https://teori-test.no/trafikkskilt/${category.slug}/${sign.slug}`,
+    url: `https://teori-test.no/trafikkskilt/${category.slug}/${sign.slug}/`,
     name: `Skilt ${sign.code} ${signTitleName}`,
     description: cleanVisualDescription || seoDesc,
     caption: `Skilt ${sign.code} ${signTitleName} – norsk trafikkskilt`,
@@ -186,10 +195,32 @@ export default function TrafficSignDetailPage() {
         ]
       : []),
   ];
+  // Synlig FAQ: kuratert (topp-skilt) + autogenerert fra aliases/gyldighet (alle skilt)
+  const visibleFaq = [
+    ...(getSignExtra(sign.slug)?.faq ?? []),
+    ...(sign.aliases && sign.aliases.length > 0
+      ? [{
+          question: `Hva kalles ${signTitleName.toLowerCase()}-skiltet i dagligtale?`,
+          answer: `Skiltet kalles også ${sign.aliases.join(', ')}.${cleanVisualDescription ? ` Du kjenner det igjen slik: ${cleanVisualDescription}.` : ''}`,
+        }]
+      : []),
+    ...(categoryValidityNotes[category.slug]
+      ? [{ question: 'Hvor lenge gjelder skiltet?', answer: categoryValidityNotes[category.slug] }]
+      : []),
+  ];
+  // Sider med eget innhold (heading i trafficSignExtras.ts) har nøyaktig de samme spørsmålene
+  // i FAQPage-schemaet som i den synlige FAQ-delen. Andre skiltsider, også tittel-testen, er uendret.
+  const schemaFaq = getSignExtra(sign.slug)?.heading
+    ? visibleFaq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      }))
+    : faqEntries;
   const faqStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqEntries,
+    mainEntity: schemaFaq,
   };
 
   // BreadcrumbList structured data (matches the visible breadcrumb)
@@ -197,8 +228,8 @@ export default function TrafficSignDetailPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Skiltguiden', item: 'https://teori-test.no/trafikkskilt' },
-      { '@type': 'ListItem', position: 2, name: category.name, item: `https://teori-test.no/trafikkskilt/${category.slug}` },
+      { '@type': 'ListItem', position: 1, name: 'Skiltguiden', item: 'https://teori-test.no/trafikkskilt/' },
+      { '@type': 'ListItem', position: 2, name: category.name, item: `https://teori-test.no/trafikkskilt/${category.slug}/` },
       { '@type': 'ListItem', position: 3, name: signTitleName },
     ],
   };
@@ -314,7 +345,7 @@ export default function TrafficSignDetailPage() {
               {/* Practice CTA */}
               <div style={{ marginTop: 'var(--spacing-lg)' }}>
                 <Link
-                  to="/quiz/skilt"
+                  to="/quiz/skilt/"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -502,12 +533,13 @@ export default function TrafficSignDetailPage() {
         </div>
 
         {/* Similar Signs / Confused With */}
-        {confusedWithSigns.length > 0 && (
+        {(confusedWithSigns.length > 0 || signPairList.length > 0) && (
           <section>
             <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: 'var(--spacing-md)' }}>
               Forveksles ofte med
             </h2>
-            <div style={{
+            <SignPairRules sign={sign} />
+            {confusedWithSigns.length > 0 && <div style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
               gap: 'var(--spacing-md)',
@@ -549,24 +581,12 @@ export default function TrafficSignDetailPage() {
                   </div>
                 </Link>
               ))}
-            </div>
+            </div>}
           </section>
         )}
 
-        {/* Synlig FAQ: kuratert (topp-skilt) + autogenerert fra aliases/gyldighet (alle skilt) */}
+        {/* Synlig FAQ: samme liste som brukes i FAQPage-schemaet for sider med eget innhold */}
         {(() => {
-          const visibleFaq = [
-            ...(getSignExtra(sign.slug)?.faq ?? []),
-            ...(sign.aliases && sign.aliases.length > 0
-              ? [{
-                  question: `Hva kalles ${(sign.displayName || sign.name).toLowerCase()}-skiltet i dagligtale?`,
-                  answer: `Skiltet kalles også ${sign.aliases.join(', ')}.${cleanVisualDescription ? ` Du kjenner det igjen slik: ${cleanVisualDescription}.` : ''}`,
-                }]
-              : []),
-            ...(categoryValidityNotes[category.slug]
-              ? [{ question: 'Hvor lenge gjelder skiltet?', answer: categoryValidityNotes[category.slug] }]
-              : []),
-          ];
           if (visibleFaq.length === 0) return null;
           return (
             <section style={{ maxWidth: '760px' }}>
