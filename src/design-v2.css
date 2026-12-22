@@ -458,9 +458,43 @@ body.dark-mode .tt-menu-button:hover {
     line-height: 1.5;
   }
 
-  .question-image-container {
-    height: clamp(220px, 66vw, 270px);
-    margin-block: 18px;
+  /* Quizbildet går ut til kortkanten og følger bildets egen form, uten tomme felt over og under.
+     Kvadratiske skiltbilder og andre høye bilder begrenses til 260 px, så svarene ikke skyves ned. */
+  .question-card .question-image-container {
+    height: auto;
+    width: calc(100% + 40px);
+    max-width: none;
+    margin: 16px -20px;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .question-card .question-image,
+  .review-question .question-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: min(260px, 62vh);
+  }
+
+  .question-card .question-image {
+    border-radius: 0;
+  }
+
+  /* I gjennomgangen etter prøven står bildet innenfor kortet, men uten tomme felt. */
+  .review-question .question-image-container {
+    height: auto;
+    background: transparent;
+  }
+
+  /* Lite forstørr-ikon i stedet for tekst som dekker bildet. */
+  .question-image-container.zoomable::after {
+    content: '⤢';
+    font-size: 16px;
+    line-height: 1;
+    padding: 6px 8px;
+    opacity: 1;
+    transform: none;
   }
 
   .answer-button {
@@ -511,8 +545,9 @@ body.dark-mode .tt-menu-button:hover {
     padding: 18px;
   }
 
-  .question-image-container {
-    height: clamp(210px, 64vw, 240px);
+  .question-card .question-image-container {
+    width: calc(100% + 36px);
+    margin-inline: -18px;
   }
 }
 
