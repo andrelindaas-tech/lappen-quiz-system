@@ -10,6 +10,9 @@ const articles = [
     ['tips-eksamen', 'Tips for å bestå på første forsøk'],
 ]
 
+/** Artiklene om selve prøven, brukt i listen «Les mer før prøvedagen» på forsiden. */
+export const forProvenArtikler = articles.map(([id, tittel]) => [id, tittel] as const)
+
 export const beforeTheoryTestTopics = new Set([...articles.map(([id]) => id), 'teoriprove-gyldig-fravaer'])
 export const practiceLinkTopics = new Set(['veimerking', 'vognkort-vekter', 'forbikjoring', 'vikeplikt', 'bremselengde', 'trafikklys-signaler', 'forerstottesystemer', 'reaksjonstid'])
 
