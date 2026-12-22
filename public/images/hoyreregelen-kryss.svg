@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" width="640" height="600" role="img" aria-labelledby="ttl dsc"><title id="ttl">Høyreregelen i et kryss uten skilt</title><desc id="dsc">Kryss sett ovenfra i et boligfelt, uten skilt, trafikklys eller dirigering. Du kommer nedenfra og skal rett fram. En bil kommer fra høyre. Bilen fra høyre kjører først, og du venter.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5fbf9"/><stop offset="1" stop-color="#e6f2ee"/></linearGradient>
+<linearGradient id="gress" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6ecdc"/><stop offset="1" stop-color="#c4e2cd"/></linearGradient>
+<linearGradient id="asfalt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d6672"/><stop offset="1" stop-color="#4b535e"/></linearGradient>
+<linearGradient id="lakk-bla" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset=".5" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="lakk-teal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset=".5" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#475569"/></linearGradient>
+<linearGradient id="bane" gradientUnits="userSpaceOnUse" x1="474" y1="0" x2="190" y2="0"><stop offset="0" stop-color="#14b8a6" stop-opacity=".1"/><stop offset=".3" stop-color="#14b8a6" stop-opacity=".55"/><stop offset="1" stop-color="#14b8a6" stop-opacity=".85"/></linearGradient>
+<linearGradient id="tak-lys" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8715a"/><stop offset="1" stop-color="#b4604a"/></linearGradient>
+<linearGradient id="tak-mork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b4f3c"/><stop offset="1" stop-color="#874333"/></linearGradient>
+<filter id="skygge" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="2" dy="4" stdDeviation="3.5" flood-color="#0f172a" flood-opacity=".35"/></filter>
+<filter id="myk" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity=".2"/></filter>
+<pattern id="fliser" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#e7eaee"/><path d="M14 0 V14 M0 14 H14" stroke="#d5dae1" stroke-width="1"/></pattern>
+<g id="bil-bla"><rect x="-21" y="-40" width="42" height="80" rx="15" fill="url(#lakk-bla)" stroke="#1e3a8a" stroke-width="1"/><path d="M-17 -18 Q0 -22 17 -18 L13 -5 L-13 -5 Z" fill="url(#glass)"/><rect x="-14" y="-3" width="28" height="21" rx="6" fill="#bfdbfe" opacity=".45"/><path d="M-13 21 L13 21 L15 29 Q0 32 -15 29 Z" fill="url(#glass)"/><rect x="-26" y="-14" width="6" height="8" rx="2.5" fill="#1e3a8a"/><rect x="20" y="-14" width="6" height="8" rx="2.5" fill="#1e3a8a"/><rect x="-16" y="-39" width="9" height="4" rx="2" fill="#fefce8"/><rect x="7" y="-39" width="9" height="4" rx="2" fill="#fefce8"/><rect x="-16" y="35" width="9" height="4" rx="2" fill="#dc2626"/><rect x="7" y="35" width="9" height="4" rx="2" fill="#dc2626"/></g>
+<g id="bil-teal"><rect x="-21" y="-40" width="42" height="80" rx="15" fill="url(#lakk-teal)" stroke="#134e4a" stroke-width="1"/><path d="M-17 -18 Q0 -22 17 -18 L13 -5 L-13 -5 Z" fill="url(#glass)"/><rect x="-14" y="-3" width="28" height="21" rx="6" fill="#ccfbf1" opacity=".45"/><path d="M-13 21 L13 21 L15 29 Q0 32 -15 29 Z" fill="url(#glass)"/><rect x="-26" y="-14" width="6" height="8" rx="2.5" fill="#134e4a"/><rect x="20" y="-14" width="6" height="8" rx="2.5" fill="#134e4a"/><rect x="-16" y="-39" width="9" height="4" rx="2" fill="#fefce8"/><rect x="7" y="-39" width="9" height="4" rx="2" fill="#fefce8"/><rect x="-16" y="35" width="9" height="4" rx="2" fill="#dc2626"/><rect x="7" y="35" width="9" height="4" rx="2" fill="#dc2626"/></g>
+<g id="tre"><ellipse cx="5" cy="7" rx="19" ry="16" fill="#0f172a" opacity=".12"/><circle r="18" fill="#5fa877"/><circle r="12" cx="-4" cy="-4" fill="#79bf8e"/><circle r="6" cx="-8" cy="-8" fill="#9ed4ad"/></g>
+<g id="busk"><circle r="9" fill="#6db283"/><circle r="5" cx="-2" cy="-2" fill="#8fcaa0"/></g>
+<g id="hus"><rect x="-36" y="-28" width="72" height="56" rx="3" fill="#0f172a" opacity=".14" transform="translate(4 5)"/><path d="M-36 -28 H36 V0 H-36 Z" fill="url(#tak-lys)"/><path d="M-36 0 H36 V28 H-36 Z" fill="url(#tak-mork)"/><line x1="-36" y1="0" x2="36" y2="0" stroke="#6f3326" stroke-width="2.5"/><rect x="14" y="-20" width="9" height="11" rx="1" fill="#7c3a2d"/></g>
+<marker id="pil-hode" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0d9488"/></marker>
+</defs>
+<rect width="640" height="600" rx="18" fill="url(#bg)"/>
+<text x="32" y="46" fill="#0f3d38" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="26" font-weight="800">Høyreregelen</text>
+<text x="32" y="74" fill="#475569" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="17" font-weight="500">Kryss uten skilt, lys eller dirigering: bilen fra høyre kjører først</text>
+<clipPath id="scene"><rect x="24" y="96" width="592" height="480" rx="14"/></clipPath>
+<g clip-path="url(#scene)">
+<rect x="24" y="96" width="592" height="480" fill="url(#gress)"/>
+<rect x="24" y="236" width="592" height="144" fill="url(#fliser)"/>
+<rect x="244" y="96" width="152" height="480" fill="url(#fliser)"/>
+<rect x="24" y="250" width="592" height="116" fill="url(#asfalt)"/>
+<rect x="258" y="96" width="124" height="480" fill="url(#asfalt)"/>
+<g fill="url(#gress)"><path d="M24 96 H244 V222 Q244 236 230 236 H24 Z"/><path d="M396 96 H616 V236 H410 Q396 236 396 222 Z"/><path d="M24 380 H230 Q244 380 244 394 V576 H24 Z"/><path d="M410 380 H616 V576 H396 V394 Q396 380 410 380 Z"/></g>
+<g stroke="#f8fafc" stroke-width="3" stroke-dasharray="18 14" stroke-linecap="round" opacity=".85"><line x1="34" y1="308" x2="240" y2="308"/><line x1="400" y1="308" x2="610" y2="308"/><line x1="320" y1="104" x2="320" y2="234"/><line x1="320" y1="384" x2="320" y2="570"/></g>
+<!-- Hekker langs tomtene -->
+<g fill="#5fa877" opacity=".9"><rect x="40" y="216" width="180" height="9" rx="4.5"/><rect x="420" y="216" width="180" height="9" rx="4.5"/><rect x="40" y="391" width="180" height="9" rx="4.5"/><rect x="420" y="391" width="180" height="9" rx="4.5"/></g>
+<use href="#hus" transform="translate(112 152)"/>
+<use href="#tre" transform="translate(196 180)"/><use href="#busk" transform="translate(60 190)"/>
+<use href="#hus" transform="translate(536 148)"/>
+<use href="#tre" transform="translate(446 160)"/><use href="#busk" transform="translate(590 196)"/>
+<use href="#tre" transform="translate(80 452)"/><use href="#hus" transform="translate(150 520)"/><use href="#busk" transform="translate(214 430)"/>
+<use href="#hus" transform="translate(546 524)"/><use href="#tre" transform="translate(588 440)"/><use href="#busk" transform="translate(426 540)"/>
+<!-- Bane for bilen fra høyre -->
+<path d="M474 266 H228 V254 L190 279 L228 304 V292 H474 Z" fill="url(#bane)"/>
+<g fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="M420 270 L410 279 L420 288"/><path d="M372 270 L362 279 L372 288"/><path d="M324 270 L314 279 L324 288"/></g>
+<!-- Din bane og ventelinje -->
+<line x1="351" y1="404" x2="351" y2="258" stroke="#94a3b8" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+<line x1="330" y1="394" x2="374" y2="394" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 7"/>
+<use href="#bil-teal" transform="translate(522 279) rotate(-90)" filter="url(#skygge)"/>
+<use href="#bil-bla" transform="translate(351 454)" filter="url(#skygge)"/>
+</g>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="800">
+<g transform="translate(376 186)" filter="url(#myk)"><rect width="236" height="42" rx="21" fill="#ffffff"/><circle cx="21" cy="21" r="15" fill="#0d9488"/><text x="21" y="27" fill="#ffffff" font-size="17" text-anchor="middle">1</text><text x="44" y="27" fill="#0f3d38" font-size="17">Fra høyre: kjører først</text></g>
+<g transform="translate(392 436)" filter="url(#myk)"><rect width="134" height="42" rx="21" fill="#ffffff"/><circle cx="21" cy="21" r="15" fill="#f59e0b"/><text x="21" y="27" fill="#ffffff" font-size="17" text-anchor="middle">2</text><text x="44" y="27" fill="#3b2a06" font-size="17">Du venter</text></g>
+</g>
+</svg>

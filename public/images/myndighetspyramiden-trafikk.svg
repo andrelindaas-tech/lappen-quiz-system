@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 580" width="640" height="580" role="img" aria-labelledby="ttl dsc"><title id="ttl">Myndighetspyramiden i trafikken</title><desc id="dsc">Pyramide i fire nivåer. Øverst politi og annen dirigering, som går foran alt. Deretter trafikklys, så trafikkskilt og vegoppmerking, og nederst trafikkreglene, for eksempel høyreregelen. Det som står høyest, gjelder først. Blinker trafikklyset gult, gjelder skilt og oppmerking.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5fbf9"/><stop offset="1" stop-color="#e6f2ee"/></linearGradient>
+<linearGradient id="n1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#115e59"/></linearGradient>
+<linearGradient id="n2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+<linearGradient id="n3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+<linearGradient id="n4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ccfbf1"/><stop offset="1" stop-color="#a7f3e4"/></linearGradient>
+<linearGradient id="pil" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#99f6e4"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+<filter id="skygge" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity=".18"/></filter>
+<filter id="myk" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity=".18"/></filter>
+</defs>
+<rect width="640" height="580" rx="18" fill="url(#bg)"/>
+<text x="32" y="46" fill="#0f3d38" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="26" font-weight="800">Myndighetspyramiden</text>
+<text x="32" y="74" fill="#475569" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="17" font-weight="500">Gir beskjedene ulike svar? Det som står høyest, gjelder først.</text>
+
+<!-- Pil for myndighet -->
+<rect x="34" y="118" width="10" height="384" rx="5" fill="url(#pil)"/>
+<path d="M39 96 L54 122 L24 122 Z" fill="#0f766e"/>
+<text transform="translate(70 310) rotate(-90)" fill="#0f766e" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="800" letter-spacing="1.5" text-anchor="middle">MER MYNDIGHET</text>
+
+<g filter="url(#skygge)" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<!-- Nivå 1: Politi -->
+<path d="M340 100 Q346 100 350 106 L410 198 L270 198 L330 106 Q334 100 340 100 Z" fill="url(#n1)"/>
+<g transform="translate(340 146)"><path d="M0 -17 L13 -12 V-1 C13 9 7 15 0 18 C-7 15 -13 9 -13 -1 V-12 Z" fill="#ffffff"/><circle cx="0" cy="0" r="5" fill="#0f766e"/></g>
+<text x="340" y="188" fill="#ffffff" font-size="18" font-weight="800" text-anchor="middle">Politi</text>
+<!-- Nivå 2: Trafikklys -->
+<path d="M266 206 L414 206 L476 300 L204 300 Z" fill="url(#n2)"/>
+<g transform="translate(252 238) scale(.82)"><rect x="-10" y="0" width="20" height="44" rx="6" fill="#0f172a"/><circle cx="0" cy="9" r="5" fill="#ef4444"/><circle cx="0" cy="22" r="5" fill="#f59e0b"/><circle cx="0" cy="35" r="5" fill="#22c55e"/></g>
+<text x="366" y="250" fill="#ffffff" font-size="23" font-weight="800" text-anchor="middle">Trafikklys</text>
+<text x="368" y="277" fill="#effcf9" font-size="16" font-weight="600" text-anchor="middle">går foran skilt og regler</text>
+<!-- Nivå 3: Skilt og oppmerking -->
+<path d="M200 308 L480 308 L542 402 L138 402 Z" fill="url(#n3)"/>
+<g transform="translate(206 356)"><path d="M-20 -16 L20 -16 L0 18 Z" fill="#ffffff" stroke="#dc2626" stroke-width="5" stroke-linejoin="round"/></g>
+<text x="358" y="350" fill="#083b36" font-size="23" font-weight="800" text-anchor="middle">Skilt og oppmerking</text>
+<text x="358" y="378" fill="#0f4a44" font-size="18" font-weight="600" text-anchor="middle">går foran trafikkreglene</text>
+<!-- Nivå 4: Trafikkregler -->
+<path d="M134 410 L546 410 L606 500 Q608 504 602 504 L78 504 Q72 504 74 500 Z" fill="url(#n4)"/>
+<g transform="translate(160 456)"><circle r="21" fill="#ffffff"/><text y="9" fill="#0f766e" font-size="26" font-weight="800" text-anchor="middle">§</text></g>
+<text x="356" y="452" fill="#083b36" font-size="23" font-weight="800" text-anchor="middle">Trafikkregler</text>
+<text x="356" y="480" fill="#0f4a44" font-size="18" font-weight="600" text-anchor="middle">for eksempel høyreregelen</text>
+</g>
+
+<!-- Forklaring til toppen -->
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<line x1="398" y1="150" x2="424" y2="150" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<g transform="translate(428 120)" filter="url(#myk)"><rect width="196" height="60" rx="12" fill="#ffffff"/><text x="14" y="25" fill="#0f3d38" font-size="17" font-weight="800">og annen dirigering</text><text x="14" y="47" fill="#475569" font-size="16" font-weight="600">går foran alt</text></g>
+</g>
+
+<!-- Blinkende gult -->
+<g transform="translate(74 522)" filter="url(#myk)" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<rect width="532" height="40" rx="20" fill="#ffffff"/>
+<circle cx="22" cy="20" r="9" fill="#f59e0b"/><circle cx="22" cy="20" r="14" fill="none" stroke="#f59e0b" stroke-width="2" opacity=".5"/>
+<text x="46" y="26" fill="#3b2a06" font-size="17" font-weight="700">Blinker trafikklyset gult? Da gjelder skilt og oppmerking.</text>
+</g>
+</svg>

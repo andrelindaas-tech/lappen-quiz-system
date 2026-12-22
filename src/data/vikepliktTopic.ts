@@ -36,7 +36,7 @@ De fire gruppene er ikke rangert. Hvis for eksempel politiet, trafikklyset og sk
 
 På teoriprøven kan en oppgave se vanskelig ut fordi du møter flere biler, skilt og trafikanter på samme bilde. Løsningen er å ta én ting om gangen. I denne guiden lærer du en fast måte å lese situasjonen på, slik at du kan bruke reglene i kryss, rundkjøringer, gangfelt og utkjøringer.
 
-[Start vikepliktquizen med situasjonsoppgaver og forklaringer →](/quiz/vikeplikt)`
+[Start vikepliktquizen med situasjonsoppgaver og forklaringer →](/quiz/vikeplikt/)`
         },
         {
             title: 'Film: Hvem kjører først?',
@@ -61,14 +61,14 @@ Hvis ingen dirigerer trafikken, ser du etter trafikklys. Følg lyset som gjelder
 ### 3. Finnes det skilt eller oppmerking?
 Deretter ser du etter vikepliktskilt, stoppskilt, forkjørsveg, vikelinje eller stopplinje. Skilt og oppmerking forteller ofte direkte hvem som skal vente. Møter du et vikepliktskilt, kan du altså ikke bruke høyreregelen som grunn til å kjøre først.
 
-[Se hvordan vikelinje, stopplinje og annen veioppmerking brukes på teoriprøven](/laeringsressurser/veimerking).
+[Se hvordan vikelinje, stopplinje og annen veioppmerking brukes på teoriprøven](/laeringsressurser/veimerking/).
 
 ### 4. Hva skal hver trafikant gjøre?
 Nå ser du på hva hver trafikant skal gjøre. Skal noen svinge til venstre, skifte felt, rygge eller kjøre ut fra en parkeringsplass? Slike handlinger har egne regler. Det samme gjelder når du svinger og krysser veien til gående eller syklende. Derfor betyr ikke grønt lys at du kan svinge uten å se deg for.
 
 [Se hvordan vikeplikten gjelder ved rygging og vending](/laeringsressurser/rygging-og-vending/).
 
-[Les forskjellen på feltskifte, fletting og vikeplikt](/laeringsressurser/feltvalg-fletting-kollektivfelt).
+[Les forskjellen på feltskifte, fletting og vikeplikt](/laeringsressurser/feltvalg-fletting-kollektivfelt/).
 
 ### 5. Gjelder høyreregelen?
 Bruk høyreregelen først når ingen av punktene over avgjør situasjonen. Da har du vikeplikt for kjøretøy som kommer fra høyre. Dette kan også gjelde i et umerket T-kryss. Det spiller ingen rolle hvilken vei som ser størst ut, eller at du selv skal rett fram.
@@ -98,7 +98,7 @@ Regelen kan også gjelde i et T-kryss. Det spiller ingen rolle om veien din ser 
             type: 'signs',
             content: `Tre skilt går igjen i svært mange vikepliktsoppgaver. De hører til samme skiltgruppe, men krever forskjellige handlinger. Den enkleste måten å skille dem på er å spørre om du må stanse, hvem du skal vike for, og hvor lenge skiltet gjelder.
 
-[Se alle vikeplikt- og forkjørsskiltene i skiltguiden](/trafikkskilt/vikeplikt-og-forkjorsskilt).`,
+[Se alle vikeplikt- og forkjørsskiltene i skiltguiden](/trafikkskilt/vikeplikt-og-forkjorsskilt/).`,
             signs: [
                 {
                     name: 'Vikeplikt – skilt 202',
@@ -144,7 +144,7 @@ I trafikkreglene brukes fagordet **anvisning** om slike beskjeder. Trafikkreglen
 
 Myndighetspyramiden forteller hva du skal følge når beskjedene ikke sier det samme. Men den løser ikke alltid hele situasjonen. Selv om du får grønt lys, må du fortsatt se på hvor du skal kjøre og hvem du krysser veien til.
 
-[Les hele forklaringen av myndighetspyramiden](/laeringsressurser/myndighetspyramiden).`
+[Les hele forklaringen av myndighetspyramiden](/laeringsressurser/myndighetspyramiden/).`
         },
         {
             title: 'Hva betyr en grønn pil i trafikklyset?',
@@ -199,7 +199,7 @@ Så lenge signalanlegget er i drift, gjelder trafikklyset foran vikepliktskiltet
 ### Eksempel 3: Inn i rundkjøring
 Ved innkjøringen møter du normalt både vikepliktskilt og vikelinje. Du skal derfor vente på trafikken som allerede er i rundkjøringen. Det er skiltingen – ikke en egen regel om å vike til venstre – som avgjør.
 
-[Se den interaktive guiden til plassering, tegn og vikeplikt i rundkjøring](/laeringsressurser/rundkjoring).
+[Se den interaktive guiden til plassering, tegn og vikeplikt i rundkjøring](/laeringsressurser/rundkjoring/).
 
 ### Eksempel 4: Ut fra en parkeringsplass
 Utkjøringsregelen gjelder blant annet når du kommer fra en parkeringsplass, garasje, eiendom, bensinstasjon, gårdsvei eller et lignende område. Da har du vikeplikt for annen trafikant.
@@ -222,9 +222,9 @@ Skal du svinge og krysse veien til gående, syklende eller førere av små elekt
             type: 'warning',
             content: `Buss og trikk er store, tunge kjøretøy som trenger plass, men reglene er ikke like.
 
-Kjører du på en vei med fartsgrense 60 km/t eller lavere, har du vikeplikt når en buss gir tegn om at den skal forlate holdeplassen. Sett ned farten tidlig og gi bussføreren mulighet til å kjøre ut uten fare. [Les hele forklaringen om buss fra holdeplass](/laeringsressurser/buss-fra-holdeplass).
+Kjører du på en vei med fartsgrense 60 km/t eller lavere, har du vikeplikt når en buss gir tegn om at den skal forlate holdeplassen. Sett ned farten tidlig og gi bussføreren mulighet til å kjøre ut uten fare. [Les hele forklaringen om buss fra holdeplass](/laeringsressurser/buss-fra-holdeplass/).
 
-Når du møter en trikk, skal du som hovedregel gi fri vei og om nødvendig stanse. Men «trikken har alltid forkjørsrett» er en for enkel huskeregel. Trikken må også følge trafikklys og skilt, og kan selv ha vikeplikt når den for eksempel skal inn i en rundkjøring eller inn på en forkjørsvei. [Les mer om trikk og vikeplikt](/laeringsressurser/trikk-og-vikeplikt).`
+Når du møter en trikk, skal du som hovedregel gi fri vei og om nødvendig stanse. Men «trikken har alltid forkjørsrett» er en for enkel huskeregel. Trikken må også følge trafikklys og skilt, og kan selv ha vikeplikt når den for eksempel skal inn i en rundkjøring eller inn på en forkjørsvei. [Les mer om trikk og vikeplikt](/laeringsressurser/trikk-og-vikeplikt/).`
         },
         {
             title: 'Vanlige misforståelser om vikeplikt',
@@ -245,7 +245,7 @@ Når du møter en trikk, skal du som hovedregel gi fri vei og om nødvendig stan
             type: 'summary',
             content: `Du merker først om reglene sitter når du bruker dem i nye situasjoner. Ta minitesten nedenfor, eller gå videre til en av de større øvelsene:
 
-- [Start hele vikepliktquizen med flere situasjoner og forklaringer →](/quiz/vikeplikt)
+- [Start hele vikepliktquizen med flere situasjoner og forklaringer →](/quiz/vikeplikt/)
 - [Prøv vikepliktspillet og tren visuelt steg for steg →](/laeringsspill/vikeplikt)`
         }
 

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="ttl dsc"><title id="ttl">Blindsone ved feltskifte</title><desc id="dsc">Øverst: venstre sidespeil sett fra førerplassen. Speilet viser et tomt felt bak bilen. Nederst: samme situasjon sett ovenfra. En blå bil ligger skrått bak bilen din i venstre felt, utenfor det speilet viser, i blindsonen. Skifter du felt nå, kan dere kollidere.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5fbf9"/><stop offset="1" stop-color="#e6f2ee"/></linearGradient>
+<linearGradient id="asfalt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d6672"/><stop offset="1" stop-color="#4b535e"/></linearGradient>
+<linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
+<linearGradient id="hus" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f2937"/><stop offset="1" stop-color="#374151"/></linearGradient>
+<linearGradient id="lakk-teal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset=".5" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+<linearGradient id="lakk-bla" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset=".5" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#475569"/></linearGradient>
+<linearGradient id="speil" gradientUnits="userSpaceOnUse" x1="0" y1="430" x2="0" y2="620"><stop offset="0" stop-color="#5eead4" stop-opacity=".7"/><stop offset="1" stop-color="#5eead4" stop-opacity=".15"/></linearGradient>
+<pattern id="skravur" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fbbf24" fill-opacity=".5"/><rect width="4" height="10" fill="#f59e0b" fill-opacity=".5"/></pattern>
+<filter id="skygge" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="2" dy="4" stdDeviation="3.5" flood-color="#0f172a" flood-opacity=".35"/></filter>
+<filter id="myk" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity=".18"/></filter>
+<g id="bil-teal"><rect x="-21" y="-40" width="42" height="80" rx="15" fill="url(#lakk-teal)" stroke="#134e4a" stroke-width="1"/><path d="M-17 -18 Q0 -22 17 -18 L13 -5 L-13 -5 Z" fill="url(#glass)"/><rect x="-14" y="-3" width="28" height="21" rx="6" fill="#ccfbf1" opacity=".45"/><path d="M-13 21 L13 21 L15 29 Q0 32 -15 29 Z" fill="url(#glass)"/><rect x="-26" y="-14" width="6" height="8" rx="2.5" fill="#134e4a"/><rect x="20" y="-14" width="6" height="8" rx="2.5" fill="#134e4a"/><rect x="-16" y="-39" width="9" height="4" rx="2" fill="#fefce8"/><rect x="7" y="-39" width="9" height="4" rx="2" fill="#fefce8"/><rect x="-16" y="35" width="9" height="4" rx="2" fill="#dc2626"/><rect x="7" y="35" width="9" height="4" rx="2" fill="#dc2626"/></g>
+<g id="bil-bla"><rect x="-21" y="-40" width="42" height="80" rx="15" fill="url(#lakk-bla)" stroke="#1e3a8a" stroke-width="1"/><path d="M-17 -18 Q0 -22 17 -18 L13 -5 L-13 -5 Z" fill="url(#glass)"/><rect x="-14" y="-3" width="28" height="21" rx="6" fill="#bfdbfe" opacity=".45"/><path d="M-13 21 L13 21 L15 29 Q0 32 -15 29 Z" fill="url(#glass)"/><rect x="-26" y="-14" width="6" height="8" rx="2.5" fill="#1e3a8a"/><rect x="20" y="-14" width="6" height="8" rx="2.5" fill="#1e3a8a"/><rect x="-16" y="-39" width="9" height="4" rx="2" fill="#fefce8"/><rect x="7" y="-39" width="9" height="4" rx="2" fill="#fefce8"/></g>
+<clipPath id="speilglass"><path d="M78 150 Q78 128 102 126 L330 120 Q356 120 358 146 L362 252 Q362 276 336 278 L104 282 Q80 282 80 258 Z"/></clipPath>
+<clipPath id="ovenfra"><rect x="24" y="356" width="592" height="264" rx="14"/></clipPath>
+</defs>
+<rect width="640" height="640" rx="18" fill="url(#bg)"/>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<text x="32" y="46" fill="#0f3d38" font-size="26" font-weight="800">Feltskifte</text>
+<text x="32" y="74" fill="#475569" font-size="17" font-weight="500">Du vil skifte til venstre felt</text>
+<g transform="translate(32 92)"><rect width="168" height="26" rx="13" fill="#0f3d38"/><text x="84" y="18" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">1. FRA FØRERPLASSEN</text></g>
+</g>
+
+<!-- Venstre sidespeil -->
+<path d="M66 148 Q64 116 100 112 L334 106 Q372 106 374 144 L378 254 Q378 292 338 294 L104 298 Q68 298 66 262 Z" fill="url(#hus)" filter="url(#skygge)"/>
+<g clip-path="url(#speilglass)">
+<rect x="70" y="110" width="300" height="180" fill="url(#himmel)"/>
+<path d="M70 198 Q160 186 240 190 L370 196 L370 290 L70 290 Z" fill="#a8d5b5"/>
+<path d="M232 192 L300 192 L370 290 L120 290 Z" fill="url(#asfalt)"/>
+<path d="M266 192 L268 290" stroke="#f8fafc" stroke-width="3" stroke-dasharray="12 10" transform="rotate(-12 266 240)" opacity=".85"/>
+<line x1="234" y1="193" x2="120" y2="290" stroke="#f8fafc" stroke-width="3" opacity=".8"/>
+<g fill="#5fa877"><circle cx="110" cy="182" r="14"/><circle cx="150" cy="186" r="10"/><circle cx="188" cy="185" r="8"/></g>
+<path d="M330 120 L362 120 L366 290 L318 290 Q326 200 330 120 Z" fill="url(#lakk-teal)"/>
+<rect x="334" y="222" width="18" height="6" rx="3" fill="#134e4a" opacity=".6"/>
+<path d="M78 128 L190 124 L120 200 Z" fill="#ffffff" opacity=".18"/>
+</g>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<g transform="translate(398 156)" filter="url(#myk)"><rect width="214" height="84" rx="14" fill="#ffffff"/><circle cx="26" cy="28" r="12" fill="#2dd4bf"/><path d="M20 28 L25 33 L33 23" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="34" fill="#0f3d38" font-size="17" font-weight="800">Speilet ser</text><text x="46" y="56" fill="#0f3d38" font-size="17" font-weight="800">ledig ut</text><text x="18" y="76" fill="#475569" font-size="14" font-weight="600">Den blå bilen er ikke her.</text></g>
+<g transform="translate(32 322)"><rect width="140" height="26" rx="13" fill="#0f3d38"/><text x="70" y="18" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">2. SETT OVENFRA</text></g>
+</g>
+
+<!-- Sett ovenfra -->
+<g clip-path="url(#ovenfra)">
+<rect x="24" y="356" width="592" height="264" fill="#cfe6d5"/>
+<rect x="196" y="356" width="248" height="264" fill="url(#asfalt)"/>
+<g stroke="#f8fafc" stroke-width="3" opacity=".8"><line x1="200" y1="356" x2="200" y2="620"/><line x1="440" y1="356" x2="440" y2="620"/></g>
+<line x1="320" y1="356" x2="320" y2="620" stroke="#f8fafc" stroke-width="3" stroke-dasharray="20 16" opacity=".7"/>
+<path d="M357 436 L208 620 L316 620 Z" fill="url(#speil)"/>
+<path d="M352 440 L206 470 L206 566 L282 566 Z" fill="url(#skravur)" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5"/>
+<use href="#bil-bla" transform="translate(262 516)" filter="url(#skygge)"/>
+<use href="#bil-teal" transform="translate(381 456)" filter="url(#skygge)"/>
+<path d="M381 404 Q381 372 320 360" fill="none" stroke="#dc2626" stroke-width="5" stroke-dasharray="9 8" stroke-linecap="round"/>
+</g>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="800" font-size="16">
+<g transform="translate(36 456)" filter="url(#myk)"><rect width="150" height="58" rx="14" fill="#ffffff"/><circle cx="20" cy="21" r="9" fill="#f59e0b"/><text x="36" y="27" fill="#3b2a06">Blindsone</text><text x="16" y="47" fill="#475569" font-size="14" font-weight="600">Bilen er her</text></g>
+<g transform="translate(36 572)" filter="url(#myk)"><rect width="150" height="34" rx="17" fill="#ffffff"/><circle cx="19" cy="17" r="8" fill="#2dd4bf"/><text x="34" y="23" fill="#0f3d38" font-size="15">Speilet ser hit</text></g>
+<g transform="translate(434 420)" filter="url(#myk)"><rect width="178" height="80" rx="14" fill="#ffffff"/><text x="16" y="28" fill="#7f1d1d">Skifter du nå,</text><text x="16" y="50" fill="#7f1d1d">kan dere kollidere</text><text x="16" y="70" fill="#475569" font-size="14" font-weight="600">Se over skulderen</text></g>
+</g>
+</svg>

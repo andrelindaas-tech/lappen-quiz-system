@@ -32,7 +32,7 @@ Når du rygger, gjelder vikeplikten etter § 11. Når du kjører ut fra en eiend
         { title: 'Observasjon: Se mer enn bare bakover', type: 'text', content: `Før du rygger, må du vite hvor bilen skal, og om området er fritt. Se etter mennesker, sykler, lave hindringer og trafikk som kan komme inn i området.
 
 1. **Vurder stedet.** Har du nok plass og oversikt? Finn et bedre sted hvis manøveren blir uoversiktlig.
-2. **Se deg rundt.** Bruk speil, direkte blikk og eventuelt kamera sammen. Gå ut og se når det er nødvendig.
+2. **Se deg rundt.** Bruk speil, direkte blikk og eventuelt kamera sammen. Gå ut og se når det er nødvendig. Les mer om [blindsoner rundt bilen](/laeringsressurser/blindsone/).
 3. **Kontroller begge ender av bilen.** Når du svinger mens du rygger, svinger fronten ut til siden. En stolpe eller en bil ved siden av kan derfor være utsatt selv om området rett bak er tomt.
 4. **Beveg bilen langsomt og følg med underveis.** En kontroll før start er ikke nok hvis situasjonen endrer seg.
 5. **Stans når oversikten forsvinner.** Kontroller området på nytt før du fortsetter.

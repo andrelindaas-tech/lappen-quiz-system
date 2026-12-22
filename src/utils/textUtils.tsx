@@ -115,7 +115,7 @@ export function parseInlineLinks(text: string) {
                     src={url} 
                     alt={textContent} 
                     style={{ 
-                        maxWidth: isSign ? '300px' : '100%', 
+                        maxWidth: isSign ? '160px' : '100%',
                         height: 'auto', 
                         borderRadius: '8px', 
                         margin: '1rem auto', 

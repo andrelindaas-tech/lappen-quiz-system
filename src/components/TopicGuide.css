@@ -18,6 +18,10 @@ body.dark-mode .topic-guide{--guide-soft:#203139;--guide-link:#76d7ca}
 .topic-guide .topic-guide-feature-label{font-size:.8rem;font-weight:700;color:var(--guide-link);margin:0 0 8px}.topic-guide-feature-label>span{font-weight:400}
 .topic-guide-feature>a{display:block;text-decoration:none;color:var(--color-text)}.topic-guide-feature>a>strong{display:block;font-size:1.12rem}.topic-guide-feature>a>span{display:block;margin-top:7px;line-height:1.5}.topic-guide-feature .topic-guide-try{color:var(--guide-link);font-weight:600;margin-top:14px}
 .topic-guide li a>span>span.topic-guide-badge{display:inline-block;font-size:.75rem;line-height:1.4;padding:3px 8px;border-radius:5px;background:var(--guide-soft);color:var(--guide-link);font-weight:600;margin-top:5px}
+.topic-guide li a>span>span.topic-guide-read{background:#e7f6ef;color:#0f766e;margin-right:6px}
+body.dark-mode .topic-guide li a>span>span.topic-guide-read{background:rgba(45,212,191,.16);color:#5eead4}
+.topic-guide-progress{color:var(--color-text-secondary,#5b6670);font-weight:600}.topic-guide-progress.is-done{color:#0f766e}
+body.dark-mode .topic-guide-progress{color:#c3cdd2}body.dark-mode .topic-guide-progress.is-done{color:#5eead4}
 .topic-guide :is(summary,button,a):focus-visible{outline:3px solid var(--guide-link);outline-offset:-3px}
 body:not(.dark-mode) .theory-topic-temaliste-teoriproven-klasse-b .theory-section{background:#fff}
 @media(max-width:600px){.topic-guide summary{padding:16px 12px;gap:10px}.topic-guide-number{flex-basis:30px;height:32px}.topic-guide ul{padding:0 14px}.topic-guide-practice{padding:16px 14px}.topic-guide-label strong{font-size:1rem}}

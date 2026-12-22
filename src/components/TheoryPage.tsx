@@ -45,7 +45,7 @@ const articleCategorySections = [
     {
         title: 'Fart og plassering',
         description: 'Øv på fartsgrenser, feltvalg, forbikjøring, kollektivfelt og riktig plassering.',
-        ids: ['fartsgrenser', 'feltvalg-fletting-kollektivfelt', 'forbikjoring', 'kollektivfelt-og-elbil', 'motorvei-regler']
+        ids: ['fartsgrenser', 'feltvalg-fletting-kollektivfelt', 'blindsone', 'forbikjoring', 'kollektivfelt-og-elbil', 'motorvei-regler']
     },
     {
         title: 'Bremselengde og reaksjonstid',
@@ -65,7 +65,7 @@ const articleCategorySections = [
     {
         title: 'Kjøretøy og teknisk',
         description: 'Alt om bilen, dekk, bremser, lys, vognkort, tilhenger og førerstøttesystemer.',
-        ids: ['dekk-bremser-styring', 'vinterdekk-og-piggdekk', 'sikkerhetskontroll', 'varsellamper-i-bilen', 'bilens-lys', 'vognkort-vekter', 'tilhenger', 'tilhengerkalkulator', 'forerstottesystemer', 'automatlappen']
+        ids: ['dekk-bremser-styring', 'abs-og-esp', 'vinterdekk-og-piggdekk', 'sikkerhetskontroll', 'varsellamper-i-bilen', 'bilens-lys', 'vognkort-vekter', 'tilhenger', 'tilhengerkalkulator', 'forerstottesystemer', 'automatlappen']
     },
     {
         title: 'Trafikanter og samspill',
@@ -128,6 +128,7 @@ const getTopicIcon = (id: string) => {
         case 'motorvei-regler':
             return <Route size={24} strokeWidth={1.8} />
         case 'varsellamper-i-bilen':
+        case 'abs-og-esp':
             return <Wrench size={24} strokeWidth={1.8} />
         case 'trafikkuhell-forstehjelp':
         case 'plikter-ved-ulykke':

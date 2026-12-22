@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" width="640" height="600" role="img" aria-labelledby="ttl dsc"><title id="ttl">Nærlys og fjernlys sett fra siden</title><desc id="dsc">To nattscener. Øverst nærlys: lyset går lavt og kort. En fotgjenger uten refleks blir først synlig på omtrent 25 til 30 meter, mens refleksen på en fotgjenger lenger borte lyser opp og blir sett tidligere. Nederst fjernlys: lyset går mye lenger og lyser opp begge fotgjengerne, men du må blende ned når du møter eller kjører bak noen.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5fbf9"/><stop offset="1" stop-color="#e6f2ee"/></linearGradient>
+<linearGradient id="natt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1224"/><stop offset=".75" stop-color="#1a2540"/><stop offset="1" stop-color="#26314d"/></linearGradient>
+<linearGradient id="vei" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a404a"/><stop offset="1" stop-color="#2a2f37"/></linearGradient>
+<linearGradient id="lakk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="naer" gradientUnits="userSpaceOnUse" x1="130" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#fef3c7" stop-opacity=".85"/><stop offset=".7" stop-color="#fde68a" stop-opacity=".35"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></linearGradient>
+<linearGradient id="fjern" gradientUnits="userSpaceOnUse" x1="130" y1="0" x2="616" y2="0"><stop offset="0" stop-color="#fef3c7" stop-opacity=".8"/><stop offset=".75" stop-color="#fde68a" stop-opacity=".3"/><stop offset="1" stop-color="#fde68a" stop-opacity=".05"/></linearGradient>
+<radialGradient id="glod"><stop offset="0" stop-color="#fffbeb"/><stop offset=".4" stop-color="#fde68a" stop-opacity=".8"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+<filter id="lys" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="myk" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity=".25"/></filter>
+<g id="bil"><g transform="translate(110 0) scale(-1 1)"><path d="M3 -19 Q2 -32 12 -35 L29 -37 L43 -55 Q48 -60 56 -60 L77 -60 Q84 -60 89 -54 L98 -40 Q107 -37 107 -29 L107 -18 Q107 -13 102 -13 L94 -13 A13 13 0 0 0 68 -13 L40 -13 A13 13 0 0 0 14 -13 L7 -13 Q3 -13 3 -19 Z" fill="url(#lakk)"/><path d="M35 -38 L47 -54 Q49 -57 53 -57 L63 -57 L63 -38 Z M67 -38 L67 -57 L77 -57 Q82 -57 84 -53 L92 -38 Z" fill="#0f172a" opacity=".85"/><line x1="65" y1="-37" x2="65" y2="-16" stroke="#1e3a8a" stroke-width="1.5"/><g transform="translate(27 -13)"><circle r="12" fill="#0b0f17"/><circle r="6" fill="#94a3b8"/><circle r="2" fill="#334155"/></g><g transform="translate(81 -13)"><circle r="12" fill="#0b0f17"/><circle r="6" fill="#94a3b8"/><circle r="2" fill="#334155"/></g></g><rect x="2" y="-32" width="6" height="8" rx="2" fill="#dc2626"/></g>
+<g id="person"><circle cx="0" cy="-66" r="7.5"/><path d="M-7 -55 Q0 -59 7 -55 L9 -30 Q9 -26 6 -26 L-6 -26 Q-9 -26 -9 -30 Z"/><path d="M-9 -52 L-14 -32" stroke-width="5" stroke-linecap="round"/><path d="M9 -52 L13 -33" stroke-width="5" stroke-linecap="round"/><path d="M-4 -27 L-6 0" stroke-width="6" stroke-linecap="round"/><path d="M4 -27 L7 0" stroke-width="6" stroke-linecap="round"/></g>
+<g id="stjerner" fill="#e2e8f0"><circle cx="210" cy="22" r="1.3"/><circle cx="300" cy="40" r="1"/><circle cx="380" cy="18" r="1.4"/><circle cx="460" cy="44" r="1"/><circle cx="530" cy="20" r="1.2"/><circle cx="590" cy="52" r="1"/><circle cx="250" cy="62" r="1"/><circle cx="420" cy="70" r="1.1"/></g>
+<g id="skog" fill="#111a2e"><path d="M0 120 Q40 96 80 112 Q120 86 170 108 Q210 92 250 110 Q300 84 350 106 Q400 90 440 110 Q500 82 560 104 Q590 96 592 100 V140 H0 Z"/></g>
+<clipPath id="kort1"><rect x="24" y="96" width="592" height="206" rx="14"/></clipPath>
+<clipPath id="kort2"><rect x="24" y="318" width="592" height="206" rx="14"/></clipPath>
+</defs>
+<rect width="640" height="600" rx="18" fill="url(#bg)"/>
+<text x="32" y="46" fill="#0f3d38" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="26" font-weight="800">Nærlys og fjernlys</text>
+<text x="32" y="74" fill="#475569" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="17" font-weight="500">Hvor langt du ser, og når fotgjengeren blir synlig</text>
+
+<!-- Scene 1: nærlys -->
+<g clip-path="url(#kort1)">
+<rect x="24" y="96" width="592" height="206" fill="url(#natt)"/>
+<use href="#stjerner" transform="translate(24 96)"/>
+<use href="#skog" transform="translate(24 120)"/>
+<rect x="24" y="250" width="592" height="24" fill="url(#vei)"/>
+<line x1="24" y1="252" x2="616" y2="252" stroke="#cbd5e1" stroke-width="2" opacity=".35"/>
+<rect x="24" y="274" width="592" height="28" fill="#13201a"/>
+<path d="M140 228 L372 262 L372 266 L140 246 Z" fill="url(#naer)"/>
+<path d="M140 238 L330 268 L140 262 Z" fill="url(#naer)" opacity=".6"/>
+<use href="#bil" transform="translate(34 266)"/>
+<circle cx="139" cy="237" r="14" fill="url(#glod)"/>
+<use href="#person" transform="translate(330 266)" fill="#64748b" stroke="#64748b"/>
+<use href="#person" transform="translate(548 266)" fill="#1b2336" stroke="#1b2336"/>
+<g filter="url(#lys)" fill="#f8fafc"><rect x="541" y="-1" width="14" height="5" rx="2" transform="translate(0 214)"/><rect x="539" y="252" width="6" height="5" rx="2"/><rect x="552" y="252" width="6" height="5" rx="2"/></g>
+<g stroke="#e2e8f0" stroke-width="2" opacity=".85"><line x1="141" y1="286" x2="328" y2="286"/><line x1="141" y1="280" x2="141" y2="292"/><line x1="328" y1="280" x2="328" y2="292"/></g>
+<rect x="186" y="277" width="98" height="20" rx="10" fill="#13201a"/>
+<text x="235" y="291" fill="#f1f5f9" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700" text-anchor="middle">ca. 25–30 m</text>
+</g>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<g transform="translate(40 110)"><rect width="168" height="34" rx="17" fill="#fde68a"/><text x="84" y="23" fill="#3b2a06" font-size="16" font-weight="800" text-anchor="middle">Nærlys: kort og lavt</text></g>
+<g transform="translate(256 134)" filter="url(#myk)"><rect width="148" height="54" rx="12" fill="#ffffff"/><text x="74" y="23" fill="#0f172a" font-size="16" font-weight="800" text-anchor="middle">Uten refleks</text><text x="74" y="44" fill="#475569" font-size="15" font-weight="600" text-anchor="middle">sees sent</text></g>
+<g transform="translate(456 134)" filter="url(#myk)"><rect width="156" height="54" rx="12" fill="#ffffff"/><text x="78" y="23" fill="#0f172a" font-size="16" font-weight="800" text-anchor="middle">Med refleks</text><text x="78" y="44" fill="#475569" font-size="15" font-weight="600" text-anchor="middle">sees mye tidligere</text></g>
+</g>
+
+<!-- Scene 2: fjernlys -->
+<g clip-path="url(#kort2)">
+<rect x="24" y="318" width="592" height="206" fill="url(#natt)"/>
+<use href="#stjerner" transform="translate(24 318)"/>
+<use href="#skog" transform="translate(24 342)"/>
+<rect x="24" y="472" width="592" height="24" fill="url(#vei)"/>
+<line x1="24" y1="474" x2="616" y2="474" stroke="#cbd5e1" stroke-width="2" opacity=".35"/>
+<rect x="24" y="496" width="592" height="28" fill="#13201a"/>
+<path d="M140 450 L616 396 L616 486 L140 468 Z" fill="url(#fjern)"/>
+<use href="#bil" transform="translate(34 488)"/>
+<circle cx="139" cy="459" r="16" fill="url(#glod)"/>
+<use href="#person" transform="translate(330 488)" fill="#cbd5e1" stroke="#cbd5e1"/>
+<use href="#person" transform="translate(548 488)" fill="#b6c0ce" stroke="#b6c0ce"/>
+<g filter="url(#lys)" fill="#ffffff"><rect x="541" y="436" width="14" height="5" rx="2"/><rect x="539" y="474" width="6" height="5" rx="2"/><rect x="552" y="474" width="6" height="5" rx="2"/></g>
+</g>
+<g transform="translate(40 332)" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><rect width="196" height="34" rx="17" fill="#fde68a"/><text x="98" y="23" fill="#3b2a06" font-size="16" font-weight="800" text-anchor="middle">Fjernlys: mye lenger</text></g>
+
+<g transform="translate(24 540)" filter="url(#myk)" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<rect width="592" height="42" rx="21" fill="#ffffff"/>
+<circle cx="24" cy="21" r="13" fill="#f59e0b"/><text x="24" y="27" fill="#ffffff" font-size="17" font-weight="800" text-anchor="middle">!</text>
+<text x="48" y="27" fill="#3b2a06" font-size="16" font-weight="700">Blend ned når du møter noen eller kjører bak noen</text>
+</g>
+</svg>
