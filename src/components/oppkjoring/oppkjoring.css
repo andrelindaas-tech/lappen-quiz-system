@@ -1,0 +1,311 @@
+.ok { width: min(var(--tt-page-width, 1120px), calc(100% - 48px)); margin: 0 auto; padding: 24px 0 72px; color: var(--color-text); scroll-margin-top: 0; }
+.ok h1 { margin: 0; font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 650; text-wrap: balance; }
+.ok h2 { margin: 0; font-size: 1.35rem; line-height: 1.25; letter-spacing: -.015em; font-weight: 620; }
+.ok p { line-height: 1.6; }
+.ok-topp { position: relative; overflow: hidden; border-radius: 18px; background: #0f2a33; }
+.ok-topp img { display: block; width: 100%; height: clamp(300px, 44vw, 500px); object-fit: cover; object-position: 50% 42%; }
+.ok-topp-tekst { position: absolute; inset: auto 0 0; padding: 90px 36px 28px; color: #fff; background: linear-gradient(transparent, rgba(5, 20, 27, .86) 62%); }
+.ok-topp-tekst p { max-width: 58ch; margin: 10px 0 0; font-size: 1.08rem; }
+.ok-turer { min-width: 0; margin: 30px 0 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ok-turer legend { padding: 0; margin-bottom: 12px; font-size: 1.12rem; font-weight: 620; }
+.ok-valg { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 30px; }
+.ok-valg fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 10px; align-content: start; }
+.ok-valg legend { padding: 0; margin-bottom: 12px; font-size: 1.12rem; font-weight: 620; }
+.ok-alternativ { display: flex; gap: 14px; padding: 16px 18px; border: 1.5px solid var(--color-border); border-radius: 12px; background: var(--color-bg); cursor: pointer; }
+.ok-alternativ:hover { border-color: var(--color-border-strong); }
+.ok-alternativ.valgt { border-color: var(--color-primary); background: linear-gradient(var(--color-primary-soft), var(--color-primary-soft)), var(--color-bg); }
+.ok-alternativ:focus-within { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.ok-alternativ input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--color-primary); outline: none; }
+.ok-alternativ span { display: grid; gap: 3px; align-content: start; }
+.ok-alternativ small { font-size: .95rem; line-height: 1.45; color: var(--color-text-light); }
+.ok-start { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin: 28px 0 44px; color: var(--color-text-light); }
+.ok-knapp { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 1.5px solid transparent; border-radius: 10px; font: 600 1.05rem/1 var(--font-sans); cursor: pointer; color: #fff; background: #0f766e; }
+.ok-knapp:hover { background: #0b5f59; }
+.ok-knapp.lys { color: var(--color-text); background: transparent; border-color: var(--color-border-strong); }
+.ok-knapp.lys:hover { background: var(--color-primary-soft); }
+.ok-knapp:focus-visible, .ok-svar button:focus-visible, .ok a:focus-visible, .ok-kjoring button:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+.ok-test { margin: 0 0 32px; padding: 20px 24px; border: 1.5px dashed var(--color-border-strong); border-radius: 14px; }
+.ok-test p { max-width: 70ch; margin: 6px 0 14px; color: var(--color-text-light); }
+.ok-test div { display: flex; flex-wrap: wrap; gap: 8px; }
+.ok-test button { min-height: 44px; padding: 0 15px; font: 560 .95rem/1.2 var(--font-sans); color: var(--color-text); background: var(--color-bg); border: 1.5px solid var(--color-border-strong); border-radius: 9px; cursor: pointer; }
+.ok-test button:hover { border-color: var(--color-primary); }
+.ok-test button:first-child { color: #fff; background: #0f766e; border-color: transparent; }
+.ok-test button:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.ok-rygg { margin: 0 0 44px; padding: 26px 28px 24px; border-radius: 16px; background: var(--color-primary-soft); }
+.ok-rygg p { max-width: 70ch; margin: 8px 0 18px; }
+.ok-ovelser { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ok-ovelser button { display: grid; align-content: start; gap: 5px; padding: 16px 18px; text-align: left; font: inherit; color: var(--color-text); background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: 12px; cursor: pointer; }
+.ok-ovelser button:hover { border-color: var(--color-primary); }
+.ok-ovelser button:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.ok-ovelser strong { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
+.ok-ovelser svg { flex: none; color: var(--color-primary); }
+.ok-ovelser span { font-size: .95rem; line-height: 1.45; color: var(--color-text-light); }
+.ok-hjelp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; min-width: 0; margin: 0 0 24px; padding: 0; border: 0; }
+.ok-hjelp legend { padding: 0; margin-bottom: 10px; font-weight: 620; }
+.ok-taster dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0 36px; margin: 14px 0 0; }
+.ok-taster dl > div { display: grid; grid-template-columns: 86px 1fr; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--color-border); }
+.ok-taster dd { margin: 0; }
+.ok kbd, .ok-kjoring kbd { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px; border: 1px solid var(--color-border-strong); border-bottom-width: 3px; border-radius: 6px; font: 600 .85rem/1 var(--font-sans); background: var(--color-bg); }
+.ok-taster p, .ok-om p { max-width: 70ch; margin: 14px 0 0; }
+.ok-om { margin-top: 40px; }
+.ok a { color: var(--color-primary-dark); text-underline-offset: 3px; }
+body.dark-mode .ok a { color: var(--color-primary); }
+.ok-dempet { color: var(--color-text-light); font-size: .95rem; }
+
+.ok-kontroll { max-width: 720px; margin: 24px auto 0; }
+.ok-sensor { margin: 12px 0 34px; font-size: 1.1rem; color: var(--color-text-light); }
+.ok-svar { display: grid; gap: 10px; margin: 18px 0; }
+.ok-svar button { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 58px; padding: 14px 18px; text-align: left; font: 500 1.03rem/1.4 var(--font-sans); color: var(--color-text); background: var(--color-bg); border: 1.5px solid var(--color-border-strong); border-radius: 10px; cursor: pointer; }
+.ok-svar button:not(:disabled):hover { border-color: var(--color-primary); }
+.ok-svar button:disabled { cursor: default; opacity: 1; }
+.ok-svar svg { flex: none; }
+.ok-svar .riktig { border-color: #15803d; background: rgba(34, 160, 90, .13); }
+.ok-svar .feil { border-color: #c2410c; background: rgba(220, 90, 40, .12); }
+.ok-forklaring { margin: 0 0 22px; }
+.ok-sensor + h2 { margin-top: -26px; }
+.ok-hint { margin: 10px 0 0; color: var(--color-text-light); }
+.ok-steg button { justify-content: flex-start; }
+.ok-steg b { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: 1.5px solid var(--color-border-strong); border-radius: 50%; font-size: 1rem; }
+.ok-steg .valgt { border-color: var(--color-primary); }
+.ok-steg .valgt b { color: #fff; background: #0f766e; border-color: transparent; }
+.ok-kontroll .ok-knapp:disabled { opacity: .5; cursor: not-allowed; }
+.ok-kontroll [aria-live] > .ok-forklaring:first-child { margin: 22px 0 10px; }
+.ok-fasit { margin: 0; padding-left: 1.5em; line-height: 1.7; }
+.ok-fasit.fri { list-style: disc; }
+.ok-ikke { display: flex; gap: 10px; margin: 14px 0 0; }
+.ok-ikke svg { flex: none; margin-top: 4px; color: #c2410c; }
+.ok-igjen { margin-top: 32px; }
+
+.ok-resultat header { display: flex; gap: 22px; align-items: center; padding: 28px 32px; border-radius: 16px; color: #fff; background: #7c2d12; }
+.ok-resultat header.bestatt { background: #0f5e57; }
+.ok-resultat header svg { flex: none; width: 46px; height: 46px; }
+.ok-resultat header p { margin: 8px 0 0; font-size: 1.08rem; }
+.ok-resultat header small { font-size: 1rem; font-weight: 560; }
+.ok-resultat header h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
+.ok-rad { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+.ok-variant { margin: -8px 0 24px; max-width: 62ch; font-size: .95rem; }
+.ok .ok-utfall { margin: 14px 0; }
+.ok-utfall summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+.ok-test .ok-utfall > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 8px 0 16px; }
+.ok-utfall label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+.ok-utfall select { min-height: 44px; padding: 0 10px; font: inherit; font-weight: 400; color: inherit; background: #fff; border: 1px solid currentColor; border-radius: 8px; }
+.ok-kolonner { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr); gap: 44px; margin-top: 34px; }
+.ok-liste { list-style: none; margin: 16px 0 0; padding: 0; }
+.ok-liste li { position: relative; padding: 18px 0 18px 48px; border-bottom: 1px solid var(--color-border); }
+.ok-liste li::before { content: var(--nr); position: absolute; left: 0; top: 20px; display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%; font-weight: 650; color: #fff; background: #57677a; }
+.ok-liste .alvorlig::before { background: #b45309; }
+.ok-liste .kritisk::before { background: #b91c1c; }
+.ok-liste small { font-size: .88rem; color: var(--color-text-light); }
+.ok-liste h3 { margin: 3px 0 5px; font-size: 1.1rem; line-height: 1.35; font-weight: 620; }
+.ok-liste p { margin: 0; color: var(--color-text-light); }
+.ok-omigjen { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; padding: 0 16px; border: 1.5px solid var(--color-border-strong); border-radius: 10px; font: 600 .98rem/1.2 var(--font-sans); color: var(--color-text); background: transparent; cursor: pointer; }
+.ok-omigjen:hover { background: var(--color-primary-soft); }
+.ok-omigjen:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+.ok-liste .ok-klart { display: flex; align-items: center; gap: 7px; margin-top: 10px; font-weight: 600; color: var(--color-text); }
+.ok-klart svg { flex: none; color: var(--color-primary); }
+.ok-kart { margin: 0; }
+.ok-kart svg { display: block; width: 100%; border-radius: 14px; background: linear-gradient(var(--color-primary-soft), var(--color-primary-soft)), var(--color-bg); border: 1px solid var(--color-border); }
+.ok-kart path { fill: none; stroke: var(--color-primary); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.ok-kart .start { fill: var(--color-text); }
+.ok-kart g circle { fill: #57677a; stroke: var(--color-bg); stroke-width: .6; }
+.ok-kart .alvorlig circle { fill: #b45309; }
+.ok-kart .kritisk circle { fill: #b91c1c; }
+.ok-kart text { font: 650 3.4px var(--font-sans); fill: #fff; text-anchor: middle; }
+.ok-kart figcaption { margin-top: 8px; font-size: .92rem; color: var(--color-text-light); }
+.ok-resultat aside h2 { margin-top: 26px; }
+.ok-resultat > .ok-dempet { max-width: 78ch; margin-top: 40px; }
+.ok-resultat dl { margin: 18px 0 30px; }
+.ok-resultat dl > div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--color-border); }
+.ok-resultat dd { margin: 0; font-weight: 600; }
+.ok-bra { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 11px; }
+.ok-bra li { display: flex; gap: 10px; line-height: 1.45; }
+.ok-bra svg { flex: none; margin-top: 2px; color: var(--color-primary); }
+
+/* Kjøringen fyller hele vinduet */
+body.ok-laas { overflow: hidden; overscroll-behavior: none; }
+.ok-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ok-kjoring { --inne: max(14px, env(safe-area-inset-left)); position: fixed; inset: 0; z-index: 2000; overflow: hidden; color: #fff; background: #b9cedd; font-family: var(--font-sans); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+.ok-kjoring > canvas, .ok-flate, .ok-flate canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ok-kjoring button { font: inherit; color: inherit; cursor: pointer; touch-action: none; }
+.ok-overst { position: absolute; inset: max(12px, env(safe-area-inset-top)) var(--inne) auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 10px; pointer-events: none; }
+.ok-instruks { flex: 1 1 0; min-width: 0; }
+.ok-instruks span { width: fit-content; box-sizing: border-box; max-width: 100%; display: flex; align-items: center; gap: 13px; padding: 10px 20px 10px 11px; border-radius: 12px; background: #0f4d62; box-shadow: 0 4px 18px rgba(4, 20, 30, .3); animation: ok-inn .35s ease-out; }
+.ok-instruks b { font-size: clamp(1.02rem, 1.7vw, 1.3rem); line-height: 1.2; font-weight: 620; }
+.ok-instruks svg { flex: none; width: 34px; height: 34px; padding: 4px; border-radius: 7px; background: #fff; color: #0f4d62; stroke-width: 3; }
+.ok-verktoy { display: flex; gap: 8px; pointer-events: auto; }
+.ok-verktoy button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: rgba(7, 24, 32, .72); }
+.ok-verktoy button:hover { background: rgba(7, 24, 32, .92); }
+.ok-verktoy svg { width: 22px; height: 22px; }
+.ok-beskjed { flex: 0 0 100%; }
+.ok-beskjed p { box-sizing: border-box; width: fit-content; max-width: min(430px, 100%); display: flex; gap: 11px; margin: 0; padding: 12px 16px; border-radius: 12px; font-size: 1.02rem; line-height: 1.4; color: #10212b; background: #fff; box-shadow: 0 4px 18px rgba(4, 20, 30, .25); animation: ok-inn .25s ease-out; }
+.ok-beskjed svg { flex: none; width: 22px; height: 22px; margin-top: 1px; color: #0f766e; }
+.ok-beskjed .feil { background: #fff1e3; }
+.ok-beskjed .feil svg { color: #b45309; }
+.ok-beskjed .bra { background: #def7ec; }
+@keyframes ok-inn { from { opacity: 0; transform: translateY(-8px); } }
+.ok-nede { position: absolute; inset: auto var(--inne) max(14px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 14px; pointer-events: none; }
+.ok-nede button, .ok-ratt { pointer-events: auto; }
+.ok-knapper { display: flex; gap: 7px; }
+.ok-knapper button { position: relative; display: grid; place-items: center; align-content: center; gap: 3px; width: 68px; height: 62px; padding: 0; border: 0; border-radius: 12px; background: rgba(7, 24, 32, .76); }
+.ok-knapper button:hover { background: rgba(7, 24, 32, .92); }
+.ok-knapper svg { width: 23px; height: 23px; }
+.ok-knapper small { font-size: .78rem; font-weight: 550; }
+.ok-knapper .paa { background: #0f766e; }
+.ok-knapper .ok-blink.paa { background: #12813f; animation: ok-blink .74s steps(1) infinite; }
+@keyframes ok-blink { 55% { background: rgba(7, 24, 32, .76); } }
+.ok-kjoring .ok-knapper kbd { position: absolute; top: -9px; right: -5px; min-width: 21px; height: 21px; font-size: .72rem; color: #10212b; background: #fff; border-color: #b8c6c9; border-bottom-width: 2px; }
+.ok-fart { display: flex; align-items: center; gap: 9px; padding: 8px 18px; border-radius: 14px; background: rgba(7, 24, 32, .8); font-variant-numeric: tabular-nums; }
+.ok-fart span { min-width: 2ch; text-align: right; font-size: 2.3rem; line-height: 1; font-weight: 650; }
+.ok-fart em { display: grid; place-items: center; width: 42px; height: 42px; margin-right: 5px; border: 5px solid #dc2a18; border-radius: 50%; font: 700 1.02rem/1 var(--font-sans); color: #111; background: #fff; }
+.ok-pedaler { grid-column: 3; display: flex; justify-content: flex-end; gap: 12px; }
+.ok-pedaler button { width: 92px; height: 104px; padding: 0 0 12px; border: 0; border-radius: 14px; display: grid; align-items: end; justify-items: center; font-weight: 620; background: repeating-linear-gradient(rgba(255, 255, 255, .13) 0 4px, transparent 4px 13px) 0 14px / 100% 52px no-repeat, rgba(7, 24, 32, .8); }
+.ok-pedaler .gass { width: 78px; height: 124px; }
+.ok-pedaler button:active { transform: translateY(3px); background-color: #0f766e; }
+.ok-ratt { position: relative; width: min(290px, 44vw); height: 62px; margin-bottom: 10px; border-radius: 31px; background: rgba(7, 24, 32, .72); touch-action: none; }
+.ok-ratt i { position: absolute; top: 6px; left: calc(50% - 25px); width: 50px; height: 50px; border-radius: 50%; background: #fff; transform: translateX(calc(var(--ratt, 0) * min(115px, 16vw))); }
+.ok-dekke { position: absolute; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(5, 20, 27, .68); overflow: auto; }
+.ok-dekke > div { width: min(500px, 100%); padding: 28px 30px; border-radius: 16px; color: #10212b; background: #fff; }
+.ok-dekke h2 { margin: 0 0 10px; font-size: 1.55rem; line-height: 1.2; letter-spacing: -.02em; font-weight: 640; }
+.ok-dekke p { margin: 0 0 14px; line-height: 1.55; }
+.ok-dekke .ok-dempet { color: #526174; }
+.ok-dekke .ok-knapp { color: #fff; }
+.ok-dekke .ok-knapp.lys { color: #10212b; border-color: #a9b8bd; }
+.ok-dekke .ok-rad { margin: 20px 0 0; }
+.ok-innstillinger { border-bottom: 1px solid #d9e1e3; }
+.ok-innstillinger button { display: flex; justify-content: space-between; width: 100%; min-height: 50px; align-items: center; padding: 0 2px; border: 0; border-top: 1px solid #d9e1e3; background: none; font-weight: 560; }
+.ok-innstillinger b { font-weight: 620; color: #0f766e; }
+.ok-merke { display: inline-block; margin-bottom: 10px; padding: 5px 11px; border-radius: 6px; font-weight: 620; font-size: .92rem; color: #fff; background: #b91c1c; }
+
+/* Ryggeøvelsene: kartet ligger til venstre, så det ikke dekker speilet. Rattet vises alltid, for det blir stående der du slipper det */
+.ok-kart canvas { display: block; width: 100%; aspect-ratio: .95; border-radius: 14px; }
+.ok-resultat .ok-luft { margin-top: 30px; }
+.ok-rygging { --kart: clamp(170px, 16.4vw, 280px); }
+.ok-rygging .ok-instruks span { max-width: min(620px, 100%); }
+.ok-rygging .ok-instruks b { font-size: clamp(1rem, 1.45vw, 1.16rem); line-height: 1.3; font-weight: 560; }
+.ok-rygging .ok-instruks span { align-items: flex-start; }
+.ok-kjoring > .ok-oversikt { inset: auto; height: auto; top: calc(max(12px, env(safe-area-inset-top)) + 72px); left: var(--inne); width: var(--kart); aspect-ratio: .84; border-radius: 14px; box-shadow: 0 4px 18px rgba(4, 20, 30, .3); pointer-events: none; }
+.ok-rygging .ok-beskjed { box-sizing: border-box; padding-left: calc(var(--kart) + 12px); }
+.ok-rattrad { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ok-rygging .ok-ratt { display: block; margin: 0; cursor: grab; }
+.ok-kjoring.ok-rygging .ok-ratt i { left: calc(50% - 25px + var(--ratt, 0) * (50% - 31px)); transform: none; }
+.ok-rygging .ok-ratt::before { content: ''; position: absolute; left: calc(50% - 1.5px); top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: rgba(255, 255, 255, .45); }
+/* Det grønne merket viser hvor rattet bør stå */
+.ok-rygging .ok-ratt b { position: absolute; top: 3px; bottom: 3px; left: calc(50% - 28px + var(--maal, 0) * (50% - 31px)); width: 56px; border: 3px solid #54e0b4; border-radius: 28px; background: rgba(84, 224, 180, .24); }
+.ok-rygging .ok-ratt.treff:not(.laast) i { background: #54e0b4; }
+.ok-rygging .ok-ratt.laast { cursor: default; }
+.ok-rygging .ok-ratt.laast i { background: #cfe3e0; }
+.ok-styrer { padding: 0 14px; line-height: 48px; border-radius: 12px; font-size: .9rem; font-weight: 560; white-space: nowrap; color: #fff; background: rgba(7, 24, 32, .76); }
+.ok-rattrad button { position: relative; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; font-size: .9rem; font-weight: 560; white-space: nowrap; background: rgba(7, 24, 32, .76); }
+.ok-rattrad button:hover, .ok-ferdig:not(:disabled):hover { background: rgba(7, 24, 32, .95); }
+.ok-ferdig { display: inline-flex; align-items: center; gap: 9px; min-height: 54px; padding: 0 22px; border: 0; border-radius: 12px; font-weight: 620; background: #0f766e; }
+.ok-ferdig:not(:disabled):hover { background: #0b5f59; }
+.ok-ferdig:disabled { background: rgba(7, 24, 32, .72); color: rgba(255, 255, 255, .6); cursor: default; }
+.ok-rygging .ok-pedaler { align-items: flex-end; visibility: visible; }
+@media (min-width: 761px) and (hover: hover) { .ok-rygging .ok-pedaler :is(.gass, .brems) { display: none; } }
+.ok-rygging .ok-pedaler .ok-gir { position: relative; display: grid; gap: 4px; align-items: center; width: 60px; height: 104px; padding: 7px; font-size: 1.15rem; background: rgba(7, 24, 32, .8); transform: none; }
+.ok-gir span { display: grid; place-items: center; width: 100%; height: 41px; border-radius: 9px; color: rgba(255, 255, 255, .62); }
+.ok-gir .valgt { color: #10212b; background: #fff; }
+.ok-gir span:first-child.valgt { background: #ffb347; }
+.ok-kjoring .ok-gir kbd, .ok-rattrad kbd { position: absolute; top: -9px; right: -5px; min-width: 21px; height: 21px; font-size: .72rem; color: #10212b; background: #fff; border-color: #b8c6c9; border-bottom-width: 2px; }
+
+@media (hover: none), (max-width: 760px) { .ok-kjoring kbd { display: none; } .ok-ferdig:disabled { visibility: hidden; } }
+@media (min-width: 761px) and (hover: hover) { .ok-ratt { display: none; } .ok-pedaler { visibility: hidden; } }
+/* På bred skjerm leses farten på instrumentpanelet i bilen. */
+@media (min-width: 761px) and (min-height: 341px) { .ok-kjoring.inne .ok-fart { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 760px) {
+    .ok { width: calc(100% - 32px); padding-top: 14px; }
+    .ok-topp-tekst { padding: 70px 20px 20px; }
+    .ok-topp img { height: 420px; }
+    .ok-valg, .ok-kolonner, .ok-turer, .ok-ovelser, .ok-hjelp { grid-template-columns: 1fr; }
+    .ok-start .ok-knapp { width: 100%; }
+    .ok-rygg { margin-inline: -8px; padding: 22px 18px 16px; }
+    .ok-resultat header { padding: 22px 20px; align-items: flex-start; }
+}
+/* Telefon på høykant: blikk og blinklys i to rader ved venstre tommel, pedalene ved høyre */
+@media (max-width: 760px) and (orientation: portrait) {
+    .ok-nede { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+    .ok-hender { display: contents; }
+    .ok-knapper { order: 1; display: grid; grid-template-columns: repeat(2, min(72px, 19vw)); gap: 9px; }
+    .ok-knapper button { width: auto; height: 60px; }
+    .ok-knapper .ok-blink { order: 1; }
+    .ok-rygging .ok-hender { display: block; grid-column: 1 / -1; }
+    .ok-rygging .ok-knapper { display: flex; gap: 7px; }
+    .ok-rygging .ok-knapper button { flex: 1; min-width: 0; }
+    .ok-rygging .ok-knapper .ok-blink { order: 0; }
+    .ok-pedaler { gap: 9px; }
+    .ok-pedaler button { width: 88px; }
+    .ok-pedaler .gass { width: 76px; }
+    .ok-ratt { grid-column: 1 / -1; width: 100%; margin: 0; }
+    .ok-ratt i { transform: translateX(calc(var(--ratt, 0) * 38vw)); }
+    .ok-kjoring.inne:not(.fri) .ok-fart { display: none; }
+    .ok-fart { grid-column: 1 / -1; justify-self: start; gap: 7px; padding: 7px 12px 7px 9px; }
+    .ok-fart span { font-size: 1.9rem; }
+    .ok-fart em { width: 38px; height: 38px; margin-right: 2px; }
+    .ok-pedaler { grid-column: auto; order: 2; }
+    .ok-rygging .ok-pedaler .brems { width: 78px; }
+    .ok-rygging .ok-pedaler .gass { width: 68px; }
+    .ok-ferdig { order: 1; justify-self: start; padding: 0 14px; gap: 6px; }
+    .ok-rygging { --kart: min(46vw, 200px); }
+    .ok-kjoring > .ok-oversikt { left: auto; right: var(--inne); top: calc(max(12px, env(safe-area-inset-top)) + 108px); }
+    .ok-rygging .ok-beskjed { padding: 0 calc(var(--kart) + 12px) 0 0; }
+    .ok-rygging .ok-instruks svg { display: none; }
+    .ok-rygging .ok-instruks span { padding: 10px 14px; }
+}
+/* Små telefoner */
+@media (max-width: 370px) and (orientation: portrait) {
+    .ok-verktoy { gap: 6px; }
+    .ok-verktoy button { width: 40px; height: 44px; }
+    .ok-instruks svg { display: none; }
+    .ok-instruks span { padding: 8px 12px; }
+    .ok-nede, .ok-pedaler { gap: 7px; }
+    .ok-pedaler button, .ok-rygging .ok-pedaler .brems { width: 70px; }
+    .ok-pedaler .gass, .ok-rygging .ok-pedaler .gass { width: 62px; }
+    .ok-fart { gap: 5px; padding: 6px 9px 6px 6px; }
+    .ok-fart span { font-size: 1.6rem; }
+    .ok-fart em { width: 34px; height: 34px; margin-right: 0; border-width: 4px; font-size: .9rem; }
+    .ok-rygging .ok-pedaler .ok-gir { width: 52px; }
+    .ok-ferdig svg, .ok-rygging .ok-beskjed svg { display: none; }
+    .ok-rygging { --kart: 120px; }
+    .ok-rygging .ok-beskjed p { padding: 9px 12px; font-size: .9rem; }
+}
+/* Telefon på siden */
+@media (max-height: 480px) and (orientation: landscape) {
+    .ok-knapper button { width: 62px; height: 58px; }
+    .ok-pedaler button { width: 78px; height: 82px; }
+    .ok-pedaler .gass { width: 68px; height: 98px; }
+    .ok-ratt { height: 52px; width: 269px; margin-bottom: 8px; }
+    .ok-ratt i { width: 40px; height: 40px; left: calc(50% - 20px); }
+    .ok-fart span { font-size: 1.7rem; }
+    .ok-fart em { width: 34px; height: 34px; border-width: 4px; font-size: .85rem; }
+    .ok-verktoy button { width: 40px; height: 40px; }
+    .ok-instruks span { padding: 6px 14px 6px 7px; }
+    .ok-instruks svg { width: 28px; height: 28px; }
+    .ok-beskjed p { font-size: .92rem; padding: 9px 13px; }
+    .ok-dekke > div { padding: 20px 24px; }
+    .ok-rygging .ok-instruks b { font-size: .9rem; }
+    .ok-rygging { --kart: 130px; }
+    .ok-kjoring > .ok-oversikt { top: calc(max(12px, env(safe-area-inset-top)) + 52px); }
+    .ok-rattrad { margin-bottom: 8px; }
+    .ok-rattrad .ok-ratt { width: 210px; }
+    .ok-kjoring.ok-rygging .ok-ratt i { left: calc(50% - 20px + var(--ratt, 0) * (50% - 26px)); }
+    .ok-kjoring.ok-rygging .ok-ratt b { width: 46px; left: calc(50% - 23px + var(--maal, 0) * (50% - 26px)); }
+    .ok-rattrad button { min-height: 44px; padding: 0 10px; font-size: .82rem; }
+    .ok-styrer { line-height: 44px; padding: 0 10px; font-size: .82rem; }
+    .ok-ferdig { min-height: 46px; padding: 0 16px; }
+    .ok-rygging .ok-pedaler .ok-gir { width: 50px; height: 82px; }
+    .ok-gir span { height: 31px; }
+}
+@media (max-height: 480px) and (max-width: 664px) and (orientation: landscape) {
+    .ok-nede { gap: 8px; }
+    .ok-knapper button { width: 56px; }
+    .ok-pedaler { gap: 8px; }
+    .ok-pedaler button { width: 64px; }
+    .ok-pedaler .gass { width: 58px; }
+    .ok-ratt { width: 245px; }
+    .ok-rattrad .ok-ratt { width: 140px; }
+    .ok-fart { gap: 5px; padding: 8px 10px; }
+    .ok-fart small, .ok-ferdig svg { display: none; }
+    .ok-rygging .ok-pedaler .ok-gir { width: 46px; }
+    .ok-rygging { --kart: 100px; }
+}
+@media (prefers-reduced-motion: reduce) { .ok-instruks span, .ok-beskjed p { animation: none; } }
