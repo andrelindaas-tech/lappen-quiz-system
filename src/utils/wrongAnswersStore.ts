@@ -5,6 +5,9 @@
 
 const STORAGE_KEY = 'lappen_wrong_answers'
 
+/** Så mange feilsvar øver du på om gangen i Fokusmodus. */
+export const FOKUS_OKT = 10
+
 export interface WrongAnswersStore {
     questionIds: number[]
 }
@@ -23,6 +26,16 @@ export function getWrongAnswers(): number[] {
         console.error('❌ Error reading wrong answers from localStorage:', error)
         return []
     }
+}
+
+/**
+ * Velger spørsmålene til én økt: de som har ligget lengst, først.
+ * «Mangler» er lagrede spørsmål som ikke finnes lenger, for eksempel fordi de er slått av.
+ */
+export function velgFokusOkt<T extends { id: number }>(lagret: number[], funnet: T[]): { okt: T[]; mangler: number[] } {
+    const finnes = new Set(funnet.map(q => q.id))
+    const okt = new Set(lagret.filter(id => finnes.has(id)).slice(0, FOKUS_OKT))
+    return { okt: funnet.filter(q => okt.has(q.id)), mangler: lagret.filter(id => !finnes.has(id)) }
 }
 
 /**
@@ -49,6 +62,12 @@ export function addWrongAnswer(questionId: number): void {
     } catch (error) {
         console.error('❌ Error adding wrong answer to localStorage:', error)
     }
+}
+
+/** Legger spørsmålet bakerst, så neste økt begynner med andre feilsvar. */
+export function moveWrongAnswerLast(questionId: number): void {
+    removeWrongAnswer(questionId)
+    addWrongAnswer(questionId)
 }
 
 /**

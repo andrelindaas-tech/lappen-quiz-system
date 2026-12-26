@@ -337,9 +337,8 @@
 
 .teori-point {
     background: var(--color-background);
-    border-left: 3px solid var(--color-primary);
     padding: 0.75rem 1rem;
-    border-radius: 0 6px 6px 0;
+    border-radius: 6px;
     font-size: 0.9rem;
     line-height: 1.4;
     color: var(--color-text);

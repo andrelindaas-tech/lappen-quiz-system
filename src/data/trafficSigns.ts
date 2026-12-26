@@ -177,7 +177,7 @@ export const trafficSigns: TrafficSign[] = [
     category: 'vikeplikt-og-forkjorsskilt',
     imagePath: '/signs/vikeplikt-og-forkjorsskilt/skilt-214-motende-kjorende-har-vikeplikt.jpg',
     shortExplanation: 'Viser at møtende kjørende har vikeplikt for deg på grunn av smal veg eller hindring.',
-    longExplanation: 'Dette skiltet gir deg rett til å kjøre først inn på den smale veistrekningen. Møtende trafikanter ser skilt 212 og skal stoppe for å slippe deg frem. Den hvite pilen peker i din kjøreretning (du kan kjøre), mens den møtende retningen er markert med en rød pil (de må vente).',
+    longExplanation: 'Dette skiltet gir deg rett til å kjøre først inn på den smale veistrekningen. De møtende har skilt 212 og skal ikke kjøre inn hvis de da hindrer deg. Den hvite pilen peker i din kjøreretning (du kan kjøre), mens den møtende retningen er markert med en rød pil (de må vente).',
     theoryTrap: 'Selv om du har forkjørsrett, kan du ikke tvinge deg frem dersom en møtende bil allerede har kjørt inn i den smale strekningen. Du må da vise aktsomhet og eventuelt vente.',
     whatToDo: [
       'Kjør inn på den smale strekningen med normal aktsomhet.',
@@ -1983,11 +1983,11 @@ export const trafficSigns: TrafficSign[] = [
     category: 'opplysningsskilt',
     imagePath: '/signs/opplysningsskilt/skilt-502-motorveg.jpg',
     shortExplanation: 'Viser at trafikkregler for motorveg gjelder fra skiltet og fram til skiltet «Slutt på motorveg».',
-    longExplanation: 'Dette skiltet markerer starten på en motorveg. På motorveg gjelder særskilte regler: det er kun tillatt for motorvogner som lovlig kan kjøre i minst 40 km/t på flat veg å kjøre her. Det er strengt forbudt å snu, rygge, stanse eller parkere på motorvegen (inkludert på veiskulderen, unntatt ved nødstilfeller).',
+    longExplanation: 'Dette skiltet markerer starten på en motorveg. På motorveg gjelder særskilte regler: bare motorvogner som lovlig kan kjøre minst 40 km/t på flat veg, er tillatt. Moped er forbudt. Det er strengt forbudt å snu, rygge, stanse eller parkere på motorvegen (inkludert på veiskulderen, unntatt ved nødstilfeller).',
     theoryTrap: 'Mange tror at fartsgrensen automatisk blir 110 km/t på motorveg. Fartsgrensen er alltid den som er skiltet, og hvis det ikke er skiltet, gjelder den generelle fartsgrensen på 80 km/t.',
     whatToDo: [
       'Kjør kun inn på motorvegen dersom kjøretøyet ditt kan kjøre lovlig i minst 40 km/t på flat veg.',
-      'Bruk påkjøringsfeltet til å tilpasse farten til trafikken på motorvegen før du kjører inn. Du har vikeplikt for trafikken som allerede er på motorvegen.',
+      'Bruk påkjøringsfeltet til å tilpasse farten til trafikken på motorvegen før du kjører inn. Trafikken i feltet ved siden av skal lette innkjøringen. Har du vikepliktskilt, må du vente.',
       'Ikke snu, rygge, stanse eller parkere på vegen eller veiskulderen.'
     ],
     confusedWith: ['503', '504'],
@@ -2155,15 +2155,16 @@ export const trafficSigns: TrafficSign[] = [
     imagePath: '/signs/opplysningsskilt/skilt-552-parkering.jpg',
     shortExplanation: 'Viser at parkering er tillatt på det skiltede stedet eller strekningen.',
     longExplanation: 'Skiltet tillater parkering på stedet. Ofte har skiltet underskilt som angir tidsbegrensning, parkeringsavgift, eller at parkeringen gjelder for spesifikke kjøretøygrupper eller personer (f.eks. forflytningshemmede).',
-    theoryTrap: 'Uten underskilt tillater skiltet fri parkering, men du må alltid passe på at du parkerer lovlig i kjøreretningen og ikke bryter generelle parkeringsregler (for eksempel å blokkere utkjørsler).',
+    theoryTrap: 'Uten underskilt tillater skiltet fri parkering, men de vanlige parkeringsreglene gjelder fortsatt, for eksempel 5 meter fra kryss. Skiltet gjelder i veiens kjøreretning, uansett hvilken vei bilen peker.',
     whatToDo: [
       'Du kan parkere kjøretøyet ditt her.',
       'Sjekk alltid eventuelle underskilt for restriksjoner (avgift, makstid, reserverte plasser).',
-      'Parkere i kjøreretningen på høyre side av vegen (eller venstre på envegsregulert veg).'
+      'Se på hvilken side skiltet står. Det gjelder bare den siden av vegen.'
     ],
     confusedWith: ['372', '370', '524'],
     sources: [{ name: 'Statens vegvesen', url: 'https://www.vegvesen.no' }],
-    aliases: ['parkering', 'parkeringsplass', 'parkere', 'p-skilt', 'p skilt']
+    aliases: ['parkering', 'parkeringsplass', 'parkere', 'p-skilt', 'p skilt'],
+    visualDescription: 'Blått, kvadratisk skilt med en stor hvit P.'
   },
   {
     id: '560',
@@ -2602,7 +2603,7 @@ export const trafficSigns: TrafficSign[] = [
     imagePath: '/signs/opplysningsskilt/skilt-531-felt-for-fartsokning.jpg',
     visualDescription: 'Hvitt firkantet skilt der en rød pil viser fartsøkningsfeltet som flettes inn i det gjennomgående kjørefeltet.',
     shortExplanation: 'Viser at du kjører i et påkjøringsfelt (akselerasjonsfelt) og skal flette med trafikken.',
-    longExplanation: 'Dette skiltet opplyser om at du befinner deg i et fartsøkingsfelt, typisk ved påkjøring to motorveg eller motortrafikkveg. Du skal øke farten for å tilpasse deg flyten i hovedkjørebanen og deretter flette inn.',
+    longExplanation: 'Dette skiltet opplyser om at du befinner deg i et fartsøkingsfelt, typisk ved påkjøring til motorveg eller motortrafikkveg. Du skal øke farten for å tilpasse deg flyten i hovedkjørebanen og deretter flette inn.',
     theoryTrap: 'Fartsøkingsfeltet bruker fletteprinsippet, men du må tilpasse farten din godt slik at du ikke tvinger trafikken i hovedkjørebanen til å bremse brått. Ikke stopp opp i påkjøringsfeltet med mindre det er helt nødvendig.',
     whatToDo: [
       'Øk farten i feltet slik at du oppnår samme hastighet som trafikken på motorvegen.',
@@ -2621,7 +2622,7 @@ export const trafficSigns: TrafficSign[] = [
     slug: 'kjorefelt-slutter',
     category: 'opplysningsskilt',
     imagePath: '/signs/opplysningsskilt/skilt-532-kjorefelt-slutter.jpg',
-    visualDescription: 'Hvitt firkantet skilt der svarte piler viser feltene som fortsetter, og en rød pil viser kjørefeltet som slutter og må flette inn.',
+    visualDescription: 'Hvitt firkantet skilt der svarte piler viser feltene som fortsetter, og en rød pil viser kjørefeltet som slutter.',
     shortExplanation: 'Viser at et kjørefelt slutter framover. Kjørende i dette feltet må skifte felt.',
     longExplanation: 'Dette skiltet markerer at et kjørefelt slutter og at kjørende i dette feltet må foreta et feltskifte inn i det gjenværende feltet. Her gjelder de vanlige reglene for feltskifte, som betyr at den som skifter felt har vikeplikt for trafikk i det feltet man skal inn i.',
     theoryTrap: 'Det er lett å forveksle dette med sammenfletting (skilt 530). Ved kjørefelt slutter har du vikeplikt dersom du kjører i feltet som opphører og skal skifte felt. Ved sammenfletting (530) har ingen vikeplikt, og man fletter annenhver gang.',
@@ -3343,20 +3344,20 @@ export const trafficSigns: TrafficSign[] = [
     ]
   },
   {
-    id: '828.1',
-    code: '828.1',
+    id: '828.3',
+    code: '828.3',
     name: 'Utstrekning av stans- og parkeringsregulering (Start)',
     displayName: 'Utstrekning av stans- og parkeringsregulering (Start)',
     slug: 'start-pa-parkeringsregulering',
     category: 'underskilt',
-    imagePath: '/signs/underskilt/skilt-828-1-utstrekning-av-stans-og-parkeringsregulering.jpg',
+    imagePath: '/signs/underskilt/skilt-828-3-utstrekning-av-stans-og-parkeringsregulering.jpg',
     shortExplanation: 'Viser at stans- eller parkeringsreguleringen starter ved skiltet og gjelder fremover i pilens retning.',
     longExplanation: 'Dette underskiltet presiserer starten på en regulering for stans eller parkering. Pilen peker oppover (eller fremover), noe som betyr at forbudet eller tillatelsen gjelder fra skiltet og i kjøreretningen fremover langs kanten.',
-    theoryTrap: 'Mange forveksler start (pil opp, skilt 828.1) med slutt (pil ned, skilt 828.2). Parkerer du rett før dette skiltet, rammes du ikke av reguleringen fremover (med mindre andre generelle regler forbyr det).',
+    theoryTrap: 'Mange forveksler start (pil opp, skilt 828.3) med slutt (pil ned, skilt 828.2). Parkerer du rett før dette skiltet, rammes du ikke av reguleringen fremover (med mindre andre generelle regler forbyr det).',
     whatToDo: [
-      'Husk at reguleringen (for eksempel et stansforbud) gjelder fra skiltet og videre fremover in den retningen pilen peker.'
+      'Husk at reguleringen (for eksempel et stansforbud) gjelder fra skiltet og videre fremover i den retningen pilen peker.'
     ],
-    confusedWith: ['828.2', '828.3', '810'],
+    confusedWith: ['828.2', '828.1', '810'],
     sources: [
       { name: 'Statens vegvesen', url: 'https://www.vegvesen.no' },
       { name: 'Lovdata', url: 'https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219' }
@@ -3404,20 +3405,20 @@ export const trafficSigns: TrafficSign[] = [
     ]
   },
   {
-    id: '828.3',
-    code: '828.3',
+    id: '828.1',
+    code: '828.1',
     name: 'Utstrekning av stans- og parkeringsregulering (Gjeldende)',
     displayName: 'Utstrekning av stans- og parkeringsregulering (Gjeldende)',
     slug: 'gjeldende-parkeringsregulering',
     category: 'underskilt',
-    imagePath: '/signs/underskilt/skilt-828-3-utstrekning-av-stans-og-parkeringsregulering.jpg',
+    imagePath: '/signs/underskilt/skilt-828-1-utstrekning-av-stans-og-parkeringsregulering.jpg',
     shortExplanation: 'Viser at stans- eller parkeringsreguleringen gjelder på begge sider av skiltet.',
     longExplanation: 'Dette underskiltet bekrefter at reguleringen for stans eller parkering fortsetter å gjelde på begge sider av skiltet (både før og etter). Det har en dobbeltsidig pil som peker både opp og ned for å fungere som en gjentakelse på en lengre strekning.',
     theoryTrap: 'Det er forbudt å parkere eller stanse både før og etter dette skiltet. Det er plassert der som en påminnelse for at du ikke skal tro reguleringen er over.',
     whatToDo: [
       'Respekter at stans- eller parkeringsreguleringen er aktiv på hele denne veistrekningen på begge sider av skiltet.'
     ],
-    confusedWith: ['828.1', '828.2', '810'],
+    confusedWith: ['828.3', '828.2', '810'],
     sources: [
       { name: 'Statens vegvesen', url: 'https://www.vegvesen.no' },
       { name: 'Lovdata', url: 'https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219' }

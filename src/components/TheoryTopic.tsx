@@ -50,6 +50,7 @@ import MintCarLights from './MintCarLights'
 import ForklaringsFilm from './ForklaringsFilm'
 import MorkekjoringSjekk from './MorkekjoringSjekk'
 import OvelseskjoringSjekk from './OvelseskjoringSjekk'
+import Kontaktskjema from './Kontaktskjema'
 
 // Stabil anker-id fra seksjonstittel (gir Google mulighet til «Hopp til»-lenker i søkeresultatet)
 function sectionAnchorId(title: string): string {
@@ -431,6 +432,7 @@ export default function TheoryTopic({ topic, onBack }: TheoryTopicProps) {
                                 {section.component === 'AutomatVsManuellSammenligning' && <AutomatVsManuellSammenligning />}
                                 {section.component === 'VognkortEksempel' && <VognkortEksempel />}
                                 {section.component === 'TilhengerKalkulator' && <TilhengerKalkulator />}
+                                {section.component === 'Kontaktskjema' && <Kontaktskjema />}
                                 {section.component === 'ArticlePractice:bus' && <ArticlePractice topic="bus" />}
                                 {section.component === 'ArticlePractice:child' && <ArticlePractice topic="child" />}
                                 {section.component === 'ArticlePractice:parking' && <ArticlePractice topic="parking" />}

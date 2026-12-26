@@ -194,7 +194,6 @@ export function PromilleKalkulator() {
             {/* Advarsel over kalkulator */}
             <div style={{
                 backgroundColor: 'rgba(239, 68, 68, 0.08)',
-                borderLeft: '4px solid var(--color-error)',
                 padding: 'var(--spacing-md)',
                 borderRadius: 'var(--radius-sm)',
                 marginBottom: 'var(--spacing-lg)',

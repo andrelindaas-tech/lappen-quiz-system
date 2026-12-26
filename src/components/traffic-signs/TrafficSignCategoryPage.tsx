@@ -225,9 +225,8 @@ export default function TrafficSignCategoryPage() {
                   <div style={{
                     fontSize: '0.85rem',
                     backgroundColor: 'rgba(239, 68, 68, 0.05)',
-                    borderLeft: '3px solid var(--color-error)',
                     padding: '8px 12px',
-                    borderRadius: '0 var(--radius-sm) var(--radius-sm) 0',
+                    borderRadius: 'var(--radius-sm)',
                     marginBottom: 'var(--spacing-md)',
                   }}>
                     <strong style={{ color: 'var(--color-error)' }}>Vanlig misforståelse: </strong>

@@ -517,9 +517,8 @@ export default function TrafficSignDetailPage() {
           {sign.theoryTrap && (
             <div style={{
               backgroundColor: 'rgba(239, 68, 68, 0.05)',
-              borderLeft: '4px solid var(--color-error)',
               padding: 'var(--spacing-md) var(--spacing-lg)',
-              borderRadius: '0 var(--radius-md) var(--radius-md) 0',
+              borderRadius: 'var(--radius-md)',
               marginTop: 'var(--spacing-sm)',
             }}>
               <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-error)', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>

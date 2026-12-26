@@ -1,0 +1,30 @@
+/* Diskret hilsen på forsiden for dem som kommer tilbake. Den grønne knappen under skal fortsatt være den tydeligste. */
+/* Holder luften over boksen inne i siden, så bakgrunnen er lik i mørkt tema. */
+.tt-v2-container:has(> .tt-velkommen) { display: flow-root; }
+.tt-velkommen {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--tt-line);
+  border-radius: 10px;
+  color: var(--color-text-light);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.tt-velkommen p { margin: 0; }
+.tt-velkommen strong { color: var(--color-text); font-weight: 600; overflow-wrap: anywhere; }
+.tt-velkommen-valg { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.tt-velkommen-valg a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 40px;
+  color: var(--tt-accent-text, var(--color-primary-dark));
+  font-weight: 600;
+  text-decoration: none;
+}
+.tt-velkommen-valg a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tt-velkommen .tt-tips { max-width: none; font-size: 13px; }
+.tt-velkommen .tt-tips-merke { display: inline-flex; gap: 4px; margin: 0 4px 0 0; font-size: inherit; font-weight: 600; vertical-align: bottom; }
+.tt-velkommen .tt-tips-merke::after { content: ':'; margin-left: -4px; }
+.tt-velkommen .tt-tips-merke svg { width: 14px; height: 14px; }
+.tt-velkommen .tt-tips strong, .tt-velkommen .tt-tips a { font-weight: 600; }

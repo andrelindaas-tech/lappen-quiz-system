@@ -4,6 +4,8 @@ import Link from './InternalLink'
 import { Play, RotateCcw } from 'lucide-react'
 import { createGameAnalytics } from '../utils/gameAnalytics'
 import { DRIVE_DURATION_MS, DRIVE_STAGGER_MS, prepareMotionPath, sampleMotionPath } from '../utils/vikepliktMotion'
+import { drivingArrow } from '../utils/vikepliktPiler'
+import { shuffleWithinLevels } from '../utils/vikepliktRekkefolge'
 import {
     vikepliktScenarios,
     type VikepliktDirection,
@@ -241,6 +243,32 @@ function getVehiclePath(scenario: VikepliktScenario, vehicle: VikepliktVehicle) 
     return PATHS[vehicle.fra][vehicle.skal]
 }
 
+// Hvor langt pilen skal vises. Uten verdi blir den kort og peker rett frem.
+function arrowEnd(scenario: VikepliktScenario, vehicle: VikepliktVehicle) {
+    if (scenario.template === 'hindring') {
+        const maaRundt = scenario.obstacle?.side === (vehicle.erSpiller ? 'spiller' : 'motende')
+        return maaRundt ? 6 : undefined
+    }
+    return scenario.template !== 'rundkjoring' && vehicle.skal !== 'rett' ? 3 : undefined
+}
+
+function SceneArrows({ scenario, hidden }: { scenario: VikepliktScenario; hidden: boolean }) {
+    return (
+        <g className={`vp-arrows${hidden ? ' is-hidden' : ''}`} aria-hidden="true">
+            {scenario.vehicles.map(vehicle => {
+                const arrow = drivingArrow(getVehiclePath(scenario, vehicle), arrowEnd(scenario, vehicle), scenario.template === 'rundkjoring' ? 22 : undefined)
+                return (
+                    <g key={vehicle.id} className={`vp-arrow vp-arrow--${vehicleTone(scenario, vehicle)}`}>
+                        <path className="vp-arrow-casing" d={arrow.d} />
+                        <path className="vp-arrow-line" d={arrow.d} />
+                        <path className="vp-arrow-head" d="M 0 -11 L 8 4 L 0 1 L -8 4 Z" transform={`translate(${arrow.x} ${arrow.y}) rotate(${arrow.rotation})`} />
+                    </g>
+                )
+            })}
+        </g>
+    )
+}
+
 const SIGN_POSITIONS: Record<VikepliktDirection, { x: number; y: number }> = {
     nord: { x: 100, y: 82 },
     sor: { x: 234, y: 252 },
@@ -279,8 +307,7 @@ interface TreePosition {
 
 const TREE_POSITIONS: Record<VikepliktScenario['template'], TreePosition[]> = {
     'x-kryss': [
-        { x: 34, y: 38, scale: 1 },
-        { x: 86, y: 70, scale: 0.78 },
+        { x: 90, y: 60, scale: 0.72 },
         { x: 38, y: 108, scale: 0.68 },
         { x: 276, y: 38, scale: 0.82 },
         { x: 325, y: 72, scale: 1 },
@@ -288,8 +315,8 @@ const TREE_POSITIONS: Record<VikepliktScenario['template'], TreePosition[]> = {
         { x: 36, y: 276, scale: 0.84 },
         { x: 84, y: 326, scale: 1 },
         { x: 112, y: 278, scale: 0.64 },
-        { x: 276, y: 322, scale: 1 },
-        { x: 326, y: 276, scale: 0.78 },
+        { x: 334, y: 262, scale: 0.78 },
+        { x: 262, y: 345, scale: 0.6 },
     ],
     't-kryss': [
         { x: 34, y: 38, scale: 1 },
@@ -297,32 +324,33 @@ const TREE_POSITIONS: Record<VikepliktScenario['template'], TreePosition[]> = {
         { x: 128, y: 40, scale: 0.68 },
         { x: 181, y: 72, scale: 0.92 },
         { x: 226, y: 36, scale: 0.66 },
-        { x: 282, y: 72, scale: 0.84 },
-        { x: 328, y: 38, scale: 1 },
+        { x: 334, y: 78, scale: 0.84 },
         { x: 36, y: 276, scale: 0.84 },
         { x: 84, y: 326, scale: 1 },
-        { x: 276, y: 322, scale: 1 },
-        { x: 326, y: 276, scale: 0.78 },
+        { x: 334, y: 262, scale: 0.78 },
+        { x: 262, y: 345, scale: 0.6 },
     ],
     hindring: [
-        { x: 38, y: 42, scale: 1 },
-        { x: 92, y: 92, scale: 0.76 },
+        { x: 92, y: 96, scale: 0.76 },
+        { x: 34, y: 104, scale: 0.9 },
         { x: 42, y: 306, scale: 0.84 },
         { x: 98, y: 332, scale: 1 },
         { x: 322, y: 42, scale: 1 },
         { x: 270, y: 92, scale: 0.76 },
-        { x: 318, y: 306, scale: 0.84 },
-        { x: 262, y: 332, scale: 1 },
+        { x: 326, y: 262, scale: 0.84 },
+        { x: 262, y: 332, scale: 0.8 },
     ],
     rundkjoring: [
-        { x: 34, y: 34, scale: 0.9 },
-        { x: 82, y: 66, scale: 0.66 },
-        { x: 326, y: 34, scale: 0.9 },
-        { x: 278, y: 66, scale: 0.66 },
-        { x: 34, y: 326, scale: 0.9 },
-        { x: 78, y: 294, scale: 0.68 },
-        { x: 326, y: 326, scale: 0.9 },
-        { x: 282, y: 294, scale: 0.68 },
+        { x: 94, y: 40, scale: 0.8 },
+        { x: 36, y: 92, scale: 0.95 },
+        { x: 262, y: 46, scale: 0.72 },
+        { x: 322, y: 96, scale: 0.95 },
+        { x: 34, y: 326, scale: 1 },
+        { x: 84, y: 296, scale: 0.7 },
+        { x: 92, y: 340, scale: 0.8 },
+        { x: 328, y: 262, scale: 0.75 },
+        { x: 332, y: 334, scale: 1 },
+        { x: 286, y: 340, scale: 0.7 },
     ],
 }
 
@@ -376,6 +404,42 @@ function SceneTree({ x, y, scale }: TreePosition) {
     )
 }
 
+// Veikanten rundt rundkjøringen: fire armer med avrundede hjørner inn mot ringen. Tegnet for én kvart og dreid.
+const ROUNDABOUT_OUTLINE = [0, 1, 2, 3].map(quarter => {
+    const turn = (x: number, y: number) => {
+        for (let i = 0; i < quarter; i++) [x, y] = [y, 360 - x]
+        return `${x} ${y}`
+    }
+    return `${quarter ? 'L' : 'M'} ${turn(220, 364)} L ${turn(220, 280.4)} A 22 22 0 0 1 ${turn(230.4, 261.7)} A 96 96 0 0 0 ${turn(261.7, 230.4)} A 22 22 0 0 1 ${turn(280.4, 220)} L ${turn(364, 220)}`
+}).join(' ') + ' Z'
+
+const ISLAND_SHRUBS: [number, 'green' | 'pink' | 'yellow'][] = [
+    [10, 'green'], [40, 'pink'], [70, 'green'], [100, 'yellow'], [130, 'green'], [160, 'pink'],
+    [190, 'green'], [220, 'yellow'], [250, 'green'], [280, 'pink'], [310, 'green'], [340, 'yellow'],
+]
+
+interface HousePosition { x: number; y: number; width: number; height: number; tone: 'red' | 'grey' }
+
+// Hus sett ovenfra. De står langt fra skilt, lyssignaler og bilene.
+const HOUSES: Partial<Record<VikepliktScenario['template'], HousePosition[]>> = {
+    'x-kryss': [{ x: 14, y: 16, width: 62, height: 42, tone: 'red' }, { x: 280, y: 288, width: 62, height: 44, tone: 'grey' }],
+    't-kryss': [{ x: 250, y: 20, width: 66, height: 42, tone: 'red' }, { x: 280, y: 288, width: 62, height: 44, tone: 'grey' }],
+    rundkjoring: [{ x: 14, y: 16, width: 60, height: 42, tone: 'red' }, { x: 288, y: 22, width: 56, height: 42, tone: 'grey' }],
+    hindring: [{ x: 18, y: 24, width: 58, height: 44, tone: 'red' }, { x: 284, y: 292, width: 58, height: 44, tone: 'grey' }],
+}
+
+function SceneHouse({ x, y, width, height, tone }: HousePosition) {
+    return (
+        <g className={`vp-house vp-house--${tone}`} transform={`translate(${x} ${y})`}>
+            <rect className="vp-house-shadow" x="4" y="5" width={width} height={height} rx="2" />
+            <rect className="vp-house-roof" width={width} height={height / 2} rx="1.5" />
+            <rect className="vp-house-roof vp-house-roof--shade" y={height / 2} width={width} height={height / 2} rx="1.5" />
+            <path className="vp-house-ridge" d={`M 0 ${height / 2} H ${width}`} />
+            <rect className="vp-house-chimney" x={width * 0.68} y={height * 0.2} width="7" height="7" rx="1" />
+        </g>
+    )
+}
+
 function SceneRoad({ template }: Pick<VikepliktScenario, 'template'>) {
     return (
         <g aria-hidden="true">
@@ -386,9 +450,22 @@ function SceneRoad({ template }: Pick<VikepliktScenario, 'template'>) {
                     <path className="vp-grass-blade" d="M 10 19 l 1.4 -3 M 12 19 l -0.4 -2.6" />
                     <path className="vp-grass-blade" d="M 19 7 l 1 -2" />
                 </pattern>
+                <pattern id="vp-asphalt-texture" width="26" height="26" patternUnits="userSpaceOnUse">
+                    <circle className="vp-asphalt-light" cx="5" cy="7" r="0.6" />
+                    <circle className="vp-asphalt-light" cx="19" cy="20" r="0.5" />
+                    <circle className="vp-asphalt-dark" cx="14" cy="4" r="0.8" />
+                    <circle className="vp-asphalt-dark" cx="8" cy="18" r="0.7" />
+                    <circle className="vp-asphalt-dark" cx="23" cy="11" r="0.6" />
+                </pattern>
+                <linearGradient id="vp-car-shine" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stopColor="#fff" stopOpacity="0.28" />
+                    <stop offset="0.45" stopColor="#fff" stopOpacity="0" />
+                    <stop offset="1" stopColor="#000" stopOpacity="0.2" />
+                </linearGradient>
             </defs>
             <rect className="vp-scene-ground" width="360" height="360" />
             <rect className="vp-scene-ground-texture" width="360" height="360" fill="url(#vp-grass-texture)" />
+            {HOUSES[template]?.map((house, index) => <SceneHouse key={index} {...house} />)}
             <g className="vp-trees">
                 {TREE_POSITIONS[template].map((tree, index) => (
                     <SceneTree key={`${template}-${index}`} {...tree} />
@@ -396,52 +473,44 @@ function SceneRoad({ template }: Pick<VikepliktScenario, 'template'>) {
             </g>
             {template === 'rundkjoring' ? (
                 <>
-                    <rect className="vp-road" x="140" y="0" width="80" height="360" />
-                    <rect className="vp-road" x="0" y="140" width="360" height="80" />
-                    <circle className="vp-road" cx="180" cy="180" r="96" />
+                    <path className="vp-road vp-road-junction" d={ROUNDABOUT_OUTLINE} />
+                    <path className="vp-road-texture" d={ROUNDABOUT_OUTLINE} fill="url(#vp-asphalt-texture)" />
 
-                    <g className="vp-road-markings">
-                        <line x1="180" y1="0" x2="180" y2="83" />
-                        <line x1="180" y1="277" x2="180" y2="360" />
-                        <line x1="0" y1="180" x2="83" y2="180" />
-                        <line x1="277" y1="180" x2="360" y2="180" />
-                    </g>
-                    <g className="vp-road-edges">
-                        <line x1="140" y1="0" x2="140" y2="91" />
-                        <line x1="220" y1="0" x2="220" y2="91" />
-                        <line x1="140" y1="269" x2="140" y2="360" />
-                        <line x1="220" y1="269" x2="220" y2="360" />
-                        <line x1="0" y1="140" x2="91" y2="140" />
-                        <line x1="0" y1="220" x2="91" y2="220" />
-                        <line x1="269" y1="140" x2="360" y2="140" />
-                        <line x1="269" y1="220" x2="360" y2="220" />
-                    </g>
-
-                    <circle className="vp-roundabout-curb" cx="180" cy="180" r="53" />
-                    <circle className="vp-roundabout-island" cx="180" cy="180" r="47" />
-                    <circle className="vp-roundabout-island-texture" cx="180" cy="180" r="47" fill="url(#vp-grass-texture)" />
-                    <g className="vp-roundabout-shrubs">
-                        <SceneTree x={169} y={181} scale={0.72} />
-                        <SceneTree x={191} y={174} scale={0.62} />
-                    </g>
-
-                    <g className="vp-yield-lines">
-                        {[0, 90, 180, 270].map(rotation => (
-                            <g key={rotation} transform={`rotate(${rotation} 180 180)`}>
-                                <path d="M 184 265 l 5 8 l 5 -8 Z" />
-                                <path d="M 195 265 l 5 8 l 5 -8 Z" />
-                                <path d="M 206 265 l 5 8 l 5 -8 Z" />
+                    {[0, 90, 180, 270].map(rotation => (
+                        <g key={rotation} transform={`rotate(${rotation} 180 180)`}>
+                            <g className="vp-road-markings"><line x1="180" y1="334" x2="180" y2="364" /></g>
+                            {/* Trafikkøya skiller trafikken inn og ut */}
+                            <path className="vp-splitter" d="M 173.5 284 Q 180 280 186.5 284 L 181.6 326 Q 180 329 178.4 326 Z" />
+                            <path className="vp-splitter-grass" d="M 176.5 287 Q 180 285 183.5 287 L 180.8 315 Q 180 317 179.2 315 Z" />
+                            <g className="vp-yield-lines">
+                                {/* Rett over innkjøringsfeltet, med spissene mot den som har vikeplikt */}
+                                {[189.5, 197, 204.5, 212].map(x => <path key={x} d={`M ${x} 279 h 6 l -3 8 Z`} />)}
                             </g>
-                        ))}
-                    </g>
+                        </g>
+                    ))}
+
+                    <circle className="vp-roundabout-shadow" cx="182" cy="183" r="54" />
+                    <circle className="vp-roundabout-curb" cx="180" cy="180" r="53" />
+                    <circle className="vp-roundabout-stones" cx="180" cy="180" r="48.5" />
+                    <circle className="vp-roundabout-island" cx="180" cy="180" r="44" />
+                    <circle className="vp-roundabout-island-texture" cx="180" cy="180" r="44" fill="url(#vp-grass-texture)" />
+                    <circle className="vp-roundabout-mound" cx="180" cy="180" r="31" />
+                    <circle className="vp-roundabout-mound" cx="179" cy="178" r="19" />
+                    {ISLAND_SHRUBS.map(([degrees, tone]) => {
+                        const angle = degrees * Math.PI / 180
+                        return <circle key={degrees} className={`vp-shrub vp-shrub--${tone}`} cx={180 + Math.cos(angle) * 34} cy={180 + Math.sin(angle) * 34} r="4.6" />
+                    })}
+                    <SceneTree x={174} y={184} scale={1} />
+                    <SceneTree x={188} y={172} scale={0.78} />
                     <g className="vp-roundabout-direction" aria-hidden="true">
-                        <path d="M 191 108 Q 157 104 132 129" />
-                        <path d="M 126 135 L 138 131 L 130 123 Z" />
+                        <path d="M 191 107 Q 157 103 132 128" />
+                        <path d="M 126 134 L 138 130 L 130 122 Z" />
                     </g>
                 </>
             ) : template === 'hindring' ? (
                 <>
                     <rect className="vp-road" x="130" y="0" width="100" height="360" />
+                    <rect className="vp-road-texture" x="130" y="0" width="100" height="360" fill="url(#vp-asphalt-texture)" />
                     <g className="vp-road-markings">
                         <line x1="180" y1="0" x2="180" y2="360" />
                     </g>
@@ -458,6 +527,7 @@ function SceneRoad({ template }: Pick<VikepliktScenario, 'template'>) {
                             ? 'M 130 -4 H 230 V 112 Q 230 130 248 130 H 364 V 230 H 248 Q 230 230 230 248 V 364 H 130 V 248 Q 130 230 112 230 H -4 V 130 H 112 Q 130 130 130 112 Z'
                             : 'M -4 130 H 364 V 230 H 248 Q 230 230 230 248 V 364 H 130 V 248 Q 130 230 112 230 H -4 Z'}
                     />
+                    <path className="vp-road-texture" d={template === 'x-kryss' ? 'M 132 0 H 228 V 360 H 132 Z M 0 132 H 132 V 228 H 0 Z M 228 132 H 360 V 228 H 228 Z' : 'M 0 132 H 360 V 228 H 0 Z M 132 228 H 228 V 360 H 132 Z'} fill="url(#vp-asphalt-texture)" />
                     <g className="vp-road-markings">
                         <line x1="0" y1="180" x2="130" y2="180" />
                         <line x1="230" y1="180" x2="360" y2="180" />
@@ -474,9 +544,21 @@ function SceneSigns({ scenario }: { scenario: VikepliktScenario }) {
     if (
         scenario.regulation === 'hoyreregel'
         || scenario.regulation === 'hindring'
-        || scenario.regulation === 'rundkjoring'
         || scenario.regulation === 'trafikklys'
     ) return null
+
+    if (scenario.regulation === 'rundkjoring') {
+        // Skiltene ved innkjøringen fra sør, der en bil er på vei inn i begge situasjonene
+        return (
+            <g className="vp-scene-signs" aria-label="Vikepliktskilt og skilt for påbudt rundkjøring ved innkjøringen">
+                <path className="vp-sign-connector" d="M 222 294 H 232" />
+                <circle className="vp-sign-backdrop" cx="247" cy="294" r="16" />
+                <image href="/signs/vikeplikt.svg" x="235" y="282" width="24" height="24" />
+                <circle className="vp-sign-backdrop" cx="281" cy="294" r="16" />
+                <image href="/signs/pabudsskilt/skilt-406-pabudt-rundkjoring.jpg" x="268" y="281" width="26" height="26" style={{ clipPath: 'circle(48%)' }} />
+            </g>
+        )
+    }
 
     const player = scenario.vehicles.find(vehicle => vehicle.erSpiller)
     if (!player) return null
@@ -678,6 +760,7 @@ function SceneVehicle({
                         <rect x="10" y="7" width="3" height="8" rx="1.5" />
                     </g>
                     <rect className="vp-car-body" x="-11" y="-21" width="22" height="42" rx="5" />
+                    <rect x="-10.2" y="-20.2" width="20.4" height="40.4" rx="4.4" fill="url(#vp-car-shine)" />
                     <g className="vp-car-mirrors">
                         <rect x="-14" y="-7" width="4" height="3" rx="1" />
                         <rect x="10" y="-7" width="4" height="3" rx="1" />
@@ -695,19 +778,16 @@ function SceneVehicle({
                         <rect x="-8" y="17.6" width="4" height="2.4" rx="1" />
                         <rect x="4" y="17.6" width="4" height="2.4" rx="1" />
                     </g>
-                    <path className="vp-car-arrow" d="M 0 -2 L -4 4 L 4 4 Z" />
                     {vehicle.blinklys && vehicle.skal !== 'rett' && (
-                        <circle
-                            className="vp-indicator"
-                            cx={vehicle.skal === 'hoyre' ? 9 : -9}
-                            cy="-15"
-                            r="2.8"
-                        />
+                        <>
+                            <circle className="vp-indicator" cx={vehicle.skal === 'hoyre' ? 9.5 : -9.5} cy="-17" r="3" />
+                            <circle className="vp-indicator" cx={vehicle.skal === 'hoyre' ? 9.5 : -9.5} cy="17" r="3" />
+                        </>
                     )}
                 </g>
 
                 {vehicle.erSpiller && (
-                    <g className="vp-player-label" transform="translate(0 -40)">
+                    <g className="vp-player-label" transform={`translate(${vehicle.iRundkjoring ? '-34 22' : vehicle.fra === 'sor' ? (scenario.template === 'rundkjoring' ? '37 12' : '0 38') : '0 -40'})`}>
                         <rect x="-18" y="-10" width="36" height="20" rx="10" />
                         <text x="0" y="4" textAnchor="middle">DEG</text>
                     </g>
@@ -878,6 +958,7 @@ function IntersectionScene({
                         else trafficSignalRefs.current.delete(direction)
                     }}
                 />
+                <SceneArrows scenario={scenario} hidden={checked && playbackRun !== null} />
                 <SceneObstacle scenario={scenario} />
                 {scenario.vehicles.map(vehicle => (
                     <SceneVehicle
@@ -898,7 +979,13 @@ function IntersectionScene({
     )
 }
 
+const COMPLETED_KEY = 'tt-vikepliktspill-fullfort'
+const SCENARIO_LEVELS = vikepliktScenarios.map(scenario => scenario.level)
+
 export default function VikepliktSpill() {
+    // Første gang kommer situasjonene i fast rekkefølge, fra lett til vanskelig. Den som har
+    // fullført før, får dem stokket innenfor hvert nivå.
+    const [order, setOrder] = useState(() => vikepliktScenarios.map((_, index) => index))
     const [currentIndex, setCurrentIndex] = useState(0)
     const [score, setScore] = useState(0)
     const [selectedOrder, setSelectedOrder] = useState<string[]>([])
@@ -915,7 +1002,12 @@ export default function VikepliktSpill() {
     // Leses først etter mount, slik at SSR/prerender får identisk første render.
     useEffect(() => {
         if (typeof window === 'undefined') return
-        const requestedRound = Number(new URLSearchParams(window.location.search).get('runde'))
+        const requested = new URLSearchParams(window.location.search).get('runde')
+        if (requested === null) {
+            try { if (localStorage.getItem(COMPLETED_KEY)) setOrder(shuffleWithinLevels(SCENARIO_LEVELS)) } catch { /* privat nettlesing */ }
+            return
+        }
+        const requestedRound = Number(requested)
         if (!Number.isInteger(requestedRound) || requestedRound < 1 || requestedRound > vikepliktScenarios.length) return
 
         setCurrentIndex(requestedRound - 1)
@@ -932,7 +1024,7 @@ export default function VikepliktSpill() {
         gameAnalytics.view(vikepliktScenarios.length)
     }, [gameAnalytics])
 
-    const scenario = vikepliktScenarios[currentIndex]
+    const scenario = vikepliktScenarios[order[currentIndex]]
     const progress = ((currentIndex + 1) / vikepliktScenarios.length) * 100
 
     const seoHead = (
@@ -1021,6 +1113,7 @@ export default function VikepliktSpill() {
 
     const completeGame = () => {
         setShowResults(true)
+        try { localStorage.setItem(COMPLETED_KEY, '1') } catch { /* privat nettlesing */ }
         gameAnalytics.complete({ score, total: vikepliktScenarios.length })
     }
 
@@ -1041,6 +1134,7 @@ export default function VikepliktSpill() {
 
     const restartGame = () => {
         gameAnalytics.replay({ score, total: vikepliktScenarios.length })
+        setOrder(shuffleWithinLevels(SCENARIO_LEVELS))
         setCurrentIndex(0)
         setScore(0)
         setSelectedOrder([])
@@ -1084,7 +1178,7 @@ export default function VikepliktSpill() {
                             <div>
                                 <span className="vp-kicker">Vikepliktspillet · nivå {scenario.level}</span>
                                 <h2 id="vp-task-title">Når kjører du?</h2>
-                                <p>Trykk på kjøretøyene i rekkefølgen de skal kjøre. Sjekk svaret og se den animerte fasiten.</p>
+                                <p>Pilene viser hvor bilene skal. Trykk på bilene i den rekkefølgen de skal kjøre.</p>
                             </div>
                             <div className="vp-score" aria-label={`${score} poeng`}>
                                 <strong>{score}</strong>

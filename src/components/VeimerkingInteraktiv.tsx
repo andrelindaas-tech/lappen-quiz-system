@@ -14,8 +14,8 @@ const LINE_DATA: Record<string, LineInfo> = {
     id: 'kantlinje',
     title: 'Kantlinje',
     description:
-      'Markerer yttergrensen av kjørebanen mot veikanten eller skulder. Hvit kantlinje er standard. Gul kantlinje langs fortau eller parkering indikerer stans- og parkeringsforbud.',
-    rule: 'Ikke kjør utenfor',
+      'Viser hvor kjørebanen slutter og veiskulderen begynner. Kantlinjen er ikke en sperrelinje, selv om den er heltrukken.',
+    rule: 'Viser kanten av kjørebanen',
     ruleType: 'amber',
   },
   'stiplet-linje': {
@@ -30,7 +30,7 @@ const LINE_DATA: Record<string, LineInfo> = {
     id: 'sperrelinje',
     title: 'Heltrukken hvit linje — sperrelinje',
     description:
-      'Forbyr overkjøring og feltskifte. Går langs kjøreretningen mellom kjørefelt der forbikjøring er farlig. Brukes der sikt eller trafikkforhold er dårlige.',
+      'Skiller kjørefelt i samme kjøreretning. Du skal ikke kjøre på eller over linjen, heller ikke for å skifte felt eller kjøre forbi.',
     rule: 'Kan IKKE krysses',
     ruleType: 'red',
   },
@@ -38,8 +38,8 @@ const LINE_DATA: Record<string, LineInfo> = {
     id: 'gul-sperrelinje',
     title: 'Gul sperrelinje — skiller kjøreretninger',
     description:
-      'Heltrukken gul linje skiller kjøreretninger på toveisveier. Det er forbudt å krysse eller kjøre til venstre for gul sperrelinje — selv med god sikt.',
-    rule: 'Absolutt forbudt å krysse',
+      'Skiller trafikk i motsatte kjøreretninger. Du skal ikke kjøre på, over eller til venstre for linjen, selv om sikten er god.',
+    rule: 'Kan IKKE krysses',
     ruleType: 'red',
   },
 }
@@ -59,23 +59,17 @@ function ruleBg(type: 'green' | 'red' | 'amber'): string {
 
 // ---- SVG dimensions ------------------------------------------------------
 // viewBox: 0 0 520 200
-//   y=0..10   grass top
-//   y=10..20  shoulder (gravel tone)
-//   y=20..25  kantlinje top (white)
-//   y=25..95  lanes 1 & 3 (direction →)
-//     centre of road: y=100
-//   y=95..105 gul sperrelinje + sperrelinje  (split line)
-//   y=105..175 lanes 2 & 4 (direction ←)
-//   y=175..180 kantlinje bottom (white)
-//   y=180..190 shoulder
-//   y=190..200 grass bottom
-//
-// Vertical split between gul/hvit sperrelinje: x=260
+// Sett ovenfra, med høyrekjøring: feltene øverst går mot venstre, feltene nederst mot høyre.
+//   y=22   kantlinje
+//   y=62   kjørefeltlinje mellom feltene mot venstre
+//   y=100  gul sperrelinje mellom kjøreretningene
+//   y=138  mellom feltene mot høyre: kjørefeltlinje til x=260, deretter hvit sperrelinje
+//   y=178  kantlinje
 
 const TOP_KANT_Y = 22
 const BOT_KANT_Y = 178
 const CENTER_Y = 100
-const GUL_X_END = 260
+const FELT_Y = 139.5
 const HVT_X_START = 260
 
 export default function VeimerkingInteraktiv() {
@@ -118,7 +112,7 @@ export default function VeimerkingInteraktiv() {
           <rect x="0" y="25" width="520" height="150" fill="#374151" />
 
           {/* ---- Kjørefeltsstriper (stiplet hvit) y≈62 —— felt 1/3 ------- */}
-          {/* Dashes in top half (lanes 1 & 3) */}
+          {/* Feltene mot venstre */}
           {Array.from({ length: 9 }).map((_, i) => (
             <rect
               key={`d1-${i}`}
@@ -130,8 +124,8 @@ export default function VeimerkingInteraktiv() {
               opacity={0.9}
             />
           ))}
-          {/* Dashes in bottom half (lanes 2 & 4) */}
-          {Array.from({ length: 9 }).map((_, i) => (
+          {/* Feltene mot høyre, fram til sperrelinjen begynner */}
+          {Array.from({ length: 4 }).map((_, i) => (
             <rect
               key={`d2-${i}`}
               x={i * 60 + 10}
@@ -143,10 +137,10 @@ export default function VeimerkingInteraktiv() {
             />
           ))}
 
-          {/* ---- Gul sperrelinje (venstre halvdel — skiller retninger) --- */}
+          {/* ---- Gul sperrelinje (skiller kjøreretningene) --- */}
           <line
             x1="0" y1={CENTER_Y}
-            x2={GUL_X_END} y2={CENTER_Y}
+            x2={520} y2={CENTER_Y}
             stroke="#facc15"
             strokeWidth={4}
             style={{ ...lineHighlight('gul-sperrelinje') }}
@@ -154,7 +148,7 @@ export default function VeimerkingInteraktiv() {
           {/* Hit area for gul sperrelinje */}
           <rect
             x="0" y={CENTER_Y - 10}
-            width={GUL_X_END} height={20}
+            width={520} height={20}
             fill="transparent"
             style={{ cursor: 'pointer' }}
             onClick={() => toggle('gul-sperrelinje')}
@@ -162,7 +156,7 @@ export default function VeimerkingInteraktiv() {
           {isActive('gul-sperrelinje') && (
             <rect
               x="0" y={CENTER_Y - 6}
-              width={GUL_X_END} height={12}
+              width={520} height={12}
               fill="none"
               stroke="#facc15"
               strokeWidth="2"
@@ -171,17 +165,17 @@ export default function VeimerkingInteraktiv() {
             />
           )}
 
-          {/* ---- Hvit sperrelinje (høyre halvdel — mellom felt 3/4) ------- */}
+          {/* ---- Hvit sperrelinje (mellom feltene mot høyre) ------- */}
           <line
-            x1={HVT_X_START} y1={CENTER_Y}
-            x2="520" y2={CENTER_Y}
+            x1={HVT_X_START} y1={FELT_Y}
+            x2="520" y2={FELT_Y}
             stroke="white"
             strokeWidth={4}
             style={{ ...lineHighlight('sperrelinje') }}
           />
           {/* Hit area for hvit sperrelinje */}
           <rect
-            x={HVT_X_START} y={CENTER_Y - 10}
+            x={HVT_X_START} y={FELT_Y - 10}
             width={520 - HVT_X_START} height={20}
             fill="transparent"
             style={{ cursor: 'pointer' }}
@@ -189,7 +183,7 @@ export default function VeimerkingInteraktiv() {
           />
           {isActive('sperrelinje') && (
             <rect
-              x={HVT_X_START} y={CENTER_Y - 6}
+              x={HVT_X_START} y={FELT_Y - 6}
               width={520 - HVT_X_START} height={12}
               fill="none"
               stroke="white"
@@ -244,19 +238,17 @@ export default function VeimerkingInteraktiv() {
             onClick={() => toggle('kantlinje')}
           />
 
-          {/* ---- Stiplet midtlinje (felt-deler, høyre halvdel, klikkbar) -- */}
-          {/* Invisible clickable strip over dashes in top half (felt 1/3) */}
-          <rect
+          {/* ---- Kjørefeltlinjer (klikkbare) -- */}
+                    <rect
             x="0" y={55}
             width="520" height={16}
             fill="transparent"
             style={{ cursor: 'pointer' }}
             onClick={() => toggle('stiplet-linje')}
           />
-          {/* Invisible clickable strip over dashes in bottom half (felt 2/4) */}
-          <rect
+                    <rect
             x="0" y={131}
-            width="520" height={16}
+            width={HVT_X_START} height={16}
             fill="transparent"
             style={{ cursor: 'pointer' }}
             onClick={() => toggle('stiplet-linje')}
@@ -264,7 +256,7 @@ export default function VeimerkingInteraktiv() {
           {isActive('stiplet-linje') && (
             <>
               <rect
-                x="0" y={58}
+                x="0" y={60}
                 width="520" height={8}
                 fill="none"
                 stroke="white"
@@ -273,8 +265,8 @@ export default function VeimerkingInteraktiv() {
                 opacity={0.5}
               />
               <rect
-                x="0" y={134}
-                width="520" height={8}
+                x="0" y={136}
+                width={HVT_X_START} height={8}
                 fill="none"
                 stroke="white"
                 strokeWidth="1.5"
@@ -285,23 +277,25 @@ export default function VeimerkingInteraktiv() {
           )}
 
           {/* ---- Kjøreretningspiler -------------------------------------- */}
-          {/* → pil i felt 1 (top half) */}
-          <text x="120" y={50} fill="white" fontSize="16" textAnchor="middle" opacity={0.6} style={{ pointerEvents: 'none' }}>→</text>
-          <text x="380" y={50} fill="white" fontSize="16" textAnchor="middle" opacity={0.6} style={{ pointerEvents: 'none' }}>→</text>
-          {/* ← pil i felt 2 (bottom half) */}
-          <text x="120" y={158} fill="white" fontSize="16" textAnchor="middle" opacity={0.6} style={{ pointerEvents: 'none' }}>←</text>
-          <text x="380" y={158} fill="white" fontSize="16" textAnchor="middle" opacity={0.6} style={{ pointerEvents: 'none' }}>←</text>
+          <text x="60" y={48} fill="white" fontSize="16" textAnchor="middle" opacity={0.6} style={{ pointerEvents: 'none' }}>←</text>
+          <text x="460" y={48} fill="white" fontSize="16" textAnchor="middle" opacity={0.6} style={{ pointerEvents: 'none' }}>←</text>
+          <text x="60" y={86} fill="white" fontSize="16" textAnchor="middle" opacity={0.6} style={{ pointerEvents: 'none' }}>←</text>
+          <text x="460" y={86} fill="white" fontSize="16" textAnchor="middle" opacity={0.6} style={{ pointerEvents: 'none' }}>←</text>
+          <text x="60" y={125} fill="white" fontSize="16" textAnchor="middle" opacity={0.6} style={{ pointerEvents: 'none' }}>→</text>
+          <text x="460" y={125} fill="white" fontSize="16" textAnchor="middle" opacity={0.6} style={{ pointerEvents: 'none' }}>→</text>
+          <text x="60" y={163} fill="white" fontSize="16" textAnchor="middle" opacity={0.6} style={{ pointerEvents: 'none' }}>→</text>
+          <text x="460" y={163} fill="white" fontSize="16" textAnchor="middle" opacity={0.6} style={{ pointerEvents: 'none' }}>→</text>
 
           {/* ---- Label — gul sperrelinje --------------------------------- */}
-          <text x="130" y={96} fill="#facc15" fontSize="8.5" textAnchor="middle" opacity={0.8} style={{ pointerEvents: 'none' }}>
+          <text x="260" y={95} fill="#facc15" fontSize="8.5" textAnchor="middle" opacity={0.8} style={{ pointerEvents: 'none' }}>
             Gul sperrelinje
           </text>
           {/* ---- Label — hvit sperrelinje -------------------------------- */}
-          <text x="390" y={96} fill="rgba(255,255,255,0.7)" fontSize="8.5" textAnchor="middle" style={{ pointerEvents: 'none' }}>
+          <text x="390" y={134} fill="rgba(255,255,255,0.7)" fontSize="8.5" textAnchor="middle" style={{ pointerEvents: 'none' }}>
             Hvit sperrelinje
           </text>
           {/* ---- Label — stiplet linje ----------------------------------- */}
-          <text x="260" y={52} fill="rgba(255,255,255,0.6)" fontSize="8" textAnchor="middle" style={{ pointerEvents: 'none' }}>
+          <text x="260" y={57} fill="rgba(255,255,255,0.6)" fontSize="8" textAnchor="middle" style={{ pointerEvents: 'none' }}>
             Kjørefeltlinje
           </text>
           {/* ---- Label — kantlinje --------------------------------------- */}

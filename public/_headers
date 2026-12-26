@@ -14,3 +14,7 @@
 # Forklaringsfilmene: filnavnene er faste, så de mellomlagres i ett døgn og fornyes i bakgrunnen.
 /video/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# 3D-modellene: gi filen nytt navn når modellen endres.
+/models/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

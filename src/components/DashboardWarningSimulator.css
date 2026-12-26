@@ -43,7 +43,7 @@
 .dw-detail-icon { flex-shrink: 0; width: 56px; height: 50px; padding: 6px; border-radius: 10px; background: #14252d; color: var(--lamp-color); }
 .dw .dw-card h4 { margin: 3px 0; font-size: 22px; line-height: 1.4; color: var(--color-text, #172c2c); }
 .dw .dw-card p { font-size: 14px; line-height: 1.7; margin: 14px 0; }
-.dw .dw-action { padding: 15px 18px; border-left: 3px solid #398b79; background: var(--color-bg-secondary, #edf5f1); border-radius: 0 10px 10px 0; font-size: 13px; }
+.dw .dw-action { padding: 15px 18px; background: var(--color-bg-secondary, #edf5f1); border-radius: 10px; font-size: 13px; }
 .dw .dw-action p { margin: 5px 0 0; }
 .dw .dw-remember { color: var(--color-text-light, #566b6a); font-size: 12px; }
 .dw-light-mode { display: flex; gap: 4px; margin-top: 15px; }

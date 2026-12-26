@@ -8,7 +8,7 @@ describe('Gratis resultatanalyse', () => {
     it.each([ [8, true], [6, false] ] as const)('viser riktig status for %i riktige og prioriterer feil ved stryk', (correctCount, passed) => {
         const html = renderToStaticMarkup(<ResultScreen result={{correctCount, totalCount:10, errors:10-correctCount, percentage:correctCount*10, maxErrors:2, passed}} mode={{name:'Ekspresstest',description:'',questionCount:10,maxErrors:2}} onRestart={() => {}} onReview={() => {}} onReturnHome={() => {}} />)
         expect(html).toContain(passed ? 'Bestått på denne øvingstesten' : 'Ikke bestått på denne øvingstesten')
-        expect(html).toContain('Krav i denne testen: 8 riktige av 10.')
+        expect(html).toContain(`${10 - correctCount} feil · Maks 2 feil`)
         expect(html).toContain('Bestått her er ingen garanti')
         if (!passed) expect(html.indexOf('Se feilsvarene (4)')).toBeLessThan(html.indexOf('Ta testen på nytt'))
     })

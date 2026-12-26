@@ -2,16 +2,31 @@
 import { supabase, type Question } from './supabase'
 
 /**
+ * Databasen trekker også spørsmål som er slått av. Vi ber om noen ekstra, tar bort dem som er av,
+ * og velger spørsmål eleven ikke har sett, først.
+ */
+export function velgSporsmal<T extends { id: number }>(trukket: T[], antall: number, sett: Set<number> = new Set()): T[] {
+  const aktive = trukket.filter(q => (q as { is_active?: boolean }).is_active !== false)
+  return [...aktive.filter(q => !sett.has(q.id)), ...aktive.filter(q => sett.has(q.id))].slice(0, antall)
+}
+const EKSTRA = 10
+/** Så mange spørsmål henter siden høyst i ett kall. Databasen skal ha samme grense. */
+export const MAKS_PER_KALL = 60
+
+/**
  * Fetches random questions from Supabase
  * Self-healing: Handles errors gracefully with descriptive messages
  */
-export async function fetchRandomQuestions(count: number): Promise<Question[]> {
+export async function fetchRandomQuestions(count: number, sett: Set<number> = new Set()): Promise<Question[]> {
   try {
     console.log(`📡 Fetching questions from Supabase...`)
 
     // Fetch random questions from database using RPC
-    const { data, error } = await (supabase as any)
-      .rpc('get_random_questions', { p_count: count })
+    // Har eleven sett mange fra før, henter vi to ganger, så det blir nok nye å velge mellom.
+    const p_count = Math.min(MAKS_PER_KALL, sett.size ? MAKS_PER_KALL : count + EKSTRA)
+    const svar = await Promise.all(Array.from({ length: sett.size > 100 ? 2 : 1 }, () => (supabase as any).rpc('get_random_questions', { p_count })))
+    const error = svar.find(s => s.error)?.error
+    const data = [...new Map(svar.flatMap(s => (s.data ?? []) as Question[]).map(q => [q.id, q])).values()]
 
     if (error) {
       console.error('❌ Supabase RPC error:', error)
@@ -23,7 +38,7 @@ export async function fetchRandomQuestions(count: number): Promise<Question[]> {
     }
 
     console.log(`✅ Loaded ${data.length} random questions from server`)
-    return shuffleArray(data)
+    return shuffleArray(velgSporsmal(data, count, sett))
 
   } catch (err) {
     // Self-healing: Log error for debugging but re-throw for UI handling
@@ -48,7 +63,7 @@ export async function fetchQuestionsByCategory(count: number, category: string):
     // Fetch questions filtered by category using RPC
     const { data, error } = await (supabase as any)
       .rpc('get_random_questions_by_category', {
-        p_count: count,
+        p_count: count + EKSTRA,
         p_category: category
       })
 
@@ -62,7 +77,7 @@ export async function fetchQuestionsByCategory(count: number, category: string):
     }
 
     console.log(`✅ Loaded ${data.length} questions from server for category "${category}"`)
-    return shuffleArray(data)
+    return shuffleArray(velgSporsmal(data as Question[], count))
 
   } catch (err) {
     console.error('💥 Question service error:', err)

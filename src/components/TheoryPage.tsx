@@ -45,7 +45,7 @@ const articleCategorySections = [
     {
         title: 'Fart og plassering',
         description: 'Øv på fartsgrenser, feltvalg, forbikjøring, kollektivfelt og riktig plassering.',
-        ids: ['fartsgrenser', 'feltvalg-fletting-kollektivfelt', 'blindsone', 'forbikjoring', 'kollektivfelt-og-elbil', 'motorvei-regler']
+        ids: ['fartsgrenser', 'kjorebane-kjorefelt-veiskulder', 'feltvalg-fletting-kollektivfelt', 'blindsone', 'forbikjoring', 'kollektivfelt-og-elbil', 'motorvei-regler', 'lysbruk-morkekjoring']
     },
     {
         title: 'Bremselengde og reaksjonstid',
@@ -55,7 +55,7 @@ const articleCategorySections = [
     {
         title: 'Parkering og stans',
         description: 'Se reglene for stans, parkering og situasjoner der du må være ekstra varsom.',
-        ids: ['stans-og-parkering', 'tunnelsikkerhet']
+        ids: ['stans-og-parkering', 'rygging-og-vending', 'tunnelsikkerhet']
     },
     {
         title: 'Veimerking',
@@ -103,6 +103,7 @@ const getTopicIcon = (id: string) => {
             return <Layers size={24} strokeWidth={1.8} />
         case 'veimerking':
         case 'feltvalg-fletting-kollektivfelt':
+        case 'kjorebane-kjorefelt-veiskulder':
         case 'buss-fra-holdeplass':
         case 'planovergang-regler':
         case 'kollektivfelt-og-elbil':
@@ -115,6 +116,7 @@ const getTopicIcon = (id: string) => {
         case 'forerstottesystemer':
             return <Car size={24} strokeWidth={1.8} />
         case 'stroket-teoriproven':
+        case 'rygging-og-vending':
             return <RefreshCcw size={24} strokeWidth={1.8} />
         case 'ovingskjoring':
         case 'barn-i-bil-og-sikring':

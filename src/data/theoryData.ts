@@ -437,7 +437,7 @@ export const theoryTopics: TheoryTopic[] = [
             {
                 title: "Kombinert linje",
                 type: 'text',
-                content: "![Kombinert linje sett ovenfra med bilens plassering markert. Til venstre ligger varsellinjen nærmest bilen og forbikjøring er tillatt. Til høyre ligger sperrelinjen nærmest og forbikjøring er forbudt.](/images/veimerking-kombinert-linje.svg)\n*Kombinert linje 1006: det er linjen nærmest deg som gjelder.*\n\nKombinert linje består av to linjer ved siden av hverandre (for eksempel en stiplet linje og en heltrukken linje). Da gjelder alltid regelen for den linjen som ligger nærmest din side av veien.\n\nHvis den stiplede linjen ligger nærmest din side, kan du krysse linjene når det er trygt og lovlig. Hvis den heltrukne linjen ligger nærmest din side, er det forbudt å krysse eller kjøre over linjene."
+                content: "![To bilder av en rød bil på landevei med kombinert gul linje. Til venstre ligger den stiplede linjen nærmest bilen, og den kan krysse. Til høyre ligger den heltrukne linjen nærmest, og den kan ikke krysse.](/images/veimerking/kombinert-linje.webp)\n*Du kjører den røde bilen. Linjen nærmest deg gjelder. Er den stiplet, kan du krysse når det er trygt og lovlig.*\n\nKombinert linje består av to linjer ved siden av hverandre (for eksempel en stiplet linje og en heltrukken linje). Da gjelder alltid regelen for den linjen som ligger nærmest din side av veien.\n\nHvis den stiplede linjen ligger nærmest din side, kan du krysse linjene når det er trygt og lovlig. Hvis den heltrukne linjen ligger nærmest din side, er det forbudt å krysse eller kjøre over linjene."
             },
             {
                 title: "Vikelinje, stopplinje og annen oppmerking",
@@ -1719,7 +1719,7 @@ export const theoryTopics: TheoryTopic[] = [
             {
                 title: "Andre regler du må kunne",
                 type: "text",
-                content: "### Kan du stanse på venstre side av veien?\n\nDet er ikke et generelt forbud mot å parkere mot kjøreretningen. Du må likevel kontrollere hvilke skilt som gjelder på den aktuelle siden, og all kjøring inn og ut av plassen må være lovlig og trygg. Parkeringsskilt gjelder normalt i veiens kjøreretning fra skiltet til neste skilt eller veikryss. Din parkeringsretning endrer ikke dette. Se [Statens vegvesen om hvor parkeringsskilt gjelder](https://www.vegvesen.no/trafikkinformasjon/vei-og-skilt/parkering/parkeringsregler/hvor-gjelder-parkeringsskiltet/).\n\n### Kan man parkere på forkjørsvei?\n\nPå forkjørsvei med høyere fartsgrense enn 50 km/t er det forbudt å parkere på kjørebanen. Dette gjelder også uten et eget parkeringsforbudsskilt. Ved 50 km/t eller lavere gjelder ikke dette særforbudet, men skilt, andre parkeringsregler, sikt og sikkerhet kan fortsatt hindre parkering. Se trafikkreglene § 17 nr. 3.\n\n### Må du alltid kunne stanse?\n\nJa. Etter trafikkreglene skal du alltid kjøre slik at du kan stanse for enhver påregnelig hindring. Det betyr at fart, sikt, føre og trafikkforhold bestemmer hvor fort du kan kjøre. Dette gjelder selv om fartsgrensen er høyere.\n\nDenne regelen henger tett sammen med bremselengde, reaksjonstid og sikt. Du må kunne stoppe trygt hvis det dukker opp en fotgjenger, syklist, bil eller annen hindring foran deg."
+                content: "### Kan du stanse på venstre side av veien?\n\nDet er ikke et generelt forbud mot å parkere mot kjøreretningen. Du må likevel kontrollere hvilke skilt som gjelder på den aktuelle siden, og all kjøring inn og ut av plassen må være lovlig og trygg. Se også [rygging inn og ut av parkering](/laeringsressurser/rygging-og-vending/). Parkeringsskilt gjelder normalt i veiens kjøreretning fra skiltet til neste skilt eller veikryss. Din parkeringsretning endrer ikke dette. Se [Statens vegvesen om hvor parkeringsskilt gjelder](https://www.vegvesen.no/trafikkinformasjon/vei-og-skilt/parkering/parkeringsregler/hvor-gjelder-parkeringsskiltet/).\n\n### Kan man parkere på forkjørsvei?\n\nPå forkjørsvei med høyere fartsgrense enn 50 km/t er det forbudt å parkere på [kjørebanen](/laeringsressurser/kjorebane-kjorefelt-veiskulder/). Dette gjelder også uten et eget parkeringsforbudsskilt. Ved 50 km/t eller lavere gjelder ikke dette særforbudet, men skilt, andre parkeringsregler, sikt og sikkerhet kan fortsatt hindre parkering. Se trafikkreglene § 17 nr. 3.\n\n### Må du alltid kunne stanse?\n\nJa. Etter trafikkreglene skal du alltid kjøre slik at du kan stanse for enhver påregnelig hindring. Det betyr at fart, sikt, føre og trafikkforhold bestemmer hvor fort du kan kjøre. Dette gjelder selv om fartsgrensen er høyere.\n\nDenne regelen henger tett sammen med bremselengde, reaksjonstid og sikt. Du må kunne stoppe trygt hvis det dukker opp en fotgjenger, syklist, bil eller annen hindring foran deg."
             },
             {
                 title: "Typiske teorifeller",
@@ -3235,119 +3235,66 @@ Du bør kunne:
         seoDescription: 'Lær forskjellen på feltskifte og fletting, hvordan du bruker kollektivfelt og sambruksfelt, og hva som gjelder ved påkjøring og feltvalg til teoriprøven.',
         sections: [
             {
-                title: '1. Kort forklart',
+                title: 'Kort forklart',
                 type: 'text',
-                content: 'Feltvalg betyr å velge riktig kjørefelt i god tid. Feltskifte betyr at du bytter fra ett felt til et annet, og da har du vikeplikt for trafikken i feltet du skal inn i. Fletting gjelder når to vanlige kjørefelt i samme retning blir til ett; da skal førerne tilpasse farten og slippe hverandre inn vekselvis. Kollektivfelt og sambruksfelt kan bare brukes når skilt og eventuelle [underskilt](/trafikkskilt/underskilt/) tillater det.'
+                content: 'Velg riktig kjørefelt i god tid. Hvilken regel som gjelder, avhenger av hva du skal gjøre:\n\n- **Feltskifte:** Du bytter felt og har vikeplikt for trafikken i feltet du skal inn i.\n- **Fletting:** To felt i samme retning blir til ett. Alle tilpasser farten og slipper hverandre inn vekselvis.\n- **Kollektivfelt og sambruksfelt:** Skilt og [underskilt](/trafikkskilt/underskilt/) avgjør om du kan bruke feltet.'
             },
             {
-                title: '2. Hva betyr feltvalg?',
+                title: 'Slik velger du riktig felt',
                 type: 'text',
-                content: 'Feltvalg er plasseringen din før du kommer til en situasjon der veien deler seg, feltene får ulike retninger, eller ett felt har egne regler. Riktig feltvalg gjør trafikken mer forutsigbar for alle rundt deg.\n\nDu må velge felt tidlig nok til at du slipper brå feltbytter. Det gjelder særlig før kryss, [rundkjøringer](/laeringsressurser/rundkjoring/), avkjøringer, påkjøringer til motorvei, kollektivfelt og steder der feltpiler viser hvilken retning feltet gjelder for.\n\nEt godt feltvalg bygger på fem ting:\n- skilt over eller ved kjørefeltet\n- vegoppmerking, som piler, kjørefeltlinjer og sperrelinjer\n- trafikklys og pilsignaler\n- hvor du skal videre\n- trafikkflyt, avstand og sikt\n\nHvis du oppdager for sent at du ligger i feil felt, er det ofte tryggere å følge feltet videre og finne en ny lovlig vei tilbake enn å presse deg inn i siste øyeblikk.\n\nUsikker på hva som er kjørebane og hva som er kjørefelt? Se [kjørebane, kjørefelt og veiskulder](/laeringsressurser/kjorebane-kjorefelt-veiskulder/) med tegninger.'
+                content: 'Bestem deg tidlig, så slipper du brå feltbytter før kryss, [rundkjøringer](/laeringsressurser/rundkjoring/) og avkjøringer. Se etter:\n\n- [skilt](/laeringsressurser/skilt/) over eller ved feltet\n- piler, stiplede linjer og sperrelinjer i [veimerkingen](/laeringsressurser/veimerking/)\n- trafikklys og pilsignaler\n- felt som er reservert for buss, taxi, sykkel eller sambruk\n\nPilene i kjørefeltet viser hvilken retning feltet er beregnet for. Har venstre felt bare pil til venstre, skal du ikke kjøre rett frem derfra. Et grønt pilsignal gjelder bare i pilens retning.\n\nPå en enveiskjørt vei kan flere felt gå samme vei. Skal du til venstre, plasserer du deg vanligvis mot venstre i god tid.\n\n**Havnet du i feil felt?** Følg feltet videre og finn en ny vei tilbake. Det er tryggere enn å presse deg inn i siste øyeblikk.\n\nUsikker på begrepene? Se [kjørebane, kjørefelt og veiskulder](/laeringsressurser/kjorebane-kjorefelt-veiskulder/).'
             },
             {
-                title: '3. Feltskifte, fletting og påkjøring er ikke det samme',
+                title: 'Feltskifte, fletting og påkjøring er ikke det samme',
                 type: 'table',
-                content: '<div style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem;"><table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px; font-weight: 600;">Situasjon</th><th style="padding: 12px 8px; font-weight: 600;">Hva betyr det?</th><th style="padding: 12px 8px; font-weight: 600;">Hovedregel</th><th style="padding: 12px 8px; font-weight: 600;">Typisk teorifelle</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Feltvalg</td><td style="padding: 12px 8px;">Du velger riktig felt før kryss, rundkjøring eller avkjøring</td><td style="padding: 12px 8px;">Planlegg tidlig og plasser deg tydelig</td><td style="padding: 12px 8px; color: #E24B4A;">Å bytte felt for sent</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Feltskifte</td><td style="padding: 12px 8px;">Du bytter fra ett kjørefelt til et annet</td><td style="padding: 12px 8px;">Du har vikeplikt for trafikken i feltet du skal inn i</td><td style="padding: 12px 8px; color: #E24B4A;">Å tro at blinklys gir deg rett til å skifte felt</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Fletting</td><td style="padding: 12px 8px;">To vanlige felt i samme retning går sammen til ett</td><td style="padding: 12px 8px;">Førerne skal tilpasse farten og slippe hverandre inn vekselvis</td><td style="padding: 12px 8px; color: #E24B4A;">Å tro at ett felt alltid har absolutt forkjørsrett</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Påkjøring med vikeplikt</td><td style="padding: 12px 8px;">Du kjører inn på en vei der du har vikeplikt</td><td style="padding: 12px 8px;">Du må vente på trygg luke</td><td style="padding: 12px 8px; color: #E24B4A;">Å tro at all påkjøring til motorvei er fletting</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Akselerasjonsfelt</td><td style="padding: 12px 8px;">Du bruker feltet til å komme opp i fart før innkjøring</td><td style="padding: 12px 8px;">Kom opp i fart, observer og finn luke</td><td style="padding: 12px 8px; color: #E24B4A;">Å legge seg inn for tidlig eller for sakte</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Kollektivfelt</td><td style="padding: 12px 8px;">Et felt reservert for bestemte trafikantgrupper</td><td style="padding: 12px 8px;">Skilt og underskilt avgjør hvem som kan bruke feltet</td><td style="padding: 12px 8px; color: #E24B4A;">Å overse tidsrom eller vilkår på underskilt</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Sambruksfelt</td><td style="padding: 12px 8px;">Et felt for kjøretøy som oppfyller bestemte vilkår</td><td style="padding: 12px 8px;">Følg skiltet, ofte krav til antall personer</td><td style="padding: 12px 8px; color: #E24B4A;">Å tro at alle personbiler kan bruke feltet</td></tr></tbody></table></div>'
+                content: '<div style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem;"><table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px; font-weight: 600;">Situasjon</th><th style="padding: 12px 8px; font-weight: 600;">Hva betyr det?</th><th style="padding: 12px 8px; font-weight: 600;">Hovedregel</th><th style="padding: 12px 8px; font-weight: 600;">Typisk teorifelle</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Feltskifte</td><td style="padding: 12px 8px;">Du bytter fra ett kjørefelt til et annet</td><td style="padding: 12px 8px;">Du har vikeplikt for trafikken i feltet du skal inn i</td><td style="padding: 12px 8px; color: #E24B4A;">Å tro at blinklys gir deg rett til å skifte felt</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Fletting</td><td style="padding: 12px 8px;">To vanlige felt i samme retning går sammen til ett</td><td style="padding: 12px 8px;">Førerne skal tilpasse farten og slippe hverandre inn vekselvis</td><td style="padding: 12px 8px; color: #E24B4A;">Å tro at ett felt alltid har absolutt forkjørsrett</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Påkjøring med vikeplikt</td><td style="padding: 12px 8px;">Du kjører inn på en vei der du har vikeplikt</td><td style="padding: 12px 8px;">Du må vente på trygg luke</td><td style="padding: 12px 8px; color: #E24B4A;">Å tro at all påkjøring til motorvei er fletting</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Akselerasjonsfelt</td><td style="padding: 12px 8px;">Du bruker feltet til å komme opp i fart før innkjøring</td><td style="padding: 12px 8px;">Kom opp i fart, observer og finn luke</td><td style="padding: 12px 8px; color: #E24B4A;">Å legge seg inn for tidlig eller for sakte</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Kollektivfelt</td><td style="padding: 12px 8px;">Et felt reservert for bestemte trafikantgrupper</td><td style="padding: 12px 8px;">Skilt og underskilt avgjør hvem som kan bruke feltet</td><td style="padding: 12px 8px; color: #E24B4A;">Å overse tidsrom eller vilkår på underskilt</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600; white-space: nowrap;">Sambruksfelt</td><td style="padding: 12px 8px;">Et felt for kjøretøy som oppfyller bestemte vilkår</td><td style="padding: 12px 8px;">Følg skiltet, ofte krav til antall personer</td><td style="padding: 12px 8px; color: #E24B4A;">Å tro at alle personbiler kan bruke feltet</td></tr></tbody></table></div>'
             },
             {
-                title: '4. Fletting: glidelåsprinsippet',
+                title: 'Fletting: glidelåsprinsippet',
                 type: 'text',
-                content: 'Ved fletting blir to vanlige kjørefelt i samme retning til ett felt. Da skal førerne tilpasse farten slik at bilene kan fortsette vekselvis, omtrent som en glidelås.\n\nDet betyr ikke at du skal presse deg frem. Det betyr heller ikke at du skal stoppe unødvendig tidlig og lage lang kø bak deg. Målet er flyt: finn plassen din i rekken, tilpass farten og gjør valget ditt tydelig.\n\nSlik gjør du fletting riktig:\n- bruk begge felt frem til flettingen\n- se langt frem og finn en naturlig luke\n- bruk speil, blindsone og blinklys\n- legg deg ikke rett ved siden av en annen bil hvis du snart skal flette\n- tilpass farten to trafikken i feltet ved siden av\n- slipp inn annenhver bil når det er tett trafikk\n\n![Illustrasjon av fletting der kjøretøy tilpasser farten for å slippe hverandre inn vekselvis.](/images/feltvalg-fletting-glidelas.png)\n*Ved fletting skal trafikken i feltene tilpasse farten og slippe hverandre inn vekselvis.*\n\n**Bildeoppgave:**\nDu kjører i feltet som snart flettes sammen med feltet ved siden av. Hvordan bør du opptre?\n*Riktig svar:* Tilpass farten, finn plass i rekken og samarbeid med trafikken i det andre feltet slik at bilene kan kjøre videre vekselvis.'
+                content: 'Ved fletting kjører bilene videre annenhver gang, omtrent som en glidelås. Du skal ikke presse deg frem, men heller ikke stoppe tidlig og lage kø bak deg.\n\nStår det [skilt 532 Kjørefelt slutter](/trafikkskilt/opplysningsskilt/kjorefelt-slutter/), er det annerledes. Da har den som ligger i feltet som slutter, vikeplikt.\n\nSlik gjør du det:\n- bruk begge feltene frem til flettingen\n- se langt frem og finn plassen din i rekken\n- unngå å ligge rett ved siden av en annen bil\n- bruk speil, blindsone og blinklys\n- tilpass farten, og slipp inn annenhver bil når det er tett\n\n![Illustrasjon av fletting der kjøretøy tilpasser farten for å slippe hverandre inn vekselvis.](/images/feltvalg-fletting-glidelas.png)\n*Ved fletting tilpasser trafikken i begge feltene farten.*'
             },
             {
-                title: '5. Feltskifte: du har vikeplikt',
+                title: 'Feltskifte: du har vikeplikt',
                 type: 'text',
-                content: 'Ved vanlig feltskifte er regelen strengere enn ved fletting. Hvis du skal skifte fra ett kjørefelt til et annet, har du [vikeplikt](/laeringsressurser/vikeplikt/) for kjøretøy som allerede er i feltet du skal inn i.\n\nBlinklys er bare et signal om hva du ønsker å gjøre. Det gir deg ikke rett til å skifte felt. Før du legger deg inn må du kontrollere speil, [blindsone](/laeringsressurser/blindsone/), avstand og fart. Hvis feltet ikke er ledig, venter du.\n\nDette er typisk feltskifte:\n- du bytter felt på motorvei for å kjøre forbi (les om [forbikjøring](/laeringsressurser/forbikjoring/))\n- du legger deg fra høyre til venstre felt før en [rundkjøring](/laeringsressurser/rundkjoring/)\n- du vil inn i et svingefelt før et kryss\n- du vil ut av kollektivfelt eller inn i kollektivfelt\n- du bytter felt fordi feltet ditt går i feil retning\n\n**Hovedpoenget til teoriprøven:**\nHvis feltet du skal inn i allerede har trafikk, må du ikke hindre eller forstyrre den trafikken.'
+                content: 'Når du skifter felt, har du [vikeplikt](/laeringsressurser/vikeplikt/) for dem som allerede er i feltet. Du må ikke hindre eller forstyrre dem. Sjekk speil, [blindsone](/laeringsressurser/blindsone/), avstand og fart. Er det ikke plass, venter du.\n\nBlinklyset viser hva du vil gjøre. Det gir deg ikke rett til å skifte felt.\n\nDette er typiske feltskifter:\n- du skal [kjøre forbi](/laeringsressurser/forbikjoring/) på motorvei\n- du skal inn i et svingefelt før et kryss\n- du skal inn i eller ut av et kollektivfelt'
             },
             {
-                title: '6. Påkjøring og akselerasjonsfelt',
+                title: 'Påkjøring og akselerasjonsfelt',
                 type: 'text',
-                content: 'Et akselerasjonsfelt, også kalt fartsøkningsfelt, brukes for å komme opp i fart før du kjører inn på en større vei. Dette er vanlig ved påkjøring til motorvei eller motortrafikkvei.\n\nDen viktigste feilen er å kjøre for sakte. Hvis du kommer inn på motorveien med for lav fart, tvinger du andre til å bremse eller skifte felt (les om [reaksjonstid](/laeringsressurser/reaksjonstid/) og fartstilpasning). Bruk feltet til å øke farten, observere trafikken og finne en trygg luke.\n\n![Illustrasjon av bil i akselerasjonsfelt som skal inn på motorvei.](/images/feltvalg-akselerasjonsfelt.png)\n*Bruk akselerasjonsfeltet til å komme opp i fart, observere og finne en trygg luke.*\n\nSjekk dette før du legger deg inn:\n- Er det [vikepliktskilt](/trafikkskilt/vikeplikt-og-forkjorsskilt/), eller er dette en sammenfletting?\n- Er linjen mellom feltene heltrukken eller stiplet? (les om [veimerking](/laeringsressurser/veimerking/))\n- Har du nok fart til å passe inn i trafikkflyten? (se [fartsgrenser](/laeringsressurser/fartsgrenser/))\n- Har du kontrollert speil og blindsone?\n- Har du gitt tegn i god tid?\n- Er det plass foran eller bak kjøretøyet du skal flette inn ved?\n\nHvis påkjøringen har vikepliktskilt eller kort innkjøring uten reelt akselerasjonsfelt, må du vente til det er trygt å kjøre inn. Ikke bland dette med fletting.'
+                content: 'Akselerasjonsfeltet, også kalt fartsøkningsfelt, bruker du til å komme opp i fart før du kjører inn på en større vei. Kjører du for sakte inn på motorveien, må andre bremse eller skifte felt.\n\n![Illustrasjon av bil i akselerasjonsfelt som skal inn på motorvei.](/images/feltvalg-akselerasjonsfelt.png)\n*Kom opp i fart, se deg for og finn en trygg luke.*\n\nFør du legger deg inn:\n- se etter [vikepliktskilt](/trafikkskilt/vikeplikt-og-forkjorsskilt/), og om linjen mellom feltene er heltrukken eller stiplet\n- tilpass farten til trafikken på veien\n- gi tegn i god tid, og sjekk speil og blindsone\n\nHar påkjøringen vikepliktskilt, er det ikke fletting. Da må du vente til det er trygt å kjøre inn.'
             },
             {
-                title: '7. Kollektivfelt',
+                title: 'Kollektivfelt og sambruksfelt',
                 type: 'text',
-                content: 'Kollektivfelt er felt som først og fremst er satt av til kollektivtrafikk og bestemte trafikantgrupper. Hvem som kan bruke feltet avgjøres av [skilt](/laeringsressurser/skilt/) og eventuelle underskilt. Det gjelder spesielle regler for [elbil i kollektivfelt](/laeringsressurser/kollektivfelt-og-elbil/), spesielt knyttet to underskilt og tidsrom.\n\nPå teoriprøven må du være ekstra oppmerksom på underskilt. Et kollektivfeltskilt alene gir ikke alltid nok informasjon. Underskilt kan begrense bruken etter kjøretøytype, passasjerer, tidspunkt eller lokale regler.\n\n![Illustrasjon av kollektivfelt merket for buss og taxi med underskilt om elbil uten passasjer.](/images/kollektivfelt-elbil-underskilt.png)\n*Kollektivfelt kan ha underskilt som begrenser hvem som kan bruke feltet. Les alltid både hovedskilt og underskilt.*\n\nI bildet står det: *Gjelder ikke elmotorvogn uten passasjer 06-09*. Det betyr at unntaket for elbil uten passasjer ikke gjelder i dette tidsrommet. Kjører du elbil alene klokken 08.15, skal du ikke bruke kollektivfeltet her.\n\n**Viktig å huske:**\n- Les både hovedskilt og underskilt.\n- Ikke anta at elbil alltid kan bruke kollektivfelt.\n- Reglene kan være tidsstyrte og lokale.\n- Du må fortsatt skifte felt trygt når du skal inn eller ut av kollektivfeltet.\n- Hvis du er usikker på om du har lov til å bruke feltet, velg vanlig kjørefelt.\n\n**Bildeoppgave:**\nDu kjører elbil uten passasjer klokken 08.15 og ser skiltet på bildet. Kan du bruke kollektivfeltet?\n*Riktig svar:* Nei. Underskiltet sier at dette ikke gjelder for elmotorvogn uten passasjer i tidsrommet 06-09.'
+                content: '**Kollektivfelt** er satt av til kollektivtrafikk og bestemte andre trafikanter. **Sambruksfelt** kan brukes av biler som oppfyller et vilkår, ofte et visst antall personer i bilen. Kjører du alene, kan det hende du ikke får bruke det.\n\nLes alltid både hovedskiltet og underskiltet. Underskiltet kan begrense bruken etter kjøretøy, passasjerer og klokkeslett. Derfor kan ikke elbil alltid bruke kollektivfeltet. Les mer om [elbil i kollektivfelt](/laeringsressurser/kollektivfelt-og-elbil/).\n\n![Illustrasjon av kollektivfelt merket for buss og taxi med underskilt om elbil uten passasjer.](/images/kollektivfelt-elbil-underskilt.png)\n*Her står det: Gjelder ikke elmotorvogn uten passasjer 06-09.*\n\n**Eksempel:** Du kjører elbil alene klokken 08.15. Da kan du ikke bruke kollektivfeltet på bildet, fordi underskiltet gjelder mellom 06 og 09.\n\nEr du usikker på om du har lov, velger du et vanlig kjørefelt.'
             },
             {
-                title: '8. Sambruksfelt',
-                type: 'text',
-                content: 'Sambruksfelt er felt som kan brukes av kjøretøy som oppfyller bestemte vilkår. Det vanligste poenget er antall personer i bilen, men du må alltid lese skiltet og eventuelle underskilt.\n\nForskjellen på kollektivfelt og sambruksfelt er at kollektivfelt normalt handler om bestemte trafikantgrupper, mens sambruksfelt handler om vilkår for bruk av feltet. En personbil kan derfor være lovlig i et sambruksfelt hvis vilkårene er oppfylt, men ikke hvis føreren kjører alene og skiltet krever flere personer.\n\n**Typisk teorifelle:**\nDu ser et felt som virker "ledig" og tenker at du kan bruke det for å komme raskere frem. Men spesialfelt er ikke vanlige forbikjøringsfelt. Først må du sjekke om kjøretøyet og situasjonen din oppfyller vilkårene.'
-            },
-            {
-                title: '9. Feltpiler, skilt og trafikklys',
-                type: 'text',
-                content: 'Feltpiler viser hvilken retning et kjørefelt skal brukes til. Hvis venstre felt har pil til venstre, skal du ikke bruke det feltet for å kjøre rett frem. Hvis høyre felt har pil rett frem, skal du ikke svinge til høyre.\n\nTrafikklys kan også gjelde bestemte felt eller retninger. Et grønt pilsignal betyr at du kan kjøre i pilens retning når det er trygt og lovlig, men du må fortsatt lese feltplassering, skilt og vikeplikt i situasjonen.\n\nSe etter dette i god tid:\n- piler malt i kjørefeltet (se [veimerking](/laeringsressurser/veimerking/))\n- skilt over feltet (se [skilt](/laeringsressurser/skilt/))\n- egne signaler for venstresving eller høyresving\n- sperrelinjer som gjør feltbytte ulovlig\n- felt som er reservert for buss, taxi, sykkel eller sambruk\n\nNår du har valgt felt, bør du holde plasseringen rolig og tydelig. Sen feltbytte i kryss er en av de vanligste måtene å skape usikkerhet på.'
-            },
-            {
-                title: '10. Envegskjøring og feltvalg',
-                type: 'text',
-                content: 'På enveiskjørt vei kan det være flere felt i samme retning. Da må du velge felt ut fra hvor du skal videre, hva skilt og vegoppmerking viser, og hvordan trafikken flyter.\n\nSkal du til venstre, er det ofte naturlig å plassere seg mot venstre i god tid. Skal du rett frem eller til høyre, må du følge feltpiler og skilt. Det viktigste er at plasseringen din gjør handlingen forutsigbar for andre.\n\nHvis du må bytte felt på en enveiskjørt vei, gjelder fortsatt regelen for feltskifte: du har vikeplikt for trafikken i feltet du skal inn i.'
-            },
-            {
-                title: '11. Ekspertforklaring',
-                type: 'info',
-                content: 'På teoriprøven er det ofte ikke nok å kjenne navnet på skiltet. Du må forstå hvilken type handling situasjonen krever.\n\nStill deg disse spørsmålene i riktig rekkefølge:\n1. Er dette et vanlig feltskifte?\n2. Er det en flettesituasjon der to vanlige felt blir til ett?\n3. Har jeg vikeplikt ved innkjøring eller påkjøring?\n4. Er feltet reservert, for eksempel kollektivfelt eller sambruksfelt?\n5. Sier underskiltet noe om tid, kjøretøytype eller passasjerer?\n\nHvis du bytter felt frivillig, har du som regel vikeplikt for trafikken i feltet du skal inn i. Hvis to vanlige felt i samme retning reduseres til ett, er det fletting, og farten skal tilpasses gjensidig. Hvis feltet er et kollektivfelt eller sambruksfelt, avgjør skilt og underskilt om du kan bruke det.\n\nDen beste strategien er å lese situasjonen utenfra og inn: først skilt, så oppmerking, så trafikklys, så trafikkflyt, og til slutt plasseringen din.'
-            },
-            {
-                title: '12. Typiske teorifeller',
-                type: 'warning',
-                content: '- Blinklys gir deg ikke rett til å skifte felt.\n- Fletting er ikke det samme som vanlig feltskifte.\n- Påkjøring til motorvei er ikke alltid fletting; noen steder har du vikeplikt.\n- Du skal ikke skifte felt over heltrukken linje.\n- Kollektivfelt kan ha tidsbegrensninger og lokale regler.\n- Elbil kan ikke alltid bruke kollektivfelt.\n- Sambruksfelt krever at vilkårene på skiltet er oppfylt.\n- Feltpiler gjelder kjørefeltet du ligger i, ikke bare retningen du ønsker.\n- Det er bedre å kjøre en omvei enn å presse seg inn fra feil felt.\n- Underskilt kan endre hele svaret på en bildeoppgave.'
-            },
-            {
-                title: '13. Slik bør du tenke på teoriprøven',
+                title: 'Slik løser du oppgaver om feltvalg',
                 type: 'tip',
-                content: 'Når du får et bilde med flere felt, start med å finne ut hva slags felt du ser. Er det et vanlig kjørefelt, et svingefelt, et kollektivfelt, et sambruksfelt eller et akselerasjonsfelt?\n\nDeretter ser du på handlingen: Skal du bare fortsette, skifte felt, flette, svinge eller kjøre inn på en ny vei? Hver handling har sin egen regel. Det er derfor to bilder som ser ganske like ut, kan ha helt ulike svar.\n\n**En god huskeregel:**\n*Felt først, handling etterpå.*\n\nFørst forstår du hvilket felt du er i. Deretter vurderer du hva du har lov til å gjøre fra det feltet.'
+                content: 'Finn først ut hva slags felt du ligger i. Se deretter på hva du skal gjøre: fortsette, skifte felt, flette eller kjøre inn på en ny vei. To bilder kan ligne på hverandre og likevel ha ulike svar.\n\nPass på disse fellene:\n- Påkjøring til motorvei er ikke alltid fletting. Noen steder har du vikeplikt.\n- Du skal ikke skifte felt over en heltrukken linje, selv om det er god plass.\n- Et ledig kollektivfelt eller sambruksfelt er ikke et forbikjøringsfelt.\n- Et underskilt kan endre hele svaret.'
             }
         ],
         faq: [
             {
-                question: 'Hva er feltvalg?',
-                answer: 'Feltvalg betyr å velge riktig kjørefelt ut fra hvor du skal, skilt, vegoppmerking, trafikklys og trafikkflyt. Du bør velge felt tidlig nok til at du slipper brå eller farlige feltskifter.'
-            },
-            {
-                question: 'Hva er forskjellen på feltskifte og fletting?',
-                answer: 'Ved feltskifte bytter du fra ett kjørefelt til et annet, og da har du vikeplikt for trafikken i feltet du skal inn i. Ved fletting blir to vanlige felt i samme retning til ett, og førerne skal tilpasse farten gjensidig.'
-            },
-            {
                 question: 'Hvem har vikeplikt ved fletting?',
-                answer: 'Ved fletting skal førerne tilpasse farten og slippe hverandre inn vekselvis. Det er ikke det samme som vanlig feltskifte, der den som skifter felt har vikeplikt.'
-            },
-            {
-                question: 'Hva betyr glidelåsprinsippet?',
-                answer: 'Glidelåsprinsippet betyr at bilene slipper hverandre inn vekselvis når to felt blir til ett. Målet er jevn trafikkflyt uten at noen presser seg frem eller stopper unødvendig tidlig.'
+                answer: 'Ingen av feltene har forkjørsrett når to felt blir til ett. Alle skal tilpasse farten og slippe hverandre inn vekselvis. Ved et vanlig feltskifte og ved skilt 532 Kjørefelt slutter har den som må skifte felt, vikeplikt.'
             },
             {
                 question: 'Må jeg blinke ved fletting?',
-                answer: 'Ja, du bør bruke blinklys når du skal bevege deg inn i et annet felt eller gjøre plasseringen din tydelig. Men blinklys gir deg ikke rett til å presse deg inn.'
-            },
-            {
-                question: 'Hva gjelder ved vanlig feltskifte?',
-                answer: 'Når du skifter kjørefelt, har du vikeplikt for kjøretøy som allerede er i feltet du skal inn i. Du må kontrollere speil, blindsone, avstand og fart før du legger deg inn.'
-            },
-            {
-                question: 'Hva er et akselerasjonsfelt?',
-                answer: 'Et akselerasjonsfelt er et felt der du øker farten for å tilpasse deg trafikken på veien du skal inn på. Det brukes ofte ved påkjøring til motorvei eller motortrafikkvei.'
+                answer: 'Ja, blink når du skal bevege deg inn i det andre feltet. Da ser de andre hva du vil gjøre. Blinklyset gir deg likevel ikke rett til å presse deg inn.'
             },
             {
                 question: 'Er påkjøring til motorvei alltid fletting?',
-                answer: 'Nei. Noen påkjøringer har akselerasjonsfelt og fletting, mens andre har tydelig vikeplikt eller kort innkjøring. Du må lese skilt og oppmerking i situasjonen.'
-            },
-            {
-                question: 'Hvem kan bruke kollektivfelt?',
-                answer: 'Hvem som kan bruke kollektivfelt avgjøres av skilt og underskilt. Feltet kan være reservert for bestemte kjøretøy eller trafikantgrupper, og reglene kan være lokale eller tidsstyrte.'
+                answer: 'Nei. Noen steder har du vikeplikt og må vente på en trygg luke. Se etter vikepliktskilt og oppmerkingen mellom feltene.'
             },
             {
                 question: 'Kan elbil bruke kollektivfelt?',
-                answer: 'Ikke alltid. Elbilregler i kollektivfelt kan variere etter sted, tidspunkt og underskilt. Hvis underskiltet begrenser bruk for elmotorvogn uten passasjer, må du følge den begrensningen.'
-            },
-            {
-                question: 'Hva er sambruksfelt?',
-                answer: 'Sambruksfelt er et felt som kan brukes av kjøretøy som oppfyller bestemte vilkår, ofte et krav om flere personer i bilen. Vilkårene står på skilt eller underskilt.'
+                answer: 'Ikke alltid. Reglene kan variere med sted og klokkeslett, og noen steder kreves det passasjer. Les underskiltet før du bruker feltet.'
             },
             {
                 question: 'Hva gjør jeg hvis jeg ligger i feil felt?',
-                answer: 'Hvis du ligger i feil felt og ikke kan skifte trygt og lovlig, bør du følge feltet videre og finne en ny lovlig vei tilbake. Ikke press deg inn i siste øyeblikk.'
+                answer: 'Følg feltet videre hvis du ikke kan skifte trygt og lovlig, og finn en ny vei tilbake. Ikke press deg inn i siste øyeblikk.'
             }
         ],
         miniQuiz: [
@@ -3366,7 +3313,7 @@ Du bør kunne:
                 options: [
                     'Øke farten, observere speil og blindsone, gi tegn og finne en trygg luke.',
                     'Stoppe i enden av feltet og vente til hele motorveien er tom.',
-                    'Kjøre rett inn i hovedfeltet fordi trafikken på motorveien always har plikt til å vike.'
+                    'Kjøre rett inn i hovedfeltet fordi trafikken på motorveien alltid har plikt til å vike.'
                 ],
                 correct: 'Øke farten, observere speil og blindsone, gi tegn og finne en trygg luke.',
                 explanation: 'Akselerasjonsfeltet skal hjelpe deg å tilpasse farten til trafikken på hovedveien. Du må likevel kontrollere at det er trygt å legge deg inn.'
@@ -3763,7 +3710,7 @@ export const theoryArticles: TheoryTopic[] = [
         icon: '📋',
         shortDescription: 'Hvor mange spørsmål, hvor mange feil kan du ha, hva koster den og hvor lenge er den gyldig? Her er alle fakta om teoriprøven for klasse B, basert på Statens vegvesen.',
         color: 'var(--apple-blue)',
-        seoTitle: 'Bestille teoriprøven – pris, tid, antall feil og krav (2026)',
+        seoTitle: 'Bestille teoriprøven – pris, tid, antall feil og krav',
         author: 'Teori-test.no-redaksjonen',
         reviewedAgainst: 'Statens vegvesen: priser fra 1. februar 2026, gjennomføring og bestilling av teoriprøven (kontrollert 31.10.2026)',
         lastUpdated: '2026-10-31',
@@ -4322,7 +4269,7 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Kort forklart',
                 type: 'info',
-                content: 'Motorvei er laget for én ting: rask og jevn trafikkflyt uten overraskelser. Derfor er reglene strenge:\n\n• Kun for motorkjøretøy som lovlig kan holde en viss fart — gående, syklende, moped og traktor er forbudt\n• Stans, parkering, rygging, vending og av-/påstigning er forbudt\n• Ved påkjøring har **du** vikeplikt for trafikken som allerede er på motorveien\n• Motortrafikkvei har de samme forbudene, men lavere standard: den kan ha møtende trafikk uten midtdeler'
+                content: 'Motorvei er laget for én ting: rask og jevn trafikkflyt uten overraskelser. Derfor er reglene strenge:\n\n• Kun for motorkjøretøy som lovlig kan holde en viss fart — gående, syklende, moped og traktor er forbudt\n• Stans, parkering, rygging, vending og av-/påstigning er forbudt\n• Ved påkjøring fra akselerasjonsfelt har **begge** ansvar: Du tilpasser farten, og de på motorveien skal lette innkjøringen\n• Motortrafikkvei har de samme forbudene, men lavere standard: den kan ha møtende trafikk uten midtdeler'
             },
             {
                 title: 'Hvem har ikke lov på motorveien?',
@@ -4337,7 +4284,7 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Påkjøring: hvem har vikeplikt?',
                 type: 'text',
-                content: 'Dette er selve eksamensfellen: **Ved påkjøring på motorvei har du vikeplikt for trafikken som allerede er på motorveien.** Akselerasjonsfeltet gir deg ikke fletterett — det gir deg plass til å tilpasse farten og finne en luke.\n\nRiktig teknikk: bruk hele akselerasjonsfeltet, kom opp i motorveiens fart, se etter luke tidlig (speil + skulderblikk) og gli inn uten å tvinge noen til å bremse. Å stanse i enden av feltet er det farligste du kan gjøre — da må du starte fra null inn i 100-sonen.\n\nSelve feltskifte-teknikken og flettereglene ellers finner du i [guiden om feltvalg og fletting](/laeringsressurser/feltvalg-fletting-kollektivfelt/).'
+                content: 'Det kommer an på påkjøringen:\n\n- **Med akselerasjonsfelt:** Du skal tilpasse farten til trafikken i feltet du skal inn i. De som kjører der, skal lette innkjøringen for deg.\n- **Med vikepliktskilt:** Du har vikeplikt og må vente til det er fritt.\n\nPåkjøring fra akselerasjonsfelt er ikke det samme som fletting annenhver gang. Du kan ikke regne med at noen bremser for deg.\n\nRiktig teknikk: bruk akselerasjonsfeltet, kom opp i motorveiens fart, se etter luke tidlig (speil + skulderblikk) og gli inn uten å tvinge noen til å bremse. Å stanse i enden av feltet er det farligste du kan gjøre — da må du starte fra null inn i 100-sonen.\n\nSelve feltskifte-teknikken og flettereglene ellers finner du i [guiden om feltvalg og fletting](/laeringsressurser/feltvalg-fletting-kollektivfelt/).'
             },
             {
                 title: 'Avkjøring: brems i retardasjonsfeltet',
@@ -4352,13 +4299,13 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Slik bruker du dette på prøven',
                 type: 'tip',
-                content: 'De to svarene som går igjen: **du har vikeplikt ved påkjøring** (akselerasjonsfeltet er ingen flettesone), og **listen over hva som er forbudt** (myk trafikk, stans, rygging, vending).\n\n• [Feltvalg og fletting – teknikken](/laeringsressurser/feltvalg-fletting-kollektivfelt/)\n• [Ta en gratis øvingsprøve](/quiz?mode=hurtig)'
+                content: 'De to svarene som går igjen: **begge har ansvar ved påkjøring fra akselerasjonsfelt** (du tilpasser farten, de andre letter innkjøringen), og **listen over hva som er forbudt** (myk trafikk, stans, rygging, vending).\n\n• [Feltvalg og fletting – teknikken](/laeringsressurser/feltvalg-fletting-kollektivfelt/)\n• [Ta en gratis øvingsprøve](/quiz?mode=hurtig)'
             }
         ],
         faq: [
             {
                 question: 'Hvem har vikeplikt ved påkjøring på motorvei?',
-                answer: 'Du som kjører på. Trafikken som allerede er på motorveien har ikke vikeplikt for deg — akselerasjonsfeltet er til for å tilpasse farten og finne en luke, ikke en flettesone med like rettigheter.'
+                answer: 'I et akselerasjonsfelt har begge ansvar. Du skal tilpasse farten til trafikken, og de som kjører i feltet du skal inn i, skal lette innkjøringen. Står det vikepliktskilt ved påkjøringen, har du vikeplikt.'
             },
             {
                 question: 'Hva er forbudt på motorvei?',
@@ -4380,9 +4327,9 @@ export const theoryArticles: TheoryTopic[] = [
         miniQuiz: [
             {
                 question: 'Du kjører i akselerasjonsfeltet for å komme inn på motorveien. Hva gjelder?',
-                options: ['Trafikken på motorveien må slippe deg inn (fletteregel)', 'Du har vikeplikt for trafikken på motorveien', 'Den som er nærmest krysset har vikeplikt', 'Høyreregelen gjelder'],
-                correct: 'Du har vikeplikt for trafikken på motorveien',
-                explanation: 'Akselerasjonsfeltet gir deg plass til å tilpasse farten og finne en luke — men vikeplikten er din.'
+                options: ['Trafikken på motorveien må stanse og slippe deg inn', 'Du tilpasser farten, og trafikken i feltet ved siden av skal lette innkjøringen', 'Bilene skal alltid kjøre inn annenhver gang', 'Høyreregelen gjelder'],
+                correct: 'Du tilpasser farten, og trafikken i feltet ved siden av skal lette innkjøringen',
+                explanation: 'Begge har ansvar. Du finner en luke og tilpasser farten, og de som kjører i feltet ved siden av, skal gjøre det lettere for deg å komme inn.'
             },
             {
                 question: 'Hvilke av disse har lov til å kjøre på motorvei?',
@@ -4699,7 +4646,7 @@ export const theoryArticles: TheoryTopic[] = [
         lastUpdated: '2026-11-08',
         shortDescription: 'Automatlappen er førerkort klasse B med kode 78. Du får den når du kjører opp med automatgir, og da kan du kjøre bil med automatgir og elbil, men ikke bil med manuelt gir.',
         color: 'var(--apple-green)',
-        seoTitle: 'Automatlappen og elbil: kode 78, regler og oppkjøring i 2026',
+        seoTitle: 'Automatlappen og elbil: kode 78, regler og oppkjøring',
         seoDescription: 'Automatlappen er klasse B med kode 78: Du kan kjøre automatbil og elbil, men ikke manuell bil. Kode 78 fjernes med ny oppkjøring med manuelt gir.',
         sections: [
             {
@@ -4718,7 +4665,7 @@ export const theoryArticles: TheoryTopic[] = [
                 component: 'AutomatVsManuellSammenligning'
             },
             {
-                title: 'Automatlappen i 2026: fordeler og ulemper',
+                title: 'Automatlappen: fordeler og ulemper',
                 type: 'text',
                 content: 'Hovedregelen er fortsatt enkel i 2026: Kjører du opp med automatgir, får du kode 78 og kan bare kjøre biler med automatgir. Kjører du opp med manuelt gir, kan du kjøre begge girtypene.\n\nAutomat er nå det vanligste valget. Statens vegvesen opplyser at 70 prosent av oppkjøringene i første halvår 2026 ble gjennomført med automatgir. Det gjør automatlappen praktisk for mange, men behovet ditt bør styre valget.\n\n**Fordeler:** Du slipper clutch og girskift, kan konsentrere deg mer om trafikken og kan kjøre de fleste nyere biler og elbiler. For noen elever kan opplæringen også bli enklere.\n\n**Ulemper:** Du kan ikke kjøre manuell bil. Det kan være upraktisk hvis du skal låne en eldre bil, bruke en manuell arbeidsbil eller møte et begrenset utvalg av leiebiler. Automatopplæring er heller ingen garanti for færre kjøretimer; behovet varierer fra elev til elev.\n\nVelg gjerne automat hvis du hovedsakelig skal kjøre elbil eller nyere biler. Vurder manuell hvis du ofte skal låne eldre biler, bruke varebil eller firmabil, eller ønsker størst mulig valgfrihet. Tenk på hvilke biler du faktisk forventer å bruke etter at du har fått førerkortet.\n\nKilder: [Statens vegvesen om oppkjøringer første halvår 2026](https://www.vegvesen.no/om-oss/presse/aktuelt/2026/07/rekordmange-oppkjoringer/) og [Statens vegvesen om personbil klasse B](https://www.vegvesen.no/forerkort/ta-forerkort/veien-til-forerkortet/personbil-b/).'
             },
@@ -4819,7 +4766,7 @@ export const theoryArticles: TheoryTopic[] = [
         icon: '🚗',
         shortDescription: 'Du har bestått teoriprøven – nå er det bare oppkjøringen igjen. Lær hva det koster, hvordan prøven foregår, hva sensor faktisk vurderer og hva som skjer hvis du stryker.',
         color: 'var(--apple-orange)',
-        seoTitle: 'Oppkjøring klasse B 2026 – pris, bestilling og slik består du',
+        seoTitle: 'Oppkjøring klasse B – pris, bestilling og slik består du',
         author: 'Teori-test.no-redaksjonen',
         reviewedAgainst: 'Statens vegvesen om oppkjøring, priser og avbestilling (kontrollert 31.10.2026)',
         lastUpdated: '2026-10-31',
@@ -4838,7 +4785,7 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Slik bestiller du oppkjøringen',
                 type: 'info',
-                content: '1. Sjekk på Din side at obligatorisk opplæring er registrert, at teoriprøven er bestått og at vandel og eventuell helseattest er i orden.\n2. [Bestill time på Din side hos Statens vegvesen](https://www.vegvesen.no/dinside/dittforerkort/timebestilling/), eller gi trafikkskolen fullmakt til å bestille for deg.\n3. Avtal leie av skolebil med trafikkskolen.\n4. Må du flytte timen, gjør det senest to virkedager før prøven. Ellers må du betale, med mindre du var under 18 år da du bestilte.'
+                content: '1. Sjekk på Din side at obligatorisk opplæring er registrert, at teoriprøven er bestått og at vandel og eventuell helseattest er i orden.\n2. [Bestill time på Din side hos Statens vegvesen](https://www.vegvesen.no/dinside/dittforerkort/timebestilling/), eller gi trafikkskolen fullmakt til å bestille for deg.\n3. Avtal leie av skolebil med trafikkskolen.\n4. Må du flytte timen, gjør det senest to virkedager før prøven. Ellers må du betale, med mindre du var under 18 år da du bestilte.\n5. Går du på videregående? Se [hva som gjelder for fravær på prøvedagen](/laeringsressurser/teoriprove-gyldig-fravaer/).'
             },
             {
                 title: 'Slik foregår oppkjøringen',
@@ -4863,7 +4810,7 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Tips som roer nervene',
                 type: 'tip',
-                content: '- **Tenk høyt.** Er en situasjon uklar, si det: «Her er det uoversiktlig, så jeg roer ned.» Da forstår sensor hvordan du vurderer — og vurdering er nettopp det som testes.\n- **Ikke dvel ved småfeil.** Kveler du motoren eller bommer på en giring, stryker du ikke av den grunn. Trekk pusten og kjør videre — det er helheten som teller.\n- **Bli kjent med området.** Øvelseskjør rundt trafikkstasjonen dagene før. Kjente kryss og rundkjøringer gir ro på prøvedagen.\n- **Møt uthvilt.** [Trøtthet forlenger reaksjonstiden](/laeringsressurser/trotthet-og-mikrosovn/) og gjør deg mer stresset — legg deg tidlig kvelden før.'
+                content: '- **Øv i simulatoren.** Prøv [oppkjøring i simulator](/laeringsspill/oppkjoring/), der sensor sier hvor du skal kjøre. Du kan også øve på å rygge på plass. Det erstatter ikke øvelseskjøring, men du trener på å se situasjoner tidlig.\n- **Tenk høyt.** Er en situasjon uklar, si det: «Her er det uoversiktlig, så jeg roer ned.» Da forstår sensor hvordan du vurderer — og vurdering er nettopp det som testes.\n- **Ikke dvel ved småfeil.** Kveler du motoren eller bommer på en giring, stryker du ikke av den grunn. Trekk pusten og kjør videre — det er helheten som teller.\n- **Bli kjent med området.** Øvelseskjør rundt trafikkstasjonen dagene før. Kjente kryss og rundkjøringer gir ro på prøvedagen.\n- **Møt uthvilt.** [Trøtthet forlenger reaksjonstiden](/laeringsressurser/trotthet-og-mikrosovn/) og gjør deg mer stresset — legg deg tidlig kvelden før.'
             },
             {
                 title: 'Hvis du stryker',
@@ -7276,7 +7223,7 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
         icon: '🏫',
         shortDescription: 'Ja — siden 1. august 2025 teller ikke teoriprøven med i fraværsgrensen. Men det gjelder bare klasse B, og svaret er et annet for vitnemålet ditt. Her er hele regelen med kilder.',
         color: 'var(--apple-blue)',
-        seoTitle: 'Er teoriprøven gyldig fravær? Regelen for videregående (2026)',
+        seoTitle: 'Er teoriprøven gyldig fravær? Regelen for videregående',
         seoDescription: 'Teoriprøven og oppkjøringen er unntatt fraværsgrensen fra 1. august 2025. Se hva som er unntatt, hva som ikke er det, hvordan du dokumenterer det — og hvorfor svaret er annerledes for vitnemålet.',
         sections: [
             {
@@ -7350,28 +7297,60 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
 
 export const theoryUtilityPages: TheoryTopic[] = [
     {
+        id: 'om-oss',
+        title: 'Om Teori-test.no',
+        icon: '👋',
+        shortDescription: 'Teori-test.no er en gratis øvingsside for deg som skal ta teoriprøven for bil, klasse B.',
+        color: 'var(--apple-blue)',
+        seoTitle: 'Om oss | Teori-test.no',
+        seoDescription: 'Teori-test.no er en gratis og uavhengig øvingsside for teoriprøven klasse B. Les om innholdet, hvordan vi kontrollerer det, og hva du kan bruke videre.',
+        sections: [
+            {
+                title: 'Hva du finner her',
+                type: 'text',
+                content: 'Du kan øve så mye du vil, uten å betale eller logge inn.\n\n- over 850 oppgaver med forklaring, de fleste med bilde\n- [hele øvingsprøver](/) med 45 spørsmål, som på den ekte prøven\n- [artikler](/laeringsressurser/) om reglene du må kunne\n- [skiltguide](/trafikkskilt/) med norske trafikkskilt\n- [spill](/laeringsspill/) der du øver på vikeplikt, stopplengde og parkering'
+            },
+            {
+                title: 'Slik lager vi innholdet',
+                type: 'text',
+                content: 'Mange øver på å huske svar. Vi vil at du skal forstå situasjonen du ser. Derfor lager vi egne bilder og oppgaver fra trafikken, og forklarer hvorfor svaret er riktig.\n\nVi kontrollerer innholdet mot trafikkreglene, skiltforskriften og Statens vegvesen. Anonyme svar fra quizene viser oss hva mange bommer på, og hva vi bør forklare bedre. Finner vi en feil, retter vi den.\n\nTeori-test.no er uavhengig og ikke tilknyttet Statens vegvesen.'
+            },
+            {
+                title: 'Bruk av innholdet',
+                type: 'text',
+                content: 'Vi legger mye arbeid i oppgavene, forklaringene, bildene og spillene.\n\n**Dette kan du gjøre:**\n- øve så mye du vil\n- dele lenker til siden\n- vise siden i undervisning\n\n**Dette må du ha avtale om:**\n- kopiere oppgaver, tekster eller bilder til andre nettsider, apper, bøker eller kurs\n- fjerne vannmerket eller endre bildene\n- hente ut oppgaver eller bilder automatisk, også for å trene KI\n\nLovtekster og offisielle trafikkskilt er ikke våre, og dem kan alle bruke.'
+            },
+            {
+                title: 'Si ifra',
+                type: 'component',
+                component: 'Kontaktskjema',
+                content: 'Har du funnet en feil, eller har du et forslag? Skriv til oss her.'
+            }
+        ]
+    },
+    {
         id: 'personvern',
         title: 'Personvern & Cookies – Slik tar vi vare på dine data',
         icon: '🛡️',
-        shortDescription: 'Teori-test.no er bygget på personvern. Vi samler ikke inn personopplysninger og lagrer dine resultater lokalt i din egen nettleser.',
+        shortDescription: 'Teori-test.no er bygget på personvern. Du kan øve uten å oppgi personopplysninger, og resultatene dine lagres lokalt i din egen nettleser.',
         color: 'var(--apple-blue)',
         seoTitle: 'Personvern & Cookies | Teori-test.no',
-        seoDescription: 'Les om hvordan Teori-test.no håndterer personvern og cookies. Vi samler ikke inn personopplysninger og lagrer dine resultater lokalt i nettleseren din.',
+        seoDescription: 'Les om hvordan Teori-test.no håndterer personvern og cookies. Du kan øve uten å oppgi personopplysninger, og resultatene dine lagres lokalt i nettleseren din.',
         sections: [
             {
                 title: 'Kort oppsummert',
                 type: 'info',
-                content: '• Vi krever **ingen registrering** eller innlogging.\n• Vi samler **ikke** inn navn, e-post eller telefonnummer.\n• Dine feilsvar i "Fokusmodus" lagres **kun lokalt** i din egen nettleser.\n• Vi bruker kun anonymisert statistikk for å forbedre tjenesten.\n• Vil du på topplisten i et læringsspill, lagres **bare kallenavnet du velger og resultatet ditt**.'
+                content: '• Vi krever **ingen registrering** eller innlogging.\n• Du trenger **ikke** å oppgi navn, e-post eller telefonnummer for å øve.\n• Dine feilsvar i "Fokusmodus" lagres **kun lokalt** i din egen nettleser.\n• Svarene dine på oppgavene lagres **uten navn**, så vi kan gjøre oppgavene bedre.\n• Vil du på topplisten i et læringsspill, lagres **bare kallenavnet du velger og resultatet ditt**.'
             },
             {
                 title: 'Hva vi samler inn',
                 type: 'text',
-                content: 'Teori-test.no er designet for å være så anonym som overhodet mulig. Du kan bruke hele tjenesten uten å oppgi en eneste personopplysning. Vi har ingen database som lagrer hvem du er eller hva du svarer på prøvene våre.'
+                content: 'Du kan bruke hele tjenesten uten å oppgi navn, e-post eller telefonnummer.\n\nNår du svarer på en oppgave i en prøve, lagrer vi svaret i databasen vår. Vi bruker svarene til å se hvilke oppgaver som er vanskelige eller uklare, så vi kan gjøre dem bedre. Vi lagrer:\n\n- oppgaven og temaet\n- hva du svarte, og om det var riktig\n- tidspunktet\n- en tilfeldig kode fra nettleseren din, så vi kan se hvilke svar som hører sammen\n\nVi lagrer ikke navn, e-post eller IP-adresse sammen med svarene.'
             },
             {
                 title: 'Lokal lagring (localStorage)',
                 type: 'tip',
-                content: 'Når du svarer feil på et spørsmål, lagres dette spørsmålet i nettleseren din slik at du kan øve på det i "Fokusmodus". Dette lagres i det som kalles *localStorage*. Dette er data som aldri forlater din maskin, og som vi ikke har tilgang til. Du kan når som helst slette disse dataene ved å tømme nettleserdataene dine.'
+                content: 'Når du svarer feil på et spørsmål, lagres dette spørsmålet i nettleseren din slik at du kan øve på det i "Fokusmodus". Vi lagrer også resultatene dine og hvilke spørsmål du har svart på, så du kan følge fremgangen og få nye spørsmål. Dette lagres i det som kalles *localStorage*. Denne oversikten ligger bare på enheten din, og vi har ikke tilgang til den. Du kan når som helst slette disse dataene ved å tømme nettleserdataene dine.'
             },
             {
                 title: 'Toppliste i læringsspillene',
@@ -7386,7 +7365,7 @@ export const theoryUtilityPages: TheoryTopic[] = [
             {
                 title: 'Kontakt oss',
                 type: 'text',
-                content: 'Dersom du har spørsmål om personvern, er du velkommen til å sende oss en e-post. Vi svarer så raskt vi kan.'
+                content: 'Du kan skrive til oss i skjemaet nederst på [Om oss](/laeringsressurser/om-oss/).\n\nMeldingen lagres hos Netlify, som drifter nettsiden, og vi sletter den når vi ikke trenger den lenger. Ikke skriv personlige opplysninger i meldingen.'
             }
         ]
     }
