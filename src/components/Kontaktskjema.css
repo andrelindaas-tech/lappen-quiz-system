@@ -1,0 +1,46 @@
+.kontakt-skjema {
+    display: grid;
+    max-width: 480px;
+    margin-top: 1rem;
+}
+
+.kontakt-skjema label {
+    margin-bottom: 4px;
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+}
+
+.kontakt-skjema textarea {
+    width: 100%;
+    margin-bottom: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+.kontakt-skjema textarea:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+.kontakt-skjema button {
+    justify-self: start;
+    min-height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 0 20px;
+    background: var(--color-bg-secondary);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kontakt-skjema button:hover:not(:disabled) { border-color: var(--color-primary); }
+.kontakt-skjema button:disabled { opacity: 0.6; cursor: default; }
+.kontakt-status { margin: 0.75rem 0 0; color: var(--color-text); }

@@ -7,11 +7,17 @@ export interface QuizRecord {
     correct: number
     total: number
     passed: boolean
+    /** Riktige og antall per kategori. Mangler på resultater fra før desember 2026. */
+    temaer?: Record<string, { correct: number; total: number }>
+    /** Bare fulle prøver: spørsmålene i prøven, og hvor mange av dem eleven hadde sett før. */
+    ids?: number[]
+    settFor?: number
 }
 
 const RESULTS_KEY = 'tt_quiz_results'
 const ARTICLES_KEY = 'tt_articles_read'
 const NAME_KEY = 'tt_display_name'
+const SEEN_KEY = 'tt_sett_sporsmal'
 const MAX_RESULTS = 100
 
 function safeGet(key: string): string | null {
@@ -65,6 +71,23 @@ export function getCountsByType(): { name: string; count: number }[] {
     return [...counts.entries()]
         .map(([name, count]) => ({ name, count }))
         .sort((a, b) => b.count - a.count)
+}
+
+// --- Spørsmål eleven har svart på ---
+
+export function getSeenQuestionIds(): Set<number> {
+    try {
+        const ids = JSON.parse(safeGet(SEEN_KEY) ?? '[]')
+        return new Set(Array.isArray(ids) ? ids : [])
+    } catch {
+        return new Set()
+    }
+}
+
+export function markQuestionSeen(id: number) {
+    const sett = getSeenQuestionIds()
+    if (sett.has(id)) return
+    safeSet(SEEN_KEY, JSON.stringify([...sett, id]))
 }
 
 // --- Artikler lest ---

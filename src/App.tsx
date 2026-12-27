@@ -13,6 +13,7 @@ const QuizContainer = lazy(() => import('./components/QuizContainer'))
 const TheoryPage = lazy(() => import('./components/TheoryPage'))
 const LearningGamesIndex = lazy(() => import('./components/LearningGamesIndex'))
 const StoppingDistanceChallenge = lazy(() => import('./components/StoppingDistanceChallenge'))
+const Oppkjoring = lazy(() => import('./components/oppkjoring/Oppkjoring'))
 const RoadMarkingGame = lazy(() => import('./components/RoadMarkingGame'))
 const VikepliktSpill = lazy(() => import('./components/VikepliktSpill'))
 const ParkingSpill = lazy(() => import('./components/ParkingSpill'))
@@ -249,6 +250,7 @@ export default function App() {
                         <Route path="/laeringsspill" element={<LearningGamesIndex />} />
                         <Route path="/laeringsspill/stopplengde" element={<StoppingDistanceChallenge />} />
                         <Route path="/laeringsspill/veimerking" element={<RoadMarkingGame />} />
+                        <Route path="/laeringsspill/oppkjoring" element={<Oppkjoring />} />
                         <Route path="/laeringsspill/vikeplikt" element={<VikepliktSpill />} />
                         <Route path="/laeringsspill/parkering" element={<ParkingSpill />} />
                         <Route path="/laeringsspill/skiltduellen" element={<SignSpeedGamePage />} />
@@ -279,12 +281,16 @@ export default function App() {
                             <span className="footer-separator" aria-hidden="true">•</span>
                             <Link to="/sporsmal" className="footer-link">Teorispørsmål</Link>
                             <span className="footer-separator" aria-hidden="true">•</span>
+                            <Link to="/laeringsressurser/om-oss" className="footer-link">Om oss</Link>
+                            <span className="footer-separator" aria-hidden="true">•</span>
                             <Link to="/laeringsressurser/personvern" className="footer-link">Personvern og informasjonskapsler</Link>
                         </nav>
 
                         {/* Copyright & Disclaimer */}
                         <p className="footer-copyright-and-disclaimer">
-                            © 2026 Teori-test.no. En uavhengig læringsressurs, ikke tilknyttet Statens vegvesen.
+                            © 2026 Teori-test.no. Oppgaver, tekster og bilder kan ikke kopieres eller brukes videre uten avtale.
+                            <br />
+                            En uavhengig læringsressurs, ikke tilknyttet Statens vegvesen.
                         </p>
                     </div>
                 </div>

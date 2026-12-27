@@ -14,7 +14,9 @@ import {
     getDisplayName,
     setDisplayName,
 } from '../utils/progressStore'
-import { getWrongAnswersCount } from '../utils/wrongAnswersStore'
+import KlarMaaler from './KlarMaaler'
+import TipsLinje from './TipsLinje'
+import { FOKUS_OKT, getWrongAnswersCount } from '../utils/wrongAnswersStore'
 import { trackEvent } from '../utils/analytics'
 import { useCountUp } from '../hooks/useCountUp'
 import { pensumArtikkelIds, temaFremgang } from '../data/temaliste'
@@ -132,6 +134,11 @@ export default function MinFremgang() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '13px' }}>
+                <div style={cardStyle}>
+                    <KlarMaaler results={results} />
+                    <div style={{ marginTop: '16px' }}><TipsLinje sted="min_fremgang" /></div>
+                </div>
+
                 {/* Navn-prompt (kun til navn er satt) */}
                 {!name && (
                     <div style={cardStyle}>
@@ -225,7 +232,7 @@ export default function MinFremgang() {
                             Lagrede feilsvar:{' '}
                             <strong style={{ color: fokusCount > 0 ? 'var(--color-primary)' : 'inherit' }}>
                                 {fokusCount} {fokusCount === 1 ? 'spørsmål' : 'spørsmål'}
-                            </strong>
+                            </strong>{fokusCount > FOKUS_OKT && '. Du øver på ti om gangen.'}
                         </div>
                     </div>
                     {fokusCount > 0 && (
@@ -363,7 +370,7 @@ export default function MinFremgang() {
 
                 {/* Lokal lagring-notis */}
                 <p style={{ fontSize: '0.75rem', color: 'var(--color-text-light)', textAlign: 'center', lineHeight: 1.5, padding: '0 12px' }}>
-                    Fremgangen lagres kun lokalt på denne enheten – ingen konto, ingen innsamling.
+                    Fremgangen lagres kun på denne enheten, og du trenger ingen konto.
                     Bytter du til en annen mobil eller PC, starter oversikten på nytt der.
                 </p>
             </div>

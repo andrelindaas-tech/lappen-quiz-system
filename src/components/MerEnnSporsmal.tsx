@@ -22,15 +22,15 @@ const VARIGHET_MS = 8000
 
 const FANER: Fane[] = [
     {
-        id: 'spill', fane: 'Spill', label: '5 læringsspill', title: 'Lær gjennom spill',
-        image: '/images/forside/laeringsspill.webp', alt: 'Vikepliktspillet: kryss sett ovenfra med en rød og en blå bil',
-        text: 'Korte spill der du bruker reglene i stedet for bare å lese om dem. Du får forklaring etter hver oppgave, og du trenger ikke logge inn.',
+        id: 'spill', fane: 'Spill', label: '6 læringsspill', title: 'Lær gjennom spill',
+        image: '/images/forside/oppkjoring-simulator.webp', alt: 'Oppkjøring i simulator: utsikt fra førerplassen mot et lyskryss med rødt lys, der en bil krysser foran deg',
+        text: 'Bruk reglene i praksis, fra korte spill til en hel kjøretur i simulator. Du får forklaringer underveis, og du trenger ikke logge inn.',
         punkter: [
+            'I simulatoren kjører du med sensor i bilen, og øver på vikeplikt, skilt og lyskryss. Det er også god trening før oppkjøringen.',
             'Vikeplikt er et tema mange bommer på. I spillet velger du selv rekkefølgen bilene skal kjøre i, og ser svaret animert.',
-            'Skiltduellen trener deg i å kjenne igjen skiltene sikkert, før du møter dem i oppgavene.',
             'Stopplengdespillet viser hvorfor dobbel fart gir fire ganger så lang bremselengde.',
         ],
-        links: [{ text: 'Vikepliktspillet', to: '/laeringsspill/vikeplikt' }, { text: 'Skiltduellen', to: '/laeringsspill/skiltduellen' }, { text: 'Alle spillene', to: '/laeringsspill' }],
+        links: [{ text: 'Oppkjøring i simulator', to: '/laeringsspill/oppkjoring' }, { text: 'Vikepliktspillet', to: '/laeringsspill/vikeplikt' }, { text: 'Alle spillene', to: '/laeringsspill' }],
     },
     {
         id: 'filmer', fane: 'Filmer', label: '7 forklaringsfilmer', title: 'Se det forklart',

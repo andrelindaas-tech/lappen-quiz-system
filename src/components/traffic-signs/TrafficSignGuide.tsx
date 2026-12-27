@@ -70,11 +70,11 @@ export default function TrafficSignGuide({ sign, category, guide }: { sign: Traf
     <nav aria-label="Brødsmuler"><Link to="/trafikkskilt/">Skiltguiden</Link> / <Link to={`/trafikkskilt/${category.slug}/`}>{category.name}</Link> / {sign.code}</nav>
     <header className="sign-guide-intro">
       <img className="sign-guide-official" src={sign.imagePath} alt={sign.visualDescription || `Skilt ${sign.code} ${name}`} width="180" height="180" />
-      <div><p className="sign-guide-eyebrow">{category.name} · Skilt {sign.code}</p><h1>{titleTest ? titleTest.name : `Skilt ${sign.code} ${name}`}</h1>
+      <div><p className="sign-guide-eyebrow">{category.name} · Skilt {sign.code}</p><h1>{titleTest ? titleTest.name : guide.heading || `Skilt ${sign.code} ${name}`}</h1>
       <p>{titleTest ? titleTest.lead : guide.intro || 'Lær regelen, se den i en trafikksituasjon og skill skiltet fra lignende skilt.'}</p>
       <p className="sign-guide-date">Sist oppdatert <time dateTime={updatedAt}>{dateLabel}</time></p></div>
     </header>
-    <section className="sign-guide-answer"><h2>Kort svar</h2><p>{guide.answer}</p><p className="sign-guide-visual">Kjennetegn: {sign.visualDescription}</p></section>
+    <section className="sign-guide-answer"><h2>Kort svar</h2><p>{guide.answer}</p>{guide.readMore && <p><Link to={`/laeringsressurser/${guide.readMore[0]}/`}>{guide.readMore[1]}</Link></p>}<p className="sign-guide-visual">Kjennetegn: {sign.visualDescription}</p></section>
     <section><h2>Skiltet i en trafikksituasjon</h2><figure>
       <a className="sign-guide-scene-link" href={illustration} aria-label="Vis situasjonsbildet i full størrelse" onClick={(event) => { event.preventDefault(); setZoomOpen(true); trackEvent('sign_image_zoom', { sign_code: sign.code }); }}>
         <img className="sign-guide-scene" src={illustration} alt={guide.scenario} width="1200" height="1200" loading="lazy" />

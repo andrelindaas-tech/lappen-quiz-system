@@ -1,6 +1,8 @@
 .vp-game-page {
-    --vp-ground: #dfe9dc;
-    --vp-grass-detail: rgba(70, 116, 73, 0.2);
+    --vp-ground: #c9e0bd;
+    --vp-grass-detail: rgba(58, 110, 62, 0.3);
+    --vp-roof-red: #b8584a;
+    --vp-roof-grey: #7f8b95;
     --vp-tree-shadow: rgba(35, 65, 42, 0.24);
     --vp-tree-dark: #2f7650;
     --vp-tree-mid: #4d9665;
@@ -21,6 +23,8 @@
 
 body.dark-mode .vp-game-page {
     --vp-ground: #1b3027;
+    --vp-roof-red: #7d3e36;
+    --vp-roof-grey: #525d67;
     --vp-grass-detail: rgba(105, 160, 119, 0.23);
     --vp-tree-shadow: rgba(0, 0, 0, 0.3);
     --vp-tree-dark: #14533b;
@@ -275,6 +279,27 @@ body.dark-mode .vp-game-page {
     opacity: 0.7;
 }
 
+.vp-roundabout-shadow { fill: rgba(0, 0, 0, 0.22); }
+
+.vp-roundabout-stones {
+    fill: none;
+    stroke: #b9aa98;
+    stroke-width: 7;
+    stroke-dasharray: 4.2 1;
+}
+
+body.dark-mode .vp-roundabout-stones { stroke: #6f665b; }
+
+.vp-roundabout-mound { fill: rgba(70, 140, 70, 0.2); }
+
+.vp-shrub { stroke: rgba(20, 50, 30, 0.35); stroke-width: 0.8; }
+.vp-shrub--green { fill: var(--vp-tree-mid); }
+.vp-shrub--pink { fill: #d987a4; }
+.vp-shrub--yellow { fill: #e6bd4a; }
+
+.vp-splitter { fill: var(--vp-curb); stroke: var(--vp-curb-edge); stroke-width: 1; stroke-linejoin: round; }
+.vp-splitter-grass { fill: var(--vp-tree-light); opacity: 0.75; }
+
 .vp-yield-lines path {
     fill: var(--vp-road-marking);
     stroke: rgba(75, 82, 88, 0.38);
@@ -459,10 +484,42 @@ body.dark-mode .vp-game-page {
     letter-spacing: 0.06em;
 }
 
-.vp-car-arrow {
-    fill: white;
-    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+.vp-road-texture {
+    pointer-events: none;
 }
+
+.vp-asphalt-light { fill: rgba(255, 255, 255, 0.16); }
+.vp-asphalt-dark { fill: rgba(0, 0, 0, 0.16); }
+
+.vp-house-shadow { fill: rgba(25, 45, 32, 0.22); }
+.vp-house--red .vp-house-roof { fill: var(--vp-roof-red); }
+.vp-house--grey .vp-house-roof { fill: var(--vp-roof-grey); }
+.vp-house-roof--shade { filter: brightness(0.86); }
+.vp-house-ridge { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.4; }
+.vp-house-chimney { fill: #5b5650; stroke: rgba(255, 255, 255, 0.3); stroke-width: 0.8; }
+
+/* Pilene foran bilene viser hvor de skal. De forsvinner når fasiten spilles av. */
+.vp-arrows {
+    pointer-events: none;
+    transition: opacity 200ms ease;
+}
+
+.vp-arrows.is-hidden { opacity: 0; }
+.vp-arrow--player { --vp-arrow: #8db5ff; }
+.vp-arrow--red { --vp-arrow: #ff8f98; }
+.vp-arrow--yellow { --vp-arrow: #ffd057; }
+.vp-arrow--purple { --vp-arrow: #c7b3ff; }
+
+.vp-arrow-casing,
+.vp-arrow-line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.vp-arrow-casing { stroke: rgba(20, 28, 36, 0.5); stroke-width: 7.5; }
+.vp-arrow-line { stroke: var(--vp-arrow); stroke-width: 4; }
+.vp-arrow-head { fill: var(--vp-arrow); stroke: rgba(20, 28, 36, 0.6); stroke-width: 1.4; stroke-linejoin: round; }
 
 .vp-indicator {
     fill: #ffd84d;
@@ -567,14 +624,12 @@ body:not(.dark-mode) .vp-button--primary {
     gap: var(--spacing-sm);
     margin-top: var(--spacing-lg);
     border: 1px solid var(--color-border);
-    border-left-width: 4px;
     border-radius: var(--radius-md);
     padding: var(--spacing-md);
     background: var(--color-bg-secondary);
 }
 
-.vp-feedback.is-correct { border-left-width: 1px; border-left-color: var(--color-border); }
-.vp-feedback.is-wrong { border-left-color: var(--color-error); }
+.vp-feedback.is-wrong { border-color: var(--color-error); }
 
 .vp-feedback-heading {
     display: flex;
@@ -740,20 +795,63 @@ body.dark-mode .vp-order-summary span.is-active b {
         margin-bottom: var(--spacing-md);
     }
 
+    /* Kompakt topp, så hele krysset og knappene får plass på skjermen samtidig */
+    .vp-page-intro h1 {
+        font-size: 1.7rem;
+    }
+
+    .vp-page-intro p {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .vp-product-points,
+    .vp-header .vp-kicker {
+        display: none;
+    }
+
     .vp-header {
         gap: 8px;
     }
 
+    .vp-header h2 {
+        margin: 0 0 2px;
+        font-size: 1.3rem;
+    }
+
+    .vp-header p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
     .vp-score {
-        min-width: 58px;
-        padding-inline: 7px;
+        min-width: 50px;
+        padding: 6px 7px;
+    }
+
+    .vp-score strong {
+        font-size: 1.25rem;
+    }
+
+    .vp-score span {
+        margin-top: 3px;
     }
 
     .vp-progress-meta {
-        margin-top: var(--spacing-md);
+        margin-top: 10px;
+    }
+
+    .vp-progress-track {
+        margin: 5px 0 10px;
+    }
+
+    .vp-selection-status {
+        min-height: 22px;
+        margin-top: 6px;
     }
 
     .vp-actions {
+        margin-top: 8px;
         display: grid;
         grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     }

@@ -41,6 +41,11 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://teori-test.no/laeringsspill/oppkjoring/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://teori-test.no/trafikkskilt/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -441,6 +446,11 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://teori-test.no/laeringsressurser/om-oss/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://teori-test.no/laeringsressurser/personvern/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
@@ -579,6 +589,7 @@
         <image:image>
             <image:loc>https://teori-test.no/signs/vikeplikt-og-forkjorsskilt/skilt-214-motende-kjorende-har-vikeplikt.jpg</image:loc>
         </image:image>
+        <image:image><image:loc>https://teori-test.no/images/sign-situations/skilt-214-motende-kjorende-har-vikeplikt-situasjon.webp</image:loc></image:image>
     </url>
     <url>
         <loc>https://teori-test.no/trafikkskilt/fareskilt/farlig-sving-til-hoyre/</loc>
@@ -1258,6 +1269,7 @@
         <image:image>
             <image:loc>https://teori-test.no/signs/opplysningsskilt/skilt-502-motorveg.jpg</image:loc>
         </image:image>
+        <image:image><image:loc>https://teori-test.no/images/sign-situations/skilt-502-motorveg-situasjon.webp</image:loc></image:image>
     </url>
     <url>
         <loc>https://teori-test.no/trafikkskilt/opplysningsskilt/motortrafikkveg/</loc>
@@ -1324,6 +1336,7 @@
         <image:image>
             <image:loc>https://teori-test.no/signs/opplysningsskilt/skilt-552-parkering.jpg</image:loc>
         </image:image>
+        <image:image><image:loc>https://teori-test.no/images/sign-situations/skilt-552-parkering-situasjon.webp</image:loc></image:image>
     </url>
     <url>
         <loc>https://teori-test.no/trafikkskilt/opplysningsskilt/opplysningstavle/</loc>
@@ -1518,6 +1531,7 @@
         <image:image>
             <image:loc>https://teori-test.no/signs/opplysningsskilt/skilt-532-kjorefelt-slutter.jpg</image:loc>
         </image:image>
+        <image:image><image:loc>https://teori-test.no/images/sign-situations/skilt-532-kjorefelt-slutter-situasjon.webp</image:loc></image:image>
     </url>
     <url>
         <loc>https://teori-test.no/trafikkskilt/opplysningsskilt/kjorefelt-begynner/</loc>
@@ -1733,7 +1747,7 @@
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
         <image:image>
-            <image:loc>https://teori-test.no/signs/underskilt/skilt-828-1-utstrekning-av-stans-og-parkeringsregulering.jpg</image:loc>
+            <image:loc>https://teori-test.no/signs/underskilt/skilt-828-3-utstrekning-av-stans-og-parkeringsregulering.jpg</image:loc>
         </image:image>
     </url>
     <url>
@@ -1749,7 +1763,7 @@
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
         <image:image>
-            <image:loc>https://teori-test.no/signs/underskilt/skilt-828-3-utstrekning-av-stans-og-parkeringsregulering.jpg</image:loc>
+            <image:loc>https://teori-test.no/signs/underskilt/skilt-828-1-utstrekning-av-stans-og-parkeringsregulering.jpg</image:loc>
         </image:image>
     </url>
     <url>

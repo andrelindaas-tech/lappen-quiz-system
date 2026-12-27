@@ -1,6 +1,9 @@
 // Action Layer: Result Screen Component
 import { useEffect } from 'react'
 import CategoryResult from './CategoryResult'
+import TipsLinje from './TipsLinje'
+import KlarMaaler from './KlarMaaler'
+import { getQuizResults } from '../utils/progressStore'
 import confetti from 'canvas-confetti'
 import { useCountUp } from '../hooks/useCountUp'
 import type { QuizResult } from '../logic/quizEngine'
@@ -11,16 +14,18 @@ interface ResultScreenProps {
     questionIds?: number[]
     preview?: boolean
     mode: QuizMode
+    /** Antall feilsvar som fortsatt er lagret etter en økt i Fokusmodus */
+    fokusIgjen?: number
     onRestart: () => void
     onReview: () => void
     onReturnHome: () => void
 }
 
-export default function ResultScreen({ result, mode, onRestart, onReview, onReturnHome }: ResultScreenProps) {
+export default function ResultScreen({ result, mode, fokusIgjen = result.errors, onRestart, onReview, onReturnHome }: ResultScreenProps) {
+    const isFokusCleared = Boolean(mode.isFokusMode) && result.passed && result.errors === 0 && fokusIgjen === 0
+
     // Celebrate only the concrete achievement of clearing all saved Fokus questions.
     useEffect(() => {
-        const isFokusCleared = mode.isFokusMode && result.passed && result.errors === 0
-
         if (isFokusCleared) {
             // Celebrate!
             const duration = 3000
@@ -49,10 +54,10 @@ export default function ResultScreen({ result, mode, onRestart, onReview, onRetu
 
             frame()
         }
-    }, [mode.isFokusMode, mode.name, result.passed, result.errors])
+    }, [isFokusCleared])
 
-    // Special message for Fokusmodus cleared
-    const isFokusCleared = mode.isFokusMode && result.passed && result.errors === 0
+    // Ubesvarte teller som feil, men bare feilsvarene lagres i Fokusmodus.
+    const lagredeFeil = result.errors - (result.unanswered ?? 0)
     const requiredCorrect = Math.max(0, result.totalCount - result.maxErrors)
     const thresholdPercent = result.totalCount ? requiredCorrect / result.totalCount * 100 : 0
     const errorReference = result.errors === 1 ? 'det ene feilsvaret' : `de ${result.errors} feilsvarene`
@@ -62,7 +67,7 @@ export default function ResultScreen({ result, mode, onRestart, onReview, onRetu
             ? `Du svarte riktig på ${result.correctCount} av ${result.totalCount} spørsmål. ${result.unanswered} ble ikke besvart. Se gjennom feil og ubesvarte før du øver videre.`
         : result.errors === 0
             ? `Du svarte riktig på alle ${result.totalCount} spørsmål i denne testen.`
-            : `Du svarte riktig på ${result.correctCount} av ${result.totalCount} spørsmål. Se gjennom ${errorReference}, og ta en ny ${mode.name === 'Ekspresstest' ? 'ekspresstest' : 'test'}.`
+            : `Du svarte riktig på ${result.correctCount} av ${result.totalCount} spørsmål. Se gjennom ${errorReference}${mode.isFokusMode ? '.' : `, og ta en ny ${mode.name === 'Ekspresstest' ? 'ekspresstest' : 'test'}.`}`
 
     // Bare markøren animeres; resultatet skal være riktig fra første visning.
     const animPercentage = useCountUp(result.percentage)
@@ -89,19 +94,32 @@ export default function ResultScreen({ result, mode, onRestart, onReview, onRetu
                     {!mode.isFokusMode && <div aria-hidden="true" style={{ position: 'absolute', left: `${thresholdPercent}%`, top: '-4px', height: '22px', borderLeft: '2px dashed var(--color-text)' }} />}
                     <div style={{ position: 'absolute', left: `${animPercentage}%`, transform: 'translateX(-50%)', top: '-3px', width: '3px', height: '20px', backgroundColor: 'var(--color-text)', borderRadius: '1.5px', border: '1px solid var(--color-bg)', boxShadow: 'var(--shadow-sm)' }} />
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--color-text-light)' }}>
-                    <span>
-                        {mode.isExamMode
-                            ? `Denne testen: ${result.errors} feil · Teoriprøven: maks ${result.maxErrors} feil`
-                            : mode.isFokusMode
-                                ? `${result.errors} spørsmål gjenstår i Fokusmodus`
-                                : `${result.errors} feil i denne testen`}
-                    </span>
-                </div>
+                {mode.isFokusMode && <span style={{ fontSize: '0.85rem', color: 'var(--color-text-light)' }}>{fokusIgjen} feilsvar igjen i Fokusmodus</span>}
             </div>
 
-            {!mode.isFokusMode && <p>Krav i denne testen: {requiredCorrect} riktige av {result.totalCount}.</p>}
-            <p className="category-result-note">Bestått her er ingen garanti for å bestå teoriprøven hos Statens vegvesen.</p>
+            {/* Neste steg står øverst, der eleven ser det med en gang. */}
+            <div className="result-actions">
+                {!result.passed && result.errors > 0 && <button className="button" onClick={onReview}>{result.unanswered ? 'Se feil og ubesvarte' : 'Se feilsvarene'} ({result.errors})</button>}
+                {/* Når alle feilsvar er rettet, er det ingenting igjen å øve på i Fokusmodus. */}
+                {isFokusCleared ? <a className="button" href="/quiz/?mode=eksamen">Ta en full prøve</a> : <button
+                    className={!result.passed && result.errors > 0 ? 'button button-secondary' : 'button'}
+                    onClick={onRestart}
+                >
+                    {mode.isFokusMode ? 'Fortsett med feilsvarene' : mode.isExamMode ? 'Ta en ny prøve' : 'Ta testen på nytt'}
+                </button>}
+
+                {result.passed && result.errors > 0 && (
+                    <button
+                        className="button button-secondary"
+                        onClick={onReview}
+                    >
+                        {result.unanswered ? 'Se feil og ubesvarte' : 'Se feilsvarene'} ({result.errors})
+                    </button>
+                )}
+            </div>
+
+            {/* Etter en full prøve står forbeholdet i måleren. */}
+            {!mode.isExamMode && <p className="category-result-note">Bestått her er ingen garanti for å bestå teoriprøven hos Statens vegvesen.</p>}
 
             {Boolean(result.unanswered) && <p>{result.unanswered} spørsmål ble ikke besvart. De teller som feil i totalscoren.</p>}
             {result.timeTaken !== undefined && <div className="result-details">
@@ -114,39 +132,28 @@ export default function ResultScreen({ result, mode, onRestart, onReview, onRetu
                     </div>
             </div>}
 
+            {mode.isExamMode && <div className="klar-ramme"><KlarMaaler results={getQuizResults()} knapp={false} /></div>}
+
             <CategoryResult breakdown={result.categoryBreakdown} unanswered={result.unanswered} onReview={onReview} />
 
             {/* Neste steg: spill + Min fremgang (synliggjør retention-flatene der motivasjonen er høyest) */}
             <div style={{ margin: 'var(--spacing-xl) 0', padding: 'var(--spacing-md) var(--spacing-lg)', borderRadius: '12px', background: 'var(--color-bg-secondary)', border: '1px solid var(--color-border)', textAlign: 'left' }}>
                 <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: '0 0 0.5rem 0', color: 'var(--color-text)' }}>Hva nå?</h3>
                 <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)', margin: '0 0 0.35rem 0' }}>
-                    {result.errors > 0 ? 'Når du har gått gjennom svarene: Forklar regelen med egne ord, og ta en ny test for å se om du bruker den riktig.' : 'Ta en ny test med andre spørsmål, eller velg et annet tema for å øve bredere.'}
+                    {isFokusCleared ? 'Alle feilsvarene er rettet. Ta en full prøve og se om det sitter.'
+                        : mode.isFokusMode && result.errors === 0 ? `Bra jobbet! Du har ${fokusIgjen} feilsvar igjen. Ta flere nå, eller fortsett i morgen.`
+                        : lagredeFeil > 0 ? 'Feilsvarene dine er lagret. Prøv dem igjen i morgen, og se hva du husker.'
+                        : result.errors > 0 ? 'Se gjennom spørsmålene du ikke svarte på, og ta en ny test.' : 'Ta en ny test med andre spørsmål, eller velg et annet tema for å øve bredere.'}
                 </p>
                 <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)', margin: 0 }}>
                     Se utviklingen din over tid i{' '}
                     <a href="/min-fremgang/" style={{ color: 'var(--color-primary)', fontWeight: 600, textDecoration: 'none' }}>Min fremgang</a>
                     {' '}— lagres kun lokalt på din enhet.
                 </p>
+                <div style={{ marginTop: '0.75rem' }}><TipsLinje sted="resultat" /></div>
             </div>
 
             <div className="result-actions">
-                {!result.passed && result.errors > 0 && <button className="button" onClick={onReview}>{result.unanswered ? 'Se feil og ubesvarte' : 'Se feilsvarene'} ({result.errors})</button>}
-                <button
-                    className={!result.passed && result.errors > 0 ? 'button button-secondary' : 'button'}
-                    onClick={onRestart}
-                >
-                    Ta testen på nytt
-                </button>
-
-                {result.passed && result.errors > 0 && (
-                    <button
-                        className="button button-secondary"
-                        onClick={onReview}
-                    >
-                        {result.unanswered ? 'Se feil og ubesvarte' : 'Se feilsvarene'} ({result.errors})
-                    </button>
-                )}
-
                 <button
                     className="button button-secondary"
                     onClick={onReturnHome}

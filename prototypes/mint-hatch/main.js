@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -80,7 +81,9 @@ $('#day').onclick=()=>setDay(true);$('#night').onclick=()=>setDay(false);$('#res
 function zoom(f){destination=null;const offset=camera.position.clone().sub(controls.target);offset.setLength(THREE.MathUtils.clamp(offset.length()*f,4,14));camera.position.copy(controls.target).add(offset);controls.update();}
 $('#zoom-in').onclick=()=>zoom(.85);$('#zoom-out').onclick=()=>zoom(1.18);
 viewport.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){zoom(.85);e.preventDefault();}if(e.key==='-'){zoom(1.18);e.preventDefault();}if(['ArrowLeft','ArrowRight'].includes(e.key)){destination=null;const v=camera.position.clone().sub(controls.target);v.applyAxisAngle(new THREE.Vector3(0,1,0),e.key==='ArrowLeft'?.15:-.15);camera.position.copy(controls.target).add(v);e.preventDefault();}});
-new GLTFLoader().load('/models/stasjonsvogn/stasjonsvogn.glb',gltf=>{if(disposed)return;car=gltf.scene;car.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;if(o.material.name==='01 Daytona graphite')paints.add(o.material);else if(o.material.transparent){o.material.depthWrite=false;o.material.opacity=.59;}else if(o.material.metalness>.5)o.material.roughness=Math.max(.3,o.material.roughness);if(o.userData.lightGroup){o.material=o.material.clone();o.userData.lensColor=o.material.color.clone();o.material.envMapIntensity=0;o.material.roughness=.65;o.material.emissive.setRGB(...o.userData.lightColor);lights.push(o);groups.add(o.userData.lightGroup);}}});setPaint(finish);scene.add(car);
+new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('/models/stasjonsvogn/stasjonsvogn-lett.glb',gltf=>{if(disposed)return;car=gltf.scene;car.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;if(o.material.name==='01 Daytona graphite')paints.add(o.material);else if(o.material.transparent){o.material.depthWrite=false;o.material.opacity=.59;}else if(o.material.metalness>.5)o.material.roughness=Math.max(.3,o.material.roughness);if(o.userData.lightGroup){o.material=o.material.clone();o.userData.lensColor=o.material.color.clone();o.material.envMapIntensity=0;o.material.roughness=.65;o.material.emissive.setRGB(...o.userData.lightColor);lights.push(o);groups.add(o.userData.lightGroup);}}});setPaint(finish);scene.add(car);
+ // The car and the key light never move, so the shadow is drawn once.
+ renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
  const registration=car.getObjectByName('Registration_plate.001') || car.children.find(o=>o.name.startsWith('Registration_plate')&&new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).z<0);
  if(registration){const c=new THREE.Box3().setFromObject(registration).getCenter(new THREE.Vector3());plateLight.position.copy(c).add(new THREE.Vector3(0,.12,-.08));plateLight.target.position.copy(c);}
  $('#loading').hidden=true;updateLights(performance.now());},undefined,e=>{$('#loading').textContent='Kunne ikke laste bilmodellen. Last siden på nytt.';console.error(e);});

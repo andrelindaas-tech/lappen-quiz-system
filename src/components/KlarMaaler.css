@@ -1,0 +1,95 @@
+.klar { text-align: left; color: var(--color-text); }
+.klar h2 { margin: 0; color: var(--color-text-light); font-size: 14px; font-weight: 600; }
+.klar .klar-status { margin: 4px 0 0; font-size: 24px; font-weight: 750; line-height: 1.2; letter-spacing: -.02em; }
+.klar .klar-tekst { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+.klar .klar-tekst a { color: var(--color-primary); font-weight: 600; }
+.klar .klar-varsel { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--color-text-light); }
+
+.klar-graf {
+  position: relative;
+  height: 104px;
+  margin-top: 18px;
+  border-bottom: 1px solid var(--color-text-light);
+}
+.klar-graf ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  height: 100%;
+  margin: 0;
+  padding: 0 12px;
+  list-style: none;
+}
+.klar-graf li {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.klar-soyle {
+  flex: none;
+  width: 44px;
+  background: #d58a2b;
+  border-radius: 6px 6px 0 0;
+}
+.klar-soyle.is-innenfor { background: var(--color-primary); }
+.klar-graf li.is-tom span {
+  flex: none;
+  width: 44px;
+  border: 1px dashed var(--color-text-light);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  opacity: .6;
+}
+.klar-maal {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  border-top: 2px dashed var(--color-text);
+  pointer-events: none;
+}
+.klar-graf .klar-maal { opacity: .75; }
+.klar-datoer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 6px 12px 0;
+  color: var(--color-text-light);
+  font-size: 13px;
+  text-align: center;
+}
+.klar .klar-forklaring {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  color: var(--color-text-light);
+  font-size: 13px;
+}
+.klar-forklaring span { width: 26px; border-top: 2px dashed var(--color-text); }
+.klar-datoer strong { display: block; color: var(--color-text); font-size: 15px; }
+.klar .klar-tomtekst { margin: 6px 0 0; color: var(--color-text-light); font-size: 14px; line-height: 1.5; }
+.klar-knapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 18px;
+  border-radius: 10px;
+  color: #061d1a;
+  background: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+.klar-knapp:hover { background: var(--color-primary-dark); }
+.klar .klar-note { margin: 12px 0 0; color: var(--color-text-light); font-size: 13px; }
+
+.klar-ramme {
+  margin: 28px 0;
+  padding: 20px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}

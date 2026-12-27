@@ -13,7 +13,7 @@ Nettstedet inneholder også en omfattende skiltguide med 250 norske trafikkskilt
 - [Læringsartikler](https://teori-test.no/laeringsressurser/): Alle temaer i pensum: vikeplikt, skilt, veimerking, bremselengde, fartsgrenser, motorvei, varsellamper m.m.
 - [Ofte spurte teorispørsmål](https://teori-test.no/sporsmal/): Ekte oppgaveformat med fasit, forklaring og kilder (Lovdata/Statens vegvesen)
 - [Skiltguide](https://teori-test.no/trafikkskilt/): Alle norske trafikkskilt med bilde, forklaring og vanlige misforståelser
-- [Læringsspill](https://teori-test.no/laeringsspill/): Gratis interaktive spill: vikeplikt (hvem kjører først), skiltgjenkjenning, stopplengde og veimerking
+- [Læringsspill](https://teori-test.no/laeringsspill/): Gratis interaktive spill: vikeplikt (hvem kjører først), skiltgjenkjenning, stopplengde, veimerking, parkering og oppkjøring i simulator
 
 ## Om
 

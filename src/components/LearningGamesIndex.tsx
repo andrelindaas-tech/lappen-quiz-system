@@ -1,6 +1,6 @@
 import Link from './InternalLink'
 import { Helmet } from 'react-helmet-async'
-import { ArrowRight, BookOpen, CircleGauge, CircleParking, Gamepad2, Route, Signpost, UserCheck } from 'lucide-react'
+import { ArrowRight, BookOpen, CarFront, CircleGauge, CircleParking, Gamepad2, Route, Signpost, UserCheck } from 'lucide-react'
 import './LearningGamesIndex.css'
 
 const games = [
@@ -34,6 +34,12 @@ const games = [
         description: 'Velg riktig plass ved gangfelt, kryss, holdeplass og skilt. Se sonene tegnet inn i bildet, og lær forskjellen på stans og parkering.',
         detail: '10 situasjoner · Fasit i bildet', action: 'Øv på parkering',
     },
+    {
+        slug: 'oppkjoring', name: 'Oppkjøring i simulator', icon: CarFront,
+        question: 'Hvordan kjører du med sensor i bilen?',
+        description: 'Kjør mens sensor sier hvor du skal, i sol, regn eller på snø. Etterpå ser du hva du bør øve mer på. Du kan også øve på å rygge på plass.',
+        detail: '3 turer · 3 ryggeøvelser', action: 'Start simulatoren',
+    },
 ]
 
 export default function LearningGamesIndex() {
@@ -41,9 +47,9 @@ export default function LearningGamesIndex() {
         <div className="lg-page">
             <Helmet>
                 <title>Gratis teorispill – lær til teoriprøven med spill</title>
-                <meta name="description" content="Fem gratis læringsspill til teoriprøven klasse B: tren på vikeplikt, trafikkskilt, stopplengde, veimerking og parkering. Spill rett i nettleseren – ingen innlogging." />
+                <meta name="description" content="Seks gratis læringsspill til teoriprøven klasse B: vikeplikt, trafikkskilt, stopplengde, veimerking, parkering og oppkjøring i simulator. Ingen innlogging." />
                 <meta property="og:title" content="Gratis teorispill – lær til teoriprøven med spill" />
-                <meta property="og:description" content="Fem gratis læringsspill til teoriprøven klasse B: tren på vikeplikt, trafikkskilt, stopplengde, veimerking og parkering. Spill rett i nettleseren – ingen innlogging." />
+                <meta property="og:description" content="Seks gratis læringsspill til teoriprøven klasse B: vikeplikt, trafikkskilt, stopplengde, veimerking, parkering og oppkjøring i simulator. Ingen innlogging." />
                 <script type="application/ld+json">{JSON.stringify({
                     '@context': 'https://schema.org', '@type': 'ItemList',
                     name: 'Læringsspill til teoriprøven klasse B',
@@ -56,9 +62,9 @@ export default function LearningGamesIndex() {
 
             <header className="lg-intro">
                 <h1>Gratis spill til teoriprøven – klasse B</h1>
-                <p>Teori sitter bedre når du bruker den. I de gratis læringsspillene trener du på vikeplikt, trafikkskilt, stopplengde, veimerking og parkering gjennom visuelle oppgaver og tydelige forklaringer. Spill direkte i nettleseren og uten innlogging.</p>
+                <p>Teori sitter bedre når du bruker den. I de gratis læringsspillene trener du på vikeplikt, trafikkskilt, stopplengde, veimerking og parkering gjennom visuelle oppgaver og tydelige forklaringer. Du kan også øve til oppkjøringen i simulator. Spill direkte i nettleseren og uten innlogging.</p>
                 <ul className="lg-benefits" aria-label="Om læringsspillene">
-                    <li><Gamepad2 size={18} aria-hidden="true" />Fem gratis spill</li>
+                    <li><Gamepad2 size={18} aria-hidden="true" />Seks gratis spill</li>
                     <li><UserCheck size={18} aria-hidden="true" />Ingen innlogging</li>
                     <li><BookOpen size={18} aria-hidden="true" />Fasit og forklaringer</li>
                 </ul>

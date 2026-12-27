@@ -307,8 +307,8 @@ body.dark-mode .tt-menu-button:hover {
 }
 
 .footer-copyright-and-disclaimer {
-  font-size: 11px;
-  opacity: .8;
+  font-size: 13px;
+  opacity: 1;
 }
 
 @media (max-width: 1020px) {

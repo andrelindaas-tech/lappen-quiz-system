@@ -3,12 +3,13 @@ import { useNavigate } from 'react-router-dom'
 import Link from './InternalLink'
 import { Helmet } from 'react-helmet-async'
 import { ChevronDown, ChevronRight, RefreshCw, Check } from 'lucide-react'
-import { clearWrongAnswers, getWrongAnswersCount } from '../utils/wrongAnswersStore'
+import { clearWrongAnswers, FOKUS_OKT, getWrongAnswersCount } from '../utils/wrongAnswersStore'
 import './StartScreenV2.css'
 import HeroSignCollage from './HeroSignCollage'
 import { forProvenArtikler } from './BeforeTheoryTest'
 import MerEnnSporsmal from './MerEnnSporsmal'
 import HjemskjermLinje from './HjemskjermLinje'
+import VelkommenTilbake from './VelkommenTilbake'
 import { Ikon, type IkonNavn } from './ForsideIkoner'
 import { pensumArtikkelIds } from '../data/temaliste'
 
@@ -25,7 +26,7 @@ const PROOF = [
     { number: '45', text: 'spørsmål, som på prøven' },
     { number: '250', text: 'trafikkskilt forklart' },
     { number: '50+', text: 'guider til pensum' },
-    { number: '5', text: 'læringsspill' },
+    { number: '6', text: 'læringsspill' },
 ]
 
 // Eksempel på Min fremgang. Artikler teller mot artiklene i temalisten, som på Min fremgang-siden.
@@ -150,16 +151,16 @@ export default function StartScreen() {
         <div className="tt-v2-start">
             <Helmet>
                 <title>Gratis teoriprøve klasse B – 45 spørsmål og fasit | Teori-test.no</title>
-                <meta name="description" content="Ta en gratis teoriprøve for bil (klasse B) med 45 spørsmål og fasit. Øv med over 800 oppgaver og forklaringer på alle svar. Ingen registrering." />
+                <meta name="description" content="Ta en gratis teoriprøve for bil (klasse B) med 45 spørsmål og fasit. Øv med over 850 oppgaver og forklaringer på alle svar. Ingen registrering." />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://teori-test.no/" />
                 <meta property="og:title" content="Gratis teoriprøve klasse B – 45 spørsmål og fasit | Teori-test.no" />
-                <meta property="og:description" content="Ta en gratis teoriprøve for bil (klasse B) med 45 spørsmål og fasit. Øv med over 800 oppgaver og forklaringer på alle svar. Ingen registrering." />
+                <meta property="og:description" content="Ta en gratis teoriprøve for bil (klasse B) med 45 spørsmål og fasit. Øv med over 850 oppgaver og forklaringer på alle svar. Ingen registrering." />
                 <meta property="og:image" content="https://teori-test.no/og-image.png" />
                 <meta property="og:image:alt" content="Teori-test.no – gratis teoriprøve for klasse B" />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="Gratis teoriprøve klasse B – 45 spørsmål og fasit | Teori-test.no" />
-                <meta name="twitter:description" content="Ta en gratis teoriprøve for bil (klasse B) med 45 spørsmål og fasit. Øv med over 800 oppgaver og forklaringer på alle svar. Ingen registrering." />
+                <meta name="twitter:description" content="Ta en gratis teoriprøve for bil (klasse B) med 45 spørsmål og fasit. Øv med over 850 oppgaver og forklaringer på alle svar. Ingen registrering." />
                 <meta name="twitter:image" content="https://teori-test.no/og-image.png" />
                 <meta name="twitter:image:alt" content="Teori-test.no – gratis teoriprøve for klasse B" />
                 <script type="application/ld+json">{JSON.stringify(websiteJsonLd)}</script>
@@ -167,18 +168,19 @@ export default function StartScreen() {
                 <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
             </Helmet>
 
+            <div className="tt-v2-container"><VelkommenTilbake medTid={useTimerForFull} /></div>
+
             {/* Hero */}
             <section className="tt-v2-hero tt-v2-container">
                 <div className="tt-v2-hero-copy">
                     <p className="tt-v2-eyebrow">Klasse B · Førerkort</p>
                     <h1>Gratis teoriprøve for bil – 45 spørsmål med fasit</h1>
                     <p className="tt-v2-lead">
-                        Teori-test.no er laget for deg som snart skal ta teoriprøven for klasse B. Her kan du øve gratis med over 800 teorioppgaver og ta en full teoriprøve med 45 spørsmål. Oppgavene dekker alt fra fartsgrenser og vikeplikt til veimerking og trafikkskilt, med forklaring på alle spørsmål og egne illustrasjoner av norske trafikksituasjoner. Du finner også interaktive læringsartikler, filmer og simulatorer. Du trenger ikke å registrere deg, betale eller laste ned noe.
+                        Teori-test.no er laget for deg som snart skal ta teoriprøven for klasse B. Her kan du øve gratis med over 850 teorioppgaver og ta en full teoriprøve med 45 spørsmål. Oppgavene dekker alt fra fartsgrenser og vikeplikt til veimerking og trafikkskilt, med forklaring på alle spørsmål og egne illustrasjoner av norske trafikksituasjoner. Du finner også interaktive læringsartikler, filmer og simulatorer. Du trenger ikke å registrere deg, betale eller laste ned noe.
                     </p>
                     <div className="tt-v2-assurances" aria-label="Kort fakta">
                         <span>Ingen registrering</span>
                         <span>45 spørsmål</span>
-                        <span>Oppdatert 2026</span>
                         <span>Klasse B-pensum</span>
                     </div>
                     <div className="tt-v2-hero-actions">
@@ -343,7 +345,7 @@ export default function StartScreen() {
                     <h2>Tren videre på spørsmålene du faktisk bommer på.</h2>
                     <p>Feilsvarene dine lagres anonymt i nettleseren din, slik at du kan luke ut de svake punktene før prøvedagen.</p>
                     {fokusCount > 0 && (
-                        <p className="tt-v2-focus-count">Lagrede feilsvar: <strong>{fokusCount} spørsmål</strong></p>
+                        <p className="tt-v2-focus-count">Lagrede feilsvar: <strong>{fokusCount} spørsmål</strong>{fokusCount > FOKUS_OKT && '. Du øver på ti om gangen.'}</p>
                     )}
                     {fokusCount > 0 ? (
                         <div className="tt-v2-focus-actions">

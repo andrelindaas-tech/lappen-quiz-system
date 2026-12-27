@@ -24,6 +24,7 @@ export const temaGrupper: TemaGruppe[] = [
     ], practice: ['/quiz/skilt/', 'Ta skiltquizen'] },
     { title: 'Fart og plassering', goal: 'Tilpass farten og velg riktig plass på veien.', items: [
         ['fartsgrenser', 'Fartsgrenser', 'Skill mellom tillatt fart og forsvarlig fart.'],
+        ['kjorebane-kjorefelt-veiskulder', 'Kjørebane, kjørefelt og veiskulder', 'Se forskjellen, så blir reglene lettere å forstå.'],
         ['feltvalg-fletting-kollektivfelt', 'Feltvalg og fletting', 'Lær feltskifte, fletting, enveiskjøring og kontroll av blindsoner.'],
         ['blindsone', 'Blindsone', 'Vit hvor blindsonene er, og hvordan du sjekker dem.'],
         ['forbikjoring', 'Forbikjøring', 'Vurder sikt og sikkerhetsmarginer, også når du passerer syklister.'],

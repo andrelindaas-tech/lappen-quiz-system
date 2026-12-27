@@ -26,7 +26,6 @@ export const signTitleTest: Record<string, SignTitleTest> = {
   '370': { name: 'Stans forbudt (skilt 370)', lead: 'Stans forbudt (skilt 370) betyr at du ikke kan stanse på den siden av veien der skiltet står, heller ikke for å slippe av noen.' },
   '306.1': { name: 'Forbudt for motorvogn (skilt 306.1)', lead: 'Forbudt for motorvogn (skilt 306.1) betyr at du ikke kan kjøre motorvogn forbi skiltet. Liten elektrisk motorvogn, som el-sparkesykkel, er unntatt.' },
   '540': { name: 'Gatetun (skilt 540)', lead: 'Gatetun (skilt 540) betyr at du kjører inn i et område der du skal kjøre i gangfart og har vikeplikt for gående.' },
-  '532': { name: 'Kjørefelt slutter (skilt 532)', lead: 'Kjørefelt slutter (skilt 532) betyr at feltet du kjører i, slutter. Du må skifte felt og har vikeplikt for trafikken i feltet du skal inn i.' },
   '330.2': { name: 'Svingforbud til venstre (skilt 330.2)', lead: 'Svingforbud til venstre (skilt 330.2) betyr at du ikke kan svinge til venstre i krysset ved skiltet, eller i første kryss etter det.' },
   '822.1': { name: 'Forløp av forkjørsvei (underskilt 822.1)', lead: 'Forløp av forkjørsvei (underskilt 822.1) viser hvordan forkjørsveien går gjennom krysset når den svinger.' },
   '142': { name: 'Barn (skilt 142)', lead: 'Barn (skilt 142) varsler at barn ofte ferdes eller oppholder seg på eller ved veien, for eksempel ved skole, barnehage eller lekeplass.' },

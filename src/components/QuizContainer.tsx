@@ -14,11 +14,11 @@ import ResultScreen from './ResultScreen'
 import ReviewMode from './ReviewMode'
 import Timer from './Timer'
 import { useImagePrefetch } from '../hooks/useImagePrefetch'
-import { getWrongAnswers, removeWrongAnswer, addWrongAnswers, getWrongAnswersCount } from '../utils/wrongAnswersStore'
+import { FOKUS_OKT, getWrongAnswers, removeWrongAnswer, moveWrongAnswerLast, addWrongAnswers, getWrongAnswersCount, velgFokusOkt } from '../utils/wrongAnswersStore'
 import { logQuizAnswer } from "../services/supabase";
 import { getSessionId } from "../utils/session";
 import { trackEvent } from '../utils/analytics'
-import { recordQuizResult } from '../utils/progressStore'
+import { getSeenQuestionIds, markQuestionSeen, recordQuizResult } from '../utils/progressStore'
 
 interface QuizContainerProps {
     onReturnHome: () => void
@@ -157,7 +157,7 @@ function QuizInfo({ kategori }: { kategori?: string }) {
                 <li style={{ marginBottom: '0.25rem' }}><strong>Full prøve:</strong> 45 spørsmål og maks 7 feil, med valgfri tidtaker på 90 minutter.</li>
                 <li style={{ marginBottom: '0.25rem' }}><strong>Ekspresstest:</strong> 10 tilfeldige spørsmål og maks 2 feil, når du bare har noen minutter.</li>
                 <li style={{ marginBottom: '0.25rem' }}><strong>Tematester:</strong> 10 spørsmål om skilt eller vikeplikt.</li>
-                <li style={{ marginBottom: '0.25rem' }}><strong>Fokusmodus:</strong> bare spørsmålene du har svart feil på tidligere.</li>
+                <li style={{ marginBottom: '0.25rem' }}><strong>Fokusmodus:</strong> bare spørsmålene du har svart feil på tidligere, inntil ti om gangen.</li>
             </ul>
             <p style={{ margin: '0 0 0.8rem' }}>Etter hvert svar får du fasit og en forklaring på hvorfor svaret er riktig eller feil. Etter testen får du en temaoversikt. Når du har besvart minst tre spørsmål i et tema og har feilsvar der, kan du få forslag til repetisjon. Prøvene er gratis, og du kan øve uten å lage konto.</p>
             <p style={{ margin: '0 0 0.8rem' }}>Vil du vite mer om formatet, kan du lese om <Link to="/laeringsressurser/teoritentamen/">gratis teoritentamen</Link> eller se <Link to="/laeringsressurser/teoriproven-bil/">pris, tid og krav for teoriprøven</Link> hos Statens vegvesen.</p>
@@ -226,7 +226,7 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
         } else if (modeParam === 'fokus') {
             return {
                 name: 'Fokusmodus',
-                questionCount: getWrongAnswersCount(),
+                questionCount: Math.min(FOKUS_OKT, getWrongAnswersCount()),
                 maxErrors: 0,
                 description: 'Øv på feil du har gjort',
                 isFokusMode: true
@@ -253,6 +253,7 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
     const [timeTaken, setTimeTaken] = useState<number>(0)
     const [showTimeWarning, setShowTimeWarning] = useState(false)
     const completionRecorded = useRef(false)
+    const settFor = useRef(0)
 
     // 🚀 Prefetch next question's image for instant loading
     useImagePrefetch(questions, currentIndex, SUPABASE_URL)
@@ -272,21 +273,33 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
 
             // Check if this is Fokus mode
             if (mode.isFokusMode) {
-                const wrongIds = getWrongAnswers()
+                // Bare de første: økten er kort, og databasen svarer på et begrenset antall om gangen.
+                const wrongIds = getWrongAnswers().slice(0, 40)
                 if (wrongIds.length === 0) {
                     setError('Ingen feil å øve på i Fokusmodus')
                     setLoading(false)
                     return
                 }
-                data = await fetchQuestionsByIds(wrongIds)
+                // Databasen svarer også med spørsmål som er slått av. De skal ikke vises.
+                const funnet = (await fetchQuestionsByIds(wrongIds)).filter(q => (q as { is_active?: boolean }).is_active !== false)
+                const { okt, mangler } = velgFokusOkt(wrongIds, funnet)
+                mangler.forEach(removeWrongAnswer)
+                data = okt
+                if (okt.length === 0) {
+                    setError('Ingen feil å øve på i Fokusmodus')
+                    setLoading(false)
+                    return
+                }
             } else if (mode.category) {
                 // Category filter (path param)
                 data = await fetchQuestionsByCategory(mode.questionCount, mode.category)
             } else {
                 // Random questions
-                data = await fetchRandomQuestions(mode.questionCount)
+                data = await fetchRandomQuestions(mode.questionCount, mode.isExamMode ? getSeenQuestionIds() : undefined)
             }
 
+            const sett = getSeenQuestionIds()
+            settFor.current = data.filter(q => sett.has(q.id)).length
             setQuestions(data)
             setLoading(false)
 
@@ -308,6 +321,7 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
         if (completionRecorded.current || showResults) return
         const currentQuestion = questions[currentIndex]
         engine.recordAnswer(currentQuestion.id, answer)
+        markQuestionSeen(currentQuestion.id)
         
         // Log answer to Supabase (fire-and-forget)
         logQuizAnswer({
@@ -319,11 +333,10 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
             sessionId: getSessionId(),
         });
 
-        // If in Fokus mode and answer is correct, remove from wrong answers
-        if (mode.isFokusMode && answer === currentQuestion.correct_answer) {
-            removeWrongAnswer(currentQuestion.id)
-            console.log(`✅ Removed question ${currentQuestion.id} from Fokus mode (answered correctly)`)
-        }
+        // Riktig svar fjerner spørsmålet fra feilsvarene, også i vanlige prøver.
+        if (answer === currentQuestion.correct_answer) {
+            if (getWrongAnswers().includes(currentQuestion.id)) removeWrongAnswer(currentQuestion.id)
+        } else if (mode.isFokusMode) moveWrongAnswerLast(currentQuestion.id)
 
         if (currentIndex < questions.length - 1) {
             setCurrentIndex(prev => prev + 1)
@@ -354,6 +367,8 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
                 correct: finalResult.correctCount,
                 total: questions.length,
                 passed: finalResult.passed,
+                temaer: finalResult.categoryBreakdown,
+                ...mode.isExamMode && { ids: questions.map(q => q.id), settFor: settFor.current },
             })
 
             setShowResults(true)
@@ -471,6 +486,7 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
                 <ResultScreen
                     result={result}
                     mode={mode}
+                    fokusIgjen={mode.isFokusMode ? getWrongAnswersCount() : undefined}
                     onRestart={handleRestart}
                     onReview={handleShowReview}
                     onReturnHome={onReturnHome}

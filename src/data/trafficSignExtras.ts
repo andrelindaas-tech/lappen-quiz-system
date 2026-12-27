@@ -125,7 +125,7 @@ export const trafficSignExtras: Record<string, TrafficSignExtra> = {
         whereYouMeetIt: 'Skiltet står ved påkjøring til motorveg og motortrafikkveg og markerer akselerasjonsfeltet — feltet der du skal opp i fart før du fletter inn i hovedtrafikken.',
         faq: [
             { question: 'Skal jeg stoppe i påkjøringsfeltet hvis det er mye trafikk?', answer: 'Nei, bare i nødsfall. Poenget med feltet er å øke farten til trafikkflytens nivå og flette inn. En stans i akselerasjonsfeltet gjør innflettingen farligere for både deg og de bak.' },
-            { question: 'Hvem har vikeplikt ved påkjøring på motorveg?', answer: 'Fletteprinsippet gjelder ved fartsøkningsfelt, men i praksis må du som kommer inn tilpasse deg: du skal ikke tvinge trafikken på motorvegen til å bremse. Bruk feltet til å matche farten og finn en luke.' },
+            { question: 'Hvem har vikeplikt ved påkjøring på motorveg?', answer: 'I et felt for fartsøkning har begge ansvar. Du tilpasser farten til trafikken og finner en luke, og de som kjører i feltet ved siden av, skal lette innkjøringen.' },
         ],
     },
     'forbikjoringsforbud-for-lastebil': {

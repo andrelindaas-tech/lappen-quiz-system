@@ -1138,9 +1138,8 @@ input[type="range"].stopplengde-slider-tactile::-moz-range-thumb:hover {
 
 /* Huskeregel Info Card */
 .huskeregel-info-card {
-  border-left: 4px solid var(--color-success);
   background: rgba(16, 185, 129, 0.05);
-  border-radius: 0 14px 14px 0;
+  border-radius: 14px;
   padding: 16px;
   height: 100%;
 }

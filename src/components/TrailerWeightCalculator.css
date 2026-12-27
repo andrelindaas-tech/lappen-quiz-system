@@ -81,18 +81,15 @@ body.dark-mode .trailer-calc-slider::-webkit-slider-thumb, body.dark-mode .trail
     margin-top: var(--spacing-xl);
     padding: var(--spacing-lg);
     border-radius: var(--radius-md);
-    border-left: 6px solid transparent;
     transition: all 0.3s ease;
     background-color: var(--color-bg-secondary);
 }
 
 .trailer-calc-result.legal {
-    border-left-color: var(--color-success);
     background-color: rgba(5, 150, 105, 0.05);
 }
 
 .trailer-calc-result.illegal {
-    border-left-color: var(--color-error);
     background-color: rgba(220, 38, 38, 0.05);
 }
 
