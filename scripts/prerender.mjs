@@ -16,7 +16,7 @@ const SITEMAP = path.join(ROOT, 'public', 'sitemap.xml')
 const BASE_URL = 'https://teori-test.no'
 // Crawlable utility routes that should have route-correct HTML, but must not
 // appear in the sitemap because they are intentionally noindex.
-const EXTRA_ROUTES = ['/min-fremgang']
+const EXTRA_ROUTES = ['/min-fremgang', '/ovelogg-7k4m']
 const NOT_FOUND_ROUTE = '/404'
 
 // --- Browser API shims (components read localStorage in state initializers) ---

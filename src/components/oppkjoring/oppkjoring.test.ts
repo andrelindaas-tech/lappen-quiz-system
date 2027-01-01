@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { autopilot, hoppTil } from './autopilot'
-import { kontrolloppgaver, riktigUtfort, stokk, trekkSporsmal } from './kontrollsporsmal'
+import { kontrolloppgaver, riktigUtfort, stokk, stokkUlikt, trekkSporsmal } from './kontrollsporsmal'
 import { felt, pa, rute, soner, steder } from './loype'
 import { lagSimulering, resultat, type Simulering } from './simulering'
 import { nesteTur, rekkefolge, turer } from './turer'
@@ -46,7 +46,8 @@ describe.each(rekkefolge)('en trygg fører på turen %s', tur => {
     it('møter alle situasjonene og får skryt for dem', () => {
         expect(sim.bra).toHaveLength(t.antallBra)
         expect(meldinger.filter(m => m.type === 'instruks')).toHaveLength(t.instrukser.length)
-        expect(meldinger.filter(m => m.type === 'tips')).toHaveLength(t.tips.length)
+        // Tipsene om bilen bak kommer i tillegg til de faste.
+        expect(meldinger.filter(m => m.type === 'tips' && !/bilen bak|bil bak deg/i.test(m.tekst))).toHaveLength(t.tips.filter(x => x.nar?.(sim.utfall) ?? true).length)
     })
     it('bruker en overkommelig tid, uten å stå fast', () => {
         expect(sim.t).toBeGreaterThan(180)
@@ -240,6 +241,21 @@ describe('sikkerhetskontrollen', () => {
         expect(riktigUtfort(fri, [...fri.steg, fri.feilsteg])).toBe(false)
         expect(riktigUtfort(fri, fri.steg.slice(1))).toBe(false)
         expect([...stokk(fast.steg)].sort()).toEqual([...fast.steg].sort())
+    })
+    it('setter aldri det feile forslaget på samme plass to ganger på rad, og bruker alle plassene like ofte', () => {
+        const plass = [0, 0, 0, 0]; let forrige = -1
+        for (let i = 0; i < 8000; i++) {
+            const ut = stokkUlikt(['a', 'b', 'c', 'feil'], 'feil', forrige), n = ut.indexOf('feil')
+            expect([...ut].sort()).toEqual(['a', 'b', 'c', 'feil']); expect(n).not.toBe(forrige)
+            plass[n]++; forrige = n
+        }
+        for (const n of plass) expect(Math.abs(n - 2000)).toBeLessThan(250)
+    })
+    it('har svaralternativer som er omtrent like lange, så lengden ikke røper fasiten', () => {
+        for (const { oppfolging: { svar, riktig } } of kontrolloppgaver) {
+            const andre = svar.filter((_, i) => i !== riktig).map(s => s.length)
+            expect(svar[riktig].length - Math.max(...andre), svar[riktig]).toBeLessThanOrEqual(16)
+        }
     })
     it('går gjennom alle før noen gjentas, og aldri samme to ganger på rad', () => {
         let brukt: number[] = []; const trukket: number[] = []

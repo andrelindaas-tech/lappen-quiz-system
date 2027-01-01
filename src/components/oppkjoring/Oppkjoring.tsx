@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUp, CarFront, Check, CircleAlert, CirclePar
 import Link from '../InternalLink'
 import { createGameAnalytics } from '../../utils/gameAnalytics'
 import { autopilot, hoppTil } from './autopilot'
-import { holdTab, trykk, useMobil } from './betjening'
+import { holdTab, trykk, useHeltBilde, useMobil, useUtenMarkering } from './betjening'
 import { alvornavn, temanavn } from './felles'
 import { forer, forerekke, trekkFore, type ForeId } from './fore'
 import { byggSnart, hentFiler, kast, leverBy, taBy } from './forhand'
@@ -121,53 +121,43 @@ export default function Oppkjoring() {
                 <img src="/images/oppkjoring/forerplass.webp" alt="Utsikt fra førerplassen i simulatoren. En fotgjenger krysser gangfeltet foran bilen." width={1280} height={720} />
                 <div className="ok-topp-tekst">
                     <h1>Oppkjøring i simulator</h1>
-                    <p>Velg mellom tre turer, og kjør mens sensor sier hvor du skal. Etterpå ser du hva du gjorde bra, og hva du bør øve mer på.</p>
+                    <p>Velg en tur, og kjør mens sensor sier hvor du skal. Etterpå får du en vurdering.</p>
                 </div>
             </section>
-            <fieldset className="ok-turer">
+            <fieldset className="ok-turer ok-fire">
                 <legend>Hvilken tur vil du kjøre?</legend>
-                {rekkefolge.map(t => <Valg key={t} navn="tur" valgt={tur === t} velg={() => { setTur(t); setValgte({}) }} tittel={turer[t].navn} tekst={turer[t].tekst} />)}
+                {rekkefolge.map(t => <Valg key={t} navn="tur" valgt={tur === t} velg={() => { setTur(t); setValgte({}) }} tittel={turer[t].navn} merke={turer[t].vanskelig ? 'Litt vanskeligere' : undefined} tekst={turer[t].tekst} />)}
             </fieldset>
-            <fieldset className="ok-turer ok-fore">
-                <legend>Hvilket vær vil du kjøre i?</legend>
-                {forerekke.map(f => <Valg key={f} navn="fore" valgt={forevalg === f} velg={() => setForevalg(f)} tittel={forer[f].navn} tekst={forer[f].tekst} />)}
-                <Valg navn="fore" valgt={forevalg === 'tilfeldig'} velg={() => setForevalg('tilfeldig')} tittel="Overrask meg" tekst="Været er aldri det samme to ganger på rad." />
-            </fieldset>
-            <div className="ok-valg">
-                <fieldset>
-                    <legend>Hvordan vil du kjøre?</legend>
-                    <Valg navn="modus" valgt={modus === 'oving'} velg={() => setModus('oving')} tittel="Øvingstur" tekst="Du får tips før situasjonene og tilbakemelding underveis." />
-                    <Valg navn="modus" valgt={modus === 'prove'} velg={() => setModus('prove')} tittel="Prøve" tekst="Sensor gir bare veibeskrivelse. Vurderingen får du til slutt." />
-                </fieldset>
-                <fieldset>
-                    <legend>Hvem holder i rattet?</legend>
-                    <Valg navn="styring" valgt={styrehjelp} velg={() => setStyrehjelp(true)} tittel="Med styrehjelp" tekst="Bilen følger veien. Du tar deg av fart, blinklys, speil og vikeplikt. Passer best på mobil." />
-                    <Valg navn="styring" valgt={!styrehjelp} velg={() => setStyrehjelp(false)} tittel="Styr selv" tekst="Du styrer også rattet. Passer best med tastatur." />
-                </fieldset>
-            </div>
+            <details className="ok-mer ok-innstillinger">
+                <summary><span>Innstillinger<small>{[modus === 'oving' ? 'Øvingstur' : 'Prøve', forevalg === 'tilfeldig' ? 'Tilfeldig vær' : forer[forevalg].navn, styrehjelp ? 'Med styrehjelp' : 'Styr selv'].join(' · ')}</small></span></summary>
+                <Rad navn="modus" tittel="Hvordan vil du kjøre?" valgt={modus} velg={setModus} valg={[
+                    ['oving', 'Øvingstur', 'Du får tips før situasjonene og tilbakemelding underveis.'],
+                    ['prove', 'Prøve', 'Sensor gir bare veibeskrivelse. Vurderingen får du til slutt.'],
+                ]} />
+                <Rad navn="styring" tittel="Hvem holder i rattet?" valgt={styrehjelp ? 'hjelp' : 'selv'} velg={v => setStyrehjelp(v === 'hjelp')} valg={[
+                    ['hjelp', 'Med styrehjelp', 'Bilen følger veien. Du tar deg av fart, blinklys, speil og vikeplikt. Passer best på mobil.'],
+                    ['selv', 'Styr selv', 'Du styrer også rattet. Passer best med tastatur.'],
+                ]} />
+                <Rad navn="fore" tittel="Hvilket vær vil du kjøre i?" valgt={forevalg} velg={setForevalg} valg={[
+                    ...forerekke.map(f => [f, forer[f].navn, forer[f].tekst] as const),
+                    ['tilfeldig', 'Overrask meg', 'Været er aldri det samme to ganger på rad.'],
+                ]} />
+            </details>
             <div className="ok-start">
                 <button className="ok-knapp" onClick={() => begynn(tur)}><Play size={19} aria-hidden="true" />Møt sensor</button>
-                <span>Turen tar omtrent fem minutter. Hvem du møter, varierer fra gang til gang.{lagret.forsok > 0 && ` Du har kjørt ${lagret.forsok} ${lagret.forsok === 1 ? 'gang' : 'ganger'} og bestått ${lagret.bestatt}.`}</span>
+                <span>Omtrent fem minutter.{lagret.forsok > 0 ? ` Du har kjørt ${lagret.forsok} ${lagret.forsok === 1 ? 'gang' : 'ganger'} og bestått ${lagret.bestatt}.` : <span className="ok-pc"> Gi gass med <kbd>↑</kbd> og brems med <kbd>↓</kbd>.</span>}</span>
             </div>
-            {testing && <section className="ok-test" aria-labelledby="ok-test">
-                <h2 id="ok-test">Testmodus</h2>
-                <p>Start midt i turen «{turer[tur].navn}» med innstillingene over. Autopiloten kjører fram for deg, og turen teller ikke i statistikken.</p>
-                <Utfallsvelger steder={turer[tur].steder} valgte={valgte} velg={setValgte} />
-                <div>{[...turer[tur].instrukser.keys()].slice(1).reverse().map(i => <button key={i} onClick={() => { const v = trekkVariant(turer[tur].steder); setVariant({ ...v, fore: nesteFore(), utfall: { ...v.utfall, ...valgte } }); setHopp(i); setKontroll(null); ga('kjoring') }}>{i + 1}. {turer[tur].instrukser[i].kort}</button>)}</div>
-            </section>}
             <section className="ok-rygg" aria-labelledby="ok-rygg">
                 <h2 id="ok-rygg">Øv på å rygge på plass</h2>
-                <p>Gruer du deg til å rygge på oppkjøringen? Her kan du ta den tiden du trenger, og prøve så mange ganger du vil. Begynn gjerne med at bilen styrer, så du ser hvordan den skal gå.</p>
-                <fieldset className="ok-hjelp">
-                    <legend>Hvor mye hjelp vil du ha?</legend>
-                    <Valg navn="hjelp" valgt={hjelp === 'styr'} velg={() => setHjelp('styr')} tittel="1. Bilen styrer" tekst="Du tar deg av gir, fart og blikk, og ser når rattet dreies." />
-                    <Valg navn="hjelp" valgt={hjelp === 'tips'} velg={() => setHjelp('tips')} tittel="2. Du styrer med hjelp" tekst="Et grønt merke viser hvor rattet bør stå. Bilen stanser før du treffer noe." />
-                    <Valg navn="hjelp" valgt={hjelp === 'ingen'} velg={() => setHjelp('ingen')} tittel="3. Uten hjelp" tekst="Ingen råd og ingen oversikt. Vurderingen får du til slutt." />
-                </fieldset>
-                <div className="ok-ovelser">{ovelserekke.map(o => <button key={o} onClick={() => { setOvelse(o); ga('rygging') }}><strong>{ovelser[o].navn}{klarte.includes(o) && <Check size={19} aria-label="Klart" />}</strong><span>{ovelser[o].tekst}</span></button>)}</div>
+                <Rad navn="hjelp" tittel="Hvor mye hjelp vil du ha?" valgt={hjelp} velg={setHjelp} valg={[
+                    ['styr', 'Bilen styrer', 'Begynn her. Du tar deg av gir, fart og blikk, og ser når rattet dreies.'],
+                    ['tips', 'Du styrer med hjelp', 'Et grønt merke viser hvor rattet bør stå. Bilen stanser før du treffer noe.'],
+                    ['ingen', 'Uten hjelp', 'Ingen råd og ingen oversikt. Vurderingen får du til slutt.'],
+                ]} />
+                <div className="ok-ovelser">{ovelserekke.map(o => <button key={o} onClick={() => { setOvelse(o); ga('rygging') }}><CircleParking size={20} aria-hidden="true" />{ovelser[o].navn}{klarte.includes(o) && <Check size={19} aria-label="Klart" />}</button>)}</div>
             </section>
-            <section className="ok-taster" aria-labelledby="ok-taster">
-                <h2 id="ok-taster">Slik kjører du</h2>
+            <details className="ok-mer ok-taster">
+                <summary>Slik kjører du</summary>
                 <dl>
                     <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Gass og brems</dd></div>
                     <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Ratt, når du styrer selv</dd></div>
@@ -178,12 +168,18 @@ export default function Oppkjoring() {
                 </dl>
                 <p>Når du øver på rygging, blir rattet og blikket der du setter dem. <kbd>W</kbd> ser bakover, <kbd>F</kbd> retter opp rattet, <kbd>R</kbd> skifter mellom revers og D, og <kbd>Enter</kbd> avslutter.</p>
                 <p>På mobil bruker du knappene på skjermen. Innvendig speil har ingen egen knapp der, så det blir ikke vurdert. Lyd og kamera finner du i pausemenyen. Snu gjerne telefonen på siden, så ser du mer av veien.</p>
-            </section>
-            <section className="ok-om">
-                <h2>Hva simulatoren kan lære deg</h2>
+            </details>
+            <details className="ok-mer ok-om">
+                <summary>Hva simulatoren kan lære deg</summary>
                 <p>Turene trener deg i å se situasjoner tidlig: høyreregelen, vikepliktskilt, gangfelt, lyskryss, rundkjøring, buss fra holdeplass, syklister, veiarbeid, utrykningskjøretøy og stans på lovlig sted. Du får ikke trent på clutch, giring eller følelsen av bilen, så dette erstatter ikke øvelseskjøring.</p>
                 <p>Den ekte prøven varer mye lenger, og der gjør sensor en helhetsvurdering. Les mer i <Link to="/laeringsressurser/oppkjoring/">guiden til oppkjøring klasse B</Link>, og øv på <Link to="/laeringsressurser/sikkerhetskontroll/">spørsmålene til sikkerhetskontrollen</Link>.</p>
-            </section>
+            </details>
+            {testing && <details className="ok-mer ok-test">
+                <summary>Testmodus</summary>
+                <p>Start midt i turen «{turer[tur].navn}» med innstillingene over. Autopiloten kjører fram for deg, og turen teller ikke i statistikken.</p>
+                <Utfallsvelger steder={turer[tur].steder} valgte={valgte} velg={setValgte} />
+                <div>{[...turer[tur].instrukser.keys()].slice(1).reverse().map(i => <button key={i} onClick={() => { const v = trekkVariant(turer[tur].steder); setVariant({ ...v, fore: nesteFore(), utfall: { ...v.utfall, ...valgte } }); setHopp(i); setKontroll(null); ga('kjoring') }}>{i + 1}. {turer[tur].instrukser[i].kort}</button>)}</div>
+            </details>}
         </>}
 
         {steg === 'kontroll' && <Kontroll key={kontrollnr} nr={sporsmal} svart={riktig => { setKontroll(riktig); byggSnart({ tur, ekstra: turer[tur].ekstra, variant }) }} videre={() => { maaling.start(); ga('kjoring') }} nyOppgave={() => { nyKontroll(); ga('kontroll') }} />}
@@ -192,14 +188,25 @@ export default function Oppkjoring() {
     </div>
 }
 
-function Valg({ navn, valgt, velg, tittel, tekst }: { navn: string, valgt: boolean, velg: () => void, tittel: string, tekst: string }) {
-    return <label className={'ok-alternativ' + (valgt ? ' valgt' : '')}><input type="radio" name={navn} checked={valgt} onChange={velg} /><span><strong>{tittel}</strong><small>{tekst}</small></span></label>
+function Valg({ navn, valgt, velg, tittel, tekst, merke }: { navn: string, valgt: boolean, velg: () => void, tittel: string, tekst: string, merke?: string }) {
+    return <label className={'ok-alternativ' + (valgt ? ' valgt' : '')}><input type="radio" name={navn} checked={valgt} onChange={velg} /><span><strong>{tittel}</strong>{merke && <em>{merke}</em>}<small>{tekst}</small></span></label>
+}
+
+// Valg på én linje. Bare forklaringen til det som er valgt, vises.
+function Rad<T extends string>({ navn, tittel, valg, valgt, velg }: { navn: string, tittel: string, valg: (readonly [id: T, navn: string, tekst: string])[], valgt: T, velg: (v: T) => void }) {
+    return <fieldset className="ok-linje">
+        <legend>{tittel}</legend>
+        <div>{valg.map(([id, n]) => <label key={id} className={id === valgt ? 'valgt' : ''}><input type="radio" name={navn} checked={id === valgt} onChange={() => velg(id)} />{n}</label>)}</div>
+        <p aria-live="polite">{valg.find(v => v[0] === valgt)?.[2]}</p>
+    </fieldset>
 }
 
 // ---------- Selve kjøringen ----------
 type Omigjen = { o: Observasjon, klarte: () => void, igjen: () => void }
 function Kjoring({ tur, variant, hopp, modus, styrehjelp, tilPause, ferdig, avbryt, omigjen }: { omigjen?: Omigjen, tur: TurId, variant?: Variant, hopp: number | null, modus: Modus, styrehjelp: boolean, tilPause: MutableRefObject<(() => boolean) | undefined>, ferdig: (r: Omit<Rapport, 'kontroll'>) => void, avbryt: () => void }) {
     const ramme = useRef<HTMLDivElement>(null), lerret = useRef<HTMLCanvasElement>(), fartsvisning = useRef<HTMLSpanElement>(null), verden = useRef<Verden>(), lyd = useRef<ReturnType<typeof lagLyd>>()
+    useUtenMarkering()
+    useHeltBilde()
     const mobil = useMobil(), sim = useRef<Simulering>()
     if (!sim.current) sim.current = lagSimulering({ styrehjelp, utenSpeil: mobil, tur, variant })
     const inn = useRef({ gass: 0, brems: 0, venstre: 0, hoyre: 0, ratt: null as number | null })
@@ -285,13 +292,14 @@ function Kjoring({ tur, variant, hopp, modus, styrehjelp, tilPause, ferdig, avbr
             const b = blikk.current
             if (b.b) { if (b.holdt) s.se(b.b); else if (naa - b.siden > 750) { b.b = null; setSer(null) } }
             if (s.bil.blink !== sistBlink) { sistBlink = s.bil.blink; setBlink(sistBlink) }
-            const g = s.grenseVed(s.bil.s); if (g !== sistGrense) { sistGrense = g; setGrense(g) }
+            const g = s.opplegg.uskiltet?.() ? 0 : s.grenseVed(s.bil.s); if (g !== sistGrense) { sistGrense = g; setGrense(g) }
             if (fartsvisning.current) fartsvisning.current.textContent = String(Math.round(s.bil.v * 3.6))
             const tid = naa / 1000
             if (p || s.inngrep) lyd.current?.pause(); else lyd.current?.kjor(s.bil.v, s.pedal.gass, s.pedal.brems, !!s.bil.blink, tid % .74 < .4)
             lyd.current?.regn(!p && !s.inngrep && s.fore.id === 'regn')
+            lyd.current?.klokke(!p && !s.inngrep && s.bom?.blinker ? s.opplegg.tilBom?.() ?? 60 : null)
             lyd.current?.sirene(p || s.inngrep ? null : s.opplegg.sirene?.() ?? null)
-            w.tegn(s, p ? 0 : dt, { blikk: b.b, visning: vsn, tid, grense: levende.current.modus === 'oving' ? g : null })
+            w.tegn(s, p ? 0 : dt, { blikk: b.b, visning: vsn, tid, grense: levende.current.modus === 'oving' && g ? g : null })
             ramme = requestAnimationFrame(bilde)
         }
         ramme = requestAnimationFrame(bilde)
@@ -359,7 +367,7 @@ function Kjoring({ tur, variant, hopp, modus, styrehjelp, tilPause, ferdig, avbr
                         <button className={'ok-blink' + (blink === 'h' ? ' paa' : '')} aria-pressed={blink === 'h'} {...trykk(() => gibli('h'))} aria-label="Blink til høyre"><ArrowRight /><small>Blink</small><kbd>E</kbd></button>
                     </div>
                 </div>
-                <div className="ok-fart">{modus === 'oving' && <em aria-label={`Fartsgrense ${grense}`}>{grense}</em>}<span ref={fartsvisning}>0</span><small>km/t</small></div>
+                <div className="ok-fart">{modus === 'oving' && grense > 0 && <em aria-label={`Fartsgrense ${grense}`}>{grense}</em>}<span ref={fartsvisning}>0</span><small>km/t</small></div>
                 <div className="ok-pedaler">
                     <button className="brems" {...hold(() => { inn.current.brems = 1 }, () => { inn.current.brems = 0 })}>Brems</button>
                     <button className="gass" {...hold(() => { inn.current.gass = 1 }, () => { inn.current.gass = 0 })}>Gass</button>

@@ -19,6 +19,8 @@ const ARTICLES_KEY = 'tt_articles_read'
 const NAME_KEY = 'tt_display_name'
 const SEEN_KEY = 'tt_sett_sporsmal'
 const MAX_RESULTS = 100
+/** Resultater som er lagret før vi byttet navn på prøvene. */
+const GAMLE_NAVN: Record<string, string> = { Fokusmodus: 'Feilsvar', 'Dagens økt': 'Øvingsøkt' }
 
 function safeGet(key: string): string | null {
     try {
@@ -49,7 +51,7 @@ export function getQuizResults(): QuizRecord[] {
         const raw = safeGet(RESULTS_KEY)
         if (!raw) return []
         const parsed = JSON.parse(raw)
-        return Array.isArray(parsed) ? parsed : []
+        return Array.isArray(parsed) ? parsed.map(r => ({ ...r, name: GAMLE_NAVN[r.name] ?? r.name })) : []
     } catch {
         return []
     }

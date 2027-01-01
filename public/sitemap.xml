@@ -326,6 +326,11 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://teori-test.no/laeringsressurser/sikkerhetskurs-pa-vei/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://teori-test.no/laeringsressurser/varsellamper-i-bilen/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
@@ -572,6 +577,7 @@
         <image:image>
             <image:loc>https://teori-test.no/signs/vikeplikt-og-forkjorsskilt/skilt-210-forkjorskryss.jpg</image:loc>
         </image:image>
+        <image:image><image:loc>https://teori-test.no/images/sign-situations/skilt-210-forkjorsvegkryss-situasjon.webp</image:loc></image:image>
     </url>
     <url>
         <loc>https://teori-test.no/trafikkskilt/vikeplikt-og-forkjorsskilt/vikeplikt-overfor-motende-kjorende/</loc>
@@ -951,6 +957,7 @@
         <image:image>
             <image:loc>https://teori-test.no/signs/forbudsskilt/skilt-306-1-forbudt-for-motorvogn.jpg</image:loc>
         </image:image>
+        <image:image><image:loc>https://teori-test.no/images/sign-situations/skilt-306.1-forbudt-for-motorvogn-situasjon.webp</image:loc></image:image>
     </url>
     <url>
         <loc>https://teori-test.no/trafikkskilt/forbudsskilt/forbudt-for-syklende/</loc>

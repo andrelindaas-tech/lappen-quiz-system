@@ -5,16 +5,17 @@ import { gaa, lagLiv, lagVind } from './liv'
 import { lagLandskap, tilfeldig, type Ekstra, type Modeller } from './landskap'
 import type { ForeId } from './fore'
 import { bilskygge } from './detaljer'
-import { flatt, helning, hoyde as terrenghoyde } from './hoyde'
+import { flatt, helning, hoydeFor } from './hoyde'
 import { hentModeller } from './modeller'
 import type { Bane } from './bane'
 import type { Rygging } from './rygging'
-import type { Aktor, Bil, Blikk, Lystilstand } from './simulering'
+import type { Aktor, Bil, Blikk, Bomtilstand, Lystilstand } from './simulering'
+import { kartFor } from './kart'
 import { lagFrontrute, lagNedbor, lysflekker, lysskjaer, stemninger, type Stemning } from './vaer'
 
 export type Visning = 'forer' | 'bak'
 // Det tegningen trenger, enten du kjører en tur eller øver på rygging
-export type Scene = { bil: Bil, aktorer: Aktor[], lys: { ov: Lystilstand, ns: Lystilstand }, tur: { rute: Bane } }
+export type Scene = { bil: Bil, aktorer: Aktor[], lys: { ov: Lystilstand, ns: Lystilstand }, tur: { rute: Bane }, bom?: Bomtilstand }
 const oye = new THREE.Vector3(-.16, 1.25, -.37)
 const sol = new THREE.Vector3(-.52, .62, .58).normalize()
 
@@ -50,11 +51,11 @@ function narvLerret() {
 type Figur = { rot: THREE.Object3D, lakk?: THREE.MeshStandardMaterial, baklys?: THREE.MeshStandardMaterial, blaa?: THREE.MeshStandardMaterial, blink: Partial<Record<'v' | 'h', THREE.MeshStandardMaterial>>, ledd: Record<string, THREE.Object3D>, hjul: [THREE.Object3D, number][], forrige?: [number, number] }
 
 export async function lagVerden(lerret: HTMLCanvasElement, valg: { enkel: boolean, fore?: ForeId, ekstra?: Ekstra, oving?: boolean, avbrutt?: () => boolean }) {
-    const gltf = await new GLTFLoader().parseAsync(await hentModeller(), '')
+    const omraade = valg.ekstra?.omraade, pakker = await Promise.all((['modeller', ...valg.ekstra?.modeller ? [valg.ekstra.modeller] : []] as const).map(async fil => new GLTFLoader().parseAsync(await hentModeller(fil), '')))
     // Før grafikkonteksten lages: et avbrutt forsøk må ikke rive ned lerretet for det neste.
     if (valg.avbrutt?.()) return null
-    const modeller: Modeller = new Map(gltf.scene.children.map(o => [o.name, o]))
-    gltf.scene.updateMatrixWorld(true)
+    const modeller: Modeller = new Map(pakker.flatMap(p => p.scene.children.map(o => [o.name, o] as const)))
+    for (const p of pakker) p.scene.updateMatrixWorld(true)
 
     const fore = valg.fore ?? 'sol', st = stemninger[fore], mork = fore === 'skumring'
     const renderer = new THREE.WebGLRenderer({ canvas: lerret, antialias: true, powerPreference: 'high-performance' })
@@ -79,7 +80,7 @@ export async function lagVerden(lerret: HTMLCanvasElement, valg: { enkel: boolea
     inne.add(inneLys, inneLys.target, new THREE.HemisphereLight(0xdfeaf4, 0x6b665d, 1.35 * (st.inne + 1) / 2 * (mork ? .45 : 1)))
 
     // Ryggeøvelsene er på flat mark. Turene går i bakkete terreng.
-    const terreng = valg.oving ? flatt : terrenghoyde
+    const terreng = valg.oving ? flatt : hoydeFor(omraade)
     const vind = lagVind(fore), { alle: hus, bakke } = lagLandskap(scene, modeller, valg.enkel, valg.ekstra, fore, vind, terreng)
     // Nærlyset ditt. Det står litt høyere enn på en ekte bil, ellers treffer det veien for flatt til å synes.
     const naerlys = mork ? new THREE.SpotLight(0xfff0d6, 70, 90, .6, 1, .9) : null
@@ -108,13 +109,13 @@ export async function lagVerden(lerret: HTMLCanvasElement, valg: { enkel: boolea
             if (n === 'blink_h') { f.blink.h = e; e.emissive.set(0xff7a00) }
         })
         // I mørket ser du lysene lenge før du ser bilen.
-        const L = { hatch: 4.1, vogn: 4.9, elbil: 4.75, buss: 12, ambulanse: 5.5, varebil: 5.5, syklist: 1 }[type]
+        const L = { hatch: 4.1, vogn: 4.9, elbil: 4.75, buss: 12, ambulanse: 5.5, varebil: 5.5, syklist: 1, traktor: 4.2, tog: 51 }[type]
         if (mork && L) {
             const sykkel = type === 'syklist', b = sykkel ? [0] : [-.66, .66], hoy = sykkel ? .92 : .72
             rot.add(lysskjaer(b.flatMap(z => [L / 2 + .06, hoy, z]), 0xfff0d6, sykkel ? .5 : 1.5, .9), lysskjaer(b.flatMap(z => [-L / 2 - .06, hoy + .1, z]), 0xff2a1a, sykkel ? .35 : .7, .7))
             if (!sykkel) rot.add(lysflekker([{ x: L / 2 + 7.5, z: 0, h: 0, l: 16, b: 5.5 }], 0xffe6c0, .34, .05))
         }
-        if (L && type !== 'syklist') rot.add(bilskygge(L, type === 'buss' ? 2.55 : 1.9))
+        if (L && type !== 'syklist' && type !== 'tog') rot.add(bilskygge(L, type === 'buss' ? 2.55 : 1.9))
         // Navet sitter like høyt over bakken som hjulet er stort.
         for (const n of ['hjul_foran', 'hjul_bak']) if (f.ledd[n]) f.hjul.push([f.ledd[n], f.ledd[n].position.y])
         scene.add(rot)
@@ -140,7 +141,7 @@ export async function lagVerden(lerret: HTMLCanvasElement, valg: { enkel: boolea
         for (const [o, radius] of f.hjul) o.rotation.z -= Math.max(-.42, Math.min(.42, vei / radius))
     }
 
-    const liv = lagLiv(scene, figur, hus, fore, vind, valg.enkel, terreng, bakke)
+    const liv = lagLiv(scene, figur, hus, fore, vind, valg.enkel, terreng, bakke, omraade?.utsnitt)
 
     // Trafikklys
     const lysfarge = { rod: [0xff2a1a, 0x3a0b08], gul: [0xffb01a, 0x3a2806], gronn: [0x1fe07a, 0x06301a] } as const
@@ -149,6 +150,14 @@ export async function lagVerden(lerret: HTMLCanvasElement, valg: { enkel: boolea
         o.traverse(m => { const mesh = m as THREE.Mesh; if (!mesh.isMesh) return; mesh.castShadow = true; const n = (mesh.material as THREE.Material).name as keyof typeof lysfarge; if (n in lysfarge) mesh.material = lamper[n] = new THREE.MeshBasicMaterial({ toneMapped: false }) })
         o.position.set(x, terreng(x, y) + .1, -y); o.rotation.y = h; scene.add(o)
         return { lamper, akse }
+    })
+
+    // Bommene ved en planovergang. To røde lamper blinker annenhver gang når det kommer tog. Ellers blinker den hvite.
+    const bommer = (valg.ekstra?.bommer ?? []).map(({ x, y, h }) => {
+        const o = modeller.get('bom')!.clone(true), lamper: THREE.MeshStandardMaterial[] = []; let arm: THREE.Object3D | undefined
+        o.traverse(m => { if (m.name === 'bom_arm') arm = m; const mesh = m as THREE.Mesh; if (!mesh.isMesh) return; mesh.castShadow = true; const n = (mesh.material as THREE.Material).name; if (n.startsWith('bomlys')) { const l = (mesh.material as THREE.MeshStandardMaterial).clone(), hvit = n === 'bomlys_hvit'; l.emissive.set(hvit ? 0xffffff : 0xff0a04); mesh.material = lamper[hvit ? 2 : n === 'bomlys_a' ? 0 : 1] = l } })
+        o.position.set(x, terreng(x, y), -y); o.rotation.y = h; scene.add(o)
+        return { arm: arm!, lamper }
     })
 
     // ---------- Førerplassen ----------
@@ -163,7 +172,7 @@ export async function lagVerden(lerret: HTMLCanvasElement, valg: { enkel: boolea
         v: { mal: rt(400 * k, 244 * k), kamera: new THREE.PerspectiveCamera(25, 1.64, .3, 170), pos: new THREE.Vector3(.7, 1.05, -1.02), vri: -.2 },
         h: { mal: rt(400 * k, 244 * k), kamera: new THREE.PerspectiveCamera(27, 1.64, .3, 170), pos: new THREE.Vector3(.7, 1.05, 1.02), vri: .24 },
     }
-    const instrumenter = lagInstrumenter(), [panelTex, midtTex] = [instrumenter.panel, instrumenter.midt].map(l => { const t = new THREE.CanvasTexture(l); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t })
+    const instrumenter = lagInstrumenter(kartFor(omraade)), [panelTex, midtTex] = [instrumenter.panel, instrumenter.midt].map(l => { const t = new THREE.CanvasTexture(l); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t })
     // Fin struktur i plast og stoff, så flatene ikke ser helt glatte ut på kloss hold
     const narv = new THREE.CanvasTexture(narvLerret()); narv.wrapS = narv.wrapT = THREE.RepeatWrapping; narv.repeat.set(9, 9); narv.anisotropy = 4
     const egenLakk = 0x3aa79d
@@ -236,12 +245,15 @@ export async function lagVerden(lerret: HTMLCanvasElement, valg: { enkel: boolea
             for (const s of ['v', 'h'] as const) if (f.blink[s]) f.blink[s]!.emissiveIntensity = (a.blink === s || a.blink === 'n') && paa ? 3.2 : 0
             if (f.blaa) f.blaa.emissiveIntensity = tilstand.tid % .32 < .12 ? 9 : tilstand.tid % .32 < .2 ? .4 : 4
             if (a.type === 'voksen' || a.type === 'barn') gaa(f, a.s * (a.type === 'barn' ? 5 : 3.9), a.v > .1 ? (a.type === 'barn' ? .75 : .45) : 0)
+            if (a.type === 'sau') gaa(f, a.s * 6.5, a.v > .1 ? .38 : 0)
             if (a.type === 'elg') gaa(f, a.s * 2.6, a.v > .1 ? .32 : 0)
             if (a.type === 'syklist') for (const [n, d] of [['bein_v', 0], ['bein_h', Math.PI]] as const) if (f.ledd[n]) f.ledd[n].rotation.z = Math.sin(a.s * 1.1 + d) * .16
             if (a.type === 'ball') f.rot.rotation.set(0, 0, 0)
         }
         for (const [id, f] of figurer) if (!sett_.has(id)) { f.rot.visible = false; f.forrige = undefined; figurer.delete(id); const type = f.rot.name; lager.set(type, [...(lager.get(type) ?? []), f]) }
         for (const s of lysstolper) { const n = sim.lys[s.akse]; for (const [f, [lyser, mork]] of Object.entries(lysfarge) as [keyof typeof lysfarge, readonly [number, number]][]) s.lamper[f].color.set(n === f || (n === 'rodgul' && f !== 'gronn') ? lyser : mork) }
+
+        for (const b of bommer) { b.arm.rotation.x = (1 - (sim.bom?.nede ?? 0)) * 1.45; b.lamper.forEach((l, i) => { l.emissiveIntensity = i === 2 ? !sim.bom?.blinker && tilstand.tid % 1.5 < .75 ? 1.8 : 0 : sim.bom?.blinker && tilstand.tid % 1 < .5 === (i === 0) ? 1.6 : 0 }) }
 
         // Bilen og kameraet
         const forer = tilstand.visning === 'forer', dump = Math.sin((1 - bil.dump) * Math.PI * 2) * bil.dump

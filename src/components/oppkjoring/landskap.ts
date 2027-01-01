@@ -1,7 +1,9 @@
 import * as THREE from 'three'
 import type { Punkt } from './bane'
 import type { ForeId } from './fore'
-import { fartshump, gangfelt, hjorne, innkjorsler, kryss, lommer, skilt, svingen, veier, type Skilt, type Vei } from './loype'
+import type { Modellfil } from './modeller'
+import { fartshump, hjorne, kryss, lommer, svingen, veier, type Skilt, type Vei } from './loype'
+import { byen, kartFor, naermestStykke, veibane, type Kart, type Omraade } from './kart'
 import { armer, armpunkt, haug, oyTil, rundkjoring, tilRundkjoring, trafikkoy, veikant } from './rundkjoring'
 import { butikkskilt, gateplanter, gatesteder, lagGate, markisefarger, tallFor } from './gate'
 import { lagVind, svai, type Vind } from './liv'
@@ -93,7 +95,7 @@ const buePunkter = (cx: number, cy: number, r: number, a0: number, a1: number, n
 const fortauB = 2.2, fortauH = .13
 const langsX = (v: Vei) => v.a[1] === v.b[1]
 
-function lagVeier(scene: THREE.Scene, ekstra: Ekstra, fore: ForeId, terreng: Hoyde) {
+function lagVeier(scene: THREE.Scene, ekstra: Ekstra, fore: ForeId, terreng: Hoyde, { veier, kryss, lommer, gangfelt, innkjorsler, moteplasser, viker, stopp }: Kart) {
     const spor = new Samler(), sno = fore === 'vinter', vaatt = fore === 'regn'
     const asfalt = new Samler(), maling = new Samler(), fortau = new Samler(), gress = new Samler()
     const hvit: Farge = [.8, .8, .78], gul: Farge = [.78, .46, .03], kant: Farge = [.42, .42, .41], rod: Farge = [.34, .125, .10]
@@ -119,7 +121,7 @@ function lagVeier(scene: THREE.Scene, ekstra: Ekstra, fore: ForeId, terreng: Hoy
     }
     // Asfalt i et rutenett på langs av veien, der hvert punkt er litt lysere eller mørkere.
     const kjorebane = (L: number[], halv: number, ved: (l: number, t: number) => Punkt, slitt: (l: number) => number) => {
-        const halve = [[.45, 1.04], [.87, .75], [1.29, 1.02], [1.65, .95], [2.01, 1.02], [2.43, .75], [2.85, 1], [halv - .25, .97], [halv, .74]], T = [...halve.map(([t, f]) => [-t, f]).reverse(), ...halve], n = T.length, forste = asfalt.pos.length / 3
+        const halve = halv < 2.5 ? [[.4, 1.02], [.8, .72], [1.2, .95], [halv - .3, .9], [halv, .66]] : [[.45, 1.04], [.87, .75], [1.29, 1.02], [1.65, .95], [2.01, 1.02], [2.43, .75], [2.85, 1], [halv - .25, .97], [halv, .74]], T = [...halve.map(([t, f]) => [-t, f]).reverse(), ...halve], n = T.length, forste = asfalt.pos.length / 3
         const [a, b, c] = [ved(L[0], -halv), ved(L[1], -halv), ved(L[0], halv)], mot = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0
         L.forEach((l, j) => T.forEach(([t, f], i) => {
             const [x, y] = ved(l, t), s = 1 + (f - 1) * slitt(l), m = forste + j * n + i
@@ -127,8 +129,41 @@ function lagVeier(scene: THREE.Scene, ekstra: Ekstra, fore: ForeId, terreng: Hoy
             if (i && j) { const q = [m - n - 1, m - 1, m, m - n]; if (!mot) q.reverse(); asfalt.idx.push(q[0], q[1], q[2], q[0], q[2], q[3]) }
         }))
     }
+    // Vei som svinger. t er meter til høyre for midtlinja.
+    const jord: Farge = [.27, .245, .21]
+    const felt = (v: Vei) => {
+        const b = veibane(v), q = (l: number, t: number): Punkt => { const s = b.ved(l, t); return [s.x, s.y] }
+        const stripe = (l0: number, l1: number, t0: number, t1: number, tegn: (p: Punkt[]) => void, steg = 2.5) => { const n = Math.max(1, Math.ceil((l1 - l0) / steg)); for (let i = 0; i < n; i++) { const a = l0 + (l1 - l0) * i / n, c = l0 + (l1 - l0) * (i + 1) / n; tegn([q(a, t1), q(c, t1), q(c, t0), q(a, t0)]) } }
+        return { L: b.lengde, q, stripe }
+    }
+    function tegnBue(v: Vei) {
+        const { L, q, stripe } = felt(v), n = Math.ceil(L / 2.5), [f0, f1] = v.fri ?? [0, 0]
+        kjorebane(Array.from({ length: n + 1 }, (_, i) => L * i / n), v.halv, q, l => sno ? 0 : Math.max(0, Math.min(1, (l - 8) / 6, (L - 8 - l) / 6)))
+        if (sno) for (const m of v.halv < 2.5 ? [0] : [-1.65, 1.65]) for (const t of [-.78, .78]) stripe(0, L, m + t - .26, m + t + .26, p => spor.flate(p, .026, [1, 1, 1]))
+        if (v.midt) for (let l = f0 + 1; l + 3 < L - f1; l += 9) stripe(l, l + 3, -.06, .06, p => maling.flate(p, .034, gul))
+        for (const s of [1, -1]) {
+            const b = v.fortau ? fortauB : .9, [t0, t1] = s > 0 ? [v.halv, v.halv + b] : [-v.halv - b, -v.halv]
+            if (v.fortau) stripe(f0, L - f1, t0, t1, p => fortau.kloss(p, fortauH, [1, 1, 1], kant)); else stripe(0, L, t0, t1, p => gress.flate(p, .012, jord))
+        }
+        // Møteplassene: en utvidelse med skrå ender
+        for (const m of moteplasser) if (m.vei === v.id) { const s = m.side, ut = (l: number) => s * (v.halv + m.bredde * Math.max(0, Math.min(1, (l - m.fra) / 7, (m.til - l) / 7)))
+            for (let l = m.fra; l < m.til; l += 1.75) { const p: Punkt[] = [q(l, s * v.halv), q(l + 1.75, s * v.halv), q(l + 1.75, ut(l + 1.75)), q(l, ut(l))]; asfalt.flate(s > 0 ? p.reverse() : p, .019, [.8, .8, .8])
+                const k: Punkt[] = [q(l, ut(l)), q(l + 1.75, ut(l + 1.75)), q(l + 1.75, ut(l + 1.75) + s * .9), q(l, ut(l) + s * .9)]; gress.flate(s > 0 ? k.reverse() : k, .014, jord) } }
+    }
+    // Jernbanen: pukk, sviller og skinner. I planovergangen ligger skinnene i veidekket.
+    function tegnBane(v: Vei) {
+        const x = v.a[0], over = veier.filter(w => langsX(w) && !w.bue && w !== v && w.a[0] < x && w.b[0] > x && w.a[1] > v.a[1] && w.a[1] < v.b[1]), iVei = (y: number) => over.some(w => Math.abs(w.a[1] - y) < w.halv + .7)
+        const deler = biter(v.a[1], v.b[1], over.map(w => [w.a[1] - w.halv - .7, w.a[1] + w.halv + .7]))
+        for (const [a, b] of deler) { gress.flate(rekt(x - 2, a, x + 2, b), .05, sno ? [.8, .84, .88] : [.30, .285, .265]); for (let y = a + .3; y < b - .2; y += .65) if (!iVei(y)) fortau.kloss(rekt(x - 1.25, y, x + 1.25, y + .24), .11, [.42, .38, .34]) }
+        for (const s of [-.72, .72]) for (let y = v.a[1]; y < v.b[1]; y += 10) { const m = iVei(y + 5) || iVei(y) || iVei(y + 10); fortau.kloss(rekt(x + s - .035, y, x + s + .035, Math.min(v.b[1], y + 10)), m ? .045 : .19, [.52, .47, .43], [.3, .24, .2]) }
+        for (const w of over) for (const [a, b] of [[-2, -.8], [-.64, .64], [.8, 2]]) asfalt.flate(rekt(x + a, w.a[1] - w.halv - .5, x + b, w.a[1] + w.halv + .5), .03, [.55, .55, .56])
+    }
     for (const v of veier) {
+        if (v.slag === 'bane') { tegnBane(v); continue }
+        if (v.bue) { tegnBue(v); continue }
         const fra = langsX(v) ? v.a[0] : v.a[1], til = langsX(v) ? v.b[0] : v.b[1]
+        // Gatetunet har belegningsstein i hele bredden og ingen fortau.
+        if (v.slag === 'tun') { fortau.flate(rekt(...p(v, fra, -v.halv - 1.4), ...p(v, til - 3.25, v.halv + 1.4)), .022, [.80, .70, .63]); for (const l of [fra, til - 4.2]) fortau.flate(rekt(...p(v, l, -v.halv - 1.4), ...p(v, l + .9, v.halv + 1.4)), .028, [1.05, 1.03, 1]); asfalt.flate(rekt(...p(v, til - 3.3, -v.halv), ...p(v, til, v.halv)), .02); continue }
         // Hjulspor i snøen, to i hvert kjørefelt
         if (sno) for (let l = fra; l < til; l += 40) for (const felt of [-1.65, 1.65]) for (const t of [-.78, .78]) strek(spor, v, l, Math.min(til, l + 40), felt + t - .26, felt + t + .26, .026, [1, 1, 1])
         const ender: [number, number][] = kryss.filter(k => (langsX(v) ? k.y === v.a[1] : k.x === v.a[0])).map(k => { const m = langsX(v) ? k.x : k.y, h = langsX(v) ? Math.max(k.n, k.s) : Math.max(k.o, k.v); return [m - h - 1, m + h + 1] })
@@ -169,7 +204,7 @@ function lagVeier(scene: THREE.Scene, ekstra: Ekstra, fore: ForeId, terreng: Hoy
     for (const q of ekstra.striper ?? []) maling.flate(rekt(q.x0, q.y0, q.x1, q.y1), .036, hvit)
     for (const q of ekstra.fortau ?? []) fortau.kloss(rekt(q.x0, q.y0, q.x1, q.y1), fortauH, [1, 1, 1], kant)
     // Avrundede hjørner
-    const medFortau = (x: number, y: number, retning: 'x' | 'y', fortegn: number) => veier.some(v => v.fortau && (retning === 'x' ? langsX(v) && v.a[1] === y && (fortegn > 0 ? v.b[0] > x + 1 : v.a[0] < x - 1) : !langsX(v) && v.a[0] === x && (fortegn > 0 ? v.b[1] > y + 1 : v.a[1] < y - 1)))
+    const medFortau = (x: number, y: number, retning: 'x' | 'y', fortegn: number) => veier.some(v => v.fortau && !v.bue && (retning === 'x' ? langsX(v) && v.a[1] === y && (fortegn > 0 ? v.b[0] > x + 1 : v.a[0] < x - 1) : !langsX(v) && v.a[0] === x && (fortegn > 0 ? v.b[1] > y + 1 : v.a[1] < y - 1)))
     for (const k of kryss) for (const [sx, sy, ax, ay] of [[1, 1, k.o, k.n], [-1, 1, k.v, k.n], [-1, -1, k.v, k.s], [1, -1, k.o, k.s]]) {
         if (!ax || !ay) continue
         const hx = k.x + sx * ay, hy = k.y + sy * ax, cx = hx + sx * hjorne, cy = hy + sy * hjorne
@@ -248,6 +283,8 @@ function lagVeier(scene: THREE.Scene, ekstra: Ekstra, fore: ForeId, terreng: Hoy
     const stopplinje = (x: number, y: number, h: number, bredde: number) => maling.flate([paTvers(x, y, h, -.5, .15), paTvers(x, y, h, -.5, bredde - .15), paTvers(x, y, h, 0, bredde - .15), paTvers(x, y, h, 0, .15)], .036, hvit)
     const N = Math.PI / 2, S = -N, V = Math.PI
     vikelinje(0, 195.4, N, 3.1); vikelinje(300, 195.4, N, 3.1); vikelinje(-100, 204.6, S, 4.6); vikelinje(-100, 695.2, N, 4.6)
+    for (const q of viker) vikelinje(...q)
+    for (const q of stopp) stopplinje(...q)
     stopplinje(-260, 204.9, S, 3.1); stopplinje(389.2, 200, 0, 3.1); stopplinje(410.8, 200, V, 3.1); stopplinje(400, 189.2, N, 3.1); stopplinje(400, 210.8, S, 3.1)
     for (const g of gangfelt) for (let t = -g.halv + .3; t < g.halv - .3; t += 1) maling.flate(g.langsX ? rekt(g.x - 1.5, g.y + t, g.x + 1.5, g.y + t + .5) : rekt(g.x + t, g.y - 1.5, g.x + t + .5, g.y + 1.5), .036, hvit)
     // Fartsdump med sjakkfelt
@@ -287,9 +324,10 @@ export const torg: Rektangel[] = (() => {
 
 // Avstand fra et punkt til nærmeste veikant. Regnes ut over hundre tusen ganger, og Math.hypot er treg.
 const lengde = (a: number, b: number) => Math.sqrt(a * a + b * b)
-export function tilVei(x: number, y: number) {
+const lagTilVei = ({ veier, lommer, moteplasser }: Kart) => (x: number, y: number) => {
     let minst = Infinity
     for (const v of veier) {
+        if (v.bue) { const [d2, l] = naermestStykke(v, x, y); minst = Math.min(minst, Math.sqrt(d2) - v.halv - Math.max(0, ...moteplasser.map(m => m.vei === v.id && l > m.fra && l < m.til ? m.bredde : 0))); continue }
         const [ax, ay] = v.a, [bx, by] = v.b, t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)))
         minst = Math.min(minst, lengde(x - ax - (bx - ax) * t, y - ay - (by - ay) * t) - v.halv)
     }
@@ -299,13 +337,21 @@ export function tilVei(x: number, y: number) {
     for (const q of lommer) minst = Math.min(minst, lengde(Math.max(q.x0 - x, 0, x - q.x1), Math.max(q.y0 - y, 0, y - q.y1)))
     return minst
 }
+export const tilVei = lagTilVei(byen)
+const avstander = new WeakMap<Omraade, typeof tilVei>()
+export function tilVeiFor(o?: Omraade) {
+    if (!o) return tilVei
+    let f = avstander.get(o)
+    if (!f) avstander.set(o, f = lagTilVei(kartFor(o)))
+    return f
+}
 
 export type Plass = { modell: string, x: number, y: number, z?: number, h?: number, skala?: number, farge?: number, bunn?: number }
 
 // Det en tur legger til i landskapet, for eksempel et veiarbeid.
 export type Rektangel = { x0: number, y0: number, x1: number, y1: number }
-export type Ekstra = { skilt: Skilt[], ting: Plass[], flater?: Rektangel[], striper?: Rektangel[], fortau?: Rektangel[], rydd?: [number, number, number][] }
-function plasser(ekstra: Ekstra): Plass[] {
+export type Ekstra = { skilt: Skilt[], ting: Plass[], flater?: Rektangel[], striper?: Rektangel[], fortau?: Rektangel[], rydd?: [number, number, number][], omraade?: Omraade, modeller?: Modellfil, bommer?: { x: number, y: number, h: number }[] }
+function plasser(ekstra: Ekstra, { veier, kryss, skilt, innkjorsler, omraade }: Kart, tilVei: (x: number, y: number) => number): Plass[] {
     const ut: Plass[] = [], r = tilfeldig(42), opptatt: [number, number, number][] = [...ekstra.rydd ?? [], [-134, 606, 24], ...innkjorsler.map((q): [number, number, number] => { const v = veier.find(x => x.id === q.vei)!; return [v.a[0] + q.side * (v.halv + 7), (q.fra + q.til) / 2, 5.5] })]
     const velg = <T,>(a: T[]) => a[Math.floor(r() * a.length)]
     const veggfarger = [0xf1ede2, 0xe9d9a8, 0xa33b2a, 0xdfe3e2, 0x7f9a8c, 0xc98b3c, 0x5f7f94, 0xf3f1ea, 0xb5533c]
@@ -341,7 +387,7 @@ function plasser(ekstra: Ekstra): Plass[] {
         }
     })
     // Gatelys
-    for (const v of veier) if (v.fortau) {
+    for (const v of veier) if (v.fortau && !v.bue) {
         const x = langsX(v), fra = x ? v.a[0] : v.a[1], til = x ? v.b[0] : v.b[1]
         for (let l = fra + 16, i = 0; l < til; l += 34, i++) {
             const s = i % 2 ? 1 : -1, d = v.halv + 2.45, px = x ? l : v.a[0] + s * d, py = x ? v.a[1] + s * d : l
@@ -374,15 +420,21 @@ function plasser(ekstra: Ekstra): Plass[] {
         else ut.push({ modell: gran ? 'gran' : 'lauvtre', x, y, h: r() * 6, skala: (gran ? 1.0 : .85) + r() * .75, farge: gran ? velg([0x2c5a3a, 0x356642, 0x274f37]) : velg([0x7aa344, 0x5f8f3a, 0x93ab45, 0xb89a3a]) })
         if (skog && r() < .1) ut.push({ modell: 'stein', x: x + 2, y: y + 1, h: r() * 6, skala: .6 + r() * 1.4 })
     }
+    if (omraade) {
+        const u = omraade.utsnitt, nye: Plass[] = [], borte = (p: Plass) => p.x > u.x0 && p.x < u.x1 && p.y > u.y0 && p.y < u.y1
+        omraade.plasser({ hus, legg: (...p) => nye.push(...p), tilVei, r, ledig: (x, y, m = 1.2) => !opptatt.some(([a, b, c]) => lengde(a - x, b - y) < c * .95 + m) })
+        ut.push(...nye); ut.splice(0, ut.length, ...ut.filter(borte))
+    }
     for (const s of [...skilt, ...ekstra.skilt]) if (s.z === undefined || s.z < 2) ut.push({ modell: 'skiltstolpe', x: s.x + Math.cos(s.h) * .05, y: s.y + Math.sin(s.h) * .05, skala: s.z && s.z < 1.5 ? .5 : 1 })
-    ut.push(...gateplanter(gatesteder(torg, ut.filter(p => p.modell === 'lykt' || p.modell === 'busskur'))), ...ekstra.ting)
+    ut.push(...gateplanter(gatesteder(torg, ut.filter(p => p.modell === 'lykt' || p.modell === 'busskur'))).filter(p => !omraade || p.x < omraade.utsnitt.x1), ...ekstra.ting)
     return ut
 }
 
 const speilende = new Set(['vindu', 'butikk', 'glass'])
 const fargbare = new Set(['vegg', 'lauv', 'gran', 'lakk'])
 
-function plasserModeller(scene: THREE.Scene, modeller: Modeller, enkel: boolean, ekstra: Ekstra, fore: ForeId, vind: Vind, terreng: Hoyde, bakke: Hoyde) {
+function plasserModeller(scene: THREE.Scene, modeller: Modeller, enkel: boolean, ekstra: Ekstra, fore: ForeId, vind: Vind, terreng: Hoyde, bakke: Hoyde, kart: Kart) {
+    const tilVei = tilVeiFor(kart.omraade)
     const sno = fore === 'vinter', mork = fore === 'skumring', hvit = new THREE.Color(.86, .90, .94), lykter: THREE.Matrix4[] = []
     type Bunt = { pos: Float32Array[], nor: Float32Array[], uv: Float32Array[], col: Float32Array[], vai: Float32Array[], bunn: Float32Array[], rute: Float32Array[], idx: number[], n: number }
     const bunter = new Map<string, Bunt>(), v = new THREE.Vector3(), nm = new THREE.Matrix3(), M = new THREE.Matrix4(), T = new THREE.Matrix4()
@@ -391,7 +443,7 @@ function plasserModeller(scene: THREE.Scene, modeller: Modeller, enkel: boolean,
     const rute_ = 75, farge = new THREE.Color(), tint = new THREE.Color()
     // På mobil: færre trær langt fra veien
     let nr = 0
-    const alle = plasser(ekstra)
+    const alle = plasser(ekstra, kart, tilVei)
     for (const p of alle) {
         if (enkel && (p.modell === 'gran' || p.modell === 'lauvtre' || p.modell === 'stein') && ++nr % 3 && tilVei(p.x, p.y) > 30) continue
         const s = p.skala ?? 1
@@ -474,6 +526,7 @@ function lagSkilt(scene: THREE.Scene, liste: Skilt[], fore: ForeId, terreng: Hoy
         firkant: (c, b, h) => c.roundRect(2, 2, b - 4, h - 4, b * .04),
         rute: (c, b, h) => { c.moveTo(b / 2, 2); c.lineTo(b - 2, h / 2); c.lineTo(b / 2, h - 2); c.lineTo(2, h / 2); c.closePath() },
         atte: (c, b, h) => { for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; c.lineTo(b / 2 + Math.cos(a) * b * .495, h / 2 + Math.sin(a) * h * .495) } c.closePath() },
+        kors: (c, b, h) => { for (const [x, d] of [[0, 1], [b, -1]]) { c.moveTo(x, h * .158); c.lineTo(x + d * b * .061, 0); c.lineTo(x + d * b, h * .842); c.lineTo(x + d * b * .939, h); c.closePath() } },
         trekant: (c, b, h) => { const r = b * .05; c.moveTo(b / 2, 0); c.arcTo(b, h, 0, h, r); c.arcTo(0, h, b / 2, 0, r); c.arcTo(b / 2, 0, b, h, r); c.closePath() },
         'trekant-ned': (c, b, h) => { const r = b * .05; c.moveTo(b / 2, h); c.arcTo(0, 0, b, 0, r); c.arcTo(b, 0, b / 2, h, r); c.arcTo(b / 2, h, 0, 0, r); c.closePath() },
     }
@@ -496,11 +549,11 @@ function lagSkilt(scene: THREE.Scene, liste: Skilt[], fore: ForeId, terreng: Hoy
     }
 }
 
-function lagTerreng(scene: THREE.Scene, fore: ForeId, bakkehoyde: Hoyde) {
+function lagTerreng(scene: THREE.Scene, fore: ForeId, bakkehoyde: Hoyde, { midt: [midtX], akrer }: Kart) {
     const vinter = fore === 'vinter'
     // Tett rutenett der veiene går, og noen få store ruter ut mot fjellene
     const ytre = [40, 90, 170, 280, 420, 640], akse = (fra: number, n: number) => { const til = fra + (n - 1) * ruter.steg; return [...ytre.map(d => fra - d).reverse(), ...Array.from({ length: n }, (_, i) => fra + i * ruter.steg), ...ytre.map(d => til + d)] }
-    const X = akse(ruter.x0, ruter.nx), Y = akse(ruter.y0, ruter.ny), rutepunkt: number[] = [], flis: number[] = [], trekant: number[] = [], biter = new Map<string, number[]>(), g = new THREE.BufferGeometry()
+    const X = akse(ruter.x0 + midtX, ruter.nx), Y = akse(ruter.y0, ruter.ny), rutepunkt: number[] = [], flis: number[] = [], trekant: number[] = [], biter = new Map<string, number[]>(), g = new THREE.BufferGeometry()
     Y.forEach((y, j) => X.forEach((x, i) => {
         rutepunkt.push(x, bakkehoyde(x, y), -y); flis.push(x / 2600, y / 2600)
         if (i && j) { const d = j * X.length + i, c = d - 1, b = d - X.length, a = b - 1, nokkel = `${Math.floor(x / 400)}|${Math.floor(y / 400)}`; trekant.push(a, b, d, a, d, c); let bit = biter.get(nokkel); if (!bit) biter.set(nokkel, bit = []); bit.push(a, b, d, a, d, c) }
@@ -509,7 +562,8 @@ function lagTerreng(scene: THREE.Scene, fore: ForeId, bakkehoyde: Hoyde) {
     const farger: number[] = [], P = g.attributes.position, r = tilfeldig(3), f = new THREE.Color()
     for (let i = 0; i < P.count; i++) {
         const x = P.getX(i), y = -P.getZ(i), aker = y > 712 && y < 900 && x > -400 && x < 260 && Math.floor(x / 90) % 2 === 0
-        f.set(vinter ? 0xf4f8fc : aker ? 0xbfae62 : 0x7f9f55).multiplyScalar(.86 + r() * (vinter ? .08 : .2) + Math.sin(x / 70) * Math.cos(y / 55) * .07); farger.push(f.r, f.g, f.b)
+        const eng = akrer.find(q => x > q.x0 && x < q.x1 && y > q.y0 && y < q.y1)
+        f.set(vinter ? 0xf4f8fc : eng ? eng.farge : aker ? 0xbfae62 : 0x7f9f55).multiplyScalar(.86 + r() * (vinter ? .08 : .2) + Math.sin(x / 70) * Math.cos(y / 55) * .07); farger.push(f.r, f.g, f.b)
     }
     g.setAttribute('color', new THREE.Float32BufferAttribute(farger, 3))
     const t = korn(256, 215, 60, 10, .06); t.repeat.set(420, 420)
@@ -543,23 +597,27 @@ function lagTerreng(scene: THREE.Scene, fore: ForeId, bakkehoyde: Hoyde) {
         }
     }
     const fjell = new THREE.BufferGeometry(); fjell.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); fjell.setAttribute('color', new THREE.Float32BufferAttribute(col, 3))
-    scene.add(new THREE.Mesh(fjell, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide })))
+    const ring = new THREE.Mesh(fjell, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide })); ring.position.x = midtX; scene.add(ring)
 }
 
 // Gress langs veiene, utenfor fortau, innkjørsler, hus og parkeringsplasser
-function lagGress(scene: THREE.Scene, alle: Plass[], ekstra: Ekstra, enkel: boolean, bakke: Hoyde) {
+function lagGress(scene: THREE.Scene, alle: Plass[], ekstra: Ekstra, enkel: boolean, bakke: Hoyde, { veier, kryss, lommer, innkjorsler, omraade }: Kart) {
+    const tilVei = tilVeiFor(omraade), u = omraade?.utsnitt
     const steder: [number, number][] = [], steg = enkel ? 1.1 : .6, hus = alle.filter(p => /^(hus|gard|skole|lave)/.test(p.modell)), flater = [...ekstra.flater ?? [], ...ekstra.fortau ?? []]
     // Husene sortert i ruter på 15 meter, så hvert strå bare sjekkes mot dem i nærheten
     const ved = new Map<number, Plass[]>(), rute = (x: number, y: number) => Math.floor(x / 15) * 1000 + Math.floor(y / 15)
     for (const p of hus) for (const dx of [-15, 0, 15]) for (const dy of [-15, 0, 15]) { const k = rute(p.x + dx, p.y + dy); ved.set(k, [...ved.get(k) ?? [], p]) }
     for (const v of veier) { const x = langsX(v), fra = x ? v.a[0] : v.a[1], til = x ? v.b[0] : v.b[1]
+        if (v.slag) continue
+        if (v.bue) { const b = veibane(v); for (const side of [1, -1]) for (let l = 0; l < b.lengde; l += steg) for (let d = 0; d < 6; d += .6 + d * .25) { const q = b.ved(l, side * (v.halv + (v.fortau ? 2.6 : 1.1) + d)); steder.push([q.x, q.y]) } continue }
         for (const side of [1, -1]) { const inn = v.halv + (v.fortau === true || v.fortau === side ? 2.6 : 1.3)
             for (let l = fra; l < til; l += steg) for (let d = 0; d < 6; d += .6 + d * .25) steder.push(x ? [l, v.a[1] + side * (inn + d)] : [v.a[0] + side * (inn + d), l]) } }
-    const medFortau = veier.filter(v => v.fortau)
+    const medFortau = veier.filter(v => v.fortau && !v.bue), buefortau = veier.filter(v => v.fortau && v.bue)
+    if (u) steder.splice(0, steder.length, ...steder.filter(([x, y]) => x > u.x0 && x < u.x1 && y > u.y0 && y < u.y1))
     // De runde hjørnene i kryssene. Fortauet følger buen, så der vokser det bare gress innenfor den.
     const hjorner = kryss.flatMap(k => ([[1, 1, k.o, k.n], [-1, 1, k.v, k.n], [-1, -1, k.v, k.s], [1, -1, k.o, k.s]] as const).flatMap(([sx, sy, ax, ay]) => ax && ay ? [{ sx, sy, x: k.x + sx * (ay + hjorne), y: k.y + sy * (ax + hjorne) }] : []))
     const paHjorne = (x: number, y: number) => hjorner.some(q => { const dx = (q.x - x) * q.sx, dy = (q.y - y) * q.sy; return dx > 0 && dy > 0 && dx < hjorne + .5 && dy < hjorne + .5 && lengde(dx, dy) > hjorne - fortauB - .3 })
-    gresstuster(scene, steder, (x, y) => tilVei(x, y) > (medFortau.some(v => langsX(v) ? Math.abs(y - v.a[1]) < v.halv + 2.4 && x > v.a[0] - 3 && x < v.b[0] + 3 : Math.abs(x - v.a[0]) < v.halv + 2.4 && y > v.a[1] - 3 && y < v.b[1] + 3) || Math.hypot(x - rundkjoring.x, y - rundkjoring.y) < 34 ? 2.4 : 1.1)
+    gresstuster(scene, steder, (x, y) => tilVei(x, y) > (medFortau.some(v => langsX(v) ? Math.abs(y - v.a[1]) < v.halv + 2.4 && x > v.a[0] - 3 && x < v.b[0] + 3 : Math.abs(x - v.a[0]) < v.halv + 2.4 && y > v.a[1] - 3 && y < v.b[1] + 3) || buefortau.some(v => naermestStykke(v, x, y)[0] < (v.halv + 2.5) ** 2) || Math.hypot(x - rundkjoring.x, y - rundkjoring.y) < 34 ? 2.4 : 1.1)
         && !paHjorne(x, y)
         && !torg.some(q => x > q.x0 - .2 && x < q.x1 + .2 && y > q.y0 - .2 && y < q.y1 + .2)
         && !lommer.some(q => x > q.x0 - 2.5 && x < q.x1 + 2.5 && y > q.y0 - 2.5 && y < q.y1 + 2.5)
@@ -569,8 +627,8 @@ function lagGress(scene: THREE.Scene, alle: Plass[], ekstra: Ekstra, enkel: bool
 }
 
 export function lagLandskap(scene: THREE.Scene, modeller: Modeller, enkel: boolean, ekstra: Ekstra = { skilt: [], ting: [] }, fore: ForeId = 'sol', vind = lagVind(fore), terreng: Hoyde = hoyde) {
-    const bakke = lagBakke(terreng)
-    lagTerreng(scene, fore, bakke); lagVeier(scene, ekstra, fore, terreng); const alle = plasserModeller(scene, modeller, enkel, ekstra, fore, vind, terreng, bakke); lagGate(scene, gatesteder(torg, alle.filter(p => p.modell === 'lykt' || p.modell === 'busskur')), terreng); butikkskilt(scene, alle.filter(p => p.modell.startsWith('gard')), fore === 'skumring'); lagSkilt(scene, [...skilt, ...ekstra.skilt], fore, terreng)
-    if (fore !== 'vinter') lagGress(scene, alle, ekstra, enkel, bakke)
+    const kart = kartFor(ekstra.omraade), bakke = lagBakke(terreng, kart.midt[0]), u = ekstra.omraade?.utsnitt
+    lagTerreng(scene, fore, bakke, kart); lagVeier(scene, ekstra, fore, terreng, kart); const alle = plasserModeller(scene, modeller, enkel, ekstra, fore, vind, terreng, bakke, kart); lagGate(scene, gatesteder(torg, alle.filter(p => p.modell === 'lykt' || p.modell === 'busskur')).filter(q => !u || q.x < u.x1), terreng); butikkskilt(scene, alle.filter(p => p.modell.startsWith('gard')), fore === 'skumring'); lagSkilt(scene, [...kart.skilt, ...ekstra.skilt], fore, terreng)
+    if (fore !== 'vinter') lagGress(scene, alle, ekstra, enkel, bakke, kart)
     return { alle, bakke }
 }

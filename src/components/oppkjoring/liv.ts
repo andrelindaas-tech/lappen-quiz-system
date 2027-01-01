@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { ForeId } from './fore'
 import { flatt, type Hoyde } from './hoyde'
 import { veier } from './loype'
+import type { Rektangel } from './landskap'
 
 // Liv rundt veien: folk på fortauene og i hagene, vimpler, røyk fra pipene og fugler.
 // Alt her er pynt. Ingen av dem går ut i veien eller står ved et gangfelt, så de kan ikke forveksles
@@ -62,7 +63,8 @@ const stang = (a: [number, number, number], b: [number, number, number], r: numb
     return new THREE.CylinderGeometry(r, r, l, 6).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize())).translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2)
 }
 
-export function lagLiv(scene: THREE.Scene, figur: Lager, hus: Hus[], fore: ForeId, vind: Vind, enkel: boolean, terreng: Hoyde = flatt, bakke: Hoyde = flatt) {
+export function lagLiv(scene: THREE.Scene, figur: Lager, hus: Hus[], fore: ForeId, vind: Vind, enkel: boolean, terreng: Hoyde = flatt, bakke: Hoyde = flatt, utsnitt?: Rektangel) {
+    const inne = (x: number, y: number) => !utsnitt || x > utsnitt.x0 && x < utsnitt.x1 && y > utsnitt.y0 && y < utsnitt.y1
     const matt = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8, side: THREE.DoubleSide })
     const del = (k: ReturnType<typeof klump>, skygge = true) => { const m = new THREE.Mesh(k.ferdig()!, matt); m.castShadow = skygge; m.receiveShadow = true; return m }
     const regn = fore === 'regn', sno = fore === 'vinter'
@@ -75,7 +77,7 @@ export function lagLiv(scene: THREE.Scene, figur: Lager, hus: Hus[], fore: ForeI
 
     // ---------- De som går ----------
     type Gaaer = { g: THREE.Group, folk: { f: Ledd, takt: number, fase: number, paraply: boolean }[], x: number, y: number, l: number, fra: number, til: number, vei: 1 | -1, fart: number, h: number, pause: number, langsX: boolean }
-    const gaaere: Gaaer[] = turer.slice(0, enkel ? 13 : undefined).filter((_, i) => !regn || i % 3 !== 2).map(([id, fra, til, side, slag], i) => {
+    const gaaere: Gaaer[] = turer.slice(0, enkel ? 13 : undefined).filter(([id, fra], i) => { const v = veier.find(q => q.id === id)!; return (!regn || i % 3 !== 2) && (v.a[1] === v.b[1] ? inne(fra, v.a[1]) : inne(v.a[0], fra)) }).map(([id, fra, til, side, slag], i) => {
         const v = veier.find(q => q.id === id)!, langsX = v.a[1] === v.b[1], tvers = side * (v.halv + (slag === 'par' ? 1.15 : .95 + terning(i, 1) * .5)), g = new THREE.Group(), folk: Gaaer['folk'] = []
         const ny = (type: string, farge: number, dx: number, dz: number, takt: number) => { const f = figur(type, farge); f.rot.position.set(dx, 0, dz); g.add(f.rot); folk.push({ f, takt, fase: terning(i, dz + 3) * 6, paraply: regn && type === 'voksen' && slag !== 'hund' && nr % 4 !== 3 && paraply(f) }); nr++ }
         ny(slag === 'barn' ? 'barn' : 'voksen', jakker[(i * 3 + 1) % 8], 0, slag === 'par' ? -.36 : 0, slag === 'barn' ? 5 : 3.9)
@@ -90,8 +92,8 @@ export function lagLiv(scene: THREE.Scene, figur: Lager, hus: Hus[], fore: ForeI
     // ---------- De som står ----------
     type Staaer = { f: Ledd, h: number, fase: number, slag: 'prat' | 'jobb', redskap?: THREE.Object3D }
     const staaere: Staaer[] = [], sted = (f: Ledd, x: number, y: number, h: number, slag: Staaer['slag'], redskap?: THREE.Object3D) => { f.rot.position.set(x, bakke(x, y) + .05, -y); f.rot.rotation.y = h; staaere.push({ f, h, fase: terning(x, y) * 9, slag, redskap }); nr++ }
-    for (const [i, [x, y, h]] of (regn ? [] : prat.slice(0, enkel ? 3 : undefined)).entries()) for (const s of [1, -1]) sted(figur('voksen', jakker[(i * 2 + (s > 0 ? 3 : 0)) % 8]), x - Math.cos(h) * .52 * s, y - Math.sin(h) * .52 * s, h + (s > 0 ? 0 : Math.PI), 'prat')
-    for (const [i, [x, y, h]] of venter.entries()) sted(figur('voksen', jakker[(i * 3 + 2) % 8]), x, y, h, 'prat')
+    for (const [i, [x, y, h]] of (regn ? [] : prat.slice(0, enkel ? 3 : undefined)).filter(([x, y]) => inne(x, y)).entries()) for (const s of [1, -1]) sted(figur('voksen', jakker[(i * 2 + (s > 0 ? 3 : 0)) % 8]), x - Math.cos(h) * .52 * s, y - Math.sin(h) * .52 * s, h + (s > 0 ? 0 : Math.PI), 'prat')
+    for (const [i, [x, y, h]] of venter.filter(([x, y]) => inne(x, y)).entries()) sted(figur('voksen', jakker[(i * 3 + 2) % 8]), x, y, h, 'prat')
 
     // Hagen foran huset. 'fram' er mot veien, 'side' er langs den.
     const hage = (p: Hus, fram: number, side: number) => { const h = p.h ?? 0; return [p.x + Math.sin(h) * fram + Math.cos(h) * side, p.y - Math.cos(h) * fram + Math.sin(h) * side] as const }

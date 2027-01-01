@@ -103,7 +103,7 @@ Svar på [når det er lov å bruke piggdekk](/sporsmal/nar-er-det-lov-a-bruke-pi
         },
     ],
     faq: [
-        { question: 'Når er det lov å kjøre med piggdekk i 2026?', answer: 'Fra 1. november 2026 til 4. april 2027 i det meste av landet. I Nordland, Troms og Finnmark fra 16. oktober 2026 til 30. april 2027. Krever føret det, kan du bruke piggdekk også utenfor periodene.' },
+        { question: 'Når er det lov å kjøre med piggdekk vinteren 2026/2027?', answer: 'Fra 1. november 2026 til 4. april 2027 i det meste av landet. I Nordland, Troms og Finnmark fra 16. oktober 2026 til 30. april 2027. Krever føret det, kan du bruke piggdekk også utenfor periodene.' },
         { question: 'Hvor mye mønster må vinterdekk ha?', answer: 'Minst 3 mm i vinterperioden, både på piggdekk og piggfrie vinterdekk. Resten av året er kravet 1,6 mm.' },
         { question: 'Kan jeg kjøre med piggfrie vinterdekk om sommeren?', answer: 'Ja. Piggfrie vinterdekk er lov hele året, så lenge mønsterdybden og veigrepet er godt nok.' },
         { question: 'Må jeg ha piggdekk på alle fire hjul?', answer: 'Ja. Bruker du piggdekk, skal bilen ha piggdekk på alle hjul.' },

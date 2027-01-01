@@ -16,12 +16,12 @@ import { practiceLinkTopics, TheoryPracticeLinks } from './BeforeTheoryTest'
 
 // Artikler med en temaquiz som faktisk finnes. Alt annet får ekspresstesten.
 // Utvides når flere /quiz/-kategorier er på plass.
-const TEMAQUIZ: Record<string, { path: string; navn: string }> = {
+const TEMAQUIZ: Record<string, { path: string; navn: string; lest?: string }> = {
     veimerking: { path: '/quiz/veimerking', navn: 'veimerking' },
     vikeplikt: { path: '/quiz/vikeplikt', navn: 'vikeplikt' },
-    'trikk-og-vikeplikt': { path: '/quiz/vikeplikt', navn: 'vikeplikt' },
-    'buss-fra-holdeplass': { path: '/quiz/vikeplikt', navn: 'vikeplikt' },
-    rundkjoring: { path: '/quiz/vikeplikt', navn: 'vikeplikt' },
+    'trikk-og-vikeplikt': { path: '/quiz/vikeplikt', navn: 'vikeplikt', lest: 'trikk og vikeplikt' },
+    'buss-fra-holdeplass': { path: '/quiz/vikeplikt', navn: 'vikeplikt', lest: 'buss fra holdeplass' },
+    rundkjoring: { path: '/quiz/vikeplikt', navn: 'vikeplikt', lest: 'rundkjøring' },
     skilt: { path: '/quiz/skilt', navn: 'trafikkskilt' },
     fartsgrenser: { path: '/quiz/fartsregler', navn: 'fartsregler' },
 }
@@ -36,7 +36,7 @@ export default function NesteSteg({ articleId }: Props) {
     const primaerTekst = tema ? `Test deg på ${tema.navn}` : 'Ta en kort test'
     // Artikkeltitlene er lange og setningspregede, så vi bruker temanavnet i stedet.
     const ledetekst = tema
-        ? `Du har lest om ${tema.navn}. Vil du teste om det sitter?`
+        ? `Du har lest om ${tema.lest ?? tema.navn}. ${tema.lest ? 'Vil du øve på vikeplikt?' : 'Vil du teste om det sitter?'}`
         : 'Vil du teste om du husker det du nettopp leste?'
 
     const spor = (maal: string) =>
@@ -72,8 +72,8 @@ export default function NesteSteg({ articleId }: Props) {
                     {primaerTekst}
                 </Link>
                 <Link
-                    to="/quiz"
-                    onClick={() => spor('/quiz')}
+                    to="/quiz/?mode=eksamen"
+                    onClick={() => spor('/quiz/?mode=eksamen')}
                     style={{
                         color: 'var(--color-text-light)',
                         textDecoration: 'underline',

@@ -1,4 +1,4 @@
-// Teoridata — Alt innhold på norsk
+// Teoridata – Alt innhold på norsk
 import { sikkerhetskontrollTopic } from './sikkerhetskontrollTopic'
 import { vikepliktTopic } from './vikepliktTopic'
 import { ryggingVendingTopic } from './ryggingVendingTopic'
@@ -264,7 +264,7 @@ export const theoryTopics: TheoryTopic[] = [
             {
                 title: 'Kort forklart: Myndighetspyramiden',
                 type: 'info',
-                content: 'Myndighetspyramiden viser hva du skal følge når politi, trafikklys, skilt, vegoppmerking og trafikkregler gir ulike beskjeder. Rekkefølgen er:\n1. Politi og manuell dirigering\n2. Trafikklys\n3. Trafikkskilt og vegoppmerking\n4. Trafikkregler\n\nDet som står høyere i pyramiden overstyrer alltid det som står lavere. Noen kaller den også trafikkpyramiden, men prinsippet er det samme.'
+                content: 'Myndighetspyramiden viser hva du skal følge når politi, trafikklys, skilt, veioppmerking og trafikkregler gir ulike beskjeder. Rekkefølgen er:\n1. Politi og manuell dirigering\n2. Trafikklys\n3. Trafikkskilt og veioppmerking\n4. Trafikkregler\n\nDet som står høyere i pyramiden overstyrer alltid det som står lavere. Noen kaller den også trafikkpyramiden, men prinsippet er det samme.'
             },
             {
                 title: 'Hva er myndighetspyramiden?',
@@ -286,7 +286,7 @@ export const theoryTopics: TheoryTopic[] = [
             {
                 title: 'Nivå 1–4: fra politi til trafikkregler',
                 type: 'text',
-                content: '### Nivå 1: Politi og manuell dirigering\nPå den absolutte toppen av pyramiden finner vi mennesker med formell myndighet til å dirigere trafikken. Deres tegn og anvisninger overstyrer absolutt alle andre reguleringer – inkludert røde trafikklys, stoppskilt, oppmerking i veien og generelle trafikkregler.\n\nHvem har denne myndigheten? Selv om vi gjerne refererer til dette som "politi", gjelder det ikke utelukkende dem. Statens vegvesen, Tolletaten og militærpolitiet (MP) har også lovhjemmel til å dirigere trafikk, og du plikter å følge deres anvisninger på nøyaktig lik linje med politiet. (Skolepatruljer har ikke samme formelle myndighet, men du har likevel en plikt til å stoppe for dem av hensyn til sikkerheten).\n\nHvorfor er det slik? Mennesker har evnen til å vurdere og tilpasse seg situasjoner i sanntid. Hvis det har skjedd en alvorlig ulykke, et lyskryss har hengt seg opp, eller det pågår veiarbeid, må autorisert personell kunne overstyre den forhåndsprogrammerte teknologien for å rydde opp i kaoset og ivareta sikkerheten. Viser betjenten at du skal kjøre, så kjører du, selv om lyset lyser rødt.\n\n### Nivå 2: Trafikklys\nHvis det ikke er noen som manuelt dirigerer trafikken på stedet, er det trafikklysene som overtar rollen som øverste beslutningstaker. Et fungerende trafikklys overstyrer både trafikkskilt, all vegoppmerking og de generelle trafikkreglene.\n\nLogikken bak: Lyssignaler brukes bevisst i ulykkesutsatte, tungt trafikkerte eller spesielt komplekse kryss for å skape en trygg og mekanisk styrt trafikkflyt. Systemet er designet for å fjerne tvil. Har du grønt lys, kan du kjøre, selv om det står et vikepliktskilt under lyset. Lyssignalet (Nivå 2) nøytraliserer skiltet (Nivå 3).\n\nDet viktige unntaket (Blinkende gult lys): Et gult, blinkende lys betyr at anlegget er ute av drift, eller at krysset er ekstra farlig. Et blinkende gult lys gir deg ingen rettigheter eller forkjørsrett. Det er et varsel om at du må flytte deg et hakk ned i pyramiden og forholde deg til skiltingen på stedet i stedet.\n\n### Nivå 3: Trafikkskilt og vegoppmerking\nNår trafikklyset er slått av, blinker gult, eller du befinner deg i et kryss som ikke har lysregulering, er det [trafikkskiltene](/laeringsressurser/skilt/) og stripene malt i veibanen som regulerer trafikken. Disse overstyrer i sin tur de generelle trafikkreglene som ligger i bunnen av pyramiden.\n\n**Skilt:** Et vanlig eksempel er et kryss med et vikepliktskilt. Skiltet forteller deg utvetydig at du må vike for kryssende trafikk, noe som overstyrer den generelle høyreregelen.\n\n**Vegoppmerking:** [Vegoppmerking](/laeringsressurser/veimerking/) har samme nivå i pyramiden som trafikkskilt. Når vegoppmerkingen er synlig, skal du også følge stopplinjer og vikepliktslinjer.\n\n### Nivå 4: Trafikkregler\nHelt i bunnen, som en grunnmur for all ferdsel i samfunnet, ligger de generelle trafikkreglene og forskriftene. Dette er basisreglene vi alltid forholder oss til når det verken er politi, trafikklys eller skilt til stede for å regulere situasjonen.\n\n**Høyreregelen:** Den aller viktigste regelen på dette nivået er høyreregelen. Kjører du gjennom et rolig boligfelt uten lyskryss og uten noen form for vikepliktskilt, er det høyreregelen som dikterer at du har [vikeplikt](/laeringsressurser/vikeplikt/) for all trafikk som kommer fra din høyre side.'
+                content: '### Nivå 1: Politi og manuell dirigering\nPå den absolutte toppen av pyramiden finner vi mennesker med formell myndighet til å dirigere trafikken. Deres tegn og anvisninger overstyrer absolutt alle andre reguleringer – inkludert røde trafikklys, stoppskilt, oppmerking i veien og generelle trafikkregler.\n\nHvem har denne myndigheten? Selv om vi gjerne refererer til dette som «politi», gjelder det ikke utelukkende dem. Statens vegvesen, Tolletaten og militærpolitiet (MP) har også lovhjemmel til å dirigere trafikk, og du plikter å følge deres anvisninger på nøyaktig lik linje med politiet. (Skolepatruljer har ikke samme formelle myndighet, men du har likevel en plikt til å stoppe for dem av hensyn til sikkerheten).\n\nHvorfor er det slik? Mennesker har evnen til å vurdere og tilpasse seg situasjoner i sanntid. Hvis det har skjedd en alvorlig ulykke, et lyskryss har hengt seg opp, eller det pågår veiarbeid, må autorisert personell kunne overstyre den forhåndsprogrammerte teknologien for å rydde opp i kaoset og ivareta sikkerheten. Viser betjenten at du skal kjøre, så kjører du, selv om lyset lyser rødt.\n\n### Nivå 2: Trafikklys\nHvis det ikke er noen som manuelt dirigerer trafikken på stedet, er det trafikklysene som overtar rollen som øverste beslutningstaker. Et fungerende trafikklys overstyrer både trafikkskilt, all veioppmerking og de generelle trafikkreglene.\n\nLogikken bak: Lyssignaler brukes bevisst i ulykkesutsatte, tungt trafikkerte eller spesielt komplekse kryss for å skape en trygg og mekanisk styrt trafikkflyt. Systemet er designet for å fjerne tvil. Har du grønt lys, kan du kjøre, selv om det står et vikepliktskilt under lyset. Lyssignalet (Nivå 2) nøytraliserer skiltet (Nivå 3).\n\nDet viktige unntaket (Blinkende gult lys): Et gult, blinkende lys betyr at anlegget er ute av drift, eller at krysset er ekstra farlig. Et blinkende gult lys gir deg ingen rettigheter eller forkjørsrett. Det er et varsel om at du må flytte deg et hakk ned i pyramiden og forholde deg til skiltingen på stedet i stedet.\n\n### Nivå 3: Trafikkskilt og veioppmerking\nNår trafikklyset er slått av, blinker gult, eller du befinner deg i et kryss som ikke har lysregulering, er det [trafikkskiltene](/laeringsressurser/skilt/) og stripene malt i veibanen som regulerer trafikken. Disse overstyrer i sin tur de generelle trafikkreglene som ligger i bunnen av pyramiden.\n\n**Skilt:** Et vanlig eksempel er et kryss med et vikepliktskilt. Skiltet forteller deg utvetydig at du må vike for kryssende trafikk, noe som overstyrer den generelle høyreregelen.\n\n**Veioppmerking:** [Veioppmerking](/laeringsressurser/veimerking/) har samme nivå i pyramiden som trafikkskilt. Når veioppmerkingen er synlig, skal du også følge stopplinjer og vikepliktslinjer.\n\n### Nivå 4: Trafikkregler\nHelt i bunnen, som en grunnmur for all ferdsel i samfunnet, ligger de generelle trafikkreglene og forskriftene. Dette er basisreglene vi alltid forholder oss til når det verken er politi, trafikklys eller skilt til stede for å regulere situasjonen.\n\n**Høyreregelen:** Den aller viktigste regelen på dette nivået er høyreregelen. Kjører du gjennom et rolig boligfelt uten lyskryss og uten noen form for vikepliktskilt, er det høyreregelen som dikterer at du har [vikeplikt](/laeringsressurser/vikeplikt/) for all trafikk som kommer fra din høyre side.'
             },
             {
                 title: 'Hva overstyrer hva i trafikken?',
@@ -308,7 +308,7 @@ export const theoryTopics: TheoryTopic[] = [
                 content: 'Teoriprøven elsker å teste om du virkelig forstår og stoler på hierarkiet. Når du skal svare på hva som er riktig om myndighetspyramiden under eksamen, er det spesielt viktig å kjenne til disse typiske scenariene som ofte forvirrer elever:\n\n**1. Grønt lys og Stoppskilt**\nSituasjon: Du kommer frem til et kryss. Lyset viser grønt, men det står et knallrødt Stoppskilt plassert rett under trafikklyset på samme stolpe.\nFasit: Du kan kjøre uten å stoppe. Lyssignalet befinner seg på Nivå 2, og overstyrer dermed Stoppskiltet som befinner seg på Nivå 3.\n\n**2. Blinkende gult lys og vikepliktskilt**\nSituasjon: Du nærmer deg et kryss hvor trafikklyset blinker gult. Du har et vikepliktskilt.\nFasit: Blinkende gult lys betyr at anlegget er satt ut av spill. Du må følge skiltet. Du har [vikeplikt](/laeringsressurser/vikeplikt/).\n\n**3. Grønt lys og venstresving**\nSituasjon: Du skal svinge til venstre. Det kommer møtende trafikk rett frem. Du har vanlig grønt lys.\nFasit: Du har vikeplikt for møtende trafikk. Grønt lys gir lov til å kjøre, men opphever ikke vikeplikten ved venstresving. En grønn PIL ville vært annerledes.\n\n**4. Fotgjengerfelt uten skilt**\nSituasjon: Du svinger inn på en ny vei. Det ligger et gangfelt. En person vil over.\nFasit: Kjørende som svinger inn på en ny vei, har alltid vikeplikt for gående eller syklende som skal krysse. Du må stoppe.'
             },
             {
-                title: 'Test deg selv',
+                title: 'Øv på rekkefølgen',
                 type: 'info',
                 content: 'Å ha en dyp forståelse for trafikkens rangordning er helt avgjørende for å ferdes trygt på veien. Har du kontroll på myndighetspyramiden, er du ett stort skritt nærmere å bestå. Ta gjerne en [gratis teoriprøve](/quiz) hos oss for å se om du klarer å sortere signalene riktig i praksis.'
             }
@@ -316,7 +316,7 @@ export const theoryTopics: TheoryTopic[] = [
         faq: [
             {
                 question: 'Hva er rekkefølgen i myndighetspyramiden?',
-                answer: 'Politi og annen manuell dirigering står øverst. Så kommer trafikklys, deretter trafikkskilt og vegoppmerking, og nederst de generelle trafikkreglene.'
+                answer: 'Politi og annen manuell dirigering står øverst. Så kommer trafikklys, deretter trafikkskilt og veioppmerking, og nederst de generelle trafikkreglene.'
             },
             {
                 question: 'Politiet dirigerer, men lyset viser grønt. Hva gjelder?',
@@ -386,10 +386,10 @@ export const theoryTopics: TheoryTopic[] = [
                     'Trafikkskilt',
                     'Trafikklys',
                     'De generelle trafikkreglene',
-                    'Vegoppmerking'
+                    'Veioppmerking'
                 ],
                 correct: 'De generelle trafikkreglene',
-                explanation: 'Generelle trafikkregler gjelder når ingen høyere myndighet, trafikklys, skilt eller vegoppmerking sier noe annet.'
+                explanation: 'Generelle trafikkregler gjelder når ingen høyere myndighet, trafikklys, skilt eller veioppmerking sier noe annet.'
             }
         ]
     },
@@ -447,7 +447,7 @@ export const theoryTopics: TheoryTopic[] = [
             {
                 title: "Typiske teorifeller",
                 type: 'text',
-                content: "Disse forvekslingene går igjen i teorioppgavene om veimerking.\n\n### Dette bommer flest på: varsellinjen\nI en av bildeoppgavene våre spør vi: «Hva kalles den gule linjen i midten av veien på bildet?» Bildet viser en stiplet gul midtlinje med lange streker og korte mellomrom. Riktig svar er varsellinje.\n\n**178 av 356 svarte feil – 50,0 prosent.** Det vanligste feilsvaret var «Kjørefeltlinje». 99 av 356 valgte det, altså 27,8 prosent av alle svarene og 55,6 prosent av feilsvarene.\n\nMange ser ut til å blande de to fordi begge er stiplede. **Husk dette:** Varsellinjen har lange streker og korte mellomrom. Kjørefeltlinjen har korte streker og lange mellomrom. Varsellinjen er en advarsel og ikke det samme som en heltrukken sperrelinje.\n\nDatagrunnlag: 356 gyldige førstesvar fra 1. juli til 30. september 2026. Vi teller ett svar per nettleser og spørsmål. Gjentatte svar er holdt utenfor. Kilde: [skiltforskriften § 22](https://lovdata.no/forskrift/2005-10-07-1219/§22).\n\n### Andre vanlige feller\n- **Gul betyr ikke alltid forbud, og hvit betyr ikke fritt fram.** Du må se på både farge, linjetype (heltrukken eller stiplet) og den konkrete situasjonen.\n- **Hvit sperrelinje gjelder ikke bare forbikjøring.** Den forbyr også vanlige feltskifter, for eksempel før kryss eller i tunneler.\n- **Varsellinje er ikke sperrelinje.** Den er ikke et absolutt kryssingsforbud, men varsler at forbikjøring eller feltskifte er risikabelt og krever ekstra aktsomhet.\n- **Hvit varsellinje forveksles med kjørefeltlinje.** Se etter lengden på strekene før du skifter felt.\n- **Kombinert linje: se på linjen nærmest deg.** Mange antar at de ikke kan krysse i det hele tatt, eller omvendt.\n- **Vikelinje krever ikke alltid full stans.** Det er ved stopplinje og stoppskilt du har stopplikt.\n- **«Rullende stopp» er ikke stans.** Ved stoppskilt skal bilen stå helt stille før stopplinjen.\n- **Sperreområdet er ikke et ekstra kjørefelt.** Du skal ikke bruke det til å snike forbi kø eller som svingefelt.\n- **Kantlinjen er ikke en sperrelinje,** selv om den er heltrukken.\n\n**Sperrelinje og avkjørsel:** Som hovedregel skal du ikke krysse sperrelinje. Det finnes enkelte praktiske unntak, for eksempel inn- og utkjøring til eiendom der dette kan gjøres trygt og ikke er forbudt av skilt eller annen regulering. På teoriprøven bør du likevel huske hovedregelen: sperrelinje skal ikke krysses for feltskifte eller forbikjøring."
+                content: "Disse forvekslingene går igjen i teorioppgavene om veimerking.\n\n### Dette bommer flest på: varsellinjen\nI en av bildeoppgavene våre spør vi: «Hva kalles den gule linjen i midten av veien på bildet?» Bildet viser en stiplet gul midtlinje med lange streker og korte mellomrom. Riktig svar er varsellinje.\n\n**178 av 356 svarte feil – 50,0 prosent.** Det vanligste feilsvaret var «Kjørefeltlinje». 99 av 356 valgte det, altså 27,8 prosent av alle svarene og 55,6 prosent av feilsvarene.\n\nMange ser ut til å blande de to fordi begge er stiplede. **Husk dette:** Varsellinjen har lange streker og korte mellomrom. Kjørefeltlinjen har korte streker og lange mellomrom. Varsellinjen er en advarsel og ikke det samme som en heltrukken sperrelinje.\n\nDatagrunnlag: 356 gyldige førstesvar fra 1. juli til 30. september 2026. Vi teller ett svar per nettleser og spørsmål. Gjentatte svar er holdt utenfor. Kilde: [skiltforskriften § 22](https://lovdata.no/forskrift/2005-10-07-1219/§ 22).\n\n### Andre vanlige feller\n- **Gul betyr ikke alltid forbud, og hvit betyr ikke fritt fram.** Du må se på både farge, linjetype (heltrukken eller stiplet) og den konkrete situasjonen.\n- **Hvit sperrelinje gjelder ikke bare forbikjøring.** Den forbyr også vanlige feltskifter, for eksempel før kryss eller i tunneler.\n- **Varsellinje er ikke sperrelinje.** Den er ikke et absolutt kryssingsforbud, men varsler at forbikjøring eller feltskifte er risikabelt og krever ekstra aktsomhet.\n- **Hvit varsellinje forveksles med kjørefeltlinje.** Se etter lengden på strekene før du skifter felt.\n- **Kombinert linje: se på linjen nærmest deg.** Mange antar at de ikke kan krysse i det hele tatt, eller omvendt.\n- **Vikelinje krever ikke alltid full stans.** Det er ved stopplinje og stoppskilt du har stopplikt.\n- **«Rullende stopp» er ikke stans.** Ved stoppskilt skal bilen stå helt stille før stopplinjen.\n- **Sperreområdet er ikke et ekstra kjørefelt.** Du skal ikke bruke det til å snike forbi kø eller som svingefelt.\n- **Kantlinjen er ikke en sperrelinje,** selv om den er heltrukken.\n\n**Sperrelinje og avkjørsel:** Som hovedregel skal du ikke krysse sperrelinje. Det finnes enkelte praktiske unntak, for eksempel inn- og utkjøring til eiendom der dette kan gjøres trygt og ikke er forbudt av skilt eller annen regulering. På teoriprøven bør du likevel huske hovedregelen: sperrelinje skal ikke krysses for feltskifte eller forbikjøring."
             },
             {
                 title: "Interaktiv guide – klikk og lær",
@@ -1021,21 +1021,13 @@ export const theoryTopics: TheoryTopic[] = [
         color: 'var(--apple-blue)',
         seoTitle: 'Lær trafikkskilt til teoriprøven – skiltgrupper og vanlige feil',
         seoDescription: 'Fareskilt, forbudsskilt, påbudsskilt og opplysningsskilt forklart – med bilder, vanlige skiltfeller og gratis skiltquiz til teoriprøven klasse B.',
+        author: 'Teori-test.no-redaksjonen',
+        lastUpdated: '2027-01-04',
         sections: [
             {
-                title: 'Trafikkskilt til teoriprøven klasse B',
-                type: 'text',
-                content: 'Trafikkskilt handler ikke bare om å kjenne igjen et symbol. På teoriprøven må du forstå hva skiltet betyr i en konkret situasjon: Skal du bremse, vike, stoppe, svinge, la være å kjøre inn eller bare være ekstra oppmerksom?\n\nDet smarteste er å lære systemet først. Form og farge forteller ofte hvilken type regel som gjelder før du rekker å lese detaljene.'
-            },
-            {
-                title: 'Direkte svar',
-                type: 'info',
-                content: 'Norske trafikkskilt er delt inn i hovedgrupper som fareskilt, vikeplikt- og [forkjørsskilt](/trafikkskilt/vikeplikt-og-forkjorsskilt/), [forbudsskilt](/trafikkskilt/forbudsskilt/), [påbudsskilt](/trafikkskilt/pabudsskilt/), [opplysningsskilt](/trafikkskilt/opplysningsskilt/), [serviceskilt](/trafikkskilt/serviceskilt/), [vegvisningsskilt](/trafikkskilt/vegvisningsskilt/), [underskilt](/trafikkskilt/underskilt/) og [markeringsskilt](/trafikkskilt/markeringsskilt/). Til teoriprøven klasse B bør du først lære form og farge, deretter hva skiltet betyr i trafikken.'
-            },
-            {
                 title: 'Kort forklart',
-                type: 'warning',
-                content: '- Trekant med rød kant varsler fare.\n- Rundt skilt med rød kant betyr ofte forbud.\n- Blått rundt skilt betyr påbud.\n- Blå firkant gir ofte opplysning.\n- STOPP-skiltet er åttekantet og krever full stans.\n- Underskilt endrer eller presiserer hovedskiltet.\n- Teoriprøven spør ofte om hva du skal gjøre, ikke bare hva skiltet heter.\n\nLes også:\n[Vikeplikt](/laeringsressurser/vikeplikt/), [rundkjøring](/laeringsressurser/rundkjoring/), [forbikjøring](/laeringsressurser/forbikjoring/), [veimerking](/laeringsressurser/veimerking/) og vår [trafikkskilt-guide](/trafikkskilt).'
+                type: 'info',
+                content: 'Formen og fargen forteller hva slags skilt du ser. Lær dem først, så kan du ofte forstå et skilt du ikke har sett før.\n\nPå teoriprøven får du som regel spørsmål om hva du skal gjøre når du møter skiltet, ikke bare hva det heter.'
             },
             {
                 title: 'Form og farge: slik kjenner du igjen skilt',
@@ -1043,224 +1035,124 @@ export const theoryTopics: TheoryTopic[] = [
                 content: '<div style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Form/farge</th><th style="padding: 12px 8px;">Betyr ofte</th><th style="padding: 12px 8px;">Eksempel</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Trekant med rød kant</b></td><td style="padding: 12px 8px;" data-label="Betyr ofte">Fare</td><td style="padding: 12px 8px;" data-label="Eksempel">Barn, elg, glatt vei</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Omvendt trekant</b></td><td style="padding: 12px 8px;" data-label="Betyr ofte">Vikeplikt</td><td style="padding: 12px 8px;" data-label="Eksempel">Vikeplikt</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Åttekant</b></td><td style="padding: 12px 8px;" data-label="Betyr ofte">Full stans</td><td style="padding: 12px 8px;" data-label="Eksempel">STOPP</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Gul diamant</b></td><td style="padding: 12px 8px;" data-label="Betyr ofte">Forkjørsvei</td><td style="padding: 12px 8px;" data-label="Eksempel">Forkjørsveg</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Rundt med rød kant</b></td><td style="padding: 12px 8px;" data-label="Betyr ofte">Forbud</td><td style="padding: 12px 8px;" data-label="Eksempel">Innkjøring forbudt, fartsgrense</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Rundt blått</b></td><td style="padding: 12px 8px;" data-label="Betyr ofte">Påbud</td><td style="padding: 12px 8px;" data-label="Eksempel">Påbudt rundkjøring</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Blå firkant</b></td><td style="padding: 12px 8px;" data-label="Betyr ofte">Opplysning</td><td style="padding: 12px 8px;" data-label="Eksempel">Gangfelt</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Hvitt underskilt</b></td><td style="padding: 12px 8px;" data-label="Betyr ofte">Presisering</td><td style="padding: 12px 8px;" data-label="Eksempel">Avstand, tid, kjøretøygruppe</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Gul/svart markering</b></td><td style="padding: 12px 8px;" data-label="Betyr ofte">Veiforløp eller hindring</td><td style="padding: 12px 8px;" data-label="Eksempel">Retningsmarkering</td></tr></tbody></table></div>'
             },
             {
-                title: 'De 9 skiltkategoriene',
+                title: 'De ni skiltgruppene',
                 type: 'signs',
-                content: 'Kjenner du form og farge, kan du ofte plassere et ukjent skilt i riktig gruppe – før du leser detaljene. Klikk deg inn på de ulike [skiltkategoriene i guiden](/trafikkskilt) for en fullstendig oversikt.',
+                content: 'Trykk på en gruppe for å se alle skiltene i den. Du kan også [søke i skiltguiden](/trafikkskilt/) etter navn, nummer eller utseende, for eksempel «blått skilt med hvit pil».\n\nVed planoverganger møter du både fareskilt, bom og lyssignal. Les mer om [reglene ved planovergang](/laeringsressurser/planovergang-regler/).',
                 signs: [
                     {
                         name: 'Fareskilt',
-                        description: '100-serien\nVarsler fare på eller ved veien. Skiltet betyr ikke automatisk ny fartsgrense, men du må tilpasse farten.\nEksempler: Barn (142), Elg (146), Glatt kjørebane (116)\nTeorifelle: Fareskilt varsler fare, men regulerer ikke farten alene.',
+                        description: '100-serien. Varsler fare på eller ved veien. Skiltet endrer ikke fartsgrensen, men du må tilpasse farten.\nEksempler: Barn (142), elg (146), glatt kjørebane (116)',
+                        href: '/trafikkskilt/fareskilt/',
                         imageUrl: '/signs/fareskilt/skilt-142-barn.jpg',
                         alt: 'Trekantet fareskilt med rød kant og hvit bunn som viser to barn som løper, skilt 142 barn'
                     },
                     {
                         name: 'Vikeplikt- og forkjørsskilt',
-                        description: '200-serien\nBestemmer hvem som skal vike, stoppe eller har prioritet. STOPP (204) krever alltid full stans.\nEksempler: Vikeplikt (202), STOPP (204), Forkjørsveg (206)\nTeorifelle: Vikeplikt og stopplikt er ikke det samme.',
+                        description: '200-serien. Viser hvem som skal vike, og når du må stanse.\nEksempler: Vikeplikt (202), STOPP (204), forkjørsveg (206)',
+                        href: '/trafikkskilt/vikeplikt-og-forkjorsskilt/',
                         imageUrl: '/signs/vikeplikt-og-forkjorsskilt/skilt-202-vikeplikt.jpg',
                         alt: 'Opp-ned trekantet vikepliktskilt med rød kant og hvit bunn, skilt 202 vikeplikt'
                     },
                     {
                         name: 'Forbudsskilt',
-                        description: '300-serien\nForteller hva som er forbudt. Diagonal strek betyr ofte at forbudet eller reguleringen opphører.\nEksempler: Innkjøring forbudt (302), Forbikjøring forbudt (334), Fartsgrense (362)\nTeorifelle: Opphørsskilt betyr at forbudet slutter, ikke at et nytt forbud starter.',
+                        description: '300-serien. Viser hva som er forbudt, og hvor fort du kan kjøre.\nEksempler: Innkjøring forbudt (302), forbikjøring forbudt (334), fartsgrense (362)',
+                        href: '/trafikkskilt/forbudsskilt/',
                         imageUrl: '/signs/forbudsskilt/skilt-302-innkjoring-forbudt.jpg',
                         alt: 'Rødt rundt forbudsskilt med hvit tverrstripe i midten, skilt 302 innkjøring forbudt'
                     },
                     {
                         name: 'Påbudsskilt',
-                        description: '400-serien\nForteller hva du må gjøre. Skiltene are runde og blå med hvitt symbol.\nEksempler: Påbudt kjøreretning (402), Påbudt rundkjøring (406)\nTeorifelle: Påbudt rundkjøring viser kjøreretning. Vikeplikt reguleres normalt med eget skilt.',
+                        description: '400-serien. Viser hva du må gjøre, for eksempel hvilken vei du må kjøre.\nEksempler: Påbudt kjøreretning (402), påbudt rundkjøring (406)',
+                        href: '/trafikkskilt/pabudsskilt/',
                         imageUrl: '/signs/pabudsskilt/skilt-406-pabudt-rundkjoring.jpg',
                         alt: 'Rundt blått påbudsskilt med tre hvite piler som danner en sirkel, skilt 406 påbudt rundkjøring'
                     },
                     {
                         name: 'Opplysningsskilt',
-                        description: '500-serien\nGir informasjon om regler, steder eller trafikale forhold. Noen opplysningsskilt er også regulerende.\nEksempler: Motorveg (502), Gangfelt (516), Envegskjøring (526)\nTeorifelle: Noen opplysningsskilt betyr at en bestemt regel gjelder fra skiltet.',
+                        description: '500-serien. Gir informasjon. Noen av dem betyr også at bestemte regler gjelder.\nEksempler: Motorveg (502), gangfelt (516), envegskjøring (526)',
+                        href: '/trafikkskilt/opplysningsskilt/',
                         imageUrl: '/signs/opplysningsskilt/skilt-516-gangfelt.jpg',
                         alt: 'Blått firkantet opplysningsskilt med hvit trekant og symbol av en person som går i gangfelt, skilt 516 gangfelt'
                     },
                     {
                         name: 'Serviceskilt',
-                        description: '600-serien\nViser service og tilbud langs veien, som bensinstasjon, rasteplass eller førstehjelp.\nEksempler: Førstehjelp (602), Drivstoff (610), Rasteplass (613)',
+                        description: '600-serien. Viser tilbud langs veien.\nEksempler: Førstehjelp (602), drivstoff (610), rasteplass (613)',
+                        href: '/trafikkskilt/serviceskilt/',
                         imageUrl: '/signs/serviceskilt/skilt-610-drivstoff.jpg',
                         alt: 'Serviceskilt med symbol av en bensinpumpe, skilt 610 drivstoff'
                     },
                     {
                         name: 'Vegvisningsskilt',
-                        description: '700-serien\nHjelper deg å finne retning, sted, avstand og veitype. Farge kan vise hvilken type vei eller mål skiltet gjelder.\nEksempler: Vegviser (713), stedsnavnskilt, avkjøringsviser',
+                        description: '700-serien. Viser retning og avstand til steder og veier.\nEksempel: Vegviser (713)',
+                        href: '/trafikkskilt/vegvisningsskilt/',
                         imageUrl: '/signs/vegvisningsskilt/skilt-713-vegviser.jpg',
                         alt: 'Vegvisningsskilt som viser veien og avstanden til et reisemål, skilt 713 vegviser'
                     },
                     {
                         name: 'Underskilt',
-                        description: '800-serien\nPresiserer hovedskiltet. Det kan vise avstand, tid, kjøretøygruppe eller unntak.\nEksempler: Avstand (802), Tid (806), Kjøretøygruppe (808)\nTeorifelle: Underskilt må alltid leses sammen med hovedskiltet.',
+                        description: '800-serien. Står under et annet skilt og forklarer når, hvor eller for hvem det gjelder.\nEksempler: Avstand (802), tid (806)',
+                        href: '/trafikkskilt/underskilt/',
                         imageUrl: '/signs/underskilt/skilt-802-avstand.jpg',
                         alt: 'Hvitt rektangulært underskilt med angitt avstand i meter, skilt 802 avstand'
                     },
                     {
                         name: 'Markeringsskilt',
-                        description: '900-serien\nMarkerer hindringer, veiforløp, svinger eller midlertidige endringer. De hjelper deg å plassere bilen riktig.\nEksempler: Retningsmarkering (904), bakgrunnsmarkering, hindermarkering',
+                        description: '900-serien. Viser hvor veien går, og markerer hindringer.\nEksempel: Retningsmarkering (904)',
+                        href: '/trafikkskilt/markeringsskilt/',
                         imageUrl: '/signs/markeringsskilt/skilt-904-retningsmarkering.jpg',
                         alt: 'Rektangulært markeringsskilt med gule og svarte piler som peker mot høyre, skilt 904 retningsmarkering'
                     }
                 ]
             },
             {
-                title: 'Fareskilt',
+                title: 'Vanlige feil med trafikkskilt',
                 type: 'signs',
-                content: '[Fareskilt](/trafikkskilt/fareskilt/) varsler fare på eller ved veien. De er vanligvis trekantede med rød kant og hvit bunn. Se alle [fareskilt i vår oversikt](/trafikkskilt/fareskilt/).\n\nEksempler på fareskilt er barn (142), elg (146) og de spesielle skiltene for planoverganger. Les mer om [regler ved planovergang](/laeringsressurser/planovergang-regler/) for å lære hvordan du tolker fareskilt, bom og lyssignaler.\n\n**Viktig teorifelle:** Et fareskilt betyr ikke automatisk lavere fartsgrense. Det betyr at du må tilpasse farten etter faren.',
-                signs: [
-                    {
-                        name: 'Fareskilt 142 Barn',
-                        description: 'Varsler om barn i nærheten av veien. Tilpass farten.',
-                        imageUrl: '/signs/fareskilt/skilt-142-barn.jpg',
-                        alt: 'Trekantet fareskilt med rød kant og hvit bunn som viser to løpende barn, skilt 142 barn'
-                    }
-                ]
-            },
-            {
-                title: 'Vikeplikt- og forkjørsskilt',
-                type: 'signs',
-                content: 'Disse skiltene bestemmer hvem som skal kjøre først, hvem som skal vike, og når du må stanse helt. Se alle [vikeplikt- og forkjørsskilt](/trafikkskilt/vikeplikt-og-forkjorsskilt/) i guiden.\n\nViktige skilt: Vikeplikt, STOPP, Forkjørsveg, Slutt på forkjørsveg, Vikeplikt overfor møtende kjørende\n\n**Viktig teorifelle:** Vikeplikt og stopplikt er ikke det samme. Ved STOPP-skilt må bilen stanse helt, også hvis veien ser klar ut.',
+                content: '- **Å glemme underskiltet.** Det kan endre når og for hvem skiltet gjelder. Les alltid begge.\n- **Å blande STOPP og vikeplikt.** Ved STOPP må du alltid stanse helt, også når veien er fri.\n- **Å tro at fareskilt endrer fartsgrensen.** Skiltet varsler fare. Du må selv tilpasse farten.\n- **Å lese et opphørsskilt som et forbud.** Skrå streker betyr at forbudet eller grensen slutter.\n- **Å tro at skiltet for rundkjøring gir vikeplikt.** Det viser bare kjøreretningen. Vikeplikten har normalt et eget skilt.',
                 signs: [
                     {
                         name: 'Skilt 202 Vikeplikt',
-                        description: 'Omvendt trekant. Du skal vike for trafikk på veien du kjører inn på.',
+                        description: 'Du skal vike for trafikken på veien du kommer til. Du må bare stanse når det er nødvendig.',
+                        href: '/trafikkskilt/vikeplikt-og-forkjorsskilt/vikeplikt/',
                         imageUrl: '/signs/vikeplikt-og-forkjorsskilt/skilt-202-vikeplikt.jpg',
                         alt: 'Opp-ned trekantet vikepliktskilt med rød kant og hvit bunn, skilt 202 vikeplikt'
                     },
                     {
                         name: 'Skilt 204 STOPP',
-                        description: 'Åttekantet. Du må stanse helt før du kjører videre, uansett om veien er klar.',
+                        description: 'Du må alltid stanse helt og vike før du kjører videre.',
+                        href: '/trafikkskilt/vikeplikt-og-forkjorsskilt/stopp/',
                         imageUrl: '/signs/vikeplikt-og-forkjorsskilt/skilt-204-stopp.jpg',
                         alt: 'Åttekantet rødt STOPP-skilt med hvit kant og hvit tekst, skilt 204 STOPP'
-                    }
-                ]
-            },
-            {
-                title: 'Forbudsskilt',
-                type: 'signs',
-                content: 'Forbudsskilt forteller hva som er forbudt. De er ofte runde med rød kant. Se alle [forbudsskilt](/trafikkskilt/forbudsskilt/) for detaljer.\n\nEksempler: Innkjøring forbudt, Forbikjøring forbudt, Fartsgrense, Parkering forbudt\n\n**Viktig teorifelle:** Et opphørsskilt betyr at et tidligere forbud slutter å gjelde. Det er ikke et nytt forbud.',
-                signs: [
-                    {
-                        name: 'Skilt 302 Innkjøring forbudt',
-                        description: 'Rund med rød kant. Du har ikke lov til å kjøre inn.',
-                        imageUrl: '/signs/forbudsskilt/skilt-302-innkjoring-forbudt.jpg',
-                        alt: 'Rødt rundt forbudsskilt med hvit tverrstripe, skilt 302 innkjøring forbudt'
                     },
                     {
                         name: 'Skilt 362 Fartsgrense 50',
-                        description: 'Fartsgrensen gjelder fra skiltet og frem til nytt skilt eller tettsted.',
+                        description: 'Gjelder til et nytt skilt viser en annen fartsgrense eller opphever den.',
+                        href: '/trafikkskilt/forbudsskilt/fartsgrense-50/',
                         imageUrl: '/signs/forbudsskilt/skilt-362-50-fartsgrense.jpg',
                         alt: 'Rundt forbudsskilt med rød kant og tallet 50 i midten, skilt 362 fartsgrense 50'
                     },
                     {
                         name: 'Skilt 364 Slutt på særskilt fartsgrense',
-                        description: 'Diagonal strek betyr at den særskilte fartsgrensen opphører.',
+                        description: 'Den særskilte fartsgrensen slutter. Da gjelder den generelle fartsgrensen.',
+                        href: '/trafikkskilt/forbudsskilt/slutt-pa-saerskilt-fartsgrense-50/',
                         imageUrl: '/signs/forbudsskilt/skilt-364-50-slutt-pa-saerskilt-fartsgrense.jpg',
                         alt: 'Grått rundt skilt med fem tynne svarte diagonale striper over tallet 50, skilt 364 slutt på særskilt fartsgrense'
                     }
                 ]
             },
             {
-                title: 'Påbudsskilt',
-                type: 'signs',
-                content: 'Påbudsskilt forteller hva du må gjøre. De er runde, blå og har hvitt symbol. Se alle [påbudsskilt](/trafikkskilt/pabudsskilt/) for en full oversikt.\n\nEksempel: Påbudt rundkjøring, Påbudt kjøreretning, Påbudt kjørefelt\n\n**Viktig teorifelle:** Påbudt rundkjøring viser hvilken retning du skal kjøre rundt trafikkøya. Vikeplikt inn i rundkjøringen reguleres normalt med eget vikepliktskilt.',
-                signs: [
-                    {
-                        name: 'Påbudsskilt 406 Påbudt rundkjøring',
-                        description: 'Blå sirkel med pil. Du skal kjøre i pilens retning rundt trafikkøya.',
-                        imageUrl: '/signs/pabudsskilt/skilt-406-pabudt-rundkjoring.jpg',
-                        alt: 'Blått rundt påbudsskilt med tre hvite piler i sirkel, skilt 406 påbudt rundkjøring'
-                    }
-                ]
-            },
-            {
-                title: 'Opplysningsskilt',
-                type: 'signs',
-                content: 'Opplysningsskilt gir informasjon om regler, steder eller situasjoner på veien. Mange er blå firkanter eller rektangler. Se alle [opplysningsskilt](/trafikkskilt/opplysningsskilt/) for mer informasjon.\n\nEksempel: Gangfelt, Envegskjøring, Motorveg, Tettbygd strøk\n\n**Viktig teorifelle:** Noen opplysningsskilt gir mer enn informasjon. De kan også fortelle at en bestemt trafikkregel gjelder fra skiltet.',
-                signs: [
-                    {
-                        name: 'Opplysningsskilt 516 Gangfelt',
-                        description: 'Du har vikeplikt for gående som er i gangfeltet eller på vei ut i det.',
-                        imageUrl: '/signs/opplysningsskilt/skilt-516-gangfelt.jpg',
-                        alt: 'Blått firkantet opplysningsskilt med symbol av en person i et gangfelt, skilt 516 gangfelt'
-                    }
-                ]
-            },
-            {
-                title: 'Serviceskilt og vegvisningsskilt',
-                type: 'signs',
-                content: 'Serviceskilt viser tilbud langs veien, som bensinstasjon, rasteplass eller førstehjelp. Vegvisningsskilt hjelper deg å finne retning, sted og veitype. Se oversikten over [vegvisningsskilt](/trafikkskilt/vegvisningsskilt/) og [serviceskilt](/trafikkskilt/serviceskilt/) i guiden.\n\nDisse er vanligvis ikke de vanskeligste teoriskiltene, men du bør kjenne hovedprinsippet.',
-                signs: [
-                    {
-                        name: 'Serviceskilt 610 Drivstoff',
-                        description: 'Viser at det finnes bensinstasjon i nærheten.',
-                        imageUrl: '/signs/serviceskilt/skilt-610-drivstoff.jpg',
-                        alt: 'Serviceskilt med tegning av en bensinpumpe, skilt 610 drivstoff'
-                    },
-                    {
-                        name: 'Vegvisningsskilt 713 Vegviser',
-                        description: 'Viser retning og avstand til steder og veier.',
-                        imageUrl: '/signs/vegvisningsskilt/skilt-713-vegviser.jpg',
-                        alt: 'Pekende vegvisningsskilt med stedsnavn og avstandsangivelse, skilt 713 vegviser'
-                    }
-                ]
-            },
-            {
-                title: 'Underskilt',
-                type: 'signs',
-                content: 'Underskilt står under et hovedskilt og presiserer betydningen. Det kan handle om avstand, tid, kjøretøytype eller hvem regelen gjelder for. Se alle [underskilt](/trafikkskilt/underskilt/) i skiltguiden.\n\nEksempel: Et parkering forbudt-skilt med underskilt om tid kan bety at forbudet bare gjelder bestemte klokkeslett.\n\n**Viktig teorifelle:** Mange leser hovedskiltet og glemmer underskiltet. På teoriprøven er underskilt oppskriften på riktig svar.',
-                signs: [
-                    {
-                        name: 'Underskilt 802 Avstand',
-                        description: 'Angir avstand fra skiltet til stedet regelen gjelder.',
-                        imageUrl: '/signs/underskilt/skilt-802-avstand.jpg',
-                        alt: 'Hvitt rektangulært underskilt med svart kant og tall som angir avstand, skilt 802 avstand'
-                    },
-                    {
-                        name: 'Underskilt 806 Tid',
-                        description: 'Angir tidsrommet en regel gjelder. For eksempel parkeringsforbud i bestemte timer.',
-                        imageUrl: '/signs/underskilt/skilt-806-tid.jpg',
-                        alt: 'Hvitt underskilt med svarte tall i parentes og klokkeslett, skilt 806 tid'
-                    }
-                ]
-            },
-            {
-                title: 'Markeringsskilt',
-                type: 'signs',
-                content: 'Markeringsskilt viser hindringer, veiforløp eller farlige steder. De hjelper deg å forstå hvor veien går, særlig i svinger, ved innsnevring eller ved arbeid på veien. Se alle [markeringsskilt](/trafikkskilt/markeringsskilt/) i guiden.',
-                signs: [
-                    {
-                        name: 'Markeringsskilt 904 Retningsmarkering',
-                        description: 'Viser veiforløpets retning, særlig i skarpe svinger.',
-                        imageUrl: '/signs/markeringsskilt/skilt-904-retningsmarkering.jpg',
-                        alt: 'Markeringsskilt med gule og svarte piler som peker kjøreretningen, skilt 904 retningsmarkering'
-                    }
-                ]
-            },
-            {
-                title: 'Finn skilt med visuelt søk',
-                type: 'info',
-                content: 'Leter du etter et bestemt skilt, men husker ikke hva det heter? I vår [trafikkskilt-guide](/trafikkskilt) kan du søke etter skilt basert på kjennetegn, farger eller skiltnummer.\n\nDu kan for eksempel søke etter:\n- «blått skilt med hvit pil» for å finne påbudsskilt\n- «rødt rundt skilt» for å finne forbudsskilt\n- «skilt 204» (eller andre numre) hvis du vet skiltkoden\n- «vikepliktskilt» for å søke etter funksjon eller tema\n\nPrøv det visuelle søket direkte i [skiltguiden](/trafikkskilt) for å raskt finne betydningen og reglene for skiltet.'
-            },
-            {
-                title: 'Vanlige feil med trafikkskilt',
-                type: 'table',
-                content: '<div style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Feil</th><th style="padding: 12px 8px;">Hvorfor det er en felle</th><th style="padding: 12px 8px;">Slik unngår du den</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Overser underskilt</b></td><td style="padding: 12px 8px;" data-label="Hvorfor det er en felle">Underskilt kan endre når eller hvem skiltet gjelder for.</td><td style="padding: 12px 8px;" data-label="Slik unngår du den">Les alltid hovedskilt og underskilt sammen.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Blander STOPP og vikeplikt</b></td><td style="padding: 12px 8px;" data-label="Hvorfor det er en felle">STOPP krever full stans, vikeplikt gjør ikke alltid det.</td><td style="padding: 12px 8px;" data-label="Slik unngår du den">Se etter åttekantet form.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Tror fareskilt endrer fartsgrensen</b></td><td style="padding: 12px 8px;" data-label="Hvorfor det er en felle">Fareskilt varsler fare, men setter ikke automatisk ny grense.</td><td style="padding: 12px 8px;" data-label="Slik unngår du den">Tilpass farten etter forholdene.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Leser opphørsskilt som forbud</b></td><td style="padding: 12px 8px;" data-label="Hvorfor det er en felle">Diagonal strek betyr ofte at forbudet slutter.</td><td style="padding: 12px 8px;" data-label="Slik unngår du den">Se etter streken og spør: opphører regelen her?</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Glemmer situasjonen rundt skiltet</b></td><td style="padding: 12px 8px;" data-label="Hvorfor det er en felle">Teoriprøven spør ofte hva du skal gjøre, ikke bare navnet.</td><td style="padding: 12px 8px;" data-label="Slik unngår du den">Se på vei, felt, trafikk og eventuelle underskilt.</td></tr></tbody></table></div>'
-            },
-            {
-                title: 'Slik lærer du trafikkskilt effektivt',
+                title: 'Slik lærer du trafikkskilt',
                 type: 'tip',
-                content: '**Start med form og farge**\n\nIkke begynn med å pugge alle skilt enkeltvis. Lær først hva form og farge betyr. Da kan du plassere skiltet i riktig gruppe før du husker detaljene.\n\n**Øv i korte økter**\n\nDet er bedre å ta korte skiltøkter ofte enn én lang økt sjelden. Bruk gjerne 10–15 minutter på skiltquiz og repeter skiltene du bommer på.\n\n**Lær skilt i situasjon**\n\nPå teoriprøven er spørsmålet ofte: "Hva skal du gjøre her?" Ikke bare: "Hva heter skiltet?" Øv derfor på bilder og situasjoner der skiltet står sammen med vei, trafikk og oppmerking.\n\n**Prioriter de viktigste skiltene først**\n\nTil klasse B bør du prioritere:\n- vikeplikt og STOPP\n- fareskilt\n- forbudsskilt\n- påbudsskilt\n- underskilt\n- skilt som påvirker fart, plassering og vikeplikt'
+                content: '- Lær form og farge før du pugger enkeltskilt.\n- Begynn med vikeplikt, STOPP, fareskilt, forbud, påbud og underskilt.\n- Øv 10–15 minutter om gangen, og repeter skiltene du bommer på.\n- Øv på bilder fra trafikken, og spør deg selv: Hva skal jeg gjøre her?'
             },
             {
                 title: 'Klar for å teste deg selv?',
                 type: 'info',
-                content: 'For å bestå teoriprøven må du kjenne igjen skiltene raskt og vite nøyaktig hva de krever av deg i trafikken. Vi tilbyr to effektive og gratis måter å øve på:\n\n- **Klassisk teoritest:** Ta vår grundige [Skiltquiz](/quiz/skilt/) med 45 spørsmål for å sjekke om du har kunnskapen som kreves til prøven.\n- **Morsom spill-læring:** Spill [Skiltduellen](/laeringsspill/skiltduellen) for å teste reaksjonstiden din og se hvor raskt du klarer å kjenne igjen de ulike skiltene.'
+                content: '- [Skilttesten](/quiz/skilt/) har 10 spørsmål om skilt.\n- I [Skiltduellen](/laeringsspill/skiltduellen) ser du hvor raskt du kjenner igjen skiltene.'
             },
             {
                 title: 'Kilder',
                 type: 'text',
-                content: '- Statens vegvesen: Trafikkskilt\n- Statens vegvesen: Filer og fargekoder for trafikkskilt\n- Lovdata: Skiltforskriften'
+                content: '- [Statens vegvesen: Trafikkskilt](https://www.vegvesen.no/trafikkinformasjon/vei-og-skilt/trafikkskilt-og-henvendelser/trafikkskilt/)\n- [Lovdata: Skiltforskriften](https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219)'
             }
         ],
         faq: [
@@ -1273,16 +1165,8 @@ export const theoryTopics: TheoryTopic[] = [
                 answer: 'Du bør ikke prøve å pugge alle skilt uten system. Lær først skiltgruppene, formene og fargene. Deretter bør du øve ekstra på skilt som handler om vikeplikt, fare, forbud, påbud, fart og underskilt.'
             },
             {
-                question: 'Hva er forskjellen på fareskilt og forbudsskilt?',
-                answer: 'Fareskilt varsler fare og er vanligvis trekantede med rød kant. Forbudsskilt forteller hva som er forbudt og er ofte runde med rød kant.'
-            },
-            {
                 question: 'Hva er forskjellen på vikeplikt og STOPP?',
                 answer: 'Vikeplikt betyr at du ikke skal hindre eller forstyrre trafikken du skal vike for. STOPP betyr at du i tillegg må stanse helt før du kjører videre.'
-            },
-            {
-                question: 'Hvordan lærer jeg trafikkskilt raskest?',
-                answer: 'Start med form og farge, ta korte skiltquiz-økter, og øv på skilt i trafikale situasjoner. Det viktigste er å forstå hva du skal gjøre når du møter skiltet.'
             }
         ],
         miniQuiz: [
@@ -1328,76 +1212,59 @@ export const theoryTopics: TheoryTopic[] = [
         color: 'var(--apple-red)',
         seoTitle: 'Fartsgrenser i Norge: Alt du må vite til teoriprøven',
         seoDescription: 'Lær alle fartsgrenser i Norge til teoriprøven: 30, 50, 80 og 110 km/t, regler for skole og tilhenger, hva fartsbøter koster og prikker i førerkortet.',
+        author: 'Teori-test.no-redaksjonen',
+        reviewedAgainst: 'Vegtrafikkloven § 6, trafikkreglene § 13 og forskrift om forenklet forelegg (Lovdata, 28.12.2026)',
+        lastUpdated: '2026-12-28',
         sections: [
-            {
-                title: 'Fartsgrenser i Norge: Alt du må vite til teoriprøven',
-                type: 'text',
-                content: 'Fartsgrenser er ett av de temaene du garantert møter på teoriprøven. Her får du en fullstendig oversikt over alle gjeldende fartsgrenser, hva bøtene koster, og hvordan prikkesystemet fungerer.'
-            },
             {
                 title: 'Kort forklart',
                 type: 'info',
-                content: 'I tettbygd strøk er fartsgrensen 50 km/t hvis ikke skilt viser noe annet. Utenfor tettbygd strøk er fartsgrensen 80 km/t hvis ikke skilt viser noe annet. Høyeste fartsgrense i Norge er 110 km/t på enkelte skiltede motorveier. På gågate og gatetun skal du kjøre i gangfart. Med tilhenger er hovedregelen maks 80 km/t, eller opptil 100 km/t med Tempo 100-godkjenning.'
+                content: '- **Tettbygd strøk:** 50 km/t når ingen skilt viser noe annet.\n- **Utenfor tettbygd strøk:** 80 km/t når ingen skilt viser noe annet.\n- **Motorvei:** følg skiltet. 110 km/t er den høyeste fartsgrensen i Norge.\n- **Gågate og gatetun:** gangfart.\n- **Bil med tilhenger:** høyst 80 km/t, eller 100 km/t med Tempo 100-godkjenning.'
             },
             {
                 title: 'Fartsgrenser du må kunne til teoriprøven',
                 type: 'table',
-                content: `<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Situasjon</th><th style="padding: 12px 8px;">Fartsgrense</th><th style="padding: 12px 8px;">Typisk teorifelle</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Tettbygd strøk</td><td style="padding: 12px 8px;">50 km/t</td><td style="padding: 12px 8px;">Gjelder når ingen skilt viser noe annet</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Utenfor tettbygd strøk</td><td style="padding: 12px 8px;">80 km/t</td><td style="padding: 12px 8px;">Gjelder også når særskilt fartsgrense opphører uten ny skiltet grense</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Motorvei</td><td style="padding: 12px 8px;">Skiltet fart, ofte 90, 100 eller 110 km/t</td><td style="padding: 12px 8px;">Det er ikke automatisk 110 på motorvei</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Gågate/gatetun</td><td style="padding: 12px 8px;">Gangfart</td><td style="padding: 12px 8px;">Du skal kunne stanse trygt for gående</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Tilhenger</td><td style="padding: 12px 8px;">Som hovedregel maks 80 km/t</td><td style="padding: 12px 8px;">Over 80 krever Tempo 100</td></tr><tr><td style="padding: 12px 8px;">Skole/boligområde</td><td style="padding: 12px 8px;">Ofte 30 km/t</td><td style="padding: 12px 8px;">Soneskilt gjelder til sonen oppheves</td></tr></tbody></table></div>`
-            },
-            {
-                title: 'Fartsgrenseskilt på norsk vei',
-                type: 'text',
-                content: '![Fartsgrenseskilt på norsk landevei](/norsk_vei_80.png)\n*Fartsgrensen bestemmes av skilt, området du kjører i og forholdene på stedet.*'
-            },
-            {
-                title: 'De generelle fartsgrensene',
-                type: 'info',
-                content: 'I Norge gjelder disse standardfartsgrensene der ingen skilt sier noe annet:\n\n• Tettbygd strøk: 50 km/t\n• Utenfor tettbygd strøk: 80 km/t\n• Motorvei: følg skiltet fart, ofte 90, 100 eller 110 km/t\n\nHuskeregel: Ser du ingen fartsgrenseskilt og er i tettbygd strøk → 50 km/t. Er du utenfor tettbygd strøk → 80 km/t.'
+                content: '<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Situasjon</th><th style="padding: 12px 8px;">Fartsgrense</th><th style="padding: 12px 8px;">Vanlig feil</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Tettbygd strøk</td><td style="padding: 12px 8px;">50 km/t</td><td style="padding: 12px 8px;">Å tro at det alltid må stå et skilt</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Utenfor tettbygd strøk</td><td style="padding: 12px 8px;">80 km/t</td><td style="padding: 12px 8px;">Å glemme at 80 også gjelder når en annen fartsgrense er opphevet</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Motorvei</td><td style="padding: 12px 8px;">Skiltet fart, ofte 90, 100 eller 110 km/t</td><td style="padding: 12px 8px;">Å tro at det alltid er 110 på motorvei</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Gågate og gatetun</td><td style="padding: 12px 8px;">Gangfart</td><td style="padding: 12px 8px;">Å kjøre i 30 km/t</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Tilhenger</td><td style="padding: 12px 8px;">Høyst 80 km/t uten Tempo 100</td><td style="padding: 12px 8px;">Å følge skiltet når det viser mer enn 80</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Skole og boligområde</td><td style="padding: 12px 8px;">Ofte 30 km/t</td><td style="padding: 12px 8px;">Å tro at sonen slutter i første kryss</td></tr></tbody></table></div>'
             },
             {
                 title: 'Hva betyr tettbygd strøk?',
                 type: 'text',
-                content: 'Tettbygd strøk betyr område med tett bebyggelse og mer blandet trafikk. Det kan være gående, syklende, kryss, avkjørsler, butikker, skoler eller boliger. På teoriprøven er poenget at du må vurdere omgivelsene, ikke bare lete etter skilt.'
+                content: 'Et område med tett bebyggelse. Der er det gjerne gående, syklende, kryss, butikker og boliger. Står det ikke noe fartsskilt, må du se på omgivelsene for å vite om 50 eller 80 gjelder.\n\n![Fartsgrenseskilt på norsk landevei](/norsk_vei_80.png)'
             },
             {
-                title: 'Lavere fartsgrenser og gangfart — når gjelder de?',
+                title: 'Når er fartsgrensen lavere enn 50?',
                 type: 'text',
-                content: 'På mange veier er fartsgrensen lavere enn standarden på 50 km/t. Dette er typisk i:\n\nGangfart (ca. 5-7 km/t): I gågater og på gatetun (blått skilt med hus og lekende barn) er fartsgrensen alltid gangfart. Dette er et klassisk lurespørsmål på teoriprøven. Du skal aldri kjøre fortere enn at du kan stoppe trygt og kontrollert, og de gående har alltid førsteprioritet.\n\n30 km/t: Gjelder ofte nær skoler, barnehager og i tette boliggater. Husk at hvis du kjører inn i en "30-sone", gjelder grensen for hele området og alle sideveier, helt til et skilt opphever sonen.\n\n40 km/t: Vanlig i bymiljøer og ved lekeplasser. Fysiske fartsdumper er ofte plassert i 30- og 40-soner.'
+                content: '**Gangfart:** I gågater og gatetun kan du ikke kjøre fortere enn gangfart, omtrent 5–7 km/t. I et gatetun har du også vikeplikt for gående.\n\n**30 km/t:** Vanlig ved skoler, barnehager og i boliggater. Står det et soneskilt, gjelder grensen i alle gatene i sonen, helt til et skilt viser at den er slutt.\n\n**40 km/t:** Vanlig i byer og sentrumsområder.'
             },
             {
-                title: 'Spesielle fartsgrenser du må huske',
+                title: 'Når fartsgrensen oppheves',
+                type: 'tip',
+                content: 'Når et skilt viser at en fartsgrense er slutt, gjelder den generelle grensen igjen: 50 km/t i tettbygd strøk og 80 km/t utenfor.'
+            },
+            {
+                title: 'Tilhenger, moped og tunge kjøretøy',
                 type: 'warning',
-                content: 'Noen kjøretøy og situasjoner har egne regler — og disse er favoritter på teoriprøven.\n\nMed tilhenger: En bil med tilhenger kan som hovedregel kjøre i opptil 80 km/t der veien tillater det. Dette gjelder også for tilhenger uten brems, forutsatt at tilhengeren er i forsvarlig stand og lasten er sikret. For å kjøre over 80 km/t, maksimalt 100 km/t på egnede veier, må trekkbil og tilhenger ha Tempo 100-godkjenning. Les mer i vår guide til [tilhenger](/laeringsressurser/tilhenger/) og hos [Statens vegvesen om fartsgrenser for tilhengere](https://www.vegvesen.no/om-oss/presse/aktuelt/2022/03/nye-fartsgrenser-for-tilhengere/).\n\n• Moped (45 km/t-moped): Maks 45 km/t uansett fartsgrense på veien.\n• Traktor: Maks 40 km/t.\n• Tunge kjøretøy over 3 500 kg: Maks 80 km/t på alle veier.'
+                content: '**Tilhenger:** Du kan kjøre i høyst 80 km/t, selv om skiltet viser 90, 100 eller 110. Med Tempo 100-godkjent bil og tilhenger kan du kjøre i høyst 100. [Les mer om tilhenger](/laeringsressurser/tilhenger/).\n\n**Moped:** Vanlige mopeder er laget for høyst 45 km/t.\n\n**Tunge kjøretøy over 3 500 kg:** Som regel høyst 80 km/t. Det finnes unntak, blant annet for noen busser og bobiler.'
             },
             {
-                title: '110 km/t på motorvei — hva gjelder?',
+                title: 'Er det 110 km/t på alle motorveier?',
                 type: 'info',
-                content: '110 km/t er den høyeste fartsgrensen i Norge og gjelder kun på utvalgte motorveistrekninger der det er skiltet. Det er ikke automatisk 110 km/t på alle motorveier — sjekk alltid skiltene.\n\nMange motorveier er skiltet lavere, for eksempel 90 eller 100 km/t. Skiltet fart gjelder, men forholdene avgjør om du må kjøre saktere.'
+                content: 'Nei. Grensen på 110 km/t gjelder bare der det står på skiltet. Mange motorveier har 90 eller 100. I regn, snø eller tett trafikk må du kjøre saktere enn skiltet viser.'
             },
             {
-                title: 'Fartsbøter og prikker i førerkortet (ved 50 km/t grense)',
-                type: 'warning',
-                content: 'Dette er noe veldig mange unge lurer på — og det er god grunn til det.\n\nPrikker i førerkortet:\nDu får prikker når du kjører mer enn 10 km/t over fartsgrensen der grensen er 60 km/t eller lavere, eller mer enn 15 km/t over der grensen er 70 km/t eller høyere. Samler du 8 prikker på 3 år mister du førerretten i 6 måneder.\n\nGjeldende fartsbøter ved 50 km/t fartsgrense:\n• Inntil 5 km/t over: 1 250 kr\n• 6-10 km/t over: 3 350 kr\n• 11-15 km/t over: 5 950 kr\n• 16-20 km/t over: 8 650 kr\n• 21-25 km/t over: 13 450 kr\n\nVed kraftig overskridelse kan du miste førerkortet og saken kan gå til retten.\n\nViktig for deg under 18 år: Du er på prøveperiode de to første årene. Én alvorlig forseelse kan bety at du mister lappen og må ta den på nytt.\n\nMerk: Bøtesatsene fastsettes nasjonalt og kan endres. Kontroller alltid [Lovdata](https://lovdata.no/) eller Politiets nettsider for oppdaterte satser.'
+                title: 'Fartsbøter og prikker',
+                type: 'table',
+                content: '<p>Kjører du for fort, kan du få bot, prikker eller miste førerkortet. Dette er bøtene per desember 2026:</p><div style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem;"><table style="width: 100%; min-width: 0; table-layout: fixed; white-space: normal; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 10px 6px; white-space: normal;">For høy fart</th><th style="padding: 10px 6px; white-space: normal;">Grense 60 eller lavere</th><th style="padding: 10px 6px; white-space: normal;">Grense 70 eller høyere</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">Til og med 5 km/t</td><td style="padding: 10px 6px; white-space: normal;">1 250 kr</td><td style="padding: 10px 6px; white-space: normal;">1 250 kr</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">6–10 km/t</td><td style="padding: 10px 6px; white-space: normal;">3 350 kr</td><td style="padding: 10px 6px; white-space: normal;">3 350 kr</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">11–15 km/t</td><td style="padding: 10px 6px; white-space: normal;">5 950 kr</td><td style="padding: 10px 6px; white-space: normal;">5 350 kr</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">16–20 km/t</td><td style="padding: 10px 6px; white-space: normal;">8 650 kr</td><td style="padding: 10px 6px; white-space: normal;">7 450 kr</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">21–25 km/t</td><td style="padding: 10px 6px; white-space: normal;">13 450 kr</td><td style="padding: 10px 6px; white-space: normal;">10 100 kr</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">26–30 km/t</td><td style="padding: 10px 6px; white-space: normal;">Kan miste førerkortet</td><td style="padding: 10px 6px; white-space: normal;">13 450 kr</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">31–35 km/t</td><td style="padding: 10px 6px; white-space: normal;">Kan miste førerkortet</td><td style="padding: 10px 6px; white-space: normal;">16 050 kr</td></tr></tbody></table></div><p><strong>Prikker:</strong> Du får prikker når du kjører mer enn 10 km/t for fort der grensen er 60 eller lavere, og mer enn 15 km/t for fort der grensen er 70 eller høyere. Åtte prikker på tre år betyr at du mister førerkortet i seks måneder.</p><p><strong>Prøveperiode:</strong> De to første årene med førerkort klasse B er en prøveperiode, uansett hvor gammel du er. Da får du dobbelt så mange prikker. Mister du førerkortet, må du ta full førerprøve på nytt.</p>'
             },
             {
-                title: 'Fartsgrenser og bremselengde — sammenhengen',
+                title: 'Fart og bremselengde',
                 type: 'text',
-                content: 'Dette er et klassisk teoriprøve-spørsmål. Fart har dramatisk effekt på bremselengde fordi bremseenergien øker med kvadratet av farten:\n\n• 50 km/t → bremselengde ca. 13 meter (tørr asfalt)\n• 80 km/t → bremselengde ca. 32 meter\n• 100 km/t → bremselengde ca. 50 meter\n\nDobler du farten, firedobles bremselengden — ikke dobles. For total stopplengde (reaksjonstid + bremsing) blir forskjellen enda større.\n\nTest deg selv: Å regne ut nøyaktig stopplengde er en gjenganger på teoriprøven. [Prøv vår interaktive bremselengde-kalkulator](/laeringsressurser/bremselengde/) for å se nøyaktig hvor mange meter bilen din trenger for å stoppe på ulike underlag!'
+                content: 'Dobler du farten, blir bremselengden fire ganger så lang. På tørr asfalt er den omtrent:\n\n- 13 meter i 50 km/t\n- 32 meter i 80 km/t\n- 50 meter i 100 km/t\n\nI tillegg kommer strekningen du kjører før du rekker å bremse. [Regn ut stopplengden i kalkulatoren](/laeringsressurser/bremselengde/).'
             },
             {
-                title: 'Teorifelle: når fartsgrensen opphører',
-                type: 'tip',
-                content: 'Når en særskilt fartsgrense opphører, går du tilbake til generell fartsgrense. Utenfor tettbygd strøk betyr det normalt 80 km/t. I tettbygd strøk er utgangspunktet 50 km/t. Du må alltid vurdere området og skiltingen.'
-            },
-            {
-                title: 'Tips for å huske fartsgrensene til teoriprøven',
-                type: 'tip',
-                content: '• Ingen skilt i by = 50. Det er alltid utgangspunktet i tettbygd strøk.\n• Ingen skilt på landet = 80. Gjelder utenfor tettbygd strøk.\n• Tilhenger = som hovedregel maks 80 km/t, eller opptil 100 km/t med Tempo 100-godkjenning.\n• Skolen er ofte 30, med eller uten fartsdump.\n• 110 km/t finnes bare der det er skiltet — anta aldri 110.'
-            },
-            {
-                title: 'Kilder og videre lesing',
+                title: 'Kilder',
                 type: 'text',
-                content: 'Les mer hos [Statens vegvesen om fartsgrenser og fartstilpasning](https://www.vegvesen.no/trafikkinformasjon/trafikksikkerhet/sikker-kjoring/hold-fartsgrensen/) og [Trygg Trafikk om fart](https://www.tryggtrafikk.no/wiki/fart/). For regler om tilhenger kan du også lese vår guide om [tilhenger](/laeringsressurser/tilhenger/).'
+                content: '- [Lovdata: Vegtrafikkloven § 6, fartsregler](https://lovdata.no/dokument/NL/lov/1965-06-18-4/%C2%A76)\n- [Lovdata: Trafikkreglene § 13](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747/%C2%A713)\n- [Lovdata: Forenklet forelegg § 1, bøtene](https://lovdata.no/dokument/SF/forskrift/1990-06-29-492/%C2%A71)\n- [Lovdata: Førerkortforskriften § 4-2, prøveperiode](https://lovdata.no/dokument/SF/forskrift/2004-01-19-298/%C2%A74-2)\n- [Statens vegvesen: Hold fartsgrensen](https://www.vegvesen.no/trafikkinformasjon/trafikksikkerhet/sikker-kjoring/hold-fartsgrensen/)'
             }
         ],
         faq: [
@@ -1415,7 +1282,7 @@ export const theoryTopics: TheoryTopic[] = [
             },
             {
                 question: 'Hvor fort er gangfart?',
-                answer: 'Gangfart betyr svært lav fart, omtrent som gåtempo. I teorisammenheng forklares det ofte som ca. 5-7 km/t, men poenget er at du skal kunne stoppe trygt for gående.'
+                answer: 'Omtrent like fort som en som går, rundt 5–7 km/t. Du skal kunne stoppe for gående.'
             },
             {
                 question: 'Hva er fartsgrensen på motorvei?',
@@ -1535,12 +1402,12 @@ export const theoryTopics: TheoryTopic[] = [
             {
                 title: 'Praktisk eksempel',
                 type: 'example',
-                content: 'Du kjører i 80 km/t. Et barn løper ut i veien 50 meter foran deg. Du er uthvilt — reaksjonstiden din er 1 sekund. I løpet av det sekundet kjører du 24 meter. Da gjenstår 26 meter til barnet — men du trenger 32 meter for å stoppe. Du rekker det ikke.\n\nHadde du kjørt 60 km/t ville stopplengden vært 36 meter — du hadde stoppet med god margin.'
+                content: 'Du kjører i 80 km/t. Et barn løper ut i veien 50 meter foran deg. Du er uthvilt – reaksjonstiden din er 1 sekund. I løpet av det sekundet kjører du 24 meter. Da gjenstår 26 meter til barnet – men du trenger 32 meter for å stoppe. Du rekker det ikke.\n\nHadde du kjørt 60 km/t ville stopplengden vært 36 meter – du hadde stoppet med god margin.'
             },
             {
                 title: '3-sekunders regelen',
                 type: 'tip',
-                content: 'Hold alltid minst 3 sekunders avstand til bilen foran. Velg et fast punkt på veien. Når bilen foran passerer det, tell "én-og-tjue, to-og-tjue, tre-og-tjue". Passerer du punktet før du er ferdig, er du for tett. I dårlig vær, mørke eller ved tretthet — øk til 4–6 sekunder.'
+                content: 'Hold alltid minst 3 sekunders avstand til bilen foran. Velg et fast punkt på veien. Når bilen foran passerer det, tell "én-og-tjue, to-og-tjue, tre-og-tjue". Passerer du punktet før du er ferdig, er du for tett. I dårlig vær, mørke eller ved tretthet – øk til 4–6 sekunder.'
             },
             {
                 title: 'Vanlige teoriprøvespørsmål',
@@ -1857,79 +1724,53 @@ export const theoryTopics: TheoryTopic[] = [
         id: 'promille',
         title: 'Promillegrense i Norge: alkohol og bilkjøring',
         icon: '🚫',
-        shortDescription: 'Promillegrensen for bil i Norge er 0,2 promille. Det betyr at du ikke bør drikke alkohol hvis du skal kjøre. Selv små mengder alkohol kan svekke reaksjonstid, oppmerksomhet, vurderingsevne og evnen til å lese trafikkbildet riktig.\n\nPå teoriprøven må du kunne både grensen, hvordan alkohol påvirker kjøringen, og hvorfor du fortsatt kan være påvirket dagen derpå.',
+        shortDescription: 'Promillegrensen for bil i Norge er 0,2 promille. Den er lik for alle, også unge førere og ved øvelseskjøring. Skal du kjøre, er det tryggeste å ikke drikke.',
         color: 'var(--apple-red)',
         seoTitle: 'Promillegrense i Norge (0,2) | Alkohol og bilkjøring',
         seoDescription: 'Lær promillegrensen for bil i Norge, hvordan alkohol påvirker kjøringen, hva som gjelder dagen derpå, og hva du må kunne til teoriprøven.',
+        author: 'Teori-test.no-redaksjonen',
+        reviewedAgainst: 'Vegtrafikkloven §§ 22 og 31 og tapsforskriften (Lovdata, 28.12.2026)',
+        lastUpdated: '2026-12-28',
         sections: [
             {
                 title: 'Kort forklart',
                 type: 'info',
-                content: '- Promillegrensen for bil i Norge er 0,2 promille.\n- Grensen gjelder alle motorvognførere, også unge førere og ved øvelseskjøring.\n- Du kan være straffbart påvirket selv om du føler deg edru.\n- Alkohol svekker reaksjonsevne, oppmerksomhet og vurderingsevne.\n- Du kan fortsatt ha promille dagen derpå.\n- Er du i tvil, skal du ikke kjøre.'
-            },
-            {
-                title: '',
-                type: 'text',
-                content: '![Person med bilnøkkel som lar være å drikke alkohol før bilkjøring.](/images/promille-hero.jpg)\n*Skal du kjøre, er det tryggeste valget å la alkoholen stå.*'
+                content: '- Du kan ikke kjøre bil med mer enn 0,2 promille.\n- Grensen er den samme for unge førere og ved øvelseskjøring.\n- Du kan være over grensen selv om du føler deg edru.\n- Du kan også ha promille dagen etter.\n- Er du i tvil, skal du ikke kjøre.\n\n![Person med bilnøkkel som lar være å drikke alkohol før bilkjøring.](/images/promille-hero.jpg)'
             },
             {
                 title: 'Hva er promillegrensen i Norge?',
                 type: 'text',
-                content: 'Promillegrensen for førere av motorvogn i Norge er 0,2 promille. Har du høyere alkoholkonsentrasjon i blodet enn dette, regnes du som påvirket etter vegtrafikkloven.\n\nDet finnes ikke en egen 0,0-grense for unge sjåfører eller øvelseskjøring. Grensen på 0,2 gjelder alle motorvognførere. Likevel er det viktigste rådet enkelt: har du drukket alkohol, bør du la bilen stå.'
-            },
-            {
-                title: '',
-                type: 'text',
-                content: '![Infografikk: promillegrensen for bilkjøring i Norge er 0,2 promille. Kjører du med mer enn 0,2 ‰ i blodet, regnes du som påvirket etter vegtrafikkloven § 22. Alkohol svekker reaksjon, oppmerksomhet og vurderingsevne, og du kan ha promille dagen derpå.](/images/promille-infografikk.svg)\n*Promillegrensen er 0,2 promille, men det tryggeste er å ikke drikke før du skal kjøre.*'
-            },
-            {
-                title: 'Beregning av promille',
-                type: 'text',
-                content: 'En beregning av promille kan ikke avgjøre om du er lovlig eller trygg nok til å kjøre.'
+                content: 'Grensen er 0,2 promille. Har du mer enn dette i blodet, regner loven deg som påvirket, uansett hvordan du føler deg. Måler politiet pusten din, er grensen 0,1 milligram alkohol per liter luft.\n\nDet finnes ingen egen nullgrense for unge førere, men har du førerkort på prøve, kan du miste det allerede ved mer enn 0,2 promille.\n\n![Infografikk: promillegrensen for bilkjøring i Norge er 0,2 promille. Alkohol svekker reaksjon, oppmerksomhet og vurderingsevne.](/images/promille-infografikk.svg)'
             },
             {
                 title: 'Kan jeg kjøre dagen derpå?',
                 type: 'warning',
-                content: 'Mange tror de er edru dagen etter fordi de har sovet, dusjet eller drukket kaffe. Det stemmer ikke. Kroppen forbrenner alkohol i sitt eget tempo, og du kan fortsatt ha promille selv om du føler deg fin.\n\nDet finnes geen sikker “12-timersregel” som passer for alle. Hvis du har drukket mye, drukket sent, sovet lite eller føler deg redusert, bør du ikke kjøre.'
+                content: 'Kanskje ikke. Har du drukket mye eller sent på kvelden, kan du fortsatt være over grensen neste morgen. Søvn, dusj, mat og kaffe hjelper ikke. Bare tid gjør at alkoholen forsvinner fra kroppen.\n\nDet finnes ingen sikker «12-timersregel». En promillekalkulator gir bare et anslag og kan ikke si om det er trygt å kjøre.'
             },
             {
                 title: 'Slik påvirker alkohol kjøreevnen',
                 type: 'table',
-                content: `Alkohol påvirker flere ferdigheter du trenger i trafikken:
-
-<div style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem;"><table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Hva påvirkes?</th><th style="padding: 12px 8px;">Hvorfor er det farlig?</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Reaksjonstid</td><td style="padding: 12px 8px;">Du bruker lengre tid på å oppdage fare og begynne å bremse. Se også vår guide om [reaksjonstid og stopplengde](/laeringsressurser/bremselengde/).</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Oppmerksomhet</td><td style="padding: 12px 8px;">Du kan overse skilt, fotgjengere, kryss eller endringer i trafikken.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Vurderingsevne</td><td style="padding: 12px 8px;">Du kan undervurdere fart, avstand og risiko.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Koordinasjon</td><td style="padding: 12px 8px;">Styring, bremsing og plassering kan bli mindre presis.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Selvkontroll</td><td style="padding: 12px 8px;">Alkohol kan gi overdreven selvtillit og dårligere risikovurdering.</td></tr></tbody></table></div>`
+                content: '<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Hva påvirkes?</th><th style="padding: 12px 8px;">Hva kan skje?</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Reaksjonstid</td><td style="padding: 12px 8px;">Du bruker lengre tid på å oppdage faren og begynne å bremse. <a href="/laeringsressurser/bremselengde/">Se hva det gjør med stopplengden</a>.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Oppmerksomhet</td><td style="padding: 12px 8px;">Du kan overse skilt, fotgjengere og kryss.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Vurderingsevne</td><td style="padding: 12px 8px;">Du bedømmer fart og avstand dårligere.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Koordinasjon</td><td style="padding: 12px 8px;">Du styrer og bremser mindre presist.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Selvkontroll</td><td style="padding: 12px 8px;">Du kan bli for selvsikker og ta større sjanser.</td></tr></tbody></table></div>'
             },
             {
                 title: 'Fakta om promillekjøring',
                 type: 'info',
-                content: 'Selv om nesten alle sier at de er imot promillekjøring, skjer det fortsatt mange farlige kjøreturer. Av-og-til viser til anslag om rundt 14 000 kjøreturer med alkoholpåvirket sjåfør hver dag i Norge.\n\nRisikoen øker raskt: En sjåfør med lav promille, 0,2-0,5, har omtrent dobbelt så høy skaderisiko som en edru sjåfør. Ved promille over 1,5 er risikoen oppgitt til å være mange titalls ganger høyere.\n\nPoenget til teoriprøven er enkelt: også lav promille kan svekke reaksjonstid, oppmerksomhet og vurderingsevne. Derfor er det tryggeste valget å ikke drikke hvis du skal kjøre.'
+                content: 'Av-og-til anslår at det er rundt 14 000 kjøreturer med alkoholpåvirket fører hver dag i Norge.\n\nMed 0,2–0,5 promille er skaderisikoen omtrent dobbelt så høy som for en edru fører. Over 1,5 promille er den mange titalls ganger høyere.'
             },
             {
-                title: 'Straff og konsekvenser',
+                title: 'Straff og tap av førerkort',
                 type: 'table',
-                content: `Bruk av alkohol og motorvogn kan medføre strenge reaksjoner. Straffen og tapet av førerrett avhenger av den konkrete situasjonen og promillenivået.
-
-<div style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem;"><table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Promillenivå</th><th style="padding: 12px 8px;">Mulige konsekvenser</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Over 0,2 promille</td><td style="padding: 12px 8px;">Kjøringen regnes som straffbar. Vanlig reaksjon er bot (som regel basert på månedslønn).</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Over 0,5 promille</td><td style="padding: 12px 8px;">Bot og fengselsreaksjon kan bli aktuelt. Midlertidig tap av førerrett er normalt.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Over 1,2 promille</td><td style="padding: 12px 8px;">Strengere straff, ofte med ubetinget fengsel og langvarig tap av førerrett.</td></tr></tbody></table></div>\n\nI tillegg kan promillekjøring få store økonomiske konsekvenser. Forsikringen kan bli redusert eller nektet (regress), og du kan bli personlig ansvarlig for skader du påfører andre.`
+                content: '<p>Dette er det vanlige første gang. Straffen kan bli strengere hvis du har kjørt farlig eller er tatt før.</p><div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Promille</th><th style="padding: 12px 8px;">Straff</th><th style="padding: 12px 8px;">Førerkortet</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Over 0,2 til og med 0,5</td><td style="padding: 12px 8px;">Bot</td><td style="padding: 12px 8px;">Du mister det normalt ikke. Har du førerkort på prøve, mister du det i minst 6 måneder.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Over 0,5 til og med 1,2</td><td style="padding: 12px 8px;">Bot og betinget eller ubetinget fengsel</td><td style="padding: 12px 8px;">Du mister det normalt i 1 til 2 år.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Over 1,2</td><td style="padding: 12px 8px;">Bot og ubetinget fengsel</td><td style="padding: 12px 8px;">Du mister det i minst 2 år.</td></tr></tbody></table></div><p>Skader du noen eller noe, kan forsikringsselskapet kreve at du betaler tilbake det skaden koster.</p>'
             },
             {
-                title: 'Alkohol, narkotika og medisiner',
+                title: 'Narkotika og medisiner',
                 type: 'text',
-                content: 'Reglene handler ikke bare om alkohol. Det er også forbudt å kjøre når du er påvirket av narkotika, cannabis eller legemidler som gjør deg uskikket til å kjøre — og for mange rusmidler gjelder faste grenser i blodet, på samme måte som promillegrensen.\n\nKombinasjonen av alkohol og medisiner kan være ekstra farlig, fordi effektene forsterker hverandre. Hva den røde varseltrekanten på medisiner faktisk betyr, og hvilke regler som gjelder for legemidler bak rattet, [får du i egen guide om medisiner og bilkjøring](/laeringsressurser/medisiner-og-bilkjoring/).'
+                content: 'Du kan heller ikke kjøre når du er påvirket av narkotika eller medisiner. Mange rusmidler har egne grenser i blodet, på samme måte som alkohol.\n\nAlkohol og medisiner sammen kan forsterke virkningen. Les hva den røde trekanten betyr i [guiden om medisiner og bilkjøring](/laeringsressurser/medisiner-og-bilkjoring/).'
             },
             {
-                title: 'Vanlige misforståelser',
-                type: 'info',
-                content: '- **“Jeg føler meg edru, så jeg kan kjøre.”** Feil. Du kan være påvirket selv om du føler deg normal.\n- **“Kaffe, dusj eller mat fjerner promille.”** Feil. Det er utelukkende tid som forbrenner alkohol.\n- **“Unge sjåfører har 0,0-grense.”** Feil. I Norge er grensen 0,2 for alle motorvognførere.\n- **“Litt alkohol påvirker ikke kjøringen.”** Feil. Også lave nivåer kan svekke reaksjon og vurdering.\n- **“Promillekalkulatoren sier det går bra.”** Ikke nok. Kalkulatoren er bare veiledende.'
-            },
-            {
-                title: 'Dette må du kunne til teoriprøven',
-                type: 'tip',
-                content: '- Promillegrensen for bil er 0,2.\n- Grensen gjelder alle motorvognførere.\n- Alkohol svekker reaksjonstid, oppmerksomhet og dømmekraft.\n- Du kan ha promille dagen derpå.\n- Narkotika og trafikkfarlige legemidler kan også gjøre deg uskikket til å kjøre.\n- Er du i tvil, skal du ikke kjøre.\n\nSe også våre andre læringsressurser, som for eksempel guiden om [norske fartsgrenser](/laeringsressurser/fartsgrenser/).\n\nKlar for å teste deg? [Prøv vår gratis ekspresstest eller fullverdige simulator](/quiz) for å se om du er klar til den ekte teoriprøven!'
-            },
-            {
-                title: 'Kilder og juridisk grunnlag',
+                title: 'Kilder',
                 type: 'text',
-                content: '- Politiet: Rus og ruskontroll\n- Lovdata: Vegtrafikkloven § 22\n- Av-og-til: Alt du må vite om promillegrensen'
+                content: '- [Lovdata: Vegtrafikkloven § 22, promillegrensen](https://lovdata.no/dokument/NL/lov/1965-06-18-4/%C2%A722)\n- [Lovdata: Vegtrafikkloven § 31, straff](https://lovdata.no/dokument/NL/lov/1965-06-18-4/%C2%A731)\n- [Lovdata: Tapsforskriften § 3-1 og § 3-2, tap av førerkort](https://lovdata.no/dokument/SF/forskrift/2003-12-19-1660/%C2%A73-1)\n- Av-og-til: Alt du må vite om promillegrensen'
             }
         ],
         miniQuiz: [
@@ -1991,28 +1832,24 @@ export const theoryTopics: TheoryTopic[] = [
         ],
         faq: [
             {
-                question: "Hva er promillegrensen i Norge?",
-                answer: "Promillegrensen i Norge er 0,2 promille for alle førere av motorvogn."
-            },
-            {
                 question: "Hva er promillegrensen for bil?",
-                answer: "Promillegrensen for bil er 0,2 promille, uavhengig av førerens alder, erfaring eller om det er øvelseskjøring."
+                answer: "0,2 promille. Grensen er den samme for alle som kjører bil, også nye førere og ved øvelseskjøring."
             },
             {
-                question: "Can jeg kjøre med 0,2 i promille?",
-                answer: "Promillegrensen er på nøyaktig 0,2 promille. Har du 0,2 eller høyere i promille regnes du som straffbart påvirket etter vegtrafikkloven. Det sikreste er derfor alltid å ikke drikke alkohol i det hele tatt når du skal kjøre."
+                question: "Kan jeg kjøre med 0,2 i promille?",
+                answer: "Forbudet gjelder når du har mer enn 0,2 promille. Du kan ikke vite nøyaktig hvor mye du har i blodet, og kjøreevnen kan være svekket også under grensen. Har du drukket, bør du la bilen stå."
             },
             {
                 question: "Er det nulltoleranse for unge sjåfører?",
-                answer: "Nei, det er ikke en egen 0,0-promillegrense for unge sjåfører i Norge. Grensen på 0,2 promille gjelder absolutt alle førere, også nybegynnere, unge førere under 20 år og ved øvelseskjøring."
+                answer: "Nei, grensen er 0,2 promille for alle. Men har du førerkort på prøve, kan du miste det i minst 6 måneder ved mer enn 0,2 promille. Da må du også ta full førerprøve på nytt."
             },
             {
                 question: "Hvor lenge må jeg vente med å kjøre dagen derpå?",
-                answer: "Det finnes ingen fast regel (som f.eks. en '12-timersregel') fordi kroppen forbrenner alkohol i sitt eget tempo (normalt rundt 0,10 til 0,15 promille per time). Hvis du har drukket mye eller sent på kvelden, kan du fortsatt ha ulovlig promille neste dag. Er du i tvil, skal du la bilen stå."
+                answer: "Det finnes ingen fast tid som passer for alle. Kroppen forbrenner vanligvis rundt 0,10 til 0,15 promille i timen. Har du drukket mye eller sent, kan du være over grensen langt ut på neste dag."
             },
             {
                 question: "Kan medisiner eller cannabis påvirke kjøreevnen?",
-                answer: "Ja. Kjøring under påvirkning av narkotika eller trafikkfarlige legemidler (merket med rød varseltrekant) er sidestilt med promillekjøring og er straffbart. Følg alltid råd fra lege og apotek."
+                answer: "Ja. Det er forbudt å kjøre når du er påvirket av narkotika eller medisiner. Bruker du medisin med rød trekant, bør du spørre lege eller apotek før du kjører."
             }
         ]
     },
@@ -2025,19 +1862,14 @@ export const theoryTopics: TheoryTopic[] = [
         color: 'var(--apple-red)',
         seoTitle: 'Tilhenger på klasse B – regler, vekt, B96 og BE',
         author: 'Teori-test.no-redaksjonen',
-        reviewedAgainst: 'Statens vegvesen om klasse B, B96 og BE, og trafikkreglene § 13 nr. 4 (kontrollert 31.10.2026)',
-        lastUpdated: '2026-10-31',
+        reviewedAgainst: 'Statens vegvesen om klasse B, B96 og BE, og trafikkreglene § 13 nr. 4 (kontrollert 31.10.2026). Lastsikring: forskrift om bruk av kjøretøy § 3-3 (29.12.2026)',
+        lastUpdated: '2027-01-04',
         seoDescription: 'Finn ut om du kan kjøre med tilhenger på klasse B. Se 750 kg-regelen, 3500 kg-regelen, B96, BE, fartsgrenser og bruk kalkulatoren.',
         sections: [
             {
-                title: 'Kort forklart: tilhenger og førerkort',
+                title: 'Kort forklart: Hvilken tilhenger kan du kjøre med klasse B?',
                 type: 'info',
-                content: 'Med klasse B kan du trekke tilhenger på maks 750 kg tillatt totalvekt, eller tyngre tilhenger hvis bil + tilhenger har samlet tillatt totalvekt på maks 3500 kg. B96 gjelder opp til 4250 kg. BE kreves over dette. [Les om automatlappen og elbil med tilhenger](/laeringsressurser/automatlappen/)'
-            },
-            {
-                title: 'Kort svar: Hvilken tilhenger kan du kjøre med klasse B?',
-                type: 'tip',
-                content: '- Klasse B: tilhenger maks 750 kg tillatt totalvekt.\n- Eller tyngre tilhenger hvis bil + tilhenger har samlet tillatt totalvekt maks 3500 kg.\n- B kode 96 (B96): samlet tillatt totalvekt maks 4250 kg.\n- BE: tyngre kombinasjoner, men fortsatt innenfor bilens og tilhengerens tekniske grenser.\n- Sjekk alltid: førerkortklasse, bilens vognkort og tilhengerens vognkort.'
+                content: '- **Klasse B:** tilhenger med tillatt totalvekt på høyst 750 kg.\n- **Også klasse B:** tyngre tilhenger, hvis bil og tilhenger til sammen har tillatt totalvekt på høyst 3500 kg.\n- **B96:** tilhenger over 750 kg, og høyst 4250 kg til sammen.\n- **BE:** når tilhengeren er over 750 kg, og bil og tilhenger er over 4250 kg til sammen.\n\nDu må også sjekke i vognkortet hvor tung tilhenger bilen kan trekke. [Les om automatlappen og elbil med tilhenger](/laeringsressurser/automatlappen/).'
             },
             {
                 title: 'Regn ut hvilken klasse du trenger',
@@ -2047,7 +1879,7 @@ export const theoryTopics: TheoryTopic[] = [
             {
                 title: 'Førerkortklasser for tilhenger',
                 type: 'table',
-                content: `<table>
+                content: `<table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left;">
     <thead>
         <tr>
             <th>Klasse</th>
@@ -2058,12 +1890,17 @@ export const theoryTopics: TheoryTopic[] = [
     <tbody>
         <tr>
             <td>Klasse B</td>
-            <td>Tilhenger maks 750 kg, eller vogntog maks 3500 kg</td>
+            <td>Tilhenger på høyst 750 kg</td>
+            <td>4250 kg</td>
+        </tr>
+        <tr>
+            <td>Klasse B</td>
+            <td>Tilhenger over 750 kg</td>
             <td>3500 kg</td>
         </tr>
         <tr>
             <td>B96</td>
-            <td>Vogntog over 3500 kg</td>
+            <td>Tilhenger over 750 kg</td>
             <td>4250 kg</td>
         </tr>
         <tr>
@@ -2075,24 +1912,24 @@ export const theoryTopics: TheoryTopic[] = [
 </table>`
             },
             {
-                title: 'Hva betyr "tillatt totalvekt"?',
+                title: 'Hva betyr «tillatt totalvekt»?',
                 type: 'text',
-                content: 'Når vi snakker om vekt for tilhenger og bil i dette regelverket, er det alltid "tillatt totalvekt" (også kalt registrert totalvekt) som gjelder – IKKE faktisk lastet vekt. Tillatt totalvekt finner du i vognkortet (del I og II).\n\nEksempel: Campingvognen din veier 800 kg lastet, men tillatt totalvekt i vognkortet er 1300 kg. Da bruker du 1300 kg i alle beregninger.\n\nTips: Sjekk alltid vognkortet – ikke stol på gjetning.'
+                content: 'Når vi snakker om vekt for tilhenger og bil i dette regelverket, er det alltid «tillatt totalvekt» (også kalt registrert totalvekt) som gjelder – ikke det tilhengeren veier akkurat nå. Tillatt totalvekt finner du i vognkortet (del I og II).\n\nEksempel: Campingvognen din veier 800 kg lastet, men tillatt totalvekt i vognkortet er 1300 kg. Da bruker du 1300 kg i alle beregninger.\n\nTips: Sjekk alltid vognkortet – ikke stol på gjetning.'
             },
             {
                 title: 'Klasse B – grunnreglene for tilhenger',
                 type: 'info',
-                content: 'Med vanlig klasse B (personbil) kan du trekke tilhenger i to situasjoner:\n\n1. 750 kg-regelen:\nTilhengeren har tillatt totalvekt på 750 kg eller mindre. Da kan samlet tillatt totalvekt være over 3500 kg, men bilen må fortsatt være godkjent for å trekke tilhengeren. Sjekk alltid bilens vognkort.\n\n2. Campingvogn-regelen (også kalt 3500 kg-regelen):\nTilhengeren er TYNGRE enn 750 kg, men bilens tillatte totalvekt pluss tilhengerens tillatte totalvekt overstiger IKKE 3500 kg.\n\nCampingvognregelen er ofte brukt om regelen der du kan trekke tilhenger over 750 kg med klasse B hvis samlet tillatt totalvekt for bil og tilhenger ikke er over 3500 kg.\n\nEksempel: Bil med tillatt totalvekt 2200 kg + tilhenger 1100 kg = 3300 kg. Tilhengeren er over 750 kg, men kombinasjonen er under 3500 kg → Klasse B holder!'
+                content: 'Med vanlig klasse B (personbil) kan du trekke tilhenger i to situasjoner:\n\n1. 750 kg-regelen:\nTilhengeren har tillatt totalvekt på 750 kg eller mindre. Da kan bil og tilhenger ha tillatt totalvekt på inntil 4250 kg til sammen. Bilen alene kan være på høyst 3500 kg, og den må være godkjent for å trekke tilhengeren. Sjekk alltid bilens vognkort.\n\n2. Campingvogn-regelen (også kalt 3500 kg-regelen):\nTilhengeren er tyngre enn 750 kg, men bilens tillatte totalvekt pluss tilhengerens tillatte totalvekt er ikke over 3500 kg.\n\nEksempel: Bil med tillatt totalvekt 2200 kg + tilhenger 1100 kg = 3300 kg. Tilhengeren er over 750 kg, men kombinasjonen er under 3500 kg → klasse B holder.'
             },
             {
-                title: '⚠️ Husk bilens begrensninger',
+                title: 'Hvor tung tilhenger kan bilen trekke?',
                 type: 'warning',
-                content: 'Husk: selv om førerkortklassen din tillater en viss vekt, må du også sjekke bilens maksimale tillatte tilhengervekt i vognkortet. Denne grensen kan være lavere enn det klassereglene tillater, og varierer fra bil til bil. Vekten av tilhengeren må være innenfor det bilen har lov å trekke.'
+                content: 'Det står i bilens vognkort. Grensen kan være lavere enn det førerkortet ditt tillater, og den er forskjellig fra bil til bil.'
             },
             {
                 title: 'Klasse B96 – mellomklassen',
                 type: 'text',
-                content: 'B96 er en utvidelse av klasse B som gjelder når:\n- Tilhengeren veier MER enn 750 kg, OG\n- Kombinert tillatt totalvekt (bil + tilhenger) er MELLOM 3500 kg og 4250 kg.\n\nKrav for B96:\n- Minst 7 timer obligatorisk opplæring hos trafikkskole\n- Ingen oppkjøring eller ny førerprøve\n- Kode 96 føres inn i førerkortet etter opplæringen\n\nEksempel: Bil med tillatt totalvekt 2500 kg + tilhenger 1200 kg = 3700 kg → B96.'
+                content: 'B96 er en utvidelse av klasse B som gjelder når:\n- Tilhengeren har tillatt totalvekt på mer enn 750 kg, og\n- Kombinert tillatt totalvekt (bil + tilhenger) er mellom 3500 kg og 4250 kg.\n\nKrav for B96:\n- Minst 7 timer obligatorisk opplæring hos trafikkskole\n- Ingen oppkjøring eller ny førerprøve\n- Kode 96 føres inn i førerkortet etter opplæringen\n\nEksempel: Bil med tillatt totalvekt 2500 kg + tilhenger 1200 kg = 3700 kg → B96.'
             },
             {
                 title: 'Klasse BE – for de tyngste kombinasjonene',
@@ -2102,22 +1939,17 @@ export const theoryTopics: TheoryTopic[] = [
             {
                 title: 'Lastsikring og plassering av last på tilhenger',
                 type: 'text',
-                content: 'Som fører har du ansvar for at lasten på tilhengeren er plassert og sikret på en trygg og lovlig måte. Dårlig sikret last kan forskyve seg eller falle av når du akselererer, bremser eller svinger. Hvis lasten flytter seg, kan vektfordelingen bli feil, og bilen med tilhenger kan bli ustabil eller vanskelig å kontrollere.\n\nPlasser lasten lavt, mest mulig midt på tilhengeren og med tyngdepunktet nær akslingen. Unngå for mye vekt helt bakerst eller høyt stablet last. Feil vektfordeling kan gi dårligere kjøreegenskaper, økt slingring og større veltefare.\n\nLasten bør som hovedregel ligge innenfor tilhengeren. Hvis noe stikker ut foran eller bak, må det være forsvarlig sikret, tydelig merket ved behov og ikke være til fare for andre trafikanter.\n\n![Riktig og feil plassering av last på tilhenger med bil, som viser hvordan vektfordeling påvirker stabilitet.](/lastsikring-tilhenger.png)\n*Forlastet eller baklastet tilhenger gir feil kuletrykk og dårligere stabilitet. Plasser lasten lavt og med tyngdepunktet nær midten av tilhengeren.*'
-            },
-            {
-                title: 'Husk før du kjører med henger',
-                type: 'tip',
-                content: '- Sikre lasten før du kjører.\n- Plasser tung last lavt og nær akslingen.\n- Unngå for mye vekt bakerst på tilhengeren.\n- Sjekk lys, kobling, sikkerhetswire og dekk før avreise.'
+                content: 'Som fører har du ansvar for at lasten på tilhengeren er plassert og sikret på en trygg og lovlig måte. Dårlig sikret last kan forskyve seg eller falle av når du akselererer, bremser eller svinger. Hvis lasten flytter seg, kan vektfordelingen bli feil, og bilen med tilhenger kan bli ustabil eller vanskelig å kontrollere.\n\nPlasser lasten lavt, mest mulig midt på tilhengeren og med tyngdepunktet nær akslingen. Unngå for mye vekt helt bakerst eller høyt stablet last. Feil vektfordeling kan gi dårligere kjøreegenskaper, økt slingring og større veltefare.\n\nLasten bør som hovedregel ligge innenfor tilhengeren. Hvis noe stikker ut foran eller bak, må det være forsvarlig sikret, tydelig merket ved behov og ikke være til fare for andre trafikanter.\n\n![Riktig og feil plassering av last på tilhenger med bil, som viser hvordan vektfordeling påvirker stabilitet.](/lastsikring-tilhenger.png)\n*For mye vekt foran eller bak gjør bilen og tilhengeren ustabile.*'
             },
             {
                 title: 'Fartsgrenser med tilhenger',
                 type: 'info',
-                content: 'Alle tilhengere kan kjøres i inntil 80 km/t der fartsgrensen tillater det — uavhengig av om tilhengeren har bremser eller ikke. Den gamle 60 km/t-grensen for tilhengere uten bremser gjelder ikke lenger. Grensen på 80 km/t gjelder også der fartsgrensen er høyere (trafikkreglene § 13 nr. 4).\n\nTempo 100: Noen tilhengere kan etter en egen teknisk godkjenning hos Statens vegvesen kjøres i inntil 100 km/t. Du får da et godkjenningsdokument og et merke som skal monteres på tilhengeren. Autorisert Tempo 100-sjekk kan gjøres hos Statens vegvesen.'
+                content: 'Alle tilhengere kan kjøres i inntil 80 km/t der fartsgrensen tillater det – uavhengig av om tilhengeren har bremser eller ikke. Den gamle 60 km/t-grensen for tilhengere uten bremser gjelder ikke lenger. Grensen på 80 km/t gjelder også der fartsgrensen er høyere (trafikkreglene § 13 nr. 4).\n\nTempo 100: Noen tilhengere kan etter en egen teknisk godkjenning hos Statens vegvesen kjøres i inntil 100 km/t. Du får da et godkjenningsdokument og et merke som skal monteres på tilhengeren. Autorisert Tempo 100-sjekk kan gjøres hos Statens vegvesen.'
             },
             {
                 title: 'Sjekkliste før avgang med tilhenger',
                 type: 'tip',
-                content: 'Bruk denne sjekklisten FØR du kjører – dette er pensumstoff på teoriprøven:\n- Koblingen: Henger/kule er låst og sikret (klikk-lyd)\n- Låsekabel: Nødbremsewire er festet til bilen (IKKE lås/kule)\n- Lys: Brems-, bak-, og blinklys fungerer (sjekk via bakspeil mens noen trykker)\n- Last: 100% sikret mot fremover – 50% sikret mot sideveis og bakover\n- Dekk: Riktig lufttrykk på tilhengerdekk (se vognkort)\n- Nummerskilt: Synlig, rent, og belyst (samme nr. som bil der tilhenger mangler eget)\n- Lastfordeling: Tyngste last lavt og nær akslingen. Unngå for mye vekt helt foran eller helt bakerst.\n\nHusk: Overvekt bakerst = svaiing og ustabilitet i høy hastighet.'
+                content: '- **Kobling:** Kulekoblingen er låst.\n- **Sikkerhetswire:** Den er festet til bilen.\n- **Lys:** Bremselys, baklys og blinklys virker.\n- **Dekk:** De er hele og har riktig lufttrykk.\n- **Skilt:** Tilhengerens kjennemerke er rent og lett å lese.\n- **Last:** De tyngste tingene ligger lavt og nær akslingen.\n- **Sikring:** Festet skal tåle hele vekten av lasten forover, og halve vekten til sidene og bakover.\n\nVeier lasten 400 kg, må festet altså tåle 400 kg forover når du bremser, og 200 kg til sidene og bakover.\n\nMed for mye vekt bak kan tilhengeren begynne å slingre når du kjører fort.'
             }
         ],
         miniQuiz: [
@@ -2125,13 +1957,13 @@ export const theoryTopics: TheoryTopic[] = [
     question: "Bil veier 2200 kg og tilhenger har tillatt totalvekt 1100 kg. Holder klasse B?",
     options: ["Ja, klasse B holder", "Nei, du trenger B96", "Nei, du trenger BE", "Avhenger av bilens egenvekt"],
     correct: "Ja, klasse B holder",
-    explanation: "Samlet tillatt totalvekt er 2200 + 1100 = 3300 kg. Dette er under 3500 kg — og siden det er under 3500 kg-grensen, holder det med vanlig klasse B selv om tilhengeren er over 750 kg."
+    explanation: "Samlet tillatt totalvekt er 2200 + 1100 = 3300 kg. Dette er under 3500 kg – og siden det er under 3500 kg-grensen, holder det med vanlig klasse B selv om tilhengeren er over 750 kg."
   },
   {
     question: "Hva er maks tillatt totalvekt for tilhenger med klasse B (enkel regel)?",
     options: ["500 kg", "750 kg", "1000 kg", "3500 kg"],
     correct: "750 kg",
-    explanation: "Med klasse B kan du trekke tilhenger med tillatt totalvekt på maks 750 kg. Vil du trekke tyngre, gjelder 3500 kg-regelen for hele kombinasjonen — eller du trenger B96/BE."
+    explanation: "Med klasse B kan du trekke tilhenger med tillatt totalvekt på maks 750 kg. Vil du trekke tyngre, gjelder 3500 kg-regelen for hele kombinasjonen – eller du trenger B96/BE."
   },
   {
     question: "Hva er maks fart med tilhenger uten Tempo 100-godkjenning?",
@@ -2158,16 +1990,12 @@ export const theoryTopics: TheoryTopic[] = [
                 answer: "Med klasse B kan du trekke tilhenger med tillatt totalvekt på maks 750 kg. Alternativt kan du trekke tyngre tilhenger hvis samlet tillatt totalvekt for bil og tilhenger ikke overstiger 3500 kg."
             },
             {
-                question: "Hva er reglene for tilhenger med klasse B?",
-                answer: "Hovedreglene er at du kan trekke tilhenger på maks 750 kg tillatt totalvekt. Dersom tilhengeren er tyngre enn 750 kg, kan du kjøre den med klasse B dersom samlet tillatt totalvekt for bil + tilhenger ikke overstiger 3500 kg (campingvognregelen)."
-            },
-            {
                 question: "Hva er campingvognregelen?",
                 answer: "Campingvognregelen er ofte brukt om regelen der du kan trekke tilhenger over 750 kg med klasse B hvis samlet tillatt totalvekt for bil og tilhenger ikke er over 3500 kg."
             },
             {
                 question: "Når trenger jeg B96?",
-                answer: "Du trenger B96 dersom samlet tillatt totalvekt for bil og tilhenger er mellom 3500 og 4250 kg. Dette krever et obligatorisk 7-timers kurs, men ingen ny oppkjøring."
+                answer: "Du trenger B96 når tilhengeren er over 750 kg, og samlet tillatt totalvekt for bil og tilhenger er mellom 3500 og 4250 kg. Dette krever et obligatorisk 7-timers kurs, men ingen ny oppkjøring."
             },
             {
                 question: "Når trenger jeg BE?",
@@ -2196,16 +2024,17 @@ export const theoryTopics: TheoryTopic[] = [
         color: 'var(--apple-green)',
         seoTitle: 'Miljøvennlig kjøring – økonomisk kjøring til teoriprøven | Teori-test.no',
         seoDescription: 'Lær miljøvennlig og økonomisk kjøring til teoriprøven: jevn fart, riktig gir, dekktrykk, tomgang, takboks, elbil og vanlige teorifeller.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
-            {
-                title: 'Miljøvennlig kjøring – økonomisk kjøring til teoriprøven',
-                type: 'text',
-                content: 'Miljøvennlig kjøring handler om å bruke bilen på en måte som gir lavere forbruk, mindre utslipp og mindre slitasje. På teoriprøven kan du få spørsmål om kjørestil, dekktrykk, tomgang, takboks, girvalg, fart og hvordan du kan spare energi med elbil.\n\nDen korte versjonen er enkel: Kjør jevnt, planlegg tidlig, unngå unødvendig bremsing og ikke frakt rundt på ting du ikke trenger. Bilen din er ikke et rullende bodrom, selv om det av og til føles praktisk.\n\n![Miljøvennlig kjøring med bil og fornybar energi](/Mijovennlig_kjoring_artikel_bilde.png)'
-            },
             {
                 title: 'Kort forklart',
                 type: 'info',
                 content: 'Miljøvennlig og økonomisk kjøring betyr at du:\n\n- kjører jevnt og forutseende\n- holder riktig fart\n- unngår brå akselerasjon og hard bremsing\n- bruker riktig gir\n- slipper gassen tidlig og bruker motorbrems\n- har riktig dekktrykk\n- unngår unødvendig tomgang\n- fjerner takboks og ekstra vekt når du ikke trenger det\n\nMålet er ikke å kjøre saktest mulig. Målet er å kjøre smart, trygt og forutsigbart.'
+            },
+            {
+                title: 'Hva er miljøvennlig kjøring?',
+                type: 'text',
+                content: 'Miljøvennlig kjøring handler om å bruke bilen på en måte som gir lavere forbruk, mindre utslipp og mindre slitasje. På teoriprøven kan du få spørsmål om kjørestil, dekktrykk, tomgang, takboks, girvalg, fart og hvordan du kan spare energi med elbil.\n\nDen korte versjonen er enkel: Kjør jevnt, planlegg tidlig, unngå unødvendig bremsing og ikke frakt rundt på ting du ikke trenger. Bilen din er ikke et rullende bodrom, selv om det av og til føles praktisk.\n\n![Miljøvennlig kjøring med bil og fornybar energi](/Mijovennlig_kjoring_artikel_bilde.png)'
             },
             {
                 title: 'Hva betyr økonomisk kjøring?',
@@ -2387,6 +2216,8 @@ export const theoryTopics: TheoryTopic[] = [
         color: 'var(--apple-teal)',
         seoTitle: 'Vognkort forklart med eksempel – egenvekt, totalvekt og tilhengervekt',
         seoDescription: 'Se et vognkort-eksempel med forklaring av feltene: egenvekt, tillatt totalvekt, nyttelast og tilhengervekt. Pluss: hvilken del skal ligge i bilen?',
+        author: 'Teori-test.no-redaksjonen',
+        reviewedAgainst: 'Tilhengervekt: forskrift om bruk av kjøretøy § 4-2 og Statens vegvesen (31.12.2026)',
         sections: [
             {
                 title: 'Kort forklart: hva viser vognkortet?',
@@ -2406,7 +2237,7 @@ export const theoryTopics: TheoryTopic[] = [
             {
                 title: 'Vektbegrepene på ett brett',
                 type: 'table',
-                content: `<div style="overflow-x:auto; margin: 1rem 0;">\n<table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">\n    <thead>\n        <tr style="border-bottom: 2px solid var(--color-border);">\n            <th style="padding: 1rem 0.5rem; text-align: left; font-weight: 700;">Begrep</th>\n            <th style="padding: 1rem 0.5rem; text-align: left; font-weight: 700;">Hva betyr det?</th>\n            <th style="padding: 1rem 0.5rem; text-align: left; font-weight: 700;">Typisk teorifelle</th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Egenvekt med fører</td>\n            <td style="padding: 1rem 0.5rem;">Bilens vekt uten passasjerer og bagasje, men med fører på 75 kg</td>\n            <td style="padding: 1rem 0.5rem;">Mange trekker fra føreren én gang til</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Tillatt totalvekt</td>\n            <td style="padding: 1rem 0.5rem;">Maks lovlig vekt for bilen med last og passasjerer</td>\n            <td style="padding: 1rem 0.5rem;">Må aldri overskrides</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Aktuell totalvekt</td>\n            <td style="padding: 1rem 0.5rem;">Det bilen faktisk veier akkurat nå</td>\n            <td style="padding: 1rem 0.5rem;">Endrer seg med passasjerer og last</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Nyttelast</td>\n            <td style="padding: 1rem 0.5rem;">Hvor mye bilen kan laste av passasjerer og bagasje</td>\n            <td style="padding: 1rem 0.5rem;">Takboks og bagasje teller med</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Tillatt vogntogvekt</td>\n            <td style="padding: 1rem 0.5rem;">Maks samlet vekt for bil og tilhenger</td>\n            <td style="padding: 1rem 0.5rem;">Kan begrense selv om hengervekten ser høy nok ut</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Tillatt hengervekt med brems</td>\n            <td style="padding: 1rem 0.5rem;">Maks tilhenger bilen kan trekke når tilhengeren har brems</td>\n            <td style="padding: 1rem 0.5rem;">Må sjekkes mot førerkortklasse</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Tillatt hengervekt uten brems</td>\n            <td style="padding: 1rem 0.5rem;">Maks tilhenger bilen kan trekke uten tilhengerbrems</td>\n            <td style="padding: 1rem 0.5rem;">Er ofte mye lavere</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Tillatt taklast</td>\n            <td style="padding: 1rem 0.5rem;">Maks vekt på taket, inkludert takstativ og takboks</td>\n            <td style="padding: 1rem 0.5rem;">Takboksen veier også noe</td>\n        </tr>\n    </tbody>\n</table>\n</div>`
+                content: `<div style="overflow-x:auto; margin: 1rem 0;">\n<table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">\n    <thead>\n        <tr style="border-bottom: 2px solid var(--color-border);">\n            <th style="padding: 1rem 0.5rem; text-align: left; font-weight: 700;">Begrep</th>\n            <th style="padding: 1rem 0.5rem; text-align: left; font-weight: 700;">Hva betyr det?</th>\n            <th style="padding: 1rem 0.5rem; text-align: left; font-weight: 700;">Typisk teorifelle</th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Egenvekt med fører</td>\n            <td style="padding: 1rem 0.5rem;">Bilens vekt uten passasjerer og bagasje, men med fører på 75 kg</td>\n            <td style="padding: 1rem 0.5rem;">Mange trekker fra føreren én gang til</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Tillatt totalvekt</td>\n            <td style="padding: 1rem 0.5rem;">Maks lovlig vekt for bilen med last og passasjerer</td>\n            <td style="padding: 1rem 0.5rem;">Må aldri overskrides</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Aktuell totalvekt</td>\n            <td style="padding: 1rem 0.5rem;">Det bilen faktisk veier akkurat nå</td>\n            <td style="padding: 1rem 0.5rem;">Endrer seg med passasjerer og last</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Nyttelast</td>\n            <td style="padding: 1rem 0.5rem;">Hvor mye bilen kan laste av passasjerer og bagasje</td>\n            <td style="padding: 1rem 0.5rem;">Takboks og bagasje teller med</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Tillatt vogntogvekt</td>\n            <td style="padding: 1rem 0.5rem;">Maks samlet vekt for bil og tilhenger</td>\n            <td style="padding: 1rem 0.5rem;">Kan begrense selv om hengervekten ser høy nok ut</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Tillatt hengervekt med brems</td>\n            <td style="padding: 1rem 0.5rem;">Hvor mye en tilhenger med brems kan veie når bilen trekker den</td>\n            <td style="padding: 1rem 0.5rem;">Gjelder faktisk vekt. Førerkortklassen går etter tillatt totalvekt</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Tillatt hengervekt uten brems</td>\n            <td style="padding: 1rem 0.5rem;">Hvor mye en tilhenger uten brems kan veie når bilen trekker den</td>\n            <td style="padding: 1rem 0.5rem;">Er ofte mye lavere</td>\n        </tr>\n        <tr style="border-bottom: 1px solid var(--color-border);">\n            <td style="padding: 1rem 0.5rem; font-weight: 600;">Tillatt taklast</td>\n            <td style="padding: 1rem 0.5rem;">Maks vekt på taket, inkludert takstativ og takboks</td>\n            <td style="padding: 1rem 0.5rem;">Takboksen veier også noe</td>\n        </tr>\n    </tbody>\n</table>\n</div>`
             },
             {
                 title: 'De fire viktigste vektbegrepene',
@@ -2421,12 +2252,12 @@ export const theoryTopics: TheoryTopic[] = [
             {
                 title: 'Slik leser du tilhengervekt i vognkortet',
                 type: 'text',
-                content: 'Når du skal finne ut hvilken tilhenger bilen kan trekke, må du se i punkt 8 i vognkortet: **Vekter**. Her finner du de viktigste tallene for bil, last og tilhenger.\n\nI eksempelet under – samme bil som i det interaktive eksempelet øverst i artikkelen – ser du blant annet:\n\n- **Tillatt totalvekt:** 1985 kg\n- **Egenvekt med fører:** 1400 kg\n- **Tillatt nyttelast inkl. passasjerer:** 585 kg\n- **Tillatt vogntogvekt:** 3385 kg\n- **Tillatt hengervekt med brems:** 1400 kg\n- **Tillatt hengervekt uten brems:** 650 kg\n- **Tillatt koblingslast:** 75 kg\n- **Tillatt taklast:** 75 kg\n\n![Vognkort vekter – tillatt totalvekt, nyttelast og tilhengervekt med brems og uten brems](/Tilhenger%20vekter.png)\n*I vognkortet finner du bilens tillatte totalvekt, nyttelast, vogntogvekt og hvor tung tilhenger bilen kan trekke med og uten brems.*\n\nDet er spesielt to tall mange blander:\n\n**Tillatt hengervekt med brems** betyr hvor tung tilhenger bilen teknisk kan trekke når tilhengeren har egne bremser.\n\n**Tillatt hengervekt uten brems** betyr hvor tung tilhenger bilen kan trekke når tilhengeren ikke har egne bremser. Dette tallet er ofte mye lavere.\n\nHusk at du må sjekke tre ting samtidig:\n\n1. Hva bilen har lov til å trekke ifølge vognkortet\n2. Hva tilhengeren er registrert for\n3. Hva førerkortklassen din gir deg lov til å kjøre\n\nEn vanlig teorifelle er å bare se på førerkortregelen for klasse B og glemme bilens tekniske begrensning. Selv om førerkortet ditt tillater en bestemt kombinasjon, kan bilen ha en lavere grense i vognkortet.\n\nLes også vår guide om [regler for tilhenger](/laeringsressurser/tilhenger/) hvis du vil forstå klasse B, B96 og BE bedre.'
+                content: 'Når du skal finne ut hvilken tilhenger bilen kan trekke, må du se i punkt 8 i vognkortet: **Vekter**. Her finner du de viktigste tallene for bil, last og tilhenger.\n\nI eksempelet under – samme bil som i det interaktive eksempelet øverst i artikkelen – ser du blant annet:\n\n- **Tillatt totalvekt:** 1985 kg\n- **Egenvekt med fører:** 1400 kg\n- **Tillatt nyttelast inkl. passasjerer:** 585 kg\n- **Tillatt vogntogvekt:** 3385 kg\n- **Tillatt hengervekt med brems:** 1400 kg\n- **Tillatt hengervekt uten brems:** 650 kg\n- **Tillatt koblingslast:** 75 kg\n- **Tillatt taklast:** 75 kg\n\n![Vognkort vekter – tillatt totalvekt, nyttelast og tilhengervekt med brems og uten brems](/Tilhenger%20vekter.png)\n*I vognkortet finner du bilens tillatte totalvekt, nyttelast, vogntogvekt og hvor tung tilhenger bilen kan trekke med og uten brems.*\n\nDet er spesielt to tall mange blander:\n\n**Tillatt hengervekt med brems** betyr hvor tung tilhenger bilen teknisk kan trekke når tilhengeren har egne bremser.\n\n**Tillatt hengervekt uten brems** betyr hvor tung tilhenger bilen kan trekke når tilhengeren ikke har egne bremser. Dette tallet er ofte mye lavere.\n\nHusk at du må sjekke tre ting samtidig:\n\n1. Om tilhengerens **faktiske vekt** er innenfor det bilen kan trekke\n2. Om tilhengeren er lastet innenfor sin egen tillatte totalvekt\n3. Om **tillatt totalvekt** for bil og tilhenger passer med førerkortklassen din\n\nEn vanlig teorifelle er å bare se på førerkortregelen for klasse B og glemme bilens tekniske begrensning. Selv om førerkortet ditt tillater en bestemt kombinasjon, kan bilen ha en lavere grense i vognkortet.\n\nLes også vår guide om [regler for tilhenger](/laeringsressurser/tilhenger/) hvis du vil forstå klasse B, B96 og BE bedre.'
             },
             {
                 title: 'Eksempel: Kan bilen trekke denne tilhengeren?',
                 type: 'example',
-                content: 'Bilen har tillatt hengervekt med brems på 1400 kg. Tilhengeren har tillatt totalvekt på 1300 kg.\n\nDa er tilhengeren innenfor bilens tekniske grense.\n\nMen du må fortsatt sjekke førerkortregelen. Med klasse B kan bilens og tilhengerens tillatte totalvekt som hovedregel være maks 3500 kg samlet, med unntak for lett tilhenger på maks 750 kg.\n\nDerfor må du alltid sjekke både:\n\n- vognkortet til bilen\n- vognkortet til tilhengeren\n- førerkortklassen din'
+                content: 'Bilen har tillatt totalvekt på 1985 kg og tillatt hengervekt med brems på 1400 kg. Tilhengeren har brems og tillatt totalvekt på 1500 kg. Med lasten veier den 1300 kg i dag.\n\n**1. Kan bilen trekke den?** Se på hva tilhengeren **faktisk veier**: 1300 kg er mindre enn 1400 kg, så svaret er ja. Laster du den til 1500 kg, blir den for tung for bilen.\n\n**2. Holder det med klasse B?** Se på **tillatt totalvekt**: 1985 + 1500 = 3485 kg. Det er under 3500 kg, så klasse B holder.\n\n**Husk forskjellen:** Faktisk vekt avgjør om bilen kan trekke tilhengeren. Tillatt totalvekt avgjør hvilken førerkortklasse du trenger. Bil og tilhenger må også holde seg innenfor tillatt vogntogvekt.'
             },
             {
                 title: 'Interaktiv kalkulator for tilhengervekt',
@@ -2490,7 +2321,7 @@ export const theoryTopics: TheoryTopic[] = [
             },
             {
                 question: 'Hvor finner jeg tillatt hengervekt i vognkortet?',
-                answer: 'Du finner tillatt hengervekt i punkt 8 "Vekter". Der står det vanligvis tillatt hengervekt med brems og uten brems.'
+                answer: 'Du finner tillatt hengervekt i punkt 8 «Vekter». Der står det vanligvis tillatt hengervekt med brems og uten brems.'
             },
             {
                 question: 'Hva betyr tillatt hengervekt med brems?',
@@ -2603,6 +2434,7 @@ export const theoryTopics: TheoryTopic[] = [
         color: 'var(--apple-blue)',
         seoTitle: 'Temaliste teoriprøven klasse B: 10 hovedtema du må kunne',
         seoDescription: 'Se de 10 hovedtemaene til teoriprøven klasse B: vikeplikt, skilt, fart, bremselengde, parkering, veimerking, kjøretøy, trafikanter, sikkerhet og ansvar.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: "Finn temaet du vil lære mer om",
@@ -2628,7 +2460,7 @@ export const theoryTopics: TheoryTopic[] = [
             {
                 title: "Vil du øve på en annen måte?",
                 type: "text",
-                content: "Bruk [læringsspillene](/laeringsspill/) for å utforske situasjoner, eller [teorispørsmål med forklaringer](/sporsmal/) for å kontrollere forståelsen din. Ta en [full øvingsprøve](/quiz/) når du vil teste flere temaer samlet."
+                content: "Bruk [læringsspillene](/laeringsspill/) for å utforske situasjoner, eller [teorispørsmål med forklaringer](/sporsmal/) for å kontrollere forståelsen din. Ta en [full øvingsprøve](/quiz/?mode=eksamen) når du vil teste flere temaer samlet."
           }
         ],
         faq: [
@@ -2671,6 +2503,7 @@ export const theoryTopics: TheoryTopic[] = [
         },
         seoTitle: 'Dekk, bremser og styring | Teoriprøven klasse B',
         seoDescription: 'Lær hva du må kunne om dekk, lufttrykk, bremser, ABS, servostyring og veigrep til teoriprøven. Med regler, eksempler og typiske teorifeller.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Kort forklart',
@@ -2951,10 +2784,10 @@ export const theoryTopics: TheoryTopic[] = [
         icon: '🚦',
         shortDescription: 'Rødt lys betyr stopp, gult lys betyr stopp hvis du kan gjøre det trygt, og grønt lys betyr at du kan kjøre hvis veien er fri. Gir politiet tegn, gjelder de foran trafikklyset.',
         color: 'var(--apple-orange)',
-        seoTitle: 'Trafikklys, politiets tegn og signaler | Teoriprøven',
-        seoDescription: 'Rødt betyr stopp, gult betyr stopp hvis du kan gjøre det trygt, og grønt betyr kjør hvis veien er fri. Politiets tegn går foran trafikklyset.',
+        seoTitle: 'Trafikklys – hva betyr fargene, pilene og blinkende gult lys?',
+        seoDescription: 'Se hva rødt, gult og grønt lys betyr, og hva du gjør ved pil, blinkende gult lys eller lys som ikke virker. Med figurer og enkle forklaringer.',
         author: 'Teori-test.no-redaksjonen',
-        lastUpdated: '2026-11-08',
+        lastUpdated: '2027-01-04',
         sections: [
             {
                 title: 'Kort forklart',
@@ -3012,6 +2845,11 @@ Trafikklys står i kryss, ved gangfelt og over kjørefelt. Se ikke bare på farg
 </div>`
             },
             {
+                title: 'Fast gult lys, blinkende gult lys og gul pil',
+                type: 'table',
+                content: `<div class="gult-lys-rad"><div class="gult-lys-kort"><svg class="gult-lys-figur" viewBox="0 0 60 150" role="img" aria-label="Trafikklys med fast gult lys"><rect x="4" y="4" width="52" height="142" rx="10" fill="#1f2937"/><circle cx="30" cy="30" r="17" fill="#4b5563"/><circle cx="30" cy="120" r="17" fill="#4b5563"/><circle cx="30" cy="75" r="17" fill="#fbbf24"/></svg><div><strong>Fast gult lys</strong><p>Lyset blir snart rødt. Stans hvis du kan gjøre det trygt.</p></div></div><div class="gult-lys-kort"><svg class="gult-lys-figur" viewBox="0 0 60 150" role="img" aria-label="Trafikklys med blinkende gult lys"><rect x="4" y="4" width="52" height="142" rx="10" fill="#1f2937"/><circle cx="30" cy="30" r="17" fill="#4b5563"/><circle cx="30" cy="120" r="17" fill="#4b5563"/><circle cx="30" cy="75" r="17" fill="#fbbf24" class="gult-lys-blink"/></svg><div><strong>Blinkende gult lys</strong><p>Lyset styrer ikke trafikken. Vær ekstra forsiktig, og følg skilt, veimerking og vikepliktsreglene.</p></div></div><div class="gult-lys-kort"><svg class="gult-lys-figur" viewBox="0 0 60 150" role="img" aria-label="Trafikklys med gul pil til venstre"><rect x="4" y="4" width="52" height="142" rx="10" fill="#1f2937"/><circle cx="30" cy="30" r="17" fill="#4b5563"/><circle cx="30" cy="120" r="17" fill="#4b5563"/><circle cx="30" cy="75" r="17" fill="#111827"/><path d="M41 75H21M29 66l-9 9 9 9" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Gul pil</strong><p>Betyr det samme som fast gult lys, men bare for retningen pilen viser.</p></div></div></div><p style="margin-top: 1rem;"><strong>Ikke bland:</strong> En gul pil <em>over et kjørefelt</em> betyr at feltet stenges. Da må du skifte felt i pilens retning med en gang.</p>`
+            },
+            {
                 title: 'Rødt, gult og grønt lys',
                 type: 'text',
                 content: `### Rødt lys
@@ -3037,7 +2875,7 @@ Gult lys betyr at signalet er i ferd med å skifte til rødt. Du skal stoppe hvi
 Hvis du er så nær krysset at en hard oppbremsing kan skape fare, kan du fortsette gjennom krysset. Men du skal ikke øke farten for å rekke lyset.`
             },
             {
-                title: 'Pillys og filterlys',
+                title: 'Pilsignal: lys med pil',
                 type: 'text',
                 content: `Pillys gjelder bare trafikk i den retningen pilen viser. Dette er viktig på teoriprøven, fordi et pillys kan gi en annen beskjed enn hovedlyset.
 
@@ -3233,6 +3071,7 @@ Du bør kunne:
         color: 'var(--apple-blue)',
         seoTitle: 'Feltvalg og fletting: regler for kjørefelt og kollektivfelt',
         seoDescription: 'Lær forskjellen på feltskifte og fletting, hvordan du bruker kollektivfelt og sambruksfelt, og hva som gjelder ved påkjøring og feltvalg til teoriprøven.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Kort forklart',
@@ -3583,17 +3422,17 @@ Se framover og flytt hodet litt til siden så du ser forbi stolpen.
             {
                 title: 'Hvilke systemer hjelper når du mister kontroll?',
                 type: 'info',
-                content: 'Dette er et klassisk teorispørsmål, så her er svaret samlet:\n\n- **ESP (antiskrens)** stabiliserer bilen når den begynner å skli, ved å bremse enkelthjul.\n- **ABS** hindrer at hjulene låser seg ved hard bremsing — slik at du beholder styringen.\n- **Antispinn** reduserer hjulspinn under akselerasjon på glatt underlag.\n\nFelles for alle: de kan hjelpe deg å gjenvinne kontroll, men de opphever ikke dårlig veigrep eller for høy fart. Riktig svar på prøven handler ofte om nettopp denne begrensningen — les mer om [veigrep og glatt føre](/laeringsressurser/glatt-fore/).'
+                content: 'Dette er et klassisk teorispørsmål, så her er svaret samlet:\n\n- **ESP (antiskrens)** stabiliserer bilen når den begynner å skli, ved å bremse enkelthjul.\n- **ABS** hindrer at hjulene låser seg ved hard bremsing – slik at du beholder styringen.\n- **Antispinn** reduserer hjulspinn under akselerasjon på glatt underlag.\n\nFelles for alle: de kan hjelpe deg å gjenvinne kontroll, men de opphever ikke dårlig veigrep eller for høy fart. Riktig svar på prøven handler ofte om nettopp denne begrensningen – les mer om [veigrep og glatt føre](/laeringsressurser/glatt-fore/).'
             },
             {
                 title: 'Hvordan merker du at systemene griper inn?',
                 type: 'text',
-                content: 'Teoriprøven kan spørre hvordan du *oppdager* at et førerstøttesystem hjelper deg. Slik kjennes de vanligste:\n\n- **ABS**: pulsering eller vibrasjon i bremsepedalen når du bremser hardt — hold pedalen inne, det er systemet som jobber.\n- **ESP/antispinn**: varsellampen blinker i dashbordet, og du kan merke at motorkraften reduseres eller at enkelthjul bremses kort.\n- **Filholder**: vibrasjon i rattet eller et forsiktig styreinngrep når du er i ferd med å forlate kjørefeltet uten blinklys.\n- **Automatisk nødbrems**: varsler først med lyd/lys — og bremser selv hvis du ikke reagerer.\n\nSer du en varsellampe som lyser *konstant* i stedet for å blinke, kan det bety feil i systemet — se [varsellamper i bilen](/laeringsressurser/varsellamper-i-bilen/).'
+                content: 'Teoriprøven kan spørre hvordan du *oppdager* at et førerstøttesystem hjelper deg. Slik kjennes de vanligste:\n\n- **ABS**: pulsering eller vibrasjon i bremsepedalen når du bremser hardt – hold pedalen inne, det er systemet som jobber.\n- **ESP/antispinn**: varsellampen blinker i dashbordet, og du kan merke at motorkraften reduseres eller at enkelthjul bremses kort.\n- **Filholder**: vibrasjon i rattet eller et forsiktig styreinngrep når du er i ferd med å forlate kjørefeltet uten blinklys.\n- **Automatisk nødbrems**: varsler først med lyd/lys – og bremser selv hvis du ikke reagerer.\n\nSer du en varsellampe som lyser *konstant* i stedet for å blinke, kan det bety feil i systemet – se [varsellamper i bilen](/laeringsressurser/varsellamper-i-bilen/).'
             },
             {
                 title: 'Adaptiv cruise control og filholder: Komfort, ikke selvkjøring',
                 type: 'text',
-                content: 'Disse systemene hjelper deg med den daglige kjøringen på lengre strekninger, men krever at føreren er 100 % oppmerksom:\n\n### Adaptiv cruise control (ACC)\nI motsetning til vanlig cruise control som kun holder en fast hastighet, bruker adaptiv cruise control radar eller kamera for å måle avstanden til bilen foran. Hvis bilen foran bremser, kan bilen bremse eller redusere farten for å holde avstanden.\n\n**Viktig:** Du har fortsatt ansvaret. Hvis bilen foran bremser brått, eller det oppstår en situasjon systemet ikke oppfatter (f.eks. en bil som svinger inn rett foran deg), må du være klar til å bremse selv.\n\n### Filholder / Kjørefeltassistent\nFilholderen bruker et kamera øverst i frontruten for å lese oppmerkingen i veibanen. Hvis du er i ferd med å drifte ut av kjørefeltet uten å bruke blinklys, vil systemet varsle deg eller gi et lite styreinnrykk for å holde deg i feltet. Les mer om kjørefelt og vegoppmerking i vår guide om [veimerking](/laeringsressurser/veimerking/) og [feltvalg, fletting og kollektivfelt](/laeringsressurser/feltvalg-fletting-kollektivfelt/).\n\n**Viktig:** Filholderen fungerer best når det er synlig vegoppmerking. Ved vegarbeid, slitte linjer eller snødekt vei kan systemet fungere dårligere eller slå seg av.'
+                content: 'Disse systemene hjelper deg med den daglige kjøringen på lengre strekninger, men krever at føreren er 100 % oppmerksom:\n\n### Adaptiv cruise control (ACC)\nI motsetning til vanlig cruise control som kun holder en fast hastighet, bruker adaptiv cruise control radar eller kamera for å måle avstanden til bilen foran. Hvis bilen foran bremser, kan bilen bremse eller redusere farten for å holde avstanden.\n\n**Viktig:** Du har fortsatt ansvaret. Hvis bilen foran bremser brått, eller det oppstår en situasjon systemet ikke oppfatter (f.eks. en bil som svinger inn rett foran deg), må du være klar til å bremse selv.\n\n### Filholder / Kjørefeltassistent\nFilholderen bruker et kamera øverst i frontruten for å lese oppmerkingen i veibanen. Hvis du er i ferd med å komme ut av kjørefeltet uten å bruke blinklys, vil systemet varsle deg eller gi et lite styreinnrykk for å holde deg i feltet. Les mer om kjørefelt og veioppmerking i vår guide om [veimerking](/laeringsressurser/veimerking/) og [feltvalg, fletting og kollektivfelt](/laeringsressurser/feltvalg-fletting-kollektivfelt/).\n\n**Viktig:** Filholderen fungerer best når det er synlig veioppmerking. Ved veiarbeid, slitte linjer eller snødekt vei kan systemet fungere dårligere eller slå seg av.'
             },
             {
                 title: 'Automatisk nødbrems, blindsonevarsling og ryggehjelp',
@@ -3603,7 +3442,7 @@ Se framover og flytt hodet litt til siden så du ser forbi stolpen.
             {
                 title: 'Når systemene kan svikte',
                 type: 'warning',
-                content: 'Førerstøttesystemene er helt avhengige av sensorer, radarer og kameraer plassert rundt omkring på bilen (spesielt i fronten, på støtfangere og bak frontruten). Disse kan lett settes ut av spill av ytre forhold:\n\n- **Snø, is og sludd:** Kan dekke til radarer i grillen eller kameraet i frontruten. Bilen vil da ofte gi beskjed om at støttesystemene er utilgjengelige.\n- **Skitt, søle og veisalt:** En skitten bil kan blokkere linsene til ryggekameraet og blindsone-sensorene.\n- **Kraftig regn og tåke:** Reduserer sikten for kamerasystemene, noe som gjør det vanskelig for bilen å registrere kjøretøy eller fotgjengere.\n- **Dårlig vegoppmerking:** Snø, slaps, slitasje eller vegarbeid gjør at filholderen ikke klarer å lese kjørefeltene.\n- **Feil skiltgjenkjenning:** Skiltgjenkjenning (ISA) kan lese skilt på avkjøringsveier eller overse midlertidige fartsgrenser ved vegarbeid. Du må alltid forholde deg til de faktiske skiltene langs veien.\n\nHusk at du alltid må sjekke at sensorer og lykter er rene og fungerer før du kjører. Dette lærer du mer om i vår guide til [sikkerhetskontroll av bilen](/laeringsressurser/sikkerhetskontroll/).\n\n![Bil på vintervei der snø og dårlig vegoppmerking kan gjøre at filholder, kamera og andre førerstøttesystemer fungerer dårligere.](/images/forerstottesystemer_vinter.png)\n*Snø og is kan blokkere sensorer og kameraer, og gjøre at førerstøttesystemene slutter å virke.*'
+                content: 'Førerstøttesystemene er helt avhengige av sensorer, radarer og kameraer plassert rundt omkring på bilen (spesielt i fronten, på støtfangere og bak frontruten). Disse kan lett settes ut av spill av ytre forhold:\n\n- **Snø, is og sludd:** Kan dekke til radarer i grillen eller kameraet i frontruten. Bilen vil da ofte gi beskjed om at støttesystemene er utilgjengelige.\n- **Skitt, søle og veisalt:** En skitten bil kan blokkere linsene til ryggekameraet og blindsone-sensorene.\n- **Kraftig regn og tåke:** Reduserer sikten for kamerasystemene, noe som gjør det vanskelig for bilen å registrere kjøretøy eller fotgjengere.\n- **Dårlig veioppmerking:** Snø, slaps, slitasje eller veiarbeid gjør at filholderen ikke klarer å lese kjørefeltene.\n- **Feil skiltgjenkjenning:** Skiltgjenkjenning (ISA) kan lese skilt på avkjøringsveier eller overse midlertidige fartsgrenser ved veiarbeid. Du må alltid forholde deg til de faktiske skiltene langs veien.\n\nHusk at du alltid må sjekke at sensorer og lykter er rene og fungerer før du kjører. Dette lærer du mer om i vår guide til [sikkerhetskontroll av bilen](/laeringsressurser/sikkerhetskontroll/).\n\n![Bil på vintervei der snø og dårlig veioppmerking kan gjøre at filholder, kamera og andre førerstøttesystemer fungerer dårligere.](/images/forerstottesystemer_vinter.png)\n*Snø og is kan blokkere sensorer og kameraer, og gjøre at førerstøttesystemene slutter å virke.*'
             },
             {
                 title: 'Typiske teorifeller',
@@ -3635,7 +3474,7 @@ Se framover og flytt hodet litt til siden så du ser forbi stolpen.
             },
             {
                 question: 'Kan jeg stole på filholderen?',
-                answer: 'Nei, du må bruke den som et hjelpemiddel og ikke stole blindt på den. Den krever tydelig vegoppmerking og kan fungere dårlig eller slå seg helt av ved snø, slaps, slitte linjer eller i vegarbeidsområder.'
+                answer: 'Nei, du må bruke den som et hjelpemiddel og ikke stole blindt på den. Den krever tydelig veioppmerking og kan fungere dårlig eller slå seg helt av ved snø, slaps, slitte linjer eller i veiarbeidsområder.'
             }
         ],
         miniQuiz: [
@@ -3664,12 +3503,12 @@ Se framover og flytt hodet litt til siden så du ser forbi stolpen.
             {
                 question: 'Når kan filholderen (kjørefeltassistenten) fungere dårligere?',
                 options: [
-                    'Når vegoppmerkingen er slitt, dekket av snø eller vanskelig å lese',
+                    'Når veioppmerkingen er slitt, dekket av snø eller vanskelig å lese',
                     'Når veioppmerkingen er helt tørr og nylagt asfalt',
                     'Når bilen har lite spylevæske igjen',
                     'Kun når det er mørkt ute'
                 ],
-                correct: 'Når vegoppmerkingen er slitt, dekket av snø eller vanskelig å lese',
+                correct: 'Når veioppmerkingen er slitt, dekket av snø eller vanskelig å lese',
                 explanation: 'Filholderen bruker kamera til å registrere oppmerkingen i veien. Hvis linjene er slitt, snødekt eller vanskelige å skille fra veibanen, vil ikke systemet fungere optimalt og kan slå seg av.'
             },
             {
@@ -3801,7 +3640,7 @@ export const theoryArticles: TheoryTopic[] = [
                 answer: 'Du har 90 minutter på teoriprøven for klasse B. Trenger du mer tid, kan du be prøvevakten om ekstra tid før tiden løper ut.'
             },
             {
-                question: 'Hva koster teoriprøven i 2026?',
+                question: 'Hva koster teoriprøven?',
                 answer: 'Teoriprøven for bil koster 480 kr per forsøk (priser fra 1. februar 2026). Bildet til førerkortet tas og betales på trafikkstasjonen. Stryker du, betaler du på nytt ved neste forsøk.'
             },
             {
@@ -3870,6 +3709,7 @@ export const theoryArticles: TheoryTopic[] = [
         color: 'var(--apple-green)',
         seoTitle: 'Gratis teoritentamen for bil – 45 spørsmål med fasit',
         seoDescription: 'Ta en gratis teoritentamen for bil med 45 spørsmål, fasit og forklaringer. Samme format som teoriprøven hos Statens vegvesen, uten innlogging.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Kort forklart',
@@ -3884,7 +3724,7 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Slik fungerer en teoritentamen på nett',
                 type: 'text',
-                content: 'En god teoritentamen på nett skal ligne mest mulig på den ekte prøven, slik at du er vant til formatet når det gjelder. Hos oss betyr det:\n\n• 45 tilfeldige spørsmål per prøve – samme antall som hos Statens vegvesen\n• Samme beståttkrav: maks 7 feil\n• Valgfri nedtelling på 90 minutter, så du kan trene under tidspress\n• Fasit og forklaring på hvert spørsmål etterpå\n• Analyse etter full prøve som viser hvilke temaer du bommet mest på, med lenker til artikler om akkurat de temaene\n• Fokusmodus som lar deg øve videre på spørsmålene du svarte feil på\n\nAlt er gratis og krever ingen registrering.'
+                content: 'En god teoritentamen på nett skal ligne mest mulig på den ekte prøven, slik at du er vant til formatet når det gjelder. Hos oss betyr det:\n\n• 45 tilfeldige spørsmål per prøve – samme antall som hos Statens vegvesen\n• Samme beståttkrav: maks 7 feil\n• Valgfri nedtelling på 90 minutter, så du kan trene under tidspress\n• Fasit og forklaring på hvert spørsmål etterpå\n• Analyse etter full prøve som viser hvilke temaer du bommet mest på, med lenker til artikler om akkurat de temaene\n• Korte økter i Min fremgang der du øver videre på spørsmålene du svarte feil på\n\nAlt er gratis og krever ingen registrering.'
             },
             {
                 title: 'Hvor mange teoritentamen bør du ta før den ekte prøven?',
@@ -3924,41 +3764,42 @@ export const theoryArticles: TheoryTopic[] = [
         color: 'var(--apple-blue)',
         seoTitle: 'Fartsblindhet og synet i trafikken – dette må du kunne',
         seoDescription: 'Hva er fartsblindhet og tunnellsyn? Lær hvordan synet fungerer i fart, hvorfor du undervurderer farten etter motorveikjøring, og synskravene til førerkort.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Kort forklart',
                 type: 'info',
-                content: 'Det aller meste av informasjonen du bruker når du kjører, kommer gjennom synet. Tre ting må du kunne til teoriprøven:\n\n• **Direkte syn** er skarpt, men dekker bare et lite felt — det er her du leser skilt og detaljer.\n• **Perifert syn** (sidesynet) er uskarpt, men svært godt til å oppdage bevegelse.\n• I høy fart fungerer synsfeltet dårligere (**tunnellsyn**), og etter lang kjøring i høy fart undervurderer du farten din (**fartsblindhet**).'
+                content: 'Det aller meste av informasjonen du bruker når du kjører, kommer gjennom synet. Tre ting må du kunne til teoriprøven:\n\n• **Direkte syn** er skarpt, men dekker bare et lite felt – det er her du leser skilt og detaljer.\n• **Perifert syn** (sidesynet) er uskarpt, men svært godt til å oppdage bevegelse.\n• I høy fart fungerer synsfeltet dårligere (**tunnellsyn**), og etter lang kjøring i høy fart undervurderer du farten din (**fartsblindhet**).'
             },
             {
                 title: 'Direkte og perifert syn',
                 type: 'text',
-                content: 'Det direkte synet er den lille delen av synsfeltet der du ser skarpt — omtrent som en smal lyskjegle. Alt du leser og vurderer i detalj (skilt, lys, avstander) skjer her.\n\nPeriferisynet dekker resten av synsfeltet. Det ser uskarpt, men reagerer lynraskt på bevegelse — det er ofte sidesynet som først «melder fra» om syklisten fra høyre eller barnet ved veikanten.\n\nDerfor er aktiv blikkbruk en kjerneferdighet: flytt blikket systematisk mellom veien langt frem, speilene og sidene, i stedet for å stirre ett sted. Det du ikke retter blikket mot, ser du bare uskarpt.'
+                content: 'Det direkte synet er den lille delen av synsfeltet der du ser skarpt – omtrent som en smal lyskjegle. Alt du leser og vurderer i detalj (skilt, lys, avstander) skjer her.\n\nPeriferisynet dekker resten av synsfeltet. Det ser uskarpt, men reagerer lynraskt på bevegelse – det er ofte sidesynet som først «melder fra» om syklisten fra høyre eller barnet ved veikanten.\n\nDerfor er aktiv blikkbruk en kjerneferdighet: flytt blikket systematisk mellom veien langt frem, speilene og sidene, i stedet for å stirre ett sted. Det du ikke retter blikket mot, ser du bare uskarpt.'
             },
             {
                 title: 'Tunnellsyn: synsfeltet krymper i fart',
                 type: 'text',
-                content: 'Jo fortere du kjører, jo lenger frem må du fokusere — og jo mindre klarer du å oppfatte av det som skjer på sidene. Dette kalles ofte tunnellsyn: i praksis fungerer synsfeltet ditt smalere i høy fart.\n\nKonsekvensen er at fotgjengere, syklister og biler fra sidegater oppdages senere. Det er en av grunnene til at fartsgrensene er lave der mennesker ferdes: i 30 km/t har du både bredere reell oppfattelse og [mye kortere stopplengde](/laeringsressurser/bremselengde/) enn i 60.'
+                content: 'Jo fortere du kjører, jo lenger frem må du fokusere – og jo mindre klarer du å oppfatte av det som skjer på sidene. Dette kalles ofte tunnellsyn: i praksis fungerer synsfeltet ditt smalere i høy fart.\n\nKonsekvensen er at fotgjengere, syklister og biler fra sidegater oppdages senere. Det er en av grunnene til at fartsgrensene er lave der mennesker ferdes: i 30 km/t har du både bredere reell oppfattelse og [mye kortere stopplengde](/laeringsressurser/bremselengde/) enn i 60.'
             },
             {
                 title: 'Hva er fartsblindhet?',
                 type: 'text',
-                content: 'Fartsblindhet er at du venner deg til farten etter en stund i høy hastighet, slik at farten føles lavere enn den er.\n\nKlassikeren: Du har kjørt en time på motorvei i 100 km/t og svinger av. Nå føles 80 km/t som sakte kjøring — men det er det ikke. I avkjøringsrampen, gjennom rundkjøringen og inn i 60-sonen ligger du farlig høyt uten å merke det.\n\nMotgiften er enkel og er et typisk riktig svar på teoriprøven: **stol på speedometeret, ikke på følelsen** — spesielt de første minuttene etter fartsreduksjon.'
+                content: 'Fartsblindhet er at du venner deg til farten etter en stund i høy hastighet, slik at farten føles lavere enn den er.\n\nKlassikeren: Du har kjørt en time på motorvei i 100 km/t og svinger av. Nå føles 80 km/t som sakte kjøring – men det er det ikke. I avkjøringsrampen, gjennom rundkjøringen og inn i 60-sonen ligger du farlig høyt uten å merke det.\n\nMotgiften er enkel og er et typisk riktig svar på teoriprøven: **stol på speedometeret, ikke på følelsen** – spesielt de første minuttene etter fartsreduksjon.'
             },
             {
                 title: 'Eksempel: eksamensspørsmålet om fartsblindhet',
                 type: 'example',
-                content: '«Du har kjørt lenge på motorvei og tar av mot en 60-sone. Hva bør du være spesielt oppmerksom på?»\n\nRiktig tankegang: Etter lang kjøring i høy fart er du fartsblind — farten føles lavere enn den er. Du bør sjekke speedometeret aktivt og bremse ned tidligere enn følelsen tilsier.'
+                content: '«Du har kjørt lenge på motorvei og tar av mot en 60-sone. Hva bør du være spesielt oppmerksom på?»\n\nRiktig tankegang: Etter lang kjøring i høy fart er du fartsblind – farten føles lavere enn den er. Du bør sjekke speedometeret aktivt og bremse ned tidligere enn følelsen tilsier.'
             },
             {
                 title: 'Mørke, blending og alder',
                 type: 'text',
-                content: 'Synet svekkes kraftig i mørke: fargesyn og detaljsyn blir dårligere, og øynene trenger tid på å omstille seg etter blending fra møtende lys. Eldre førere trenger dessuten mer lys og blir lettere blendet enn unge.\n\nDette henger tett sammen med lysbruk — [les guiden om lysbruk og mørkekjøring](/laeringsressurser/lysbruk-morkekjoring/) for reglene om fjernlys, nærlys og blending.'
+                content: 'Synet svekkes kraftig i mørke: fargesyn og detaljsyn blir dårligere, og øynene trenger tid på å omstille seg etter blending fra møtende lys. Eldre førere trenger dessuten mer lys og blir lettere blendet enn unge.\n\nDette henger tett sammen med lysbruk – [les guiden om lysbruk og mørkekjøring](/laeringsressurser/lysbruk-morkekjoring/) for reglene om fjernlys, nærlys og blending.'
             },
             {
                 title: 'Synskrav til førerkort',
                 type: 'info',
-                content: 'For førerkort klasse B er kravet at du ser minst 0,5 (visus) med begge øyne åpne samlet — om nødvendig med briller eller linser. Bruker du synskorreksjon for å oppfylle kravet, får du en kode i førerkortet og plikter å bruke korreksjonen når du kjører.\n\nEr du i tvil om synet ditt, får du sjekket det hos optiker — det er også et vanlig krav ved fornyelse senere i livet.'
+                content: 'For førerkort klasse B er kravet at du ser minst 0,5 (visus) med begge øyne åpne samlet – om nødvendig med briller eller linser. Bruker du synskorreksjon for å oppfylle kravet, får du en kode i førerkortet og plikter å bruke korreksjonen når du kjører.\n\nEr du i tvil om synet ditt, får du sjekket det hos optiker – det er også et vanlig krav ved fornyelse senere i livet.'
             },
             {
                 title: 'Slik bruker du dette på prøven',
@@ -3995,12 +3836,12 @@ export const theoryArticles: TheoryTopic[] = [
                 question: 'Hva kjennetegner det perifere synet?',
                 options: ['Det er skarpt og leser detaljer', 'Det er uskarpt, men oppdager bevegelse raskt', 'Det fungerer bare i dagslys', 'Det brukes til å lese skilt'],
                 correct: 'Det er uskarpt, men oppdager bevegelse raskt',
-                explanation: 'Sidesynet ser uskarpt, men er svært følsomt for bevegelse — det varsler deg om det som skjer utenfor blikkretningen.'
+                explanation: 'Sidesynet ser uskarpt, men er svært følsomt for bevegelse – det varsler deg om det som skjer utenfor blikkretningen.'
             },
             {
                 question: 'Hva skjer med synsfeltet ditt når farten øker?',
-                options: ['Det blir bredere', 'Det påvirkes ikke', 'Det fungerer i praksis smalere — du oppfatter mindre på sidene', 'Det blir skarpere'],
-                correct: 'Det fungerer i praksis smalere — du oppfatter mindre på sidene',
+                options: ['Det blir bredere', 'Det påvirkes ikke', 'Det fungerer i praksis smalere – du oppfatter mindre på sidene', 'Det blir skarpere'],
+                correct: 'Det fungerer i praksis smalere – du oppfatter mindre på sidene',
                 explanation: 'I høy fart må du fokusere lenger frem, og evnen til å oppfatte det som skjer på sidene svekkes (tunnellsyn).'
             }
         ]
@@ -4013,36 +3854,37 @@ export const theoryArticles: TheoryTopic[] = [
         color: 'var(--apple-blue)',
         seoTitle: 'Mikrosøvn og trøtt bak rattet – regler, tegn og hva som hjelper',
         seoDescription: 'Hva er mikrosøvn, når er det ulovlig å kjøre trøtt, og hva hjelper egentlig? Lær faresignalene, loven (§ 21) og rådene som virker – til teoriprøven.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Kort forklart',
                 type: 'info',
-                content: 'Trøtthet svekker deg på samme måte som rus: lengre reaksjonstid, dårligere vurderinger og til slutt mikrosøvn — sekunder med søvn du ikke merker selv.\n\n• Det er **ulovlig** å kjøre når du er så trøtt at du ikke er skikket (vegtrafikkloven § 21).\n• I 80 km/t beveger bilen seg 22 meter per sekund — tre sekunders mikrosøvn er nesten 70 meter i blinde.\n• Det eneste som faktisk hjelper, er **søvn og pause** — ikke musikk, frisk luft eller vindusvask.'
+                content: 'Trøtthet svekker deg på samme måte som rus: lengre reaksjonstid, dårligere vurderinger og til slutt mikrosøvn – sekunder med søvn du ikke merker selv.\n\n• Det er **ulovlig** å kjøre når du er så trøtt at du ikke er skikket (vegtrafikkloven § 21).\n• I 80 km/t beveger bilen seg 22 meter per sekund – tre sekunders mikrosøvn er nesten 70 meter i blinde.\n• Det eneste som faktisk hjelper, er **søvn og pause** – ikke musikk, frisk luft eller vindusvask.'
             },
             {
                 title: 'Hva er mikrosøvn?',
                 type: 'text',
-                content: 'Mikrosøvn er korte søvnepisoder på ett til flere sekunder som kommer uten forvarsel når hjernen er utslitt. Øynene kan til og med være åpne — men du oppfatter ingenting.\n\nDet farlige er at du ikke selv registrerer at det skjer. Mange som kjører av veien i utforkjøringsulykker om natten, har hatt mikrosøvn uten å vite det. Kombiner det med [stopplengdene](/laeringsressurser/bremselengde/) i høy fart, så ser du hvorfor trøtthetsulykker ofte er alvorlige: det finnes ingen bremsing før smellen.'
+                content: 'Mikrosøvn er korte søvnepisoder på ett til flere sekunder som kommer uten forvarsel når hjernen er utslitt. Øynene kan til og med være åpne – men du oppfatter ingenting.\n\nDet farlige er at du ikke selv registrerer at det skjer. Mange som kjører av veien i utforkjøringsulykker om natten, har hatt mikrosøvn uten å vite det. Kombiner det med [stopplengdene](/laeringsressurser/bremselengde/) i høy fart, så ser du hvorfor trøtthetsulykker ofte er alvorlige: det finnes ingen bremsing før smellen.'
             },
             {
                 title: 'Loven: når er det ulovlig å kjøre trøtt?',
                 type: 'warning',
-                content: 'Vegtrafikkloven § 21 sier at ingen må føre kjøretøy når man er i en slik tilstand — på grunn av sykdom, trøtthet eller andre årsaker — at man ikke kan regnes som skikket til å kjøre trygt.\n\nDet betyr at trøtt kjøring ikke bare er farlig, men straffbart, på lik linje med annen uskikkethet. Har du våket lenge nok, kan du være like svekket som en ruspåvirket fører — og du vurderes like strengt ved en ulykke.'
+                content: 'Vegtrafikkloven § 21 sier at ingen må føre kjøretøy når man er i en slik tilstand – på grunn av sykdom, trøtthet eller andre årsaker – at man ikke kan regnes som skikket til å kjøre trygt.\n\nDet betyr at trøtt kjøring er både farlig og straffbart, på lik linje med annen uskikkethet. Har du våket lenge nok, kan du være like svekket som en ruspåvirket fører – og du vurderes like strengt ved en ulykke.'
             },
             {
                 title: 'Faresignalene du skal reagere på',
                 type: 'text',
-                content: 'Kroppen varsler før mikrosøvnen kommer. Tegn på at du MÅ stoppe:\n\n- Du gjesper gjentatte ganger og øyelokkene blir tunge\n- Du husker ikke de siste kilometerne du har kjørt\n- Du vingler i feltet eller skvetter til av rumlefelt\n- Tankene vandrer og du «våkner» av småting\n- Du bommer på gir, blinklys eller enkle vurderinger\n\nNår ett eller flere av disse melder seg, er neste steg mikrosøvn — ikke om en time, men når som helst.'
+                content: 'Kroppen varsler før mikrosøvnen kommer. Tegn på at du MÅ stoppe:\n\n- Du gjesper gjentatte ganger og øyelokkene blir tunge\n- Du husker ikke de siste kilometerne du har kjørt\n- Du vingler i feltet eller skvetter til av rumlefelt\n- Tankene vandrer og du «våkner» av småting\n- Du bommer på gir, blinklys eller enkle vurderinger\n\nNår ett eller flere av disse melder seg, er neste steg mikrosøvn – ikke om en time, men når som helst.'
             },
             {
-                title: 'Hva hjelper — og hva hjelper IKKE?',
+                title: 'Hva hjelper – og hva hjelper IKKE?',
                 type: 'text',
-                content: 'Dette skiller teoriprøve-svarene fra mytene:\n\n**Hjelper:**\n- Stoppe og sove 15–20 minutter (powernap) — det klart mest effektive\n- Bytte sjåfør\n- Planlegge: sov godt før langtur, ta pause minst hvert annen time\n\n**Hjelper ikke (vanlige feilsvar):**\n- Høy musikk, åpne vinduer og kald luft — gir i beste fall et par minutters oppkvikking\n- Kaffe/energidrikk alene — koffein tar tid og skjuler trøttheten uten å fjerne den; kombiner eventuelt med en lur («kaffelur»)\n- «Å ta seg sammen» — viljestyrke stopper ikke mikrosøvn'
+                content: 'Dette skiller teoriprøve-svarene fra mytene:\n\n**Hjelper:**\n- Stoppe og sove 15–20 minutter (powernap) – det klart mest effektive\n- Bytte sjåfør\n- Planlegge: sov godt før langtur, ta pause minst hvert annen time\n\n**Hjelper ikke (vanlige feilsvar):**\n- Høy musikk, åpne vinduer og kald luft – gir i beste fall et par minutters oppkvikking\n- Kaffe/energidrikk alene – koffein tar tid og skjuler trøttheten uten å fjerne den; kombiner eventuelt med en lur («kaffelur»)\n- «Å ta seg sammen» – viljestyrke stopper ikke mikrosøvn'
             },
             {
                 title: 'Når er risikoen størst?',
                 type: 'text',
-                content: 'Døgnrytmen din gjør deg ekstra sårbar på to tidspunkter: **om natten (ca. kl. 02–06)** og **tidlig ettermiddag (ca. kl. 14–16)**, spesielt etter et tungt måltid.\n\nMonoton vei forsterker det: lange, rette strekninger med lite trafikk — typisk motorvei om natten — er der trøtthetsulykkene skjer. Unge sjåfører på vei hjem fra fest natt til lørdag/søndag er en klassisk høyrisikogruppe, selv helt uten alkohol.'
+                content: 'Døgnrytmen din gjør deg ekstra sårbar på to tidspunkter: **om natten (ca. kl. 02–06)** og **tidlig ettermiddag (ca. kl. 14–16)**, spesielt etter et tungt måltid.\n\nMonoton vei forsterker det: lange, rette strekninger med lite trafikk – typisk motorvei om natten – er der trøtthetsulykkene skjer. Unge sjåfører på vei hjem fra fest natt til lørdag/søndag er en klassisk høyrisikogruppe, selv helt uten alkohol.'
             },
             {
                 title: 'Slik bruker du dette på prøven',
@@ -4053,7 +3895,7 @@ export const theoryArticles: TheoryTopic[] = [
         faq: [
             {
                 question: 'Hva er mikrosøvn?',
-                answer: 'Korte søvnepisoder på ett til flere sekunder som kommer uten forvarsel når du er utslitt — ofte uten at du merker det selv. I 80 km/t betyr tre sekunders mikrosøvn nesten 70 meter kjøring i blinde.'
+                answer: 'Korte søvnepisoder på ett til flere sekunder som kommer uten forvarsel når du er utslitt – ofte uten at du merker det selv. I 80 km/t betyr tre sekunders mikrosøvn nesten 70 meter kjøring i blinde.'
             },
             {
                 question: 'Er det ulovlig å kjøre når man er trøtt?',
@@ -4061,11 +3903,11 @@ export const theoryArticles: TheoryTopic[] = [
             },
             {
                 question: 'Hva hjelper best mot trøtthet bak rattet?',
-                answer: 'Å stoppe og sove 15–20 minutter, eller bytte sjåfør. Musikk, frisk luft og kaffe alene fjerner ikke trøttheten — de skjuler den kortvarig, og mikrosøvnen kan komme uansett.'
+                answer: 'Å stoppe og sove 15–20 minutter, eller bytte sjåfør. Musikk, frisk luft og kaffe alene fjerner ikke trøttheten – de skjuler den kortvarig, og mikrosøvnen kan komme uansett.'
             },
             {
                 question: 'Når på døgnet er risikoen for trøtthetsulykker størst?',
-                answer: 'Om natten mellom cirka kl. 02 og 06, og tidlig ettermiddag mellom cirka kl. 14 og 16 — spesielt på monotone veier og etter tunge måltider.'
+                answer: 'Om natten mellom cirka kl. 02 og 06, og tidlig ettermiddag mellom cirka kl. 14 og 16 – spesielt på monotone veier og etter tunge måltider.'
             }
         ],
         miniQuiz: [
@@ -4085,7 +3927,7 @@ export const theoryArticles: TheoryTopic[] = [
                 question: 'Du gjesper gjentatte ganger og husker ikke de siste kilometerne. Hva skal du gjøre?',
                 options: ['Skru opp musikken og åpne vinduet', 'Stoppe på et trygt sted og hvile', 'Kjøre litt saktere og fortsette', 'Drikke kaffe mens du kjører videre'],
                 correct: 'Stoppe på et trygt sted og hvile',
-                explanation: 'Dette er klassiske forvarsler om mikrosøvn. Det eneste riktige er å stoppe — neste steg kan være sekunder med søvn i full fart.'
+                explanation: 'Dette er klassiske forvarsler om mikrosøvn. Det eneste riktige er å stoppe – neste steg kan være sekunder med søvn i full fart.'
             }
         ]
     },
@@ -4097,26 +3939,27 @@ export const theoryArticles: TheoryTopic[] = [
         color: 'var(--apple-blue)',
         seoTitle: 'Medisiner og bilkjøring – hva betyr den røde varseltrekanten?',
         seoDescription: 'Kan du kjøre bil på medisiner med rød varseltrekant? Lær reglene: varseltrekanten, faste grenser for rusmidler og ditt eget ansvar – forklart til teoriprøven.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Kort forklart',
                 type: 'info',
-                content: 'Tre regler oppsummerer temaet:\n\n• **Rød varseltrekant** på medisinen betyr at den kan påvirke kjøreevnen og at det gjelder egne regler — ikke at kjøring automatisk er forbudt.\n• For en rekke rusmidler og legemidler finnes **faste grenser** i blodet, på samme måte som promillegrensen på 0,2.\n• Uansett medisin eller resept: **du er selv ansvarlig** for å være skikket når du kjører (vegtrafikkloven § 21).'
+                content: 'Tre regler oppsummerer temaet:\n\n• **Rød varseltrekant** på medisinen betyr at den kan påvirke kjøreevnen og at det gjelder egne regler – ikke at kjøring automatisk er forbudt.\n• For en rekke rusmidler og legemidler finnes **faste grenser** i blodet, på samme måte som promillegrensen på 0,2.\n• Uansett medisin eller resept: **du er selv ansvarlig** for å være skikket når du kjører (vegtrafikkloven § 21).'
             },
             {
                 title: 'Hva betyr den røde varseltrekanten?',
                 type: 'text',
-                content: 'Varseltrekanten på pakningen er et varsel, ikke et [forbudsskilt](/trafikkskilt/forbudsskilt/): legemidlet kan påvirke reaksjonsevne, oppmerksomhet eller dømmekraft, og det gjelder egne regler for bilkjøring.\n\nOm du kan kjøre, avhenger av dosen, hvor lenge du har brukt medisinen, og hvordan akkurat du reagerer — mange bruker trekantmerkede medisiner fast og kjører lovlig. Ordningen ble i 2018 knyttet direkte til førerkortforskriftens regler for legemidler.\n\nDet trygge svaret, både på prøven og i livet: les pakningsvedlegget, og spør lege eller apotek om hva som gjelder for deg og din dose. Vær ekstra forsiktig de første dagene på en ny medisin.'
+                content: 'Varseltrekanten på pakningen er et varsel, ikke et [forbudsskilt](/trafikkskilt/forbudsskilt/): legemidlet kan påvirke reaksjonsevne, oppmerksomhet eller dømmekraft, og det gjelder egne regler for bilkjøring.\n\nOm du kan kjøre, avhenger av dosen, hvor lenge du har brukt medisinen, og hvordan akkurat du reagerer – mange bruker trekantmerkede medisiner fast og kjører lovlig. Ordningen ble i 2018 knyttet direkte til førerkortforskriftens regler for legemidler.\n\nDet trygge svaret, både på prøven og i livet: les pakningsvedlegget, og spør lege eller apotek om hva som gjelder for deg og din dose. Vær ekstra forsiktig de første dagene på en ny medisin.'
             },
             {
-                title: 'Faste grenser — «promillegrenser» for andre stoffer',
+                title: 'Faste grenser – «promillegrenser» for andre stoffer',
                 type: 'text',
-                content: 'Norge har faste grenser i blodet for en rekke rusmidler og legemidler (blant annet THC, benzodiazepiner og amfetamin) — fastsatt i egen forskrift, med nivåer som tilsvarer 0,2, 0,5 og 1,2 i promille.\n\nDet betyr at ruspåvirket kjøring dømmes objektivt, akkurat som promillekjøring: er konsentrasjonen i blodet over grensen, er lovbruddet et faktum uansett hvor «edru» du følte deg.\n\nViktig nyanse for legemidler: bruker du et legemiddel **etter legens forskrivning**, gjelder ikke de faste grensene automatisk — da vurderes det konkret om du var skikket. Ansvaret for å ikke kjøre svekket er uansett ditt.'
+                content: 'Norge har faste grenser i blodet for en rekke rusmidler og legemidler (blant annet THC, benzodiazepiner og amfetamin) – fastsatt i egen forskrift, med nivåer som tilsvarer 0,2, 0,5 og 1,2 i promille.\n\nDet betyr at ruspåvirket kjøring dømmes objektivt, akkurat som promillekjøring: er konsentrasjonen i blodet over grensen, er lovbruddet et faktum uansett hvor «edru» du følte deg.\n\nViktig nyanse for legemidler: bruker du et legemiddel **etter legens forskrivning**, gjelder ikke de faste grensene automatisk – da vurderes det konkret om du var skikket. Ansvaret for å ikke kjøre svekket er uansett ditt.'
             },
             {
                 title: 'Kombinasjoner er farligst',
                 type: 'warning',
-                content: 'Alkohol sammen med beroligende eller sløvende medisiner forsterker effekten av begge — én øl kan virke som tre. Det samme gjelder kombinasjoner av flere legemidler.\n\nPå teoriprøven er dette en gjenganger: selv lovlige mengder alkohol og lovlige medisiner kan sammen gjøre deg uskikket — og da er kjøringen ulovlig etter § 21, uavhengig av promilletall og grenser.'
+                content: 'Alkohol sammen med beroligende eller sløvende medisiner forsterker effekten av begge – én øl kan virke som tre. Det samme gjelder kombinasjoner av flere legemidler.\n\nPå teoriprøven er dette en gjenganger: selv lovlige mengder alkohol og lovlige medisiner kan sammen gjøre deg uskikket – og da er kjøringen ulovlig etter § 21, uavhengig av promilletall og grenser.'
             },
             {
                 title: 'Sykdom og form dagen etter',
@@ -4126,7 +3969,7 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Slik bruker du dette på prøven',
                 type: 'tip',
-                content: 'Nøkkelsvarene: varseltrekant = «kan påvirke — undersøk hva som gjelder for deg», ikke automatisk forbud. Faste grenser gjør ruskjøring objektivt straffbart. Og ditt ansvar for å være skikket gjelder alltid — uansett resept.\n\n• [Promille og alkohol – grenser og straff](/laeringsressurser/promille/)\n• [Bøter og forelegg](/laeringsressurser/boter-og-forelegg/)\n• [Ta en gratis øvingsprøve](/quiz?mode=hurtig)'
+                content: 'Nøkkelsvarene: varseltrekant = «kan påvirke – undersøk hva som gjelder for deg», ikke automatisk forbud. Faste grenser gjør ruskjøring objektivt straffbart. Og ditt ansvar for å være skikket gjelder alltid – uansett resept.\n\n• [Promille og alkohol – grenser og straff](/laeringsressurser/promille/)\n• [Bøter og forelegg](/laeringsressurser/boter-og-forelegg/)\n• [Ta en gratis øvingsprøve](/quiz?mode=hurtig)'
             }
         ],
         sources: {
@@ -4137,7 +3980,7 @@ export const theoryArticles: TheoryTopic[] = [
         faq: [
             {
                 question: 'Kan jeg kjøre bil når jeg bruker medisin med rød varseltrekant?',
-                answer: 'Ofte ja — trekanten betyr at medisinen kan påvirke kjøreevnen og at egne regler gjelder, ikke at kjøring er forbudt. Det avhenger av dose, tilvenning og hvordan du reagerer. Les pakningsvedlegget og spør lege eller apotek.'
+                answer: 'Ofte ja – trekanten betyr at medisinen kan påvirke kjøreevnen og at egne regler gjelder, ikke at kjøring er forbudt. Det avhenger av dose, tilvenning og hvordan du reagerer. Les pakningsvedlegget og spør lege eller apotek.'
             },
             {
                 question: 'Hva er faste grenser for rusmidler i trafikken?',
@@ -4145,7 +3988,7 @@ export const theoryArticles: TheoryTopic[] = [
             },
             {
                 question: 'Gjelder de faste grensene hvis jeg har resept?',
-                answer: 'Nei, ikke automatisk — bruker du legemidlet etter legens forskrivning, vurderes det konkret om du var skikket til å kjøre. Men ansvaret for å ikke kjøre svekket er alltid ditt, uavhengig av resept.'
+                answer: 'Nei, ikke automatisk – bruker du legemidlet etter legens forskrivning, vurderes det konkret om du var skikket til å kjøre. Men ansvaret for å ikke kjøre svekket er alltid ditt, uavhengig av resept.'
             },
             {
                 question: 'Hvorfor er alkohol og medisiner sammen så farlig?',
@@ -4157,19 +4000,19 @@ export const theoryArticles: TheoryTopic[] = [
                 question: 'Hva betyr den røde varseltrekanten på en medisinpakning?',
                 options: ['At det er forbudt å kjøre bil når du bruker medisinen', 'At medisinen kan påvirke kjøreevnen og at egne regler gjelder', 'At medisinen er reseptbelagt', 'At medisinen inneholder alkohol'],
                 correct: 'At medisinen kan påvirke kjøreevnen og at egne regler gjelder',
-                explanation: 'Trekanten er et varsel om mulig påvirkning — ikke et automatisk kjøreforbud. Les pakningsvedlegget og spør lege eller apotek.'
+                explanation: 'Trekanten er et varsel om mulig påvirkning – ikke et automatisk kjøreforbud. Les pakningsvedlegget og spør lege eller apotek.'
             },
             {
                 question: 'Hva er «faste grenser» i trafikken?',
                 options: ['Fartsgrenser som aldri endres', 'Lovbestemte grenser for rusmidler i blodet, tilsvarende promillegrenser', 'Grensene for hvor lenge man kan kjøre uten pause', 'Aldersgrenser for førerkort'],
                 correct: 'Lovbestemte grenser for rusmidler i blodet, tilsvarende promillegrenser',
-                explanation: 'Norge har faste grenser for en rekke rusmidler og legemidler — over grensen er kjøringen objektivt straffbar, som ved promille.'
+                explanation: 'Norge har faste grenser for en rekke rusmidler og legemidler – over grensen er kjøringen objektivt straffbar, som ved promille.'
             },
             {
                 question: 'Du bruker en trekantmerket medisin etter legens anvisning og føler deg helt fin. Hva gjelder?',
-                options: ['Du kan aldri kjøre bil', 'Du kan kjøre hvis du er skikket — men ansvaret er ditt', 'Reseptem opphever alle regler', 'Du må ha med legeerklæring i bilen'],
-                correct: 'Du kan kjøre hvis du er skikket — men ansvaret er ditt',
-                explanation: 'Forskrevet bruk kan være forenlig med kjøring, men vegtrafikkloven § 21 krever alltid at du er skikket — det ansvaret kan ingen resept ta fra deg.'
+                options: ['Du kan aldri kjøre bil', 'Du kan kjøre hvis du er skikket – men ansvaret er ditt', 'Reseptem opphever alle regler', 'Du må ha med legeerklæring i bilen'],
+                correct: 'Du kan kjøre hvis du er skikket – men ansvaret er ditt',
+                explanation: 'Forskrevet bruk kan være forenlig med kjøring, men vegtrafikkloven § 21 krever alltid at du er skikket – det ansvaret kan ingen resept ta fra deg.'
             }
         ]
     },
@@ -4177,40 +4020,41 @@ export const theoryArticles: TheoryTopic[] = [
         id: 'kjoreprosessen-og-risiko',
         title: 'Kjøreprosessen og risikoforståelse',
         icon: '🧠',
-        shortDescription: 'Sanse, oppfatte, avgjøre, handle — kjøreprosessen forklarer hvorfor ulykker skjer, og hvorfor unge førere er mest utsatt. Kjernestoff på teoriprøven.',
+        shortDescription: 'Sanse, oppfatte, avgjøre, handle – kjøreprosessen forklarer hvorfor ulykker skjer, og hvorfor unge førere er mest utsatt. Kjernestoff på teoriprøven.',
         color: 'var(--apple-blue)',
         seoTitle: 'Kjøreprosessen: sanse, oppfatte, avgjøre, handle – forklart enkelt',
         seoDescription: 'Lær kjøreprosessen (sanse → oppfatte → avgjøre → handle), hvorfor unge førere har høyest ulykkesrisiko, og hvordan gruppepress påvirker kjøringen din.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Kort forklart: de fire stegene',
                 type: 'info',
-                content: 'All kjøring består av den samme mentale kjeden, om og om igjen:\n\n1. **Sanse** — du ser, hører eller kjenner noe (en ball triller ut i gaten)\n2. **Oppfatte** — du forstår hva det betyr (der en ball er, kan et barn komme)\n3. **Avgjøre** — du velger handling (brems nå, ikke vent)\n4. **Handle** — du utfører den (foten på bremsen)\n\nHele kjeden tar tid — det er dette som er [reaksjonstiden din](/laeringsressurser/reaksjonstid/). Og hvert steg kan svikte: du kan overse, feiltolke, velge feil eller handle for sent.'
+                content: 'All kjøring består av den samme mentale kjeden, om og om igjen:\n\n1. **Sanse** – du ser, hører eller kjenner noe (en ball triller ut i gaten)\n2. **Oppfatte** – du forstår hva det betyr (der en ball er, kan et barn komme)\n3. **Avgjøre** – du velger handling (brems nå, ikke vent)\n4. **Handle** – du utfører den (foten på bremsen)\n\nHele kjeden tar tid – det er dette som er [reaksjonstiden din](/laeringsressurser/reaksjonstid/). Og hvert steg kan svikte: du kan overse, feiltolke, velge feil eller handle for sent.'
             },
             {
                 title: 'Hvor går det galt?',
                 type: 'text',
-                content: 'Ulykker skyldes nesten alltid svikt i ett av de fire stegene:\n\n- **Sansesvikt:** du så aldri syklisten — blikket var på mobilen, eller [synets begrensninger](/laeringsressurser/syn-og-fartsblindhet/) lurte deg\n- **Oppfattelsessvikt:** du så bilen, men trodde den skulle svinge\n- **Avgjørelsessvikt:** du valgte å rekke det gule lyset i stedet for å stanse\n- **Handlingssvikt:** du traff gassen i stedet for bremsen i panikk\n\nPå teoriprøven brukes dette til å teste årsaksforståelse: «Hvorfor er mobilbruk farlig?» Fordi den stjeler sansesteget — resten av kjeden får aldri sjansen.'
+                content: 'Ulykker skyldes nesten alltid svikt i ett av de fire stegene:\n\n- **Sansesvikt:** du så aldri syklisten – blikket var på mobilen, eller [synets begrensninger](/laeringsressurser/syn-og-fartsblindhet/) lurte deg\n- **Oppfattelsessvikt:** du så bilen, men trodde den skulle svinge\n- **Avgjørelsessvikt:** du valgte å rekke det gule lyset i stedet for å stanse\n- **Handlingssvikt:** du traff gassen i stedet for bremsen i panikk\n\nPå teoriprøven brukes dette til å teste årsaksforståelse: «Hvorfor er mobilbruk farlig?» Fordi den stjeler sansesteget – resten av kjeden får aldri sjansen.'
             },
             {
                 title: 'Erfaring flytter kapasitet',
                 type: 'text',
-                content: 'For en fersk fører krever selve bilkjøringen — gir, plassering, speil — mye mental kapasitet. Da blir det lite igjen til å lese trafikken.\n\nMed mengdetrening automatiseres det tekniske, og kapasiteten frigjøres til det som betyr noe: å oppdage og forutse. Det er derfor [øvelseskjøring](/laeringsressurser/ovingskjoring/) i mange ulike situasjoner er så viktig — du trener ikke bare teknikk, du trener hele kjøreprosessen til å gå raskere.'
+                content: 'For en fersk fører krever selve bilkjøringen – gir, plassering, speil – mye mental kapasitet. Da blir det lite igjen til å lese trafikken.\n\nMed mengdetrening automatiseres det tekniske, og kapasiteten frigjøres til det som betyr noe: å oppdage og forutse. Det er derfor [øvelseskjøring](/laeringsressurser/ovingskjoring/) i mange ulike situasjoner er så viktig – du trener ikke bare teknikk, du trener hele kjøreprosessen til å gå raskere.'
             },
             {
                 title: 'Hvorfor har unge førere høyest risiko?',
                 type: 'text',
-                content: 'Førere mellom 18 og 24 år — og spesielt unge menn — er kraftig overrepresentert i alvorlige ulykker. Tre grunner går igjen:\n\n1. **Lite erfaring:** kjøreprosessen går tregere og feiltolkninger er vanligere\n2. **Umoden risikovurdering:** hjernens evne til impulskontroll og konsekvensvurdering er ikke ferdig utviklet i tenårene\n3. **Livsstil:** mer kjøring om natten, i helger og med jevnaldrende passasjerer\n\nDette er ikke moralisering, men statistikk du skal kjenne til på prøven — og bakgrunnen for prøveperioden med [doble prikker](/laeringsressurser/prikker-pa-forerkortet/) de to første årene.'
+                content: 'Førere mellom 18 og 24 år – og spesielt unge menn – er kraftig overrepresentert i alvorlige ulykker. Tre grunner går igjen:\n\n1. **Lite erfaring:** kjøreprosessen går tregere og feiltolkninger er vanligere\n2. **Umoden risikovurdering:** hjernens evne til impulskontroll og konsekvensvurdering er ikke ferdig utviklet i tenårene\n3. **Livsstil:** mer kjøring om natten, i helger og med jevnaldrende passasjerer\n\nDette er ikke moralisering, men statistikk du skal kjenne til på prøven – og bakgrunnen for prøveperioden med [doble prikker](/laeringsressurser/prikker-pa-forerkortet/) de to første årene.'
             },
             {
                 title: 'Gruppepress og passasjerer',
                 type: 'warning',
-                content: 'Risikoen for unge førere øker markant med jevnaldrende passasjerer i bilen — ikke fordi noen sier «kjør fortere», men fordi stemning, oppmerksomhet og ønsket om å imponere påvirker avgjørelses-steget i kjøreprosessen.\n\nGruppepress kan også være stilltiende: du tar sjanser du aldri ville tatt alene. Det beste mottrekket er å bestemme seg på forhånd: du er sjåfør, ikke underholder. En god fører sier fra — og en god passasjer respekterer det.'
+                content: 'Risikoen for unge førere øker markant med jevnaldrende passasjerer i bilen – ikke fordi noen sier «kjør fortere», men fordi stemning, oppmerksomhet og ønsket om å imponere påvirker avgjørelses-steget i kjøreprosessen.\n\nGruppepress kan også være stilltiende: du tar sjanser du aldri ville tatt alene. Det beste mottrekket er å bestemme seg på forhånd: du er sjåfør, ikke underholder. En god fører sier fra – og en god passasjer respekterer det.'
             },
             {
                 title: 'Selvinnsikt: den viktigste sikkerhetsutrustningen',
                 type: 'text',
-                content: 'Risikoforståelse handler til slutt om ærlighet med deg selv: Er jeg [trøtt](/laeringsressurser/trotthet-og-mikrosovn/)? Stresset? Sint? Påvirket av [medisiner](/laeringsressurser/medisiner-og-bilkjoring/) eller presset av klokka?\n\nFørere som vurderer egen tilstand og tilpasser kjøringen — eller lar bilen stå — er tryggere enn førere med perfekt teknikk og null selvinnsikt. Det er dette [førerens ansvar etter vegtrafikkloven § 3](/laeringsressurser/vegtrafikkloven-paragraf-3/) egentlig handler om.'
+                content: 'Risikoforståelse handler til slutt om ærlighet med deg selv: Er jeg [trøtt](/laeringsressurser/trotthet-og-mikrosovn/)? Stresset? Sint? Påvirket av [medisiner](/laeringsressurser/medisiner-og-bilkjoring/) eller presset av klokka?\n\nFørere som vurderer egen tilstand og tilpasser kjøringen – eller lar bilen stå – er tryggere enn førere med perfekt teknikk og null selvinnsikt. Det er dette [førerens ansvar etter vegtrafikkloven § 3](/laeringsressurser/vegtrafikkloven-paragraf-3/) egentlig handler om.'
             },
             {
                 title: 'Slik bruker du dette på prøven',
@@ -4229,11 +4073,11 @@ export const theoryArticles: TheoryTopic[] = [
             },
             {
                 question: 'Hvordan påvirker gruppepress kjøringen?',
-                answer: 'Jevnaldrende passasjerer øker risikoen for unge førere — ofte uten at noen sier noe. Stemning og ønsket om å imponere påvirker avgjørelsene, slik at føreren tar sjanser hen aldri ville tatt alene.'
+                answer: 'Jevnaldrende passasjerer øker risikoen for unge førere – ofte uten at noen sier noe. Stemning og ønsket om å imponere påvirker avgjørelsene, slik at føreren tar sjanser som føreren aldri ville tatt alene.'
             },
             {
                 question: 'Hvorfor er mobilbruk bak rattet så farlig?',
-                answer: 'Fordi den slår ut første steg i kjøreprosessen: sansingen. Ser du ikke faren, hjelper det ikke hvor god du er til å oppfatte, avgjøre og handle — kjeden starter aldri.'
+                answer: 'Fordi den slår ut første steg i kjøreprosessen: sansingen. Ser du ikke faren, hjelper det ikke hvor god du er til å oppfatte, avgjøre og handle – kjeden starter aldri.'
             }
         ],
         miniQuiz: [
@@ -4241,19 +4085,19 @@ export const theoryArticles: TheoryTopic[] = [
                 question: 'Hva er riktig rekkefølge i kjøreprosessen?',
                 options: ['Handle → avgjøre → sanse → oppfatte', 'Sanse → oppfatte → avgjøre → handle', 'Oppfatte → sanse → handle → avgjøre', 'Avgjøre → sanse → oppfatte → handle'],
                 correct: 'Sanse → oppfatte → avgjøre → handle',
-                explanation: 'Du må se faren (sanse), forstå den (oppfatte), velge handling (avgjøre) og utføre den (handle) — i den rekkefølgen.'
+                explanation: 'Du må se faren (sanse), forstå den (oppfatte), velge handling (avgjøre) og utføre den (handle) – i den rekkefølgen.'
             },
             {
                 question: 'Hvorfor øker risikoen når unge førere har jevnaldrende passasjerer?',
-                options: ['Fordi bilen blir tyngre', 'Fordi stemning og gruppepress påvirker førerens avgjørelser', 'Fordi passasjerene skygger for speilene', 'Det stemmer ikke — passasjerer reduserer risikoen'],
+                options: ['Fordi bilen blir tyngre', 'Fordi stemning og gruppepress påvirker førerens avgjørelser', 'Fordi passasjerene skygger for speilene', 'Det stemmer ikke – passasjerer reduserer risikoen'],
                 correct: 'Fordi stemning og gruppepress påvirker førerens avgjørelser',
-                explanation: 'Gruppepress virker ofte stilltiende: føreren tar sjanser for å imponere eller følge stemningen — avgjørelses-steget i kjøreprosessen påvirkes.'
+                explanation: 'Gruppepress virker ofte stilltiende: føreren tar sjanser for å imponere eller følge stemningen – avgjørelses-steget i kjøreprosessen påvirkes.'
             },
             {
                 question: 'Mobilbruk bak rattet rammer først og fremst hvilket steg i kjøreprosessen?',
                 options: ['Handlingen', 'Avgjørelsen', 'Sansingen', 'Ingen av stegene'],
                 correct: 'Sansingen',
-                explanation: 'Med blikket på mobilen ser du aldri faren — sansesteget slås ut, og resten av kjeden får ikke sjansen til å starte.'
+                explanation: 'Med blikket på mobilen ser du aldri faren – sansesteget slås ut, og resten av kjeden får ikke sjansen til å starte.'
             }
         ]
     },
@@ -4261,45 +4105,52 @@ export const theoryArticles: TheoryTopic[] = [
         id: 'motorvei-regler',
         title: 'Motorvei og motortrafikkvei: reglene du må kunne',
         icon: '🛣️',
-        shortDescription: 'Hvem har lov til å kjøre på motorvei, hva er forbudt, og hvem har vikeplikt ved påkjøring? Reglene mange bommer på — forklart enkelt.',
+        shortDescription: 'Hvem har lov til å kjøre på motorvei, hva er forbudt, og hvem har vikeplikt ved påkjøring? Reglene mange bommer på – forklart enkelt.',
         color: 'var(--apple-blue)',
         seoTitle: 'Motorvei og motortrafikkvei – forskjellen og reglene',
         seoDescription: 'Hva er forskjellen på motorvei og motortrafikkvei? Se tabellen med skilt, fart og forbud, hvem som kan kjøre der, og hvem som har vikeplikt ved påkjøring.',
+        author: 'Teori-test.no-redaksjonen',
+        lastUpdated: '2027-01-04',
         sections: [
             {
                 title: 'Kort forklart',
                 type: 'info',
-                content: 'Motorvei er laget for én ting: rask og jevn trafikkflyt uten overraskelser. Derfor er reglene strenge:\n\n• Kun for motorkjøretøy som lovlig kan holde en viss fart — gående, syklende, moped og traktor er forbudt\n• Stans, parkering, rygging, vending og av-/påstigning er forbudt\n• Ved påkjøring fra akselerasjonsfelt har **begge** ansvar: Du tilpasser farten, og de på motorveien skal lette innkjøringen\n• Motortrafikkvei har de samme forbudene, men lavere standard: den kan ha møtende trafikk uten midtdeler'
-            },
-            {
-                title: 'Hvem har ikke lov på motorveien?',
-                type: 'text',
-                content: 'Motorvei er stengt for all myk og langsom trafikk: gående, syklister, mopeder, traktorer, motorredskaper og andre kjøretøy som ikke lovlig kan holde tilstrekkelig fart. Øvelseskjøring med bil er derimot lov — motorveikjøring inngår i opplæringen.\n\nLogikken er fartsforskjeller: en traktor i 40 km/t på en vei der trafikken holder 110, er en dødsfelle. Store fartsforskjeller er blant de farligste situasjonene i trafikken, og motorveireglene er designet for å fjerne dem.'
-            },
-            {
-                title: 'Forbudt på motorveien',
-                type: 'warning',
-                content: 'På motorvei (og motortrafikkvei) er det forbudt å:\n\n- Stanse eller parkere — også på skulderen, som er forbeholdt nødstopp\n- Rygge eller snu — kjører du feil, må du fortsette til neste avkjøring\n- Slippe av eller ta opp passasjerer\n- Kjøre i midtrabatten eller krysse den\n\nFår du motorstopp, setter du på nødblink, kommer deg ut på høyre side og bak autovernet, og bruker refleksvest — [les mer om sikkerhetsutstyr](/laeringsressurser/sikkerhetsutstyr/).'
-            },
-            {
-                title: 'Påkjøring: hvem har vikeplikt?',
-                type: 'text',
-                content: 'Det kommer an på påkjøringen:\n\n- **Med akselerasjonsfelt:** Du skal tilpasse farten til trafikken i feltet du skal inn i. De som kjører der, skal lette innkjøringen for deg.\n- **Med vikepliktskilt:** Du har vikeplikt og må vente til det er fritt.\n\nPåkjøring fra akselerasjonsfelt er ikke det samme som fletting annenhver gang. Du kan ikke regne med at noen bremser for deg.\n\nRiktig teknikk: bruk akselerasjonsfeltet, kom opp i motorveiens fart, se etter luke tidlig (speil + skulderblikk) og gli inn uten å tvinge noen til å bremse. Å stanse i enden av feltet er det farligste du kan gjøre — da må du starte fra null inn i 100-sonen.\n\nSelve feltskifte-teknikken og flettereglene ellers finner du i [guiden om feltvalg og fletting](/laeringsressurser/feltvalg-fletting-kollektivfelt/).'
-            },
-            {
-                title: 'Avkjøring: brems i retardasjonsfeltet',
-                type: 'text',
-                content: 'Ved avkjøring gjelder det motsatte prinsippet: hold motorveiens fart til du er inne i retardasjonsfeltet, og brems der — ikke ute på motorveien. Slik forstyrrer du ikke trafikken bak.\n\nHusk også [fartsblindheten](/laeringsressurser/syn-og-fartsblindhet/): etter lang motorveikjøring føles avkjøringsrampen saktere enn den er. Sjekk speedometeret — mange ramper har krappe svinger med lav fartsgrense.'
+                content: '- Bare motorvogner som lovlig kan kjøre minst 40 km/t, kan bruke motorveien. Gående, syklende og moped kan ikke være der.\n- Du kan ikke stanse, parkere, rygge, snu eller slippe av passasjerer.\n- Ved påkjøring fra akselerasjonsfelt har **begge** ansvar: Du tilpasser farten, og de på motorveien skal lette innkjøringen.\n- Motortrafikkvei har de samme forbudene, men kan ha møtende trafikk uten midtdeler.'
             },
             {
                 title: 'Forskjellen på motorvei og motortrafikkvei',
                 type: 'table',
-                content: "<p>Reglene er de samme. Forskjellen ligger i hvordan veien er bygget.</p><div class=\"responsive-theory-table-wrapper\" style=\"margin-top: 1rem;\"><table class=\"responsive-theory-table\" style=\"width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;\"><thead><tr style=\"background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);\"><th style=\"padding: 12px 8px;\"></th><th style=\"padding: 12px 8px;\">Motorvei</th><th style=\"padding: 12px 8px;\">Motortrafikkvei</th></tr></thead><tbody><tr style=\"border-bottom: 1px solid var(--color-border);\"><td style=\"padding: 12px 8px;\"><strong>Hva er det?</strong></td><td style=\"padding: 12px 8px;\">Vei med planskilte kryss (av- og påkjøringsramper) og uten avkjørsler til eiendommer. Kjøreretningene er normalt skilt med midtdeler.</td><td style=\"padding: 12px 8px;\">Vei uten avkjørsler til eiendommer, men med lavere standard enn motorvei. Kan ha møtende trafikk uten fysisk midtdeler.</td></tr><tr style=\"border-bottom: 1px solid var(--color-border);\"><td style=\"padding: 12px 8px;\"><strong>Skilt</strong></td><td style=\"padding: 12px 8px;\"><a href=\"/trafikkskilt/opplysningsskilt/motorveg/\">502 Motorveg</a></td><td style=\"padding: 12px 8px;\"><a href=\"/trafikkskilt/opplysningsskilt/motortrafikkveg/\">503 Motortrafikkveg</a></td></tr><tr style=\"border-bottom: 1px solid var(--color-border);\"><td style=\"padding: 12px 8px;\"><strong>Hvem kan kjøre der?</strong></td><td style=\"padding: 12px 8px;\">Bare motorvogn og vogntog som lovlig kan kjøre minst 40 km/t på flat vei. Ikke moped.</td><td style=\"padding: 12px 8px;\">Samme regel</td></tr><tr style=\"border-bottom: 1px solid var(--color-border);\"><td style=\"padding: 12px 8px;\"><strong>Stans og parkering</strong></td><td style=\"padding: 12px 8px;\">Forbudt, også på ramper</td><td style=\"padding: 12px 8px;\">Forbudt, også på ramper</td></tr><tr style=\"border-bottom: 1px solid var(--color-border);\"><td style=\"padding: 12px 8px;\"><strong>Rygging og vending</strong></td><td style=\"padding: 12px 8px;\">Forbudt</td><td style=\"padding: 12px 8px;\">Forbudt</td></tr><tr><td style=\"padding: 12px 8px;\"><strong>Fartsgrense</strong></td><td style=\"padding: 12px 8px;\">Det som er skiltet, opptil 110 km/t</td><td style=\"padding: 12px 8px;\">Det som er skiltet, ofte lavere enn på motorvei</td></tr></tbody></table></div><p style=\"margin-top: 1rem;\"><strong>Huskeregel:</strong> Ser du møtende trafikk uten midtdeler, er det ikke motorvei. Skiltet avgjør likevel: forbudene gjelder fra skiltet 502 eller 503 og til skiltet om at motorveien eller motortrafikkveien slutter.</p><p>Reglene står i trafikkreglene § 4 nr. 2 (hvem kan kjøre der), § 11 nr. 2 (rygging og vending) og § 17 nr. 1 e (stans). Se også <a href=\"/laeringsressurser/fartsgrenser/\">fartsgrensene</a> og forskjellen på <a href=\"/laeringsressurser/kjorebane-kjorefelt-veiskulder/\">kjørebane og kjørefelt</a>.</p>"
+                content: "<p>Reglene er de samme. Forskjellen ligger i hvordan veien er bygget.</p><div class=\"motorvei-skiltpar\"><a href=\"/trafikkskilt/opplysningsskilt/motorveg/\" class=\"motorvei-skilt\"><img src=\"/signs/opplysningsskilt/skilt-502-motorveg.jpg\" alt=\"Skilt 502 Motorveg\" loading=\"lazy\" /><span>Motorvei (502)</span></a><a href=\"/trafikkskilt/opplysningsskilt/motortrafikkveg/\" class=\"motorvei-skilt\"><img src=\"/signs/opplysningsskilt/skilt-503-motortrafikkveg.jpg\" alt=\"Skilt 503 Motortrafikkveg\" loading=\"lazy\" /><span>Motortrafikkvei (503)</span></a></div><div class=\"responsive-theory-table-wrapper\" style=\"margin-top: 1rem;\"><table class=\"responsive-theory-table\" style=\"width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;\"><thead><tr style=\"background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);\"><th style=\"padding: 12px 8px;\">Tema</th><th style=\"padding: 12px 8px;\">Motorvei</th><th style=\"padding: 12px 8px;\">Motortrafikkvei</th></tr></thead><tbody><tr style=\"border-bottom: 1px solid var(--color-border);\"><td style=\"padding: 12px 8px;\"><strong>Hva er det?</strong></td><td style=\"padding: 12px 8px;\">Vei med planskilte kryss (av- og påkjøringsramper) og uten avkjørsler til eiendommer. Kjøreretningene er normalt skilt med midtdeler.</td><td style=\"padding: 12px 8px;\">Vei uten avkjørsler til eiendommer, men med lavere standard enn motorvei. Kan ha møtende trafikk uten fysisk midtdeler.</td></tr><tr style=\"border-bottom: 1px solid var(--color-border);\"><td style=\"padding: 12px 8px;\"><strong>Skilt</strong></td><td style=\"padding: 12px 8px;\"><a href=\"/trafikkskilt/opplysningsskilt/motorveg/\">502 Motorveg</a></td><td style=\"padding: 12px 8px;\"><a href=\"/trafikkskilt/opplysningsskilt/motortrafikkveg/\">503 Motortrafikkveg</a></td></tr><tr style=\"border-bottom: 1px solid var(--color-border);\"><td style=\"padding: 12px 8px;\"><strong>Hvem kan kjøre der?</strong></td><td style=\"padding: 12px 8px;\">Bare motorvogn og vogntog som lovlig kan kjøre minst 40 km/t på flat vei. Ikke moped.</td><td style=\"padding: 12px 8px;\">Samme regel</td></tr><tr style=\"border-bottom: 1px solid var(--color-border);\"><td style=\"padding: 12px 8px;\"><strong>Stans og parkering</strong></td><td style=\"padding: 12px 8px;\">Forbudt, også på ramper</td><td style=\"padding: 12px 8px;\">Forbudt, også på ramper</td></tr><tr style=\"border-bottom: 1px solid var(--color-border);\"><td style=\"padding: 12px 8px;\"><strong>Rygging og vending</strong></td><td style=\"padding: 12px 8px;\">Forbudt</td><td style=\"padding: 12px 8px;\">Forbudt</td></tr><tr><td style=\"padding: 12px 8px;\"><strong>Fartsgrense</strong></td><td style=\"padding: 12px 8px;\">Det som er skiltet, opptil 110 km/t</td><td style=\"padding: 12px 8px;\">Det som er skiltet, ofte lavere enn på motorvei</td></tr></tbody></table></div><p style=\"margin-top: 1rem;\"><strong>Huskeregel:</strong> Ser du møtende trafikk uten midtdeler, er det ikke motorvei. Skiltet avgjør likevel: forbudene gjelder fra skiltet 502 eller 503 og til skiltet om at motorveien eller motortrafikkveien slutter.</p><p>Reglene står i trafikkreglene § 4 nr. 2 (hvem kan kjøre der), § 11 nr. 2 (rygging og vending) og § 17 nr. 1 e (stans). Se også <a href=\"/laeringsressurser/fartsgrenser/\">fartsgrensene</a> og forskjellen på <a href=\"/laeringsressurser/kjorebane-kjorefelt-veiskulder/\">kjørebane og kjørefelt</a>.</p>"
+            },
+            {
+                title: 'Hvem har ikke lov på motorveien?',
+                type: 'text',
+                content: 'Motorvei er stengt for all myk og langsom trafikk: gående, syklister, mopeder, traktorer, motorredskaper og andre kjøretøy som ikke lovlig kan holde tilstrekkelig fart. Øvelseskjøring med bil er derimot lov – motorveikjøring inngår i opplæringen.\n\nLogikken er fartsforskjeller: en traktor i 40 km/t på en vei der trafikken holder 110, er en dødsfelle. Store fartsforskjeller er blant de farligste situasjonene i trafikken, og motorveireglene er designet for å fjerne dem.'
+            },
+            {
+                title: 'Forbudt på motorveien',
+                type: 'warning',
+                content: 'På motorvei (og motortrafikkvei) er det forbudt å:\n\n- Stanse eller parkere – også på skulderen, som er forbeholdt nødstopp\n- Rygge eller snu – kjører du feil, må du fortsette til neste avkjøring\n- Slippe av eller ta opp passasjerer\n- Kjøre i midtrabatten eller krysse den\n\nFår du motorstopp, setter du på nødblink, kommer deg ut på høyre side og bak autovernet, og bruker refleksvest – [les mer om sikkerhetsutstyr](/laeringsressurser/sikkerhetsutstyr/).'
+            },
+            {
+                title: 'Påkjøring: hvem har vikeplikt?',
+                type: 'text',
+                content: 'Det kommer an på påkjøringen:\n\n- **Med akselerasjonsfelt:** Du skal tilpasse farten til trafikken i feltet du skal inn i. De som kjører der, skal lette innkjøringen for deg.\n- **Med vikepliktskilt:** Du har vikeplikt og må vente til det er fritt.\n\nPåkjøring fra akselerasjonsfelt er ikke det samme som fletting annenhver gang. Du kan ikke regne med at noen bremser for deg.\n\nRiktig teknikk: bruk akselerasjonsfeltet, kom opp i motorveiens fart, se etter luke tidlig (speil + skulderblikk) og gli inn uten å tvinge noen til å bremse. Å stanse i enden av feltet er det farligste du kan gjøre – da må du starte fra null inn i 100-sonen.\n\nSelve feltskifte-teknikken og flettereglene ellers finner du i [guiden om feltvalg og fletting](/laeringsressurser/feltvalg-fletting-kollektivfelt/).'
+            },
+            {
+                title: 'Avkjøring: brems i retardasjonsfeltet',
+                type: 'text',
+                content: 'Ved avkjøring gjelder det motsatte prinsippet: hold motorveiens fart til du er inne i retardasjonsfeltet, og brems der – ikke ute på motorveien. Slik forstyrrer du ikke trafikken bak.\n\nHusk også [fartsblindheten](/laeringsressurser/syn-og-fartsblindhet/): etter lang motorveikjøring føles avkjøringsrampen saktere enn den er. Sjekk speedometeret – mange ramper har krappe svinger med lav fartsgrense.'
             },
             {
                 title: 'Slik bruker du dette på prøven',
                 type: 'tip',
                 content: 'De to svarene som går igjen: **begge har ansvar ved påkjøring fra akselerasjonsfelt** (du tilpasser farten, de andre letter innkjøringen), og **listen over hva som er forbudt** (myk trafikk, stans, rygging, vending).\n\n• [Feltvalg og fletting – teknikken](/laeringsressurser/feltvalg-fletting-kollektivfelt/)\n• [Ta en gratis øvingsprøve](/quiz?mode=hurtig)'
+            },
+            {
+                title: 'Kilder',
+                type: 'text',
+                content: '- [Lovdata: Trafikkreglene](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747)\n- [Lovdata: Skiltforskriften](https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219)'
             }
         ],
         faq: [
@@ -4335,13 +4186,13 @@ export const theoryArticles: TheoryTopic[] = [
                 question: 'Hvilke av disse har lov til å kjøre på motorvei?',
                 options: ['Moped', 'Traktor', 'Personbil under øvelseskjøring', 'Syklist i veiskulderen'],
                 correct: 'Personbil under øvelseskjøring',
-                explanation: 'Øvelseskjøring med bil er tillatt på motorvei — myk og langsom trafikk er forbudt.'
+                explanation: 'Øvelseskjøring med bil er tillatt på motorvei – myk og langsom trafikk er forbudt.'
             },
             {
                 question: 'Du skal av motorveien. Hvor bør du bremse ned?',
                 options: ['På motorveien, i god tid før avkjøringen', 'I retardasjonsfeltet', 'Det spiller ingen rolle', 'Rett før rampen, med nødblink'],
                 correct: 'I retardasjonsfeltet',
-                explanation: 'Hold motorveiens fart til du er inne i retardasjonsfeltet, og brems der — slik forstyrrer du ikke trafikken bak.'
+                explanation: 'Hold motorveiens fart til du er inne i retardasjonsfeltet, og brems der – slik forstyrrer du ikke trafikken bak.'
             }
         ]
     },
@@ -4349,10 +4200,11 @@ export const theoryArticles: TheoryTopic[] = [
         id: 'trafikalt-grunnkurs',
         title: 'Trafikalt grunnkurs: innhold, krav og mørkekjøring',
         icon: '🎓',
-        shortDescription: 'Alt om trafikalt grunnkurs: de 17 timene, aldersgrensen, mørkekjøringen, fritaket for deg over 25 — og hva kurset faktisk koster.',
+        shortDescription: 'Alt om trafikalt grunnkurs: de 17 timene, aldersgrensen, mørkekjøringen, fritaket for deg over 25 – og hva kurset faktisk koster.',
         color: 'var(--apple-green)',
         seoTitle: 'Trafikalt grunnkurs – innhold, pris, mørkekjøring og fritak',
         seoDescription: 'Hva er trafikalt grunnkurs, hvor mange timer er det, når må mørkekjøringen tas, og hvem er fritatt? Alt du trenger å vite før du begynner å øvelseskjøre.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Kort forklart',
@@ -4362,22 +4214,22 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Hva lærer du på kurset?',
                 type: 'text',
-                content: 'Grunnkurset handler ikke om å kjøre bil — det handler om å forstå trafikk før du setter deg bak rattet. Temaene er:\n\n- Trafikkopplæringen og grunnleggende trafikkforståelse\n- [Mennesket i trafikken](/laeringsressurser/kjoreprosessen-og-risiko/) — risiko, sansing og hvorfor ulykker skjer\n- Øvelseskjøring og kjøreerfaring — hvordan du trener smart\n- Førstehjelp og [tiltak ved trafikkulykke](/laeringsressurser/trafikkuhell-forstehjelp/)\n- Mørkekjøringsdemonstrasjon\n\nKurset går over flere kvelder hos en trafikkskole, og det er ingen eksamen — du må bare delta på alt.'
+                content: 'Grunnkurset handler ikke om å kjøre bil – det handler om å forstå trafikk før du setter deg bak rattet. Temaene er:\n\n- Trafikkopplæringen og grunnleggende trafikkforståelse\n- [Mennesket i trafikken](/laeringsressurser/kjoreprosessen-og-risiko/) – risiko, sansing og hvorfor ulykker skjer\n- Øvelseskjøring og kjøreerfaring – hvordan du trener smart\n- Førstehjelp og [tiltak ved trafikkulykke](/laeringsressurser/trafikkuhell-forstehjelp/)\n- Mørkekjøringsdemonstrasjon\n\nKurset går over flere kvelder hos en trafikkskole, og det er ingen eksamen – du må bare delta på alt.'
             },
             {
-                title: 'Mørkekjøringen — den viktige detaljen',
+                title: 'Mørkekjøringen – den viktige detaljen',
                 type: 'warning',
                 content: 'Mørkekjøringen (trafikant i mørket) tar 3 timer og kan bare holdes mellom 1. november og 15. mars. Tar du grunnkurset mellom 16. mars og 31. oktober, får du et øvelseskjøringsbevis som bare gjelder fram til 31. oktober. Når du har tatt mørkekjøringen, får du et nytt bevis fra Statens vegvesen som gjelder hele året. Se [alt om mørkekjøring](/laeringsressurser/morkekjoring/) og sjekk om du kan øvelseskjøre på en bestemt dag.\n\nDemonstrasjonen viser deg blant annet hvor sent du ser fotgjengere uten refleks, og hvordan [fjernlys og nærlys](/laeringsressurser/lysbruk-morkekjoring/) fungerer i praksis. Kjører du opp mellom 16. mars og 31. oktober, kan du ta mørkekjøringen etterpå, men den må være tatt og nytt førerkort bestilt innen 31. januar.'
             },
             {
                 title: 'Over 25 år? Da gjelder fritaket',
                 type: 'text',
-                content: 'Er du fylt 25, slipper du selve grunnkurset og kan begynne å øvelseskjøre med bare gyldig legitimasjon. Men to deler er fortsatt obligatoriske før førerprøven: førstehjelpsdelen og mørkekjøringsdemonstrasjonen.\n\nMange over 25 tar disse to bitene tidlig likevel, så de ikke blir en flaskehals rett før oppkjøringen — mørkekjøring tilbys jo bare i vinterhalvåret.'
+                content: 'Er du fylt 25, slipper du selve grunnkurset og kan begynne å øvelseskjøre med bare gyldig legitimasjon. Men to deler er fortsatt obligatoriske før førerprøven: førstehjelpsdelen og mørkekjøringsdemonstrasjonen.\n\nMange over 25 tar disse to bitene tidlig likevel, så de ikke blir en flaskehals rett før oppkjøringen – mørkekjøring tilbys jo bare i vinterhalvåret.'
             },
             {
                 title: 'Hva koster trafikalt grunnkurs?',
                 type: 'text',
-                content: 'Et komplett kurs koster rundt 3 900–4 500 kroner hos de to trafikkskolene vi sjekket 26. juli 2026, og den dekker alle tre delene: selve kurset, førstehjelpen og mørkekjøringen.\n\nPrisen er ikke regulert — hver trafikkskole setter sin egen. To skoler er et lite utvalg, så bruk tallene som et utgangspunkt og be om et samlet tilbud der du bor.'
+                content: 'Et komplett kurs koster rundt 3 900–4 500 kroner hos de to trafikkskolene vi sjekket 26. juli 2026, og den dekker alle tre delene: selve kurset, førstehjelpen og mørkekjøringen.\n\nPrisen er ikke regulert – hver trafikkskole setter sin egen. To skoler er et lite utvalg, så bruk tallene som et utgangspunkt og be om et samlet tilbud der du bor.'
             },
             {
                 title: 'Priseksempler fra to trafikkskoler',
@@ -4387,31 +4239,31 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Tre ting som gjør prisen høyere enn du tror',
                 type: 'tip',
-                content: 'Mørkekjøringen er ofte den dyreste enkeltdelen. Hos Flex koster den 2 690 kr — mer enn selve kurset. Mange skoler tar den ikke med i prisen de reklamerer med, så et tilbud på «trafikalt grunnkurs 1 690 kr» er sannsynligvis uten mørkekjøring. Spør alltid om totalen.\n\nFritaket for deg over 25 sparer mindre enn du tror. Du slipper de 17 timene, men førstehjelp og mørkekjøring er fortsatt obligatorisk. Hos Lippert sparer du 1 400 kr på fritaket. Hos Flex sparer du bare 191 kr, fordi de selger hele kurset som en rabattert pakke — kjøper du de to obligatoriske delene hver for seg, koster det nesten det samme som alt sammen. Be om pris på begge deler før du bestemmer deg.\n\nGebyrene til Statens vegvesen kommer i tillegg, og de har ingenting med trafikkskolen å gjøre. Prøven koster 480 kr, [oppkjøringen](/laeringsressurser/oppkjoring/) 1 490 kr når du betaler på nett, og utstedelse av førerkortet 160 kr. Prisene gjelder fra 1. februar 2026. Se også [pris og tid på teoriprøven](/laeringsressurser/teoriproven-bil/).\n\nVerdt å sjekke til slutt: noen kommuner og videregående skoler tilbyr grunnkurset som valgfag eller fritidstilbud til 15–16-åringer. Da er det billigere, og av og til gratis.'
+                content: 'Mørkekjøringen er ofte den dyreste enkeltdelen. Hos Flex koster den 2 690 kr – mer enn selve kurset. Mange skoler tar den ikke med i prisen de reklamerer med, så et tilbud på «trafikalt grunnkurs 1 690 kr» er sannsynligvis uten mørkekjøring. Spør alltid om totalen.\n\nFritaket for deg over 25 sparer mindre enn du tror. Du slipper de 17 timene, men førstehjelp og mørkekjøring er fortsatt obligatorisk. Hos Lippert sparer du 1 400 kr på fritaket. Hos Flex sparer du bare 191 kr, fordi de selger hele kurset som en rabattert pakke – kjøper du de to obligatoriske delene hver for seg, koster det nesten det samme som alt sammen. Be om pris på begge deler før du bestemmer deg.\n\nGebyrene til Statens vegvesen kommer i tillegg, og de har ingenting med trafikkskolen å gjøre. Prøven koster 480 kr, [oppkjøringen](/laeringsressurser/oppkjoring/) 1 490 kr når du betaler på nett, og utstedelse av førerkortet 160 kr. Prisene gjelder fra 1. februar 2026. Se også [pris og tid på teoriprøven](/laeringsressurser/teoriproven-bil/).\n\nVerdt å sjekke til slutt: noen kommuner og videregående skoler tilbyr grunnkurset som valgfag eller fritidstilbud til 15–16-åringer. Da er det billigere, og av og til gratis.'
             },
             {
                 title: 'Etter kurset: klar for å øve',
                 type: 'text',
-                content: 'Med grunnkursbevis (og legitimasjon) kan du øvelseskjøre privat med ledsager — kravene til ledsager, L-skilt og ekstra speil finner du i [øvelseskjøring-guiden](/laeringsressurser/ovingskjoring/). [Sjekk om dere kan øvelseskjøre nå](/laeringsressurser/ovingskjoring/#kan-dere-ovelseskjore-na).\n\nSmart rekkefølge videre: mengdetrening privat + kjøretimer, teoriprøven når teorien sitter (se [fakta om teoriprøven](/laeringsressurser/teoriproven-bil/)), [sikkerhetskurs på bane](/laeringsressurser/sikkerhetskurs-pa-bane/) i trinn 3, og til slutt sikkerhetskurs på veg og [oppkjøring](/laeringsressurser/oppkjoring/).'
+                content: 'Med grunnkursbevis (og legitimasjon) kan du øvelseskjøre privat med ledsager – kravene til ledsager, L-skilt og ekstra speil finner du i [øvelseskjøring-guiden](/laeringsressurser/ovingskjoring/). [Sjekk om dere kan øvelseskjøre nå](/laeringsressurser/ovingskjoring/#kan-dere-ovelseskjore-na).\n\nSmart rekkefølge videre: mengdetrening privat + kjøretimer, teoriprøven når teorien sitter (se [fakta om teoriprøven](/laeringsressurser/teoriproven-bil/)), [sikkerhetskurs på bane](/laeringsressurser/sikkerhetskurs-pa-bane/) i trinn 3, og til slutt [sikkerhetskurs på veg](/laeringsressurser/sikkerhetskurs-pa-vei/) og [oppkjøring](/laeringsressurser/oppkjoring/).'
             }
         ],
         sources: {
             title: 'Kilder',
             type: 'text',
-            content: '- **Statens vegvesen:** [Priser på teoriprøve, oppkjøring, utstedelse og bilde](https://www.vegvesen.no/forerkort/ta-forerkort/priser/) — gebyrene gjelder fra 1. februar 2026\n- **Statens vegvesen:** [Trafikant i mørket (mørkekjøring)](https://www.vegvesen.no/forerkort/ta-forerkort/trafikant-i-morket/)\n- **Kurspriser hentet 26. juli 2026:** [Flex Trafikkskole, Bergen](https://www.flextrafikkskole.no/priser) (priser per 1. juli 2026) og [Lippert Trafikkskole, Gran](https://www.lippert.no/priser/) (priser fra 1. januar 2026)'
+            content: '- **Statens vegvesen:** [Priser på teoriprøve, oppkjøring, utstedelse og bilde](https://www.vegvesen.no/forerkort/ta-forerkort/priser/) – gebyrene gjelder fra 1. februar 2026\n- **Statens vegvesen:** [Trafikant i mørket (mørkekjøring)](https://www.vegvesen.no/forerkort/ta-forerkort/trafikant-i-morket/)\n- **Kurspriser hentet 26. juli 2026:** [Flex Trafikkskole, Bergen](https://www.flextrafikkskole.no/priser) (priser per 1. juli 2026) og [Lippert Trafikkskole, Gran](https://www.lippert.no/priser/) (priser fra 1. januar 2026)'
         },
         faq: [
             {
                 question: 'Hvor mye koster trafikalt grunnkurs?',
-                answer: 'Et komplett kurs — de 17 timene, førstehjelp og mørkekjøring — kostet 3 880 kr og 4 500 kr hos de to trafikkskolene vi sjekket i juli 2026. Prisen er ikke regulert, så den varierer mellom skoler. Mørkekjøringen faktureres ofte separat og utgjør gjerne halvparten av totalen, så spør alltid om en samlet pris.'
+                answer: 'Et komplett kurs – de 17 timene, førstehjelp og mørkekjøring – kostet 3 880 kr og 4 500 kr hos de to trafikkskolene vi sjekket i juli 2026. Prisen er ikke regulert, så den varierer mellom skoler. Mørkekjøringen faktureres ofte separat og utgjør gjerne halvparten av totalen, så spør alltid om en samlet pris.'
             },
             {
                 question: 'Hva koster trafikalt grunnkurs hvis man er over 25?',
-                answer: 'Du slipper selve kurset, men førstehjelp og mørkekjøring er fortsatt obligatorisk. Hos de to skolene vi sjekket i juli 2026 kostet de to delene til sammen 3 100 kr og 3 689 kr — mot 4 500 kr og 3 880 kr for det komplette kurset. Fritaket sparte altså 1 400 kr hos den ene og bare 191 kr hos den andre, som selger kurset som rabattert pakke.'
+                answer: 'Du slipper selve kurset, men førstehjelp og mørkekjøring er fortsatt obligatorisk. Hos de to skolene vi sjekket i juli 2026 kostet de to delene til sammen 3 100 kr og 3 689 kr – mot 4 500 kr og 3 880 kr for det komplette kurset. Fritaket sparte altså 1 400 kr hos den ene og bare 191 kr hos den andre, som selger kurset som rabattert pakke.'
             },
             {
                 question: 'Hvor mange timer er trafikalt grunnkurs?',
-                answer: '17 timer, inkludert førstehjelp og mørkekjøringsdemonstrasjon. Kurset er felles for alle førerkortklasser og har ingen eksamen — men du må delta på alle delene.'
+                answer: '17 timer, inkludert førstehjelp og mørkekjøringsdemonstrasjon. Kurset er felles for alle førerkortklasser og har ingen eksamen – men du må delta på alle delene.'
             },
             {
                 question: 'Hvor gammel må du være for å ta trafikalt grunnkurs?',
@@ -4445,41 +4297,48 @@ export const theoryArticles: TheoryTopic[] = [
         id: 'sikkerhetskurs-pa-bane',
         title: 'Sikkerhetskurs på bane (glattkjøring)',
         icon: '🧊',
-        shortDescription: 'Fire timer på glattkjøringsbane er obligatorisk i trinn 3. Her er hva som skjer på kurset, hvorfor det finnes, og hva det pleier å koste.',
+        shortDescription: 'Kurset på fire timer er obligatorisk i trinn 3. Se hva som skjer i klasserommet og på glattbanen, og hva det koster.',
         color: 'var(--apple-green)',
         seoTitle: 'Sikkerhetskurs på bane – glattkjøring, innhold og pris',
         seoDescription: 'Hva skjer på sikkerhetskurs på bane (glattkjøringskurs)? Lær om de 4 obligatoriske timene i trinn 3, hva du trener på, og hva kurset koster.',
+        author: 'Teori-test.no-redaksjonen',
+        lastUpdated: '2027-01-04',
         sections: [
             {
                 title: 'Kort forklart',
                 type: 'info',
-                content: 'Sikkerhetskurs på bane — ofte kalt glattkjøringskurs — er en obligatorisk del av trinn 3 i føreropplæringen:\n\n• **4 timer** på øvingsbane med glatt dekke\n• Du øver med egen trafikklærer og skolens bil\n• Målet er ikke å «mestre glatta», men å **oppleve hvor lite som skal til** før bilen mister grepet\n• Kurset må være gjennomført før du går videre til trinn 4 og [oppkjøring](/laeringsressurser/oppkjoring/)'
+                content: 'Sikkerhetskurs på bane – ofte kalt glattkjøringskurs – er en obligatorisk del av trinn 3 i føreropplæringen:\n\n• **4 undervisningstimer:** 1 time i klasserom, 1 time om sikring av personer og last, og 2 timer kjøring på glatt bane\n• Du øver med trafikklærer i skolens bil, og dere kan være to elever i bilen\n• Målet er ikke å «mestre glatta», men å **oppleve hvor lite som skal til** før bilen mister grepet\n• Kurset må være gjennomført før du går videre til trinn 4 og [oppkjøring](/laeringsressurser/oppkjoring/)'
             },
             {
                 title: 'Hva skjer på banen?',
                 type: 'text',
-                content: 'På banen får du kontrollert oppleve det du aldri bør oppleve ukontrollert på veien:\n\n- Bremsing på glatt underlag — og hvor dramatisk [bremselengden](/laeringsressurser/bremselengde/) vokser\n- Hva som skjer når du svinger for fort på glatta (understyring)\n- Sikring av last og mennesker — hvorfor løse gjenstander blir prosjektiler\n- Avstand og fartsvalg: hvorfor [tresekundersregelen](/sporsmal/hva-er-tresekundersregelen/) ikke holder på vinterføre\n\nDet viktigste kurset gir deg, er respekt: de fleste undervurderer kreftene til de har kjent bilen gli med egne hender på rattet.'
+                content: 'På banen får du kontrollert oppleve det du aldri bør oppleve ukontrollert på veien:\n\n- Bremsing på glatt underlag – og hvor dramatisk [bremselengden](/laeringsressurser/bremselengde/) vokser\n- Hva som skjer når du svinger for fort på glatta (understyring)\n- Sikring av last og mennesker – hvorfor løse gjenstander blir prosjektiler\n- Avstand og fartsvalg: hvorfor [tresekundersregelen](/sporsmal/hva-er-tresekundersregelen/) ikke holder på vinterføre\n\nDet viktigste kurset gir deg, er respekt: de fleste undervurderer kreftene til de har kjent bilen gli med egne hender på rattet.'
             },
             {
                 title: 'Hvorfor er kurset obligatorisk?',
                 type: 'text',
-                content: 'Norge har vinterføre store deler av året, og utforkjøringer på glatta er en gjenganger i ulykkesstatistikken — spesielt blant ferske førere som aldri har kjent grensen for veigrepet.\n\nPå banen flyttes den første skrensen fra en mørk landevei i 80 km/t til et trygt, kontrollert miljø. Kombiner det du lærer med teorien om [kjøring på glatt føre](/laeringsressurser/glatt-fore/) og [dekk og veigrep](/laeringsressurser/dekk-bremser-styring/).'
+                content: 'Norge har vinterføre store deler av året, og utforkjøringer på glatta er en gjenganger i ulykkesstatistikken – spesielt blant ferske førere som aldri har kjent grensen for veigrepet.\n\nPå banen flyttes den første skrensen fra en mørk landevei i 80 km/t til et trygt, kontrollert miljø. Kombiner det du lærer med teorien om [kjøring på glatt føre](/laeringsressurser/glatt-fore/) og [dekk og veigrep](/laeringsressurser/dekk-bremser-styring/).'
             },
             {
                 title: 'Hva koster sikkerhetskurs på bane?',
                 type: 'text',
-                content: 'Prisen består normalt av to deler: trafikkskolens undervisning (lærer og bil i 4 timer) pluss baneleie til banen. Totalprisen varierer mellom skoler og landsdeler — sammenlign gjerne, men husk at kurset er likt regulert uansett hvor du tar det.\n\nKurset kommer i tillegg til kjøretimene, veiledningstimene og [sikkerhetskurs på veg i trinn 4](/laeringsressurser/oppkjoring/) — legg det inn i budsjettet tidlig.'
+                content: 'Regn med omtrent **6 000–9 500 kr**. Anslaget bygger på prislister fra flere trafikkskoler høsten 2026, og din skole kan ligge utenfor.\n\nPrisen har ofte to deler: undervisningen og leie av banen. Baneleien er gjerne rundt 1 550 kr. Spør om den er med i prisen, så du sammenligner riktig.\n\nKurset kommer i tillegg til kjøretimene, veiledningstimene og [sikkerhetskurs på vei i trinn 4](/laeringsressurser/sikkerhetskurs-pa-vei/) – legg det inn i budsjettet tidlig.'
             },
             {
                 title: 'Slik bruker du dette på prøven',
                 type: 'tip',
-                content: 'Teorispørsmålene henter poenger herfra: bremselengde på glatta, hvorfor lastsikring er kritisk, og at kurset handler om risikoforståelse — ikke om å bli «flink på glatta» og dermed tørre mer.\n\n• [Glatt føre – teorien bak](/laeringsressurser/glatt-fore/)\n• [Ta en gratis øvingsprøve](/quiz?mode=hurtig)'
+                content: 'Teorispørsmålene henter poenger herfra: bremselengde på glatta, hvorfor lastsikring er kritisk, og at kurset handler om risikoforståelse – ikke om å bli «flink på glatta» og dermed tørre mer.\n\n• [Glatt føre – teorien bak](/laeringsressurser/glatt-fore/)\n• [Ta en gratis øvingsprøve](/quiz?mode=hurtig)'
+            },
+            {
+                title: 'Kilder og priser',
+                type: 'text',
+                content: '- [Statens vegvesen: førerkort for personbil, trinn 3](https://www.vegvesen.no/forerkort/ta-forerkort/veien-til-forerkortet/personbil-b/)\n- [Trafikkopplæringsforskriften §§ 11-6 og 11-7](https://lovdata.no/dokument/SF/forskrift/2004-10-01-1339/KAPITTEL_11)\n- Priser: [MBI](https://www.mbitrafikkskole.no/priser/), [City](https://www.city-trafikkskole.no/priser/) og [Centrum i Trondheim](https://centrumtrafikkskole.com/bil/).'
             }
         ],
         faq: [
             {
                 question: 'Hva er sikkerhetskurs på bane?',
-                answer: 'Et obligatorisk 4-timers kurs på glattkjøringsbane i trinn 3 av føreropplæringen for klasse B. Du øver på bremsing, svinging og risikoforståelse på glatt underlag, sammen med trafikklærer.'
+                answer: 'Et obligatorisk kurs på 4 undervisningstimer i trinn 3 for klasse B. Du er først i klasserommet og lærer om sikring av personer og last. Så kjører du 2 timer på glatt bane sammen med trafikklærer.'
             },
             {
                 question: 'Er glattkjøringskurs obligatorisk for førerkort klasse B?',
@@ -4487,7 +4346,7 @@ export const theoryArticles: TheoryTopic[] = [
             },
             {
                 question: 'Hva lærer du på sikkerhetskurs på bane?',
-                answer: 'Hvor fort bilen mister veigrep på glatt underlag, hvordan bremselengden vokser, betydningen av lastsikring, og — viktigst — respekt for fart og føreforhold. Målet er risikoforståelse, ikke skrensetriks.'
+                answer: 'Hvor fort bilen mister veigrep på glatt underlag, hvordan bremselengden vokser, betydningen av lastsikring, og – viktigst – respekt for fart og føreforhold. Målet er risikoforståelse, ikke skrensetriks.'
             }
         ],
         miniQuiz: [
@@ -4495,39 +4354,107 @@ export const theoryArticles: TheoryTopic[] = [
                 question: 'Hva er hovedmålet med sikkerhetskurs på bane?',
                 options: ['Å lære å skrense kontrollert', 'Å forstå risiko og hvor lite som skal til før du mister grepet', 'Å øve til teoriprøven', 'Å teste bilens vinterdekk'],
                 correct: 'Å forstå risiko og hvor lite som skal til før du mister grepet',
-                explanation: 'Kurset skal gi risikoforståelse og respekt — ikke gjøre deg «flink på glatta» slik at du tør mer.'
+                explanation: 'Kurset skal gi risikoforståelse og respekt – ikke gjøre deg «flink på glatta» slik at du tør mer.'
             },
             {
                 question: 'Hvor mange timer varer sikkerhetskurs på bane?',
                 options: ['2 timer', '4 timer', '8 timer', '13 timer'],
                 correct: '4 timer',
-                explanation: 'Kurset er på 4 obligatoriske timer i trinn 3. Sikkerhetskurs på veg i trinn 4 er lengre (13 timer).'
+                explanation: 'Kurset er på 4 obligatoriske timer i trinn 3. Sikkerhetskurs på vei i trinn 4 er lengre (13 timer).'
             }
         ]
+    },
+    {
+        id: 'sikkerhetskurs-pa-vei',
+        title: 'Sikkerhetskurs på vei – slik foregår langkjøringen',
+        icon: '🗺️',
+        shortDescription: 'På trinn 4 skal du planlegge en tur og kjøre selvstendig. Se hva som skjer på de to kjøredagene, og prøv å velge rute og avreisetid på kartet.',
+        color: 'var(--apple-green)',
+        seoTitle: 'Sikkerhetskurs på vei – langkjøring, pris og forberedelser',
+        seoDescription: 'Skal du på sikkerhetskurs på vei for klasse B? Se hva de fire delene inneholder, hva kurset koster og hvordan du planlegger langkjøringen.',
+        author: 'Teori-test.no-redaksjonen',
+        lastUpdated: '2027-01-04',
+        sections: [
+            {
+                title: 'Kort forklart',
+                type: 'info',
+                content: '- **Hva:** Et obligatorisk kurs på trinn 4 for klasse B. Mange kaller det «langkjøring».\n- **Hvor lenge:** 13 undervisningstimer, fordelt på fire deler. To av dem er kjøring.\n- **Pris:** omtrent 10 000–14 000 kr for hele kurset.\n- **Før du starter:** Trinnvurderingen på trinn 3 og [sikkerhetskurset på bane](/laeringsressurser/sikkerhetskurs-pa-bane/) må være gjennomført. De fire delene må tas i rekkefølge.\n\nPå timeplanen kan «langkjøring» også bety bare den ene kjøredagen. Se etter nummeret på delen du skal ta.\n\nStatens vegvesen anbefaler at du helst er klar for [oppkjøringen](/laeringsressurser/oppkjoring/) før du tar kurset. Bruk gjerne [øvelseskjøringen](/laeringsressurser/ovingskjoring/) til å trene på å finne fram på ukjente veier.'
+            },
+            {
+                title: 'De fire delene av kurset',
+                type: 'text',
+                content: '### 4.1.1 · Risiko i trafikken (2 timer)\nI klasserommet snakker dere om hva som kan føre til en ulykke. Hva gjør det med valgene dine bak rattet hvis du er sent ute og en venn ber deg kjøre fortere?\n\n### 4.1.2 · Kjøring på landevei (5 timer)\nDu øver på å lese veien langt framover og tilpasse farten. Tar du igjen en traktor før en bakketopp, må du vurdere om du har god nok sikt til å [kjøre forbi](/laeringsressurser/forbikjoring/).\n\n### 4.1.3 · Planlegging og selvstendig kjøring (4 timer)\nDu planlegger turen og kjører minst 3 undervisningstimer selvstendig i variert trafikk. Resten av tiden bruker dere til å planlegge og gå gjennom turen.\n\n### 4.1.4 · Oppsummering (2 timer)\nTilbake i klasserommet snakker dere om situasjoner fra turen. Kanskje oppdaget du et kryss så sent at du måtte bremse hardt. Hva kunne du ha sett etter tidligere?'
+            },
+            {
+                title: 'Hvor lenge varer langkjøringen?',
+                type: 'text',
+                content: 'Landeveiskjøringen varer **3 timer og 45 minutter**. Neste del, med planlegging og kjøring, varer **3 klokketimer**. De to delene skal gjennomføres på ulike dager. En undervisningstime er 45 minutter.\n\nSjekk når du faktisk er tilbake på trafikkskolen før du avtaler noe etterpå. Dere kan være to elever i bilen, og da kan du også være med som passasjer mens den andre kjører. Går du på videregående, kan du lese mer om [fraværsgrensen og førerkortet](/laeringsressurser/teoriprove-gyldig-fravaer/).'
+            },
+            {
+                title: 'Slik planlegger du langkjøringen',
+                type: 'text',
+                content: 'Finn fram oppgaven fra trafikkskolen. Skal du innom bestemte steder, eller står du fritt til å velge veien selv? Se på hele ruta før du zoomer inn på kryssene.\n\n- **Finn riktig innkjøring.** Søker du på hotellets navn, kan GPS-en lede deg til hovedinngangen selv om innkjøringen til parkeringen ligger i en annen gate.\n- **Velg et par holdepunkter.** Det kan være et stedsnavn på et skilt, en bru eller avkjøringen etter en tunnel.\n- **Sjekk føret før du drar.** På [Vegvesen trafikk](https://www.vegvesen.no/trafikk/) kan du se trafikkmeldinger og bilder fra veikameraer.\n- **Regn baklengs fra når du skal være framme.** Ta med tid til å finne parkering og gå det siste stykket.'
+            },
+            {
+                title: 'Hvilken vei ville du valgt?',
+                type: 'component',
+                component: 'LangkjoringKart',
+                content: 'Du og kjørelæreren skal hente en annen elev i resepsjonen på Fjordvik hotell kl. **10.30**. Det har snødd i natt. Du har satt av 10 minutter til å parkere og gå inn, og vil ha 15 minutter ekstra i tilfelle kø.'
+            },
+            {
+                title: 'Hva koster sikkerhetskurs på vei?',
+                type: 'text',
+                content: 'Regn med omtrent **10 000–14 000 kr for alle fire delene**. Anslaget bygger på prislister fra flere trafikkskoler høsten 2026. Din skole kan ligge utenfor dette intervallet.\n\nSer du en mye lavere pris på «langkjøring», kan den gjelde bare landeveiskjøringen. Be skolen oppgi summen for 4.1.1 til 4.1.4, og spør om bompenger kommer i tillegg. [Sikkerhetskurs på bane](/laeringsressurser/sikkerhetskurs-pa-bane/) er et eget kurs på trinn 3.'
+            }
+        ],
+        faq: [
+            {
+                question: 'Kan jeg stryke på langkjøringen?',
+                answer: 'Langkjøringen er en del av opplæringen. Du får ikke «bestått» eller «ikke bestått» som på førerprøven. Hvis du ennå ikke kjører godt nok til å få utbytte av den praktiske delen, skal læreren avvise deg fra den. Spør gjerne læreren hva du bør øve på før kurset.'
+            },
+            {
+                question: 'Hva om jeg kjører feil?',
+                answer: 'Har du passert avkjøringen på motorveien, fortsetter du til neste avkjøring. Si gjerne høyt til læreren hva du har tenkt å gjøre. Trenger du å se på kartet, finner du først et trygt sted der du har lov til å stoppe.'
+            },
+            {
+                question: 'Må jeg huske hele ruta utenat?',
+                answer: 'Spør trafikkskolen hvilke hjelpemidler du kan bruke på turen. Selv om du skal bruke GPS, er det lurt å vite hvilket sted du skal følge skiltene mot. Da er det lettere å velge felt i god tid.'
+            },
+            {
+                question: 'Teller langkjøringen med i fraværsgrensen på videregående?',
+                answer: 'Du kan få unntak for de 9 undervisningstimene i del 2 og 3 når du dokumenterer fraværet. De to klasseromsdelene omfattes ikke av dette unntaket. Be om bekreftelse fra trafikkskolen og lever den til skolen din.'
+            }
+        ],
+        sources: {
+            title: 'Kilder og priser',
+            type: 'text',
+            content: '- [Statens vegvesen – førerkort for personbil, trinn 4](https://www.vegvesen.no/forerkort/ta-forerkort/veien-til-forerkortet/personbil-b/)\n- [Trafikkopplæringsforskriften §§ 11-8 og 11-9 – innhold, rekkefølge og kursmål](https://lovdata.no/dokument/SF/forskrift/2004-10-01-1339/KAPITTEL_11)\n- [Lengden på en undervisningstime](https://lovdata.no/dokument/SF/forskrift/2004-10-01-1339/KAPITTEL_1) og [§ 7-3 – avvisning av elever](https://lovdata.no/dokument/SF/forskrift/2004-10-01-1339/KAPITTEL_7)\n- [Utdanningsdirektoratet – hva omfattes av fraværsgrensen?](https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/rundskriv-om-fravarsgrensen/3.-hva-omfattes-av-fravarsgrensen/)\n- Priser: [MBI](https://www.mbitrafikkskole.no/priser/), [City](https://www.city-trafikkskole.no/priser/) og [Centrum i Trondheim](https://centrumtrafikkskole.com/bil/).'
+        }
     },
     {
         id: 'varsellamper-i-bilen',
         title: 'Varsellamper i bilen: hva betyr de?',
         icon: '🚨',
-        shortDescription: 'Rød, gul eller grønn? Lær hva varsellampene i dashbordet betyr, hvilke som krever stopp med en gang — og test deg i det interaktive dashbordet.',
+        shortDescription: 'Rød, gul eller grønn? Lær hva varsellampene i dashbordet betyr, hvilke som krever stopp med en gang – og test deg i det interaktive dashbordet.',
         color: 'var(--apple-orange)',
         seoTitle: 'Varsellamper i bilen – hva betyr lampene i dashbordet?',
-        seoDescription: 'Hva betyr motorlampen, oljelampen og batterilampen? Lær fargesystemet (rød = stopp, gul = undersøk) og de vanligste varsellampene — med interaktiv test.',
+        seoDescription: 'Hva betyr motorlampen, oljelampen og batterilampen? Lær fargesystemet (rød = stopp, gul = undersøk) og de vanligste varsellampene – med interaktiv test.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Kort forklart: fargene styrer alvoret',
                 type: 'info',
-                content: 'Dashbordets lamper følger et trafikklys-lignende system:\n\n• **Rød lampe** = alvorlig feil eller fare. Stans så snart det er trygt, og ikke kjør videre før årsaken er avklart.\n• **Gul/oransje lampe** = noe må undersøkes snart. Du kan vanligvis kjøre forsiktig videre, men få det sjekket.\n• **Grønn/blå lampe** = ren informasjon (lys på, blinklys) — blå er fjernlyset.\n\nKan du fargesystemet, kan du «lese» også lamper du aldri har sett før.'
+                content: 'Dashbordets lamper følger et trafikklys-lignende system:\n\n• **Rød lampe** = alvorlig feil eller fare. Stans så snart det er trygt, og ikke kjør videre før årsaken er avklart.\n• **Gul/oransje lampe** = noe må undersøkes snart. Du kan vanligvis kjøre forsiktig videre, men få det sjekket.\n• **Grønn/blå lampe** = ren informasjon (lys på, blinklys) – blå er fjernlyset.\n\nKan du fargesystemet, kan du «lese» også lamper du aldri har sett før.'
             },
             {
                 title: 'De røde: stopp så snart det er trygt',
                 type: 'warning',
-                content: 'De viktigste røde lampene å kjenne igjen:\n\n- **Oljekanne (oljetrykk):** motoren mister smøring — stans motoren straks, ellers risikerer du havari\n- **Batteri (lading):** ladesystemet svikter; bilen går på batteriet og stopper når det er tomt\n- **Termometer/kjølevæske:** motoren overopphetes — stans og la den kjøles ned\n- **Bremselampe:** kan bety alt fra håndbrekk på til feil i bremsekretsen — sjekk håndbrekket først; lyser den fortsatt, ikke kjør videre\n- **Rødt bilbelte:** noen i bilen er ikke festet\n\nFellesnevneren: rødt betyr at videre kjøring kan skade bilen eller være farlig.'
+                content: 'De viktigste røde lampene å kjenne igjen:\n\n- **Oljekanne (oljetrykk):** motoren mister smøring – stans motoren straks, ellers risikerer du havari\n- **Batteri (lading):** ladesystemet svikter; bilen går på batteriet og stopper når det er tomt\n- **Termometer/kjølevæske:** motoren overopphetes – stans og la den kjøles ned\n- **Bremselampe:** kan bety alt fra håndbrekk på til feil i bremsekretsen – sjekk håndbrekket først; lyser den fortsatt, ikke kjør videre\n- **Rødt bilbelte:** noen i bilen er ikke festet\n\nFellesnevneren: rødt betyr at videre kjøring kan skade bilen eller være farlig.'
             },
             {
                 title: 'De gule: undersøk snarest',
                 type: 'text',
-                content: 'Gule lamper er varsler, ikke nødstopp:\n\n- **Motorlampe (motorblokk-symbol):** feil i motorstyring/utslipp — kjør rolig og bestill verkstedtime; blinker den, ta det mer alvorlig\n- **ABS:** blokkeringsfrie bremser er ute av funksjon — vanlig brems virker, men uten ABS-støtte\n- **Antiskrens/ESP (bil med slingrespor):** blinker når systemet jobber (glatt!), lyser fast ved feil eller avslått system. Les mer om [ABS og ESP](/laeringsressurser/abs-og-esp/)\n- **Dekktrykk (TPMS):** ett eller flere dekk har for lavt trykk — sjekk ved første anledning, [riktig trykk påvirker både veigrep og bremselengde](/laeringsressurser/dekk-bremser-styring/)\n\nEn gul lampe du ignorerer i ukevis, har det med å bli en rød.'
+                content: 'Gule lamper er varsler, ikke nødstopp:\n\n- **Motorlampe (motorblokk-symbol):** feil i motorstyring/utslipp – kjør rolig og bestill verkstedtime; blinker den, ta det mer alvorlig\n- **ABS:** blokkeringsfrie bremser er ute av funksjon – vanlig brems virker, men uten ABS-støtte\n- **Antiskrens/ESP (bil med slingrespor):** blinker når systemet jobber (glatt!), lyser fast ved feil eller avslått system. Les mer om [ABS og ESP](/laeringsressurser/abs-og-esp/)\n- **Dekktrykk (TPMS):** ett eller flere dekk har for lavt trykk – sjekk ved første anledning, [riktig trykk påvirker både veigrep og bremselengde](/laeringsressurser/dekk-bremser-styring/)\n\nEn gul lampe du ignorerer i ukevis, har det med å bli en rød.'
             },
             {
                 title: 'Test deg selv: det interaktive dashbordet',
@@ -4537,7 +4464,7 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Slik bruker du dette på prøven',
                 type: 'tip',
-                content: 'Prøven tester sjelden alle lampene — den tester **prinsippet**: rød = stopp trygt og ikke kjør videre, gul = undersøk snarest. Pluss klassikerne oljetrykk (stans motoren) og brems (sjekk håndbrekket, så verksted).\n\nLampene inngår også i [sikkerhetskontrollen til oppkjøringen](/laeringsressurser/sikkerhetskontroll/) — der må du kunne forklare dem for sensor.\n\n• [Ta en gratis øvingsprøve](/quiz?mode=hurtig)'
+                content: 'Prøven tester sjelden alle lampene – den tester **prinsippet**: rød = stopp trygt og ikke kjør videre, gul = undersøk snarest. Pluss klassikerne oljetrykk (stans motoren) og brems (sjekk håndbrekket, så verksted).\n\nLampene inngår også i [sikkerhetskontrollen til oppkjøringen](/laeringsressurser/sikkerhetskontroll/) – der må du kunne forklare dem for sensor.\n\n• [Ta en gratis øvingsprøve](/quiz?mode=hurtig)'
             }
         ],
         faq: [
@@ -4547,15 +4474,15 @@ export const theoryArticles: TheoryTopic[] = [
             },
             {
                 question: 'Kan jeg kjøre med gul motorlampe?',
-                answer: 'Som regel ja — kjør rolig og få bilen sjekket snarest. Blinker motorlampen, eller mister bilen kraft, bør du stanse og få den tauet. Gul lampe er et varsel, ikke et klarsignal til å ignorere.'
+                answer: 'Som regel ja – kjør rolig og få bilen sjekket snarest. Blinker motorlampen, eller mister bilen kraft, bør du stanse og få den tauet. Gul lampe er et varsel, ikke et klarsignal til å ignorere.'
             },
             {
                 question: 'Hva betyr bremselampen?',
-                answer: 'Sjekk først om håndbrekket står på. Lyser lampen med håndbrekket av, kan det være feil i bremsesystemet eller lav bremsevæske — da skal du ikke kjøre videre.'
+                answer: 'Sjekk først om håndbrekket står på. Lyser lampen med håndbrekket av, kan det være feil i bremsesystemet eller lav bremsevæske – da skal du ikke kjøre videre.'
             },
             {
                 question: 'Hvorfor blinker antiskrens-lampen (ESP)?',
-                answer: 'Blinking betyr at systemet jobber akkurat nå — bilen er på grensen av veigrepet, typisk på glatt føre. Det er et signal om å senke farten. Lyser den fast, er systemet ute av funksjon eller slått av.'
+                answer: 'Blinking betyr at systemet jobber akkurat nå – bilen er på grensen av veigrepet, typisk på glatt føre. Det er et signal om å senke farten. Lyser den fast, er systemet ute av funksjon eller slått av.'
             }
         ],
         miniQuiz: [
@@ -4567,9 +4494,9 @@ export const theoryArticles: TheoryTopic[] = [
             },
             {
                 question: 'Hva betyr det at ESP/antiskrens-lampen blinker?',
-                options: ['Systemet er i ustand', 'Systemet jobber — bilen er på grensen av veigrepet', 'Du har glemt å slå på lysene', 'Dekktrykket er lavt'],
-                correct: 'Systemet jobber — bilen er på grensen av veigrepet',
-                explanation: 'Blinkende ESP-lampe betyr at antiskrens griper inn akkurat nå. Senk farten — føret er glattere enn du tror.'
+                options: ['Systemet er i ustand', 'Systemet jobber – bilen er på grensen av veigrepet', 'Du har glemt å slå på lysene', 'Dekktrykket er lavt'],
+                correct: 'Systemet jobber – bilen er på grensen av veigrepet',
+                explanation: 'Blinkende ESP-lampe betyr at antiskrens griper inn akkurat nå. Senk farten – føret er glattere enn du tror.'
             },
             {
                 question: 'Hvilket fargeprinsipp gjelder for varsellamper?',
@@ -4587,6 +4514,7 @@ export const theoryArticles: TheoryTopic[] = [
         color: 'var(--apple-red)',
         seoTitle: 'Tilhengerkalkulator – sjekk bil og henger med klasse B',
         seoDescription: 'Gratis tilhengerkalkulator: legg inn bilens og hengerens tillatte totalvekt og se om du kan kjøre med klasse B, B96 eller BE. Funker også for campingvogn og bobil med henger.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Sjekk kombinasjonen din',
@@ -4596,7 +4524,7 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Slik finner du tallene kalkulatoren spør om',
                 type: 'tip',
-                content: 'Begge tallene står i vognkortet (del 1):\n\n1. **Bilens tillatte totalvekt** — felt **F.2** i bilens vognkort.\n2. **Hengerens tillatte totalvekt** — felt **F.2** i hengerens vognkort.\n\nHusk at det er *tillatt* totalvekt som teller for førerkortklassen — ikke hva bilen eller hengeren faktisk veier med last. I tillegg setter bilens vognkort en egen grense for hvor tung henger akkurat din bil kan trekke (felt **O.1** med brems og **O.2** uten brems). Usikker på feltene? [Se vognkortet forklart med eksempel](/laeringsressurser/vognkort-vekter/).'
+                content: 'Begge tallene står i vognkortet (del 1):\n\n1. **Bilens tillatte totalvekt** – felt **F.2** i bilens vognkort.\n2. **Hengerens tillatte totalvekt** – felt **F.2** i hengerens vognkort.\n\nHusk at det er *tillatt* totalvekt som teller for førerkortklassen – ikke hva bilen eller hengeren faktisk veier med last. I tillegg setter bilens vognkort en egen grense for hvor tung henger akkurat din bil kan trekke (felt **O.1** med brems og **O.2** uten brems). Usikker på feltene? [Se vognkortet forklart med eksempel](/laeringsressurser/vognkort-vekter/).'
             },
             {
                 title: 'Grensene på ett minutt',
@@ -4606,7 +4534,7 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Skal du trekke campingvogn?',
                 type: 'text',
-                content: 'Campingvogner har ofte tillatt totalvekt på 1 300–2 000 kg. Med en vanlig personbil (tillatt totalvekt gjerne 2 000–2 500 kg) ryker 3 500-grensen for klasse B fort — test kombinasjonen i kalkulatoren over. Havner du over grensen, er [B96 eller BE veien videre](/laeringsressurser/tilhenger/). Og husk: bilens egen grense i felt O.1 må også holde, uansett førerkortklasse.'
+                content: 'Campingvogner har ofte tillatt totalvekt på 1 300–2 000 kg. Med en vanlig personbil (tillatt totalvekt gjerne 2 000–2 500 kg) ryker 3 500-grensen for klasse B fort – test kombinasjonen i kalkulatoren over. Havner du over grensen, er [B96 eller BE veien videre](/laeringsressurser/tilhenger/). Og husk: bilens egen grense i felt O.1 må også holde, uansett førerkortklasse.'
             },
             {
                 title: 'Kalkulatoren er en teorihjelper',
@@ -4617,11 +4545,11 @@ export const theoryArticles: TheoryTopic[] = [
         faq: [
             {
                 question: 'Hvor tung henger kan jeg trekke med klasse B?',
-                answer: 'Med klasse B kan bil og henger til sammen ha tillatt totalvekt på maks 3 500 kg. En henger med tillatt totalvekt på inntil 750 kg kan du alltid trekke (så lenge bilen er godkjent for det) — da kan kombinasjonen bli inntil 4 250 kg.'
+                answer: 'Med klasse B kan bil og henger til sammen ha tillatt totalvekt på maks 3 500 kg. En henger med tillatt totalvekt på inntil 750 kg kan du alltid trekke (så lenge bilen er godkjent for det) – da kan kombinasjonen bli inntil 4 250 kg.'
             },
             {
                 question: 'Teller det hva hengeren faktisk veier?',
-                answer: 'Nei — for førerkortklassen er det tillatt totalvekt i vognkortet som gjelder, ikke den faktiske vekten. En tom henger med tillatt totalvekt på 1 300 kg regnes som 1 300 kg i dette regnestykket.'
+                answer: 'Nei – for førerkortklassen er det tillatt totalvekt i vognkortet som gjelder, ikke den faktiske vekten. En tom henger med tillatt totalvekt på 1 300 kg regnes som 1 300 kg i dette regnestykket.'
             },
             {
                 question: 'Hva er vogntogvekt?',
@@ -4633,7 +4561,7 @@ export const theoryArticles: TheoryTopic[] = [
             },
             {
                 question: 'Hva er forskjellen på B96 og BE?',
-                answer: 'B96 er en utvidelse av klasse B som hever grensen for samlet tillatt totalvekt til 4 250 kg — den krever kun obligatorisk opplæring. BE er en egen førerkortklasse med praktisk prøve, og tillater henger med tillatt totalvekt på inntil 3 500 kg.'
+                answer: 'B96 er en utvidelse av klasse B som hever grensen for samlet tillatt totalvekt til 4 250 kg – den krever kun obligatorisk opplæring. BE er en egen førerkortklasse med praktisk prøve, og tillater henger med tillatt totalvekt på inntil 3 500 kg.'
             }
         ]
     },
@@ -4667,7 +4595,7 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Automatlappen: fordeler og ulemper',
                 type: 'text',
-                content: 'Hovedregelen er fortsatt enkel i 2026: Kjører du opp med automatgir, får du kode 78 og kan bare kjøre biler med automatgir. Kjører du opp med manuelt gir, kan du kjøre begge girtypene.\n\nAutomat er nå det vanligste valget. Statens vegvesen opplyser at 70 prosent av oppkjøringene i første halvår 2026 ble gjennomført med automatgir. Det gjør automatlappen praktisk for mange, men behovet ditt bør styre valget.\n\n**Fordeler:** Du slipper clutch og girskift, kan konsentrere deg mer om trafikken og kan kjøre de fleste nyere biler og elbiler. For noen elever kan opplæringen også bli enklere.\n\n**Ulemper:** Du kan ikke kjøre manuell bil. Det kan være upraktisk hvis du skal låne en eldre bil, bruke en manuell arbeidsbil eller møte et begrenset utvalg av leiebiler. Automatopplæring er heller ingen garanti for færre kjøretimer; behovet varierer fra elev til elev.\n\nVelg gjerne automat hvis du hovedsakelig skal kjøre elbil eller nyere biler. Vurder manuell hvis du ofte skal låne eldre biler, bruke varebil eller firmabil, eller ønsker størst mulig valgfrihet. Tenk på hvilke biler du faktisk forventer å bruke etter at du har fått førerkortet.\n\nKilder: [Statens vegvesen om oppkjøringer første halvår 2026](https://www.vegvesen.no/om-oss/presse/aktuelt/2026/07/rekordmange-oppkjoringer/) og [Statens vegvesen om personbil klasse B](https://www.vegvesen.no/forerkort/ta-forerkort/veien-til-forerkortet/personbil-b/).'
+                content: 'Hovedregelen er fortsatt enkel: Kjører du opp med automatgir, får du kode 78 og kan bare kjøre biler med automatgir. Kjører du opp med manuelt gir, kan du kjøre begge girtypene.\n\nAutomat er nå det vanligste valget. Statens vegvesen opplyser at 70 prosent av oppkjøringene i første halvår 2026 ble gjennomført med automatgir. Det gjør automatlappen praktisk for mange, men behovet ditt bør styre valget.\n\n**Fordeler:** Du slipper clutch og girskift, kan konsentrere deg mer om trafikken og kan kjøre de fleste nyere biler og elbiler. For noen elever kan opplæringen også bli enklere.\n\n**Ulemper:** Du kan ikke kjøre manuell bil. Det kan være upraktisk hvis du skal låne en eldre bil, bruke en manuell arbeidsbil eller møte et begrenset utvalg av leiebiler. Automatopplæring er heller ingen garanti for færre kjøretimer; behovet varierer fra elev til elev.\n\nVelg gjerne automat hvis du hovedsakelig skal kjøre elbil eller nyere biler. Vurder manuell hvis du ofte skal låne eldre biler, bruke varebil eller firmabil, eller ønsker størst mulig valgfrihet. Tenk på hvilke biler du faktisk forventer å bruke etter at du har fått førerkortet.\n\nKilder: [Statens vegvesen om oppkjøringer første halvår 2026](https://www.vegvesen.no/om-oss/presse/aktuelt/2026/07/rekordmange-oppkjoringer/) og [Statens vegvesen om personbil klasse B](https://www.vegvesen.no/forerkort/ta-forerkort/veien-til-forerkortet/personbil-b/).'
             },
             {
                 title: 'Er teoriprøven annerledes med automatgir?',
@@ -4698,7 +4626,7 @@ export const theoryArticles: TheoryTopic[] = [
         sources: {
             title: 'Kilder',
             type: 'text',
-            content: '- **Statens vegvesen:** [Personbil klasse B – veien til førerkortet](https://www.vegvesen.no/forerkort/ta-forerkort/veien-til-forerkortet/personbil-b/)\n- **Statens vegvesen:** [Rekordmange oppkjøringer – første halvår 2026](https://www.vegvesen.no/om-oss/presse/aktuelt/2026/07/rekordmange-oppkjoringer/) — 70 % av oppkjøringene i klasse B ble tatt med automatgir i første halvår 2026.'
+            content: '- **Statens vegvesen:** [Personbil klasse B – veien til førerkortet](https://www.vegvesen.no/forerkort/ta-forerkort/veien-til-forerkortet/personbil-b/)\n- **Statens vegvesen:** [Rekordmange oppkjøringer – første halvår 2026](https://www.vegvesen.no/om-oss/presse/aktuelt/2026/07/rekordmange-oppkjoringer/) – 70 % av oppkjøringene i klasse B ble tatt med automatgir i første halvår 2026.'
         },
         miniQuiz: [
             {
@@ -4775,12 +4703,12 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Kort forklart',
                 type: 'info',
-                content: 'Oppkjøringen er den praktiske førerprøven du tar på en trafikkstasjon etter bestått teoriprøve. Prøven varer 55–75 minutter, og selve kjøringen tar 55–60 minutter. Den består av tre deler: klargjøring av kjøretøyet, sikkerhetskontroll og kjøring. Du vurderes som en helhet — sensor ser etter at du kjører selvstendig og trygt, ikke at du er feilfri. I første halvår 2026 besto 74 prosent av dem som kjørte opp i klasse B.'
+                content: 'Oppkjøringen er den praktiske førerprøven du tar på en trafikkstasjon etter bestått teoriprøve. Prøven varer 55–75 minutter, og selve kjøringen tar 55–60 minutter. Den består av tre deler: klargjøring av kjøretøyet, sikkerhetskontroll og kjøring. Du vurderes som en helhet – sensor ser etter at du kjører selvstendig og trygt, ikke at du er feilfri. I første halvår 2026 besto 74 prosent av dem som kjørte opp i klasse B.'
             },
             {
                 title: 'Dette må være på plass før du kan kjøre opp',
                 type: 'tip',
-                content: '1. **All obligatorisk opplæring** må være fullført og registrert hos Statens vegvesen — inkludert [trafikalt grunnkurs](/laeringsressurser/trafikalt-grunnkurs/), [sikkerhetskurs på bane](/laeringsressurser/sikkerhetskurs-pa-bane/) og sikkerhetskurs på veg.\n2. **Teoriprøven** må være bestått — [den er gyldig i tre år](/laeringsressurser/teoriproven-bil/).\n3. **Vandelen din** må være godkjent av politiet (skjer via søknaden om førerkort).\n4. **Helseattest** må være levert hvis du trenger det.\n\nPå Din side hos Statens vegvesen kan du sjekke at alt er registrert før du bestiller time.'
+                content: '1. **All obligatorisk opplæring** må være fullført og registrert hos Statens vegvesen – inkludert [trafikalt grunnkurs](/laeringsressurser/trafikalt-grunnkurs/), [sikkerhetskurs på bane](/laeringsressurser/sikkerhetskurs-pa-bane/) og [sikkerhetskurs på veg](/laeringsressurser/sikkerhetskurs-pa-vei/).\n2. **Teoriprøven** må være bestått – [den er gyldig i tre år](/laeringsressurser/teoriproven-bil/).\n3. **Vandelen din** må være godkjent av politiet (skjer via søknaden om førerkort).\n4. **Helseattest** må være levert hvis du trenger det.\n\nPå Din side hos Statens vegvesen kan du sjekke at alt er registrert før du bestiller time.'
             },
             {
                 title: 'Slik bestiller du oppkjøringen',
@@ -4790,12 +4718,12 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Slik foregår oppkjøringen',
                 type: 'text',
-                content: 'Prøven er delt i tre deler:\n\n1. **Klargjøring av kjøretøyet** — du gjør bilen klar for kjøring, stiller inn sete og speil.\n2. **Sikkerhetskontroll** — sensor gir deg en stikkprøve av tilfeldig valgte kontrolloppgaver, for eksempel bremser eller spylervæske. Øvingsspørsmål med svar og fasit finner du i [sikkerhetskontroll-guiden](/laeringsressurser/sikkerhetskontroll/).\n3. **Kjøring** — den klart største delen. Ruten er bestemt på forhånd, og sensor forteller deg underveis hvor du skal kjøre. Du skal løse oppgavene selvstendig: velge felt, tilpasse fart og håndtere situasjonene uten hjelp.\n\nDu kjører opp i en godkjent skolebil som leies av en trafikkskole — du kan ikke bruke din egen bil. Husk gyldig legitimasjon når du møter opp.'
+                content: 'Prøven er delt i tre deler:\n\n1. **Klargjøring av kjøretøyet** – du gjør bilen klar for kjøring, stiller inn sete og speil.\n2. **Sikkerhetskontroll** – sensor gir deg en stikkprøve av tilfeldig valgte kontrolloppgaver, for eksempel bremser eller spylervæske. Øvingsspørsmål med svar og fasit finner du i [sikkerhetskontroll-guiden](/laeringsressurser/sikkerhetskontroll/).\n3. **Kjøring** – den klart største delen. Ruten er bestemt på forhånd, og sensor forteller deg underveis hvor du skal kjøre. Du skal løse oppgavene selvstendig: velge felt, tilpasse fart og håndtere situasjonene uten hjelp.\n\nDu kjører opp i en godkjent skolebil som leies av en trafikkskole – du kan ikke bruke din egen bil. Husk gyldig legitimasjon når du møter opp.'
             },
             {
                 title: 'Hva vurderer sensor?',
                 type: 'text',
-                content: 'Sensor vurderer prøven **som en helhet** — én enkelt feil betyr ikke automatisk stryk, med mindre den er alvorlig (for eksempel brudd på vikeplikt som skaper fare). Det sensor ser etter:\n\n- **Trafikkforståelse**: leser du situasjonene og planlegger du fremover?\n- **Observasjon og tegngiving**: speil, blindsone og blinklys til riktig tid.\n- **Plassering og fartstilpasning**: riktig felt, riktig fart for forholdene — ikke bare fartsgrensen.\n- **Samhandling**: flyter du med trafikken og gjør deg forutsigbar for andre?\n- **Selvstendighet**: du er fører og har ansvaret under hele prøven.\n\nFør kjøreturen får du også en oppgave på sikkerhetskontrollen. Se [spørsmål fra sensor på sikkerhetskontrollen](/laeringsressurser/sikkerhetskontroll/) med svar.\n\nUansett resultat får du en skriftlig begrunnelse, og beskjeden får du med en gang prøven er over.'
+                content: 'Sensor vurderer prøven **som en helhet** – én enkelt feil betyr ikke automatisk stryk, med mindre den er alvorlig (for eksempel brudd på vikeplikt som skaper fare). Det sensor ser etter:\n\n- **Trafikkforståelse**: leser du situasjonene og planlegger du fremover?\n- **Observasjon og tegngiving**: speil, blindsone og blinklys til riktig tid.\n- **Plassering og fartstilpasning**: riktig felt, riktig fart for forholdene – ikke bare fartsgrensen.\n- **Samhandling**: flyter du med trafikken og gjør deg forutsigbar for andre?\n- **Selvstendighet**: du er fører og har ansvaret under hele prøven.\n\nFør kjøreturen får du også en oppgave på sikkerhetskontrollen. Se [spørsmål fra sensor på sikkerhetskontrollen](/laeringsressurser/sikkerhetskontroll/) med svar.\n\nUansett resultat får du en skriftlig begrunnelse, og beskjeden får du med en gang prøven er over.'
             },
             {
                 title: 'Pris og praktisk informasjon',
@@ -4805,17 +4733,17 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Automat eller manuelt gir?',
                 type: 'info',
-                content: 'Du velger selv. Kjører du opp med automatgir, får førerkortet kode 78 — da kan du bare kjøre biler med automatgir. 70 prosent valgte automat i første halvår 2026. Alt om valget, elbil og hvordan du senere fjerner koden finner du i [guiden om automatlappen](/laeringsressurser/automatlappen/).'
+                content: 'Du velger selv. Kjører du opp med automatgir, får førerkortet kode 78 – da kan du bare kjøre biler med automatgir. 70 prosent valgte automat i første halvår 2026. Alt om valget, elbil og hvordan du senere fjerner koden finner du i [guiden om automatlappen](/laeringsressurser/automatlappen/).'
             },
             {
                 title: 'Tips som roer nervene',
                 type: 'tip',
-                content: '- **Øv i simulatoren.** Prøv [oppkjøring i simulator](/laeringsspill/oppkjoring/), der sensor sier hvor du skal kjøre. Du kan også øve på å rygge på plass. Det erstatter ikke øvelseskjøring, men du trener på å se situasjoner tidlig.\n- **Tenk høyt.** Er en situasjon uklar, si det: «Her er det uoversiktlig, så jeg roer ned.» Da forstår sensor hvordan du vurderer — og vurdering er nettopp det som testes.\n- **Ikke dvel ved småfeil.** Kveler du motoren eller bommer på en giring, stryker du ikke av den grunn. Trekk pusten og kjør videre — det er helheten som teller.\n- **Bli kjent med området.** Øvelseskjør rundt trafikkstasjonen dagene før. Kjente kryss og rundkjøringer gir ro på prøvedagen.\n- **Møt uthvilt.** [Trøtthet forlenger reaksjonstiden](/laeringsressurser/trotthet-og-mikrosovn/) og gjør deg mer stresset — legg deg tidlig kvelden før.'
+                content: '- **Øv i simulatoren.** Prøv [oppkjøring i simulator](/laeringsspill/oppkjoring/), der sensor sier hvor du skal kjøre. Du kan også øve på å rygge på plass. Det erstatter ikke øvelseskjøring, men du trener på å se situasjoner tidlig.\n- **Tenk høyt.** Er en situasjon uklar, si det: «Her er det uoversiktlig, så jeg roer ned.» Da forstår sensor hvordan du vurderer – og vurdering er nettopp det som testes.\n- **Ikke dvel ved småfeil.** Kveler du motoren eller bommer på en giring, stryker du ikke av den grunn. Trekk pusten og kjør videre – det er helheten som teller.\n- **Bli kjent med området.** Øvelseskjør rundt trafikkstasjonen dagene før. Kjente kryss og rundkjøringer gir ro på prøvedagen.\n- **Møt uthvilt.** [Trøtthet forlenger reaksjonstiden](/laeringsressurser/trotthet-og-mikrosovn/) og gjør deg mer stresset – legg deg tidlig kvelden før.'
             },
             {
                 title: 'Hvis du stryker',
                 type: 'warning',
-                content: 'Omtrent 1 av 4 stryker på oppkjøringen i klasse B (26 prosent i første halvår 2026), så du er ikke alene. Dette gjelder da:\n\n- Du må vente **minst fire uker** før du kan kjøre opp på nytt, og du må betale for ny prøve.\n- Du får sensors **vurderingsskjema** — les det nøye, det forteller nøyaktig hva du må trene på.\n- Bruk ventetiden målrettet: øv på situasjonene fra skjemaet, og gå gjennom [sikkerhetskontrollen](/laeringsressurser/sikkerhetskontroll/) på nytt hvis den var svak.\n\nKilder: [Statens vegvesen om oppkjøring](https://www.vegvesen.no/forerkort/ta-forerkort/oppkjoring/), [priser hos Statens vegvesen](https://www.vegvesen.no/forerkort/ta-forerkort/priser/) og [SVVs prøvestatistikk for første halvår 2026](https://www.vegvesen.no/om-oss/presse/aktuelt/2026/07/rekordmange-oppkjoringer/).'
+                content: 'Omtrent 1 av 4 stryker på oppkjøringen i klasse B (26 prosent i første halvår 2026), så du er ikke alene. Dette gjelder da:\n\n- Du må vente **minst fire uker** før du kan kjøre opp på nytt, og du må betale for ny prøve.\n- Du får sensors **vurderingsskjema** – les det nøye, det forteller nøyaktig hva du må trene på.\n- Bruk ventetiden målrettet: øv på situasjonene fra skjemaet, og gå gjennom [sikkerhetskontrollen](/laeringsressurser/sikkerhetskontroll/) på nytt hvis den var svak.\n\nKilder: [Statens vegvesen om oppkjøring](https://www.vegvesen.no/forerkort/ta-forerkort/oppkjoring/), [priser hos Statens vegvesen](https://www.vegvesen.no/forerkort/ta-forerkort/priser/) og [SVVs prøvestatistikk for første halvår 2026](https://www.vegvesen.no/om-oss/presse/aktuelt/2026/07/rekordmange-oppkjoringer/).'
             }
         ],
         faq: [
@@ -4824,7 +4752,7 @@ export const theoryArticles: TheoryTopic[] = [
                 answer: 'Prøven varer 55–75 minutter. Selve kjøringen tar 55–60 minutter, i tillegg til klargjøring av kjøretøyet og sikkerhetskontroll.'
             },
             {
-                question: 'Hva koster oppkjøringen i 2026?',
+                question: 'Hva koster oppkjøringen?',
                 answer: 'Gebyret for oppkjøring klasse B er 1 490 kr ved betaling på nett og 1 540 kr på trafikkstasjonen (fra 1. februar 2026). I tillegg kommer utstedelse av førerkort (160 kr på nett), bilde (100 kr) og leie av skolebil fra trafikkskolen.'
             },
             {
@@ -4841,7 +4769,7 @@ export const theoryArticles: TheoryTopic[] = [
             },
             {
                 question: 'Når kan jeg kjøre bil etter bestått oppkjøring?',
-                answer: 'Med en gang — du får et midlertidig førerbevis når du har bestått. Det er kun gyldig i Norge. Selve førerkortet bestiller du på Din side eller trafikkstasjonen, og det kommer i posten.'
+                answer: 'Med en gang – du får et midlertidig førerbevis når du har bestått. Det er kun gyldig i Norge. Selve førerkortet bestiller du på Din side eller trafikkstasjonen, og det kommer i posten.'
             }
         ]
     },
@@ -4850,30 +4778,43 @@ export const theoryArticles: TheoryTopic[] = [
         id: 'stroket-teoriproven',
         title: 'Strøket på teoriprøven? Her er grunnen og slik består du neste gang',
         icon: '🎓',
-        shortDescription: '43% stryker på teoriprøven hvert år. Lær hvorfor så mange stryker, hva du må gjøre annerledes, og hvordan du består på neste forsøk.',
+        shortDescription: 'Fire av ti teoriprøver endte med stryk i 2025. Se hva du gjør nå, hva du bør øve på, og hvordan du forbereder deg til neste forsøk.',
         color: 'var(--apple-indigo)',
         seoTitle: 'Strøket på teoriprøven? Her er grunnen og slik består du neste gang',
-        seoDescription: '43% stryker på teoriprøven hvert år. Lær hvorfor så mange stryker, hva du må gjøre annerledes, og hvordan du består på neste forsøk.',
+        seoDescription: 'Fire av ti teoriprøver endte med stryk i 2025. Se hva du gjør nå, hva du bør øve på, og hvordan du forbereder deg til neste forsøk.',
+        author: 'Teori-test.no-redaksjonen',
+        reviewedAgainst: 'Statens vegvesen: stryktall for 2025 og reglene for ny prøve (31.12.2026)',
+        lastUpdated: '2027-01-04',
         sections: [
+            {
+                title: 'Kort forklart',
+                type: 'info',
+                content: '- **Du er ikke alene.** Fire av ti teoriprøver endte med stryk i 2025.\n- **Vent to uker.** Så kan du ta en ny prøve i klasse B.\n- **Du må betale på nytt.** Det er ingen grense for hvor mange ganger du kan prøve.\n- **Bruk ventetiden riktig.** Finn ut hvilke temaer du bommet på, og øv på dem først.'
+            },
             {
                 title: 'Hvorfor stryker så mange?',
                 type: 'text',
-                content: 'Hvert år stryker over 90 000 nordmenn på teoriprøven. Det er ikke fordi de er dårlige sjåfører — det er fordi de forbereder seg på feil måte.\n\nHvis du nettopp har fått beskjeden "ikke bestått", er du i godt selskap. Og du har to uker på deg til å gjøre det annerledes.\n\nKjøreskolelærer Andreas Amundsen ved Wright trafikkskole i Porsgrunn har sett mønsteret many ganger: folk leser for å bestå, ikke for å forstå. Han peker på at overgangen fra lærebøker til apper har gjort at mange fokuserer på å trykke riktig svar fremfor å faktisk forstå trafikkreglene.\n\nEn annen overraskende faktor: mange elever bruker bare 15–20 minutter på en prøve de har 90 minutter til rådighet. Det er nok til å trykke seg gjennom 45 spørsmål — men ikke nok til å tenke seg om.\n\nStatens vegvesen har i tillegg innført et nytt digitalt system kalt eTeori, som gjør det vanskeligere å pugge seg til bestått. Systemet bruker større variasjon i spørsmålsstilling og oppgaveformer. Prosjektleder Gunn Marit Høistad i Statens vegvesen sa det rett ut: målet er at det skal lønne seg å forstå pensum fremfor å bare øve seg på å bestå prøven.'
+                content: 'Har du nettopp fått beskjeden «ikke bestått», er du i godt selskap. I 2025 ble det tatt over 205 000 teoriprøver i Norge, og 60 % ble bestått.\n\n**Mange pugger svar.** De øver til de kjenner igjen svarene, uten å forstå reglene bak. Da blir det vanskelig når spørsmålet er stilt på en ny måte.\n\n**Noen bruker for kort tid.** Du har 90 minutter på 45 spørsmål. Det er to minutter på hvert, så du har tid til å lese spørsmålet en gang til.'
             },
             {
                 title: 'Hva skjer etter stryk?',
                 type: 'warning',
-                content: 'Du må vente to uker før du kan ta teoriprøven på nytt. Du må bestille ny time og betale ny prøveavgift — sjekk gjeldende pris på vegvesen.no. Det er ingen grense på antall forsøk, men stryk koster deg både tid og penger.\n\nI Vestfold og Telemark strøk 46% av alle som tok prøven i 2024 — omtrent på linje med landsgjennomsnittet på 47%.\n\n[Se alle fakta og krav for ny prøve i vår guide til teoriprøven](/laeringsressurser/teoriproven-bil/)'
+                content: 'Du må vente to uker før du kan ta teoriprøven på nytt. Du må også bestille ny time og betale en gang til.\n\n[Se pris, krav og bestilling i guiden til teoriprøven](/laeringsressurser/teoriproven-bil/)'
             },
             {
-                title: 'De vanligste feilene — og hva du gjør med dem',
+                title: 'De vanligste feilene – og hva du gjør med dem',
                 type: 'info',
-                content: 'Ifølge Amundsen er dette de typiske fallgruvene:\n\n• **Bremselengde og stopplengde** krever at du kan bruke litt matematikk, ikke bare gjenkjenne et svar du har sett før. Mange vet ikke at bremselengden firedobles når farten dobles. Bruk [vår interaktive bremselengde-kalkulator](/laeringsressurser/bremselengde/) for å forstå sammenhengen mellom fart og stopplengde — det er langt mer effektivt enn å pugge tabeller.\n\n• **Vikepliktregler** i kryss og rundkjøringer er det temaet flest bommer på. Det handler ikke om å huske reglene utenat — det handler om å forstå logikken bak hvem som har forkjørsrett og hvorfor. Test deg selv med [vår gratis vikeplikt-quiz](/quiz/vikeplikt/) — 10 spørsmål som dekker de vanligste situasjonene på teoriprøven.\n\n• **Trafikkskilt** du sjelden ser i hverdagen er en klassisk felle. Mange kjenner igjen de vanlige skiltene, men sliter med de mer uvanlige. [Vår skilt-quiz](/quiz/skilt/) og [trafikkskilt-artikkel](/laeringsressurser/skilt/) gir deg målrettet trening på nettopp dette.'
+                content: 'Disse temaene er det mange som sliter med:\n\n• **Bremselengde og stopplengde** krever at du kan bruke litt matematikk, ikke bare gjenkjenne et svar du har sett før. Mange vet ikke at bremselengden firedobles når farten dobles. Bruk [vår interaktive bremselengde-kalkulator](/laeringsressurser/bremselengde/) for å forstå sammenhengen mellom fart og stopplengde – det er langt mer effektivt enn å pugge tabeller.\n\n• **Vikepliktregler** i kryss og rundkjøringer er lette å blande. Finn ut hvorfor den ene må vike for den andre, så slipper du å huske hvert kryss for seg. Test deg selv med [vår gratis vikeplikt-quiz](/quiz/vikeplikt/) – 10 spørsmål som dekker de vanligste situasjonene på teoriprøven.\n\n• **Trafikkskilt** du sjelden ser i hverdagen er en klassisk felle. Mange kjenner igjen de vanlige skiltene, men sliter med de mer uvanlige. [Vår skilt-quiz](/quiz/skilt/) og [trafikkskilt-artikkel](/laeringsressurser/skilt/) gir deg målrettet trening på nettopp dette.'
             },
             {
                 title: 'Slik gjør du det annerledes neste gang',
                 type: 'tip',
-                content: 'De to ukene du har til rådighet er nok — hvis du bruker dem riktig.\n\n1. **Les for å forstå, ikke for å bestå**: Som Amundsen sier: målet er ikke å trykke riktig — det er å forstå hvorfor det er riktig. [Myndighetspyramiden](/laeringsressurser/myndighetspyramiden/) er et system med logikk. Vikeplikt handler om hvem som er i fare. Bremselengde er fysikk og matematikk. Forstår du prinsippet, klarer du spørsmålet uansett hvordan det er formulert i eTeori.\n\n2. **Bruk god tid på selve prøven**: Du har 90 minutter. Bruk dem. Les hvert spørsmål grundig og tenk gjennom hvert alternativ. De som stryker bruker gjennomsnittlig under 20 minutter. De som består bruker tiden de har.\n\n3. **Øv målrettet — ikke generelt**: Ikke generaløv — finn ut hva du er usikker på og angrip det. Hvis du bommet på vikeplikt, ta vikeplikt-quizen. Hvis du slet med bremselengde, bruk kalkulatoren til du forstår matematikken. Målrettet øving på svake punkter er langt mer effektivt enn å ta tilfeldige prøver på nytt.\n\n4. **Test deg selv under realistiske forhold**: Ta hele prøver på 45 spørsmål med tidsbegrensning. Nervøsitet og tidspress er faktorer — tren på dem. [Vår gratis fullprøve](/quiz?mode=eksamen) er bygget opp nøyaktig som den offisielle prøven hos Statens vegvesen.'
+                content: 'De to ukene du har til rådighet er nok – hvis du bruker dem riktig.\n\n1. **Les for å forstå, ikke for å bestå**: Spør deg selv hvorfor svaret er riktig, også når du svarte rett. [Myndighetspyramiden](/laeringsressurser/myndighetspyramiden/) er et system med logikk. Bremselengde er fysikk og matematikk. Forstår du prinsippet, er det lettere å svare når spørsmålet er stilt på en ny måte.\n\n2. **Bruk god tid på selve prøven**: Du har 90 minutter. Bruk dem. Les hvert spørsmål grundig og tenk gjennom hvert alternativ.\n\n3. **Øv målrettet – ikke generelt**: Ikke generaløv – finn ut hva du er usikker på og angrip det. Hvis du bommet på vikeplikt, ta vikeplikt-quizen. Hvis du slet med bremselengde, bruk kalkulatoren til du forstår matematikken. Målrettet øving på svake punkter er langt mer effektivt enn å ta tilfeldige prøver på nytt.\n\n4. **Test deg selv under realistiske forhold**: Ta hele prøver på 45 spørsmål med tidsbegrensning. Nervøsitet og tidspress er faktorer – tren på dem. [Vår gratis fullprøve](/quiz?mode=eksamen) har samme antall spørsmål, samme tid og samme feilgrense som prøven hos Statens vegvesen.'
+            },
+            {
+                title: 'Kilder',
+                type: 'text',
+                content: '- [Statens vegvesen: Teoriprøver og oppkjøringer i 2025](https://www.vegvesen.no/om-oss/presse/aktuelt/2026/01/nesten-150-000-oppkjoringer-i-fjor/)\n- [Statens vegvesen: Gjennomføring av teoriprøven](https://www.vegvesen.no/forerkort/ta-forerkort/teoriprove/gjennomforing-av-teoriproven/)'
             }
         ],
         faq: [
@@ -4907,10 +4848,11 @@ export const theoryArticles: TheoryTopic[] = [
         id: 'tips-eksamen',
         title: 'Hvordan bestå teoriprøven på første forsøk (klasse B)',
         icon: '💡',
-        shortDescription: 'Å bestå teoriprøven handler ikke bare om å pugge flest mulig spørsmål. Du må forstå hvorfor reglene finnes, kjenne igjen typiske feller og øve på en måte som ligner den ekte prøven.',
+        shortDescription: 'Det holder ikke å pugge flest mulig spørsmål. Du må forstå hvorfor reglene finnes, kjenne igjen typiske feller og øve på en måte som ligner den ekte prøven.',
         color: 'var(--apple-yellow)',
         seoTitle: 'Bestå teoriprøven – tips for klasse B | Teori-test.no',
         seoDescription: 'Slik øver du smartere til teoriprøven klasse B. Få fakta om 45 spørsmål, maks 7 feil, pris, vanlige feller, prøvedagen og miniQuiz.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Kort forklart: Slik øker du sjansen for å bestå',
@@ -4925,12 +4867,12 @@ export const theoryArticles: TheoryTopic[] = [
             {
                 title: 'Hva bør du øve mest på?',
                 type: 'text',
-                content: 'Noen temaer går igjen fordi de tester forståelse, ikke bare hukommelse.\n\n**Vikeplikt og høyreregelen**\nVikeplikt er et av de viktigste temaene. Du bør kunne høyreregelen, [vikepliktskilt](/trafikkskilt/vikeplikt-og-forkjorsskilt/), rundkjøringer, gangfelt, buss fra holdeplass og utkjøring fra parkering eller privat vei.\nLes mer: [komplett guide til vikeplikt](/laeringsressurser/vikeplikt/)\n\n**Skilt og vegoppmerking**\nDu må kjenne igjen skilt, men også forstå hva de betyr i praksis. Sperrelinjer, vikelinjer, stopplinjer og kjørefeltpiler kan være avgjørende i bildeoppgaver.\nLes mer: [guide til trafikkskilt](/laeringsressurser/skilt/) og [veimerking](/laeringsressurser/veimerking/)\n\n**Bremselengde og reaksjonstid**\nDette er klassiske teoriprøve-temaer. Du bør forstå forskjellen på reaksjonslengde, bremselengde og stopplengde, og hvordan fart, føre og dekk påvirker risikoen.\nLes mer: [kalkulator for bremselengde](/laeringsressurser/bremselengde/)\n\n**Lys, mørke og sikt**\nMørkekjøring, refleks, nærlys, fjernlys og tåkelys handler om å se og bli sett. Husk at moderne autolys ikke alltid betyr at baklysene er tent.\n\n**Sikkerhetskontroll og kjøretøy**\nDu bør kunne grunnleggende kontroll av dekk, lys, bremser, varsellamper og sikkerhetsutstyr. Dette er nyttig både til teoriprøven og oppkjøringen.'
+                content: 'Noen temaer går igjen fordi de tester forståelse, ikke bare hukommelse.\n\n**Vikeplikt og høyreregelen**\nVikeplikt er et av de viktigste temaene. Du bør kunne høyreregelen, [vikepliktskilt](/trafikkskilt/vikeplikt-og-forkjorsskilt/), rundkjøringer, gangfelt, buss fra holdeplass og utkjøring fra parkering eller privat vei.\nLes mer: [komplett guide til vikeplikt](/laeringsressurser/vikeplikt/)\n\n**Skilt og veioppmerking**\nDu må kjenne igjen skilt, men også forstå hva de betyr i praksis. Sperrelinjer, vikelinjer, stopplinjer og kjørefeltpiler kan være avgjørende i bildeoppgaver.\nLes mer: [guide til trafikkskilt](/laeringsressurser/skilt/) og [veimerking](/laeringsressurser/veimerking/)\n\n**Bremselengde og reaksjonstid**\nDette er klassiske teoriprøve-temaer. Du bør forstå forskjellen på reaksjonslengde, bremselengde og stopplengde, og hvordan fart, føre og dekk påvirker risikoen.\nLes mer: [kalkulator for bremselengde](/laeringsressurser/bremselengde/)\n\n**Lys, mørke og sikt**\nMørkekjøring, refleks, nærlys, fjernlys og tåkelys handler om å se og bli sett. Husk at moderne autolys ikke alltid betyr at baklysene er tent.\n\n**Sikkerhetskontroll og kjøretøy**\nDu bør kunne grunnleggende kontroll av dekk, lys, bremser, varsellamper og sikkerhetsutstyr. Dette er nyttig både til teoriprøven og oppkjøringen.'
             },
             {
                 title: 'Vanlige feil på teoriprøven',
                 type: 'warning',
-                content: 'Mange feil kommer ikke av at eleven ikke kan trafikkreglene, men av at spørsmålet leses for raskt.\n\nSe spesielt etter ord som:\n- ikke\n- alltid\n- aldri\n- må\n- kan\n- bør\n- unntatt\n\nEt spørsmål kan virke lett, men ett lite ord kan snu hele betydningen.\n\nEksempel: "Du kan alltid kjøre forbi en syklist hvis du holder god avstand."\nDette høres nesten riktig ut, men "alltid" gjør påstanden feil. Du må også ha fri sikt, nok plass, riktig fart og ingen hindringer som gjør forbikjøringen farlig.'
+                content: 'Mange feil kommer ikke av at eleven ikke kan trafikkreglene, men av at spørsmålet leses for raskt.\n\nSe spesielt etter ord som:\n- ikke\n- alltid\n- aldri\n- må\n- kan\n- bør\n- unntatt\n\nEt spørsmål kan virke lett, men ett lite ord kan snu hele betydningen.\n\nEksempel: "Du kan alltid kjøre forbi en syklist hvis du holder god avstand."\nDette høres nesten riktig ut, men «alltid» gjør påstanden feil. Du må også ha fri sikt, nok plass, riktig fart og ingen hindringer som gjør forbikjøringen farlig.'
             },
             {
                 title: 'Slik bør du øve de siste 7 dagene',
@@ -4973,8 +4915,8 @@ export const theoryArticles: TheoryTopic[] = [
             },
             {
                 question: 'Hva bør du gjøre hvis et spørsmål virker lett?',
-                options: ['Svare med én gang uten å lese alt', 'Se etter ord som "ikke", "alltid" og "unntatt"', 'Hoppe over spørsmålet', 'Velge det lengste svaret'],
-                correct: 'Se etter ord som "ikke", "alltid" og "unntatt"',
+                options: ['Svare med én gang uten å lese alt', 'Se etter ord som «ikke», «alltid» og «unntatt»', 'Hoppe over spørsmålet', 'Velge det lengste svaret'],
+                correct: 'Se etter ord som «ikke», «alltid» og «unntatt»',
                 explanation: 'Små ord kan endre hele betydningen av spørsmålet.'
             },
             {
@@ -5174,6 +5116,7 @@ export const theoryArticles: TheoryTopic[] = [
         color: 'var(--apple-blue)',
         seoTitle: 'Sikkerhetsutstyr i bil: påbudt utstyr, belte og airbag',
         seoDescription: 'Se hva som er påbudt å ha i bilen, hvordan refleksvest og varseltrekant brukes, og reglene for bilbelte, barnesikring og airbag til teoriprøven.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Sikkerhetsutstyr i bilen',
@@ -5377,7 +5320,7 @@ Les mer om [trafikkuhell og førstehjelp](/laeringsressurser/trafikkuhell-forste
         sources: {
             title: "Kilder",
             type: "text",
-            content: "- **Lovdata:** [Trafikkreglene § 7 nr. 5 – vikeplikt](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747) — «På veg med fartsgrense 60 km i timen eller lavere har kjørende vikeplikt for buss når føreren gir tegn om at bussen skal forlate holdeplass. Bussføreren skal unngå fare.»\n- **Statens vegvesen:** [Temaliste til teoriprøve klasse B](https://www.vegvesen.no/globalassets/forerkort/ta-forerkort/temaliste-til-teoriprove-klasse-b-bokmal.pdf)"
+            content: "- **Lovdata:** [Trafikkreglene § 7 nr. 5 – vikeplikt](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747) – «På veg med fartsgrense 60 km i timen eller lavere har kjørende vikeplikt for buss når føreren gir tegn om at bussen skal forlate holdeplass. Bussføreren skal unngå fare.»\n- **Statens vegvesen:** [Temaliste til teoriprøve klasse B](https://www.vegvesen.no/globalassets/forerkort/ta-forerkort/temaliste-til-teoriprove-klasse-b-bokmal.pdf)"
         },
         miniQuiz: [
             {
@@ -5589,6 +5532,7 @@ Test deg selv i [quizen om vikeplikt](/quiz/vikeplikt/) eller i [vikepliktspille
         color: 'var(--apple-orange)',
         seoTitle: 'Planovergang – hva er det, og når må du stanse?',
         seoDescription: 'En planovergang er der vei og jernbane krysser i samme plan. Se når du må stanse, hva blinkende rødt lys og bom betyr, og skiltene som varsler.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Planovergang på teoriprøven',
@@ -5704,6 +5648,7 @@ Test deg selv i [quizen om vikeplikt](/quiz/vikeplikt/) eller i [vikepliktspille
         color: 'var(--apple-green)',
         seoTitle: 'Elbil i kollektivfelt: regler, underskilt og sambruksfelt',
         seoDescription: 'Se når elbil kan kjøre i kollektivfelt, hva underskilt betyr, forskjellen på kollektivfelt og sambruksfelt, og hva du må kunne til teoriprøven.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Elbil i kollektivfelt',
@@ -5723,7 +5668,7 @@ Test deg selv i [quizen om vikeplikt](/quiz/vikeplikt/) eller i [vikepliktspille
             {
                 title: 'Underskilt er avgjørende',
                 type: 'warning',
-                content: `På teoriprøven er det ofte underskiltet som avgjør svaret. Hvis skiltet under kollektivfeltet begrenser elbil, gjelder begrensningen selv om du kjører elektrisk. Et typisk underskilt kan si "Gjelder ikke elmotorvogn". Tidsangivelser må også leses nøye. Et skilt kan for eksempel gjelde mandag til fredag, bestemte klokkeslett eller bestemte kjøretøygrupper.`
+                content: `På teoriprøven er det ofte underskiltet som avgjør svaret. Hvis skiltet under kollektivfeltet begrenser elbil, gjelder begrensningen selv om du kjører elektrisk. Et typisk underskilt kan si «Gjelder ikke elmotorvogn». Tidsangivelser må også leses nøye. Et skilt kan for eksempel gjelde mandag til fredag, bestemte klokkeslett eller bestemte kjøretøygrupper.`
             },
             {
                 title: 'Tidsbegrensning og motorvei',
@@ -5770,7 +5715,7 @@ På motorvei og motortrafikkvei kan kjøretøy som ikke lovlig kan kjøre over 4
                 answer: 'Nei. Du må fortsatt velge felt hensynsfullt og unngå å hindre kollektivtrafikk eller skape farlige feltskifter.'
             },
             {
-                question: 'Hva betyr underskiltet "Gjelder ikke elmotorvogn"?',
+                question: 'Hva betyr underskiltet «Gjelder ikke elmotorvogn»?',
                 answer: 'Det betyr at elbil og hydrogenbil ikke kan bruke kollektivfeltet der og når underskiltet gjelder.'
             },
             {
@@ -5798,7 +5743,7 @@ På motorvei og motortrafikkvei kan kjøretøy som ikke lovlig kan kjøre over 4
                 explanation: 'Feltskifte krever god observasjon og tydelig tegn.'
             },
             {
-                question: 'Et underskilt sier "Gjelder ikke elmotorvogn". Hva betyr det for elbil?',
+                question: 'Et underskilt sier «Gjelder ikke elmotorvogn». Hva betyr det for elbil?',
                 options: ['Elbil kan fortsatt kjøre der', 'Elbil kan ikke bruke feltet der underskiltet gjelder', 'Bare elbil med passasjer kan kjøre der', 'Det gjelder bare om natten'],
                 correct: 'Elbil kan ikke bruke feltet der underskiltet gjelder',
                 explanation: 'Underskiltet begrenser retten elbil vanligvis har til å bruke kollektivfelt.'
@@ -5816,114 +5761,134 @@ På motorvei og motortrafikkvei kan kjøretøy som ikke lovlig kan kjøre over 4
         id: 'tunnelsikkerhet',
         title: 'Stans i tunnel: har du lov?',
         icon: '🚇',
-        shortDescription: 'Lær hvordan du kjører trygt i tunnel, hva du gjør ved stans eller brann, og hvilke svar som ofte er riktige på teoriprøven.',
+        shortDescription: 'Se når du kan stanse i tunnel, og hva du gjør ved motorstopp, kø og brann.',
         color: 'var(--apple-gray)',
         seoTitle: 'Har du lov til å stanse i tunnel? Regler og sikkerhet',
-        seoDescription: 'Se når det er lov å stanse i tunnel, hva du gjør ved motorstopp, brann, kø, nødblink, havarilomme, nødtelefon og lys i tunnel.',
+        seoDescription: 'Det er forbudt å stanse i tunnel uten at du må. Se hva du gjør ved motorstopp, kø og brann, og om det er lov å snu eller kjøre forbi i tunnel.',
+        author: 'Teori-test.no-redaksjonen',
+        reviewedAgainst: 'Trafikkreglene §§ 11, 12 og 17 (Lovdata) og Statens vegvesen (29.12.2026)',
+        lastUpdated: '2027-01-04',
         sections: [
             {
-                title: 'Har du lov til å stanse i tunnel?',
-                type: 'text',
-                content: `Som hovedregel skal du ikke stanse i tunnel. På teoriprøven er spørsmålet ofte formulert som "har du lov til å stanse i en tunnel?" Riktig tankegang er at stans bare er aktuelt når det er nødvendig, for eksempel ved kø, ulykke, motorstopp eller annen fare.`
-            },
-            {
-                title: 'Kort forklart',
+                title: 'Kort forklart: Har du lov til å stanse i tunnel?',
                 type: 'info',
-                content: `Du har ikke lov til å stanse i tunnel uten grunn. Må du stanse på grunn av kø, motorstopp eller fare, skal du gjøre bilen synlig og varsle riktig. Husk rekkefølgen nødblink, havarilomme hvis mulig og nødtelefon. Ved brann eller røyk må du varsle, følge skilt og komme deg raskt i sikkerhet.`
-            },
-            {
-                title: 'Hva gjør du i ulike situasjoner?',
-                type: 'table',
-                content: `<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Situasjon</th><th style="padding: 12px 8px;">Riktig handling</th><th style="padding: 12px 8px;">Husk</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Vanlig kjøring i tunnel</td><td style="padding: 12px 8px;">Hold avstand, bruk lys og tilpass farten</td><td style="padding: 12px 8px;">Sikt og lysforhold kan endre seg raskt</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Bilen stanser</td><td style="padding: 12px 8px;">Nødblink, havarilomme hvis mulig, nødtelefon</td><td style="padding: 12px 8px;">Nødtelefon gir veitrafikksentralen posisjonen din</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Kø i tunnel</td><td style="padding: 12px 8px;">Hold avstand og følg med på meldinger/skilt</td><td style="padding: 12px 8px;">Ikke tett igjen rommet foran deg</td></tr><tr><td style="padding: 12px 8px;">Brann eller røyk</td><td style="padding: 12px 8px;">Varsle og kom deg i sikkerhet</td><td style="padding: 12px 8px;">Følg nødutganger, skilt og anvisninger</td></tr></tbody></table></div>`
-            },
-            {
-                title: 'Når er stans i tunnel lov?',
-                type: 'warning',
-                content: `Det er forbudt å stanse i tunnel hvis det ikke er nødvendig. Hvis du likevel må stanse på grunn av feil, kø eller ulykke, må du gjøre bilen synlig og varsle riktig. Bruk nødblink, ta på refleksvest før du går ut hvis det er trygt, og bruk nødtelefon der den finnes.`
-            },
-            {
-                title: 'Tunnelvett: før og under kjøring',
-                type: 'tip',
-                content: `Sjekk at lysene er på før du kjører inn. Hold ekstra god avstand, følg med på informasjonsskilt og lytt til radio hvis det kommer meldinger. Ikke kjør inn i tunnel som er stengt med rødt lys, bom eller tydelig skilting.
+                content: `**Nei, du har ikke lov til å velge å stanse i tunnel.** Må du stanse på grunn av kø, motorstopp eller fare, er det noe annet.
 
-Hvis det oppstår kø, hold avstand til bilen foran. Da får nødetater og andre trafikanter mer plass hvis situasjonen utvikler seg.`
+- **Motorstopp:** nødblink, havarilomme og nødtelefon.
+- **Brann eller røyk:** Kom deg ut. Kjør hvis du kan, gå hvis du må.
+- **Snu:** Kjør heller ut, og snu på et trygt sted. På motorvei og motortrafikkvei er det alltid forbudt.
+- **Kjøre forbi:** Det kan være lov hvis sikten, skiltene og oppmerkingen tillater det.`
+            },
+            {
+                title: 'Motorstopp i tunnel: gjør dette',
+                type: 'text',
+                content: `1. **Nødblink:** Slå det på med en gang, så de bak deg ser at noe er galt.
+2. **Havarilomme:** Kjør til en [havarilomme](/trafikkskilt/opplysningsskilt/havarilomme/) hvis bilen klarer det. Hvis ikke, kjører du så langt ut til siden som du kan.
+3. **Nødtelefon:** Bruk [nødtelefonen](/trafikkskilt/serviceskilt/nodtelefon/) i stedet for mobilen. Vegtrafikksentralen ser da hvor i tunnelen du er.
+
+Ta på refleksvesten før du går ut, og hold deg unna trafikken.`,
+                image: {
+                    src: '/images/tunnel-havarilomme-nodtelefon.webp',
+                    width: 1200,
+                    height: 675,
+                    alt: 'En rød bil står i en havarilomme i en tunnel med nødblinken på. Føreren har på refleksvest og snakker i nødtelefonen, under skilt for nødtelefon og brannslokkingsapparat.',
+                    caption: 'Bilen står i havarilommen med nødblink. Føreren bruker nødtelefonen, som står ved skiltene for telefon og brannslokkingsapparat.'
+                }
             },
             {
                 title: 'Brann eller røyk i tunnel',
                 type: 'warning',
-                content: `Ved brann eller røyk skal du varsle og komme deg i sikkerhet. Bruk nødtelefon hvis du kan, fordi den gir riktig posisjon til veitrafikksentralen. Hvis du bruker brannslukningsapparat fra tunnelen, kan det også utløse alarm. Følg nødutgangsskilt og anvisninger, og ikke bli sittende og vente i røyk.`
+                content: `Det viktigste er å komme seg ut. Ikke vent på hjelp.
+
+**Kan du kjøre ut?** Gjør det, og varsle når du er ute.
+
+**Kan du ikke kjøre ut?** Stans ved siden av veien, slå på nødblinken og gå ut av tunnelen. Følg [skiltene til nødutgang](/trafikkskilt/opplysningsskilt/retning-og-avstand-til-nodutgang/) der de finnes.
+
+Bruk nødtelefonen hvis du kan gjøre det trygt. Tar du ut et brannslokkingsapparat i tunnelen, går alarmen hos Vegtrafikksentralen automatisk.`
             },
             {
-                title: 'Typiske teorifeller',
-                type: 'tip',
-                content: `En vanlig felle er å velge mobiltelefon før nødtelefon. Nødtelefonen er ofte bedre i tunnel fordi den forteller veitrafikksentralen hvor du er. En annen felle er å kjøre inn i en tunnel som er stengt med rødt lys eller bom. Rødt lys og stengt tunnel skal respekteres.`
-            },
-            {
-                title: 'Les mer',
+                title: 'Er det lov å snu i en tunnel?',
                 type: 'text',
-                content: `Les mer om [stans og parkering](/laeringsressurser/stans-og-parkering/), [bilens lys](/laeringsressurser/bilens-lys/), [trafikkuhell og førstehjelp](/laeringsressurser/trafikkuhell-forstehjelp/) og [sikkerhetsutstyr](/laeringsressurser/sikkerhetsutstyr/). Se også Statens vegvesen sin side [Trygg i tunnel](https://www.vegvesen.no/trafikkinformasjon/trafikksikkerhet/trygg-i-tunnel/) og Lovdata om [stans og parkering](https://lovdata.no/forskrift/1986-03-21-747/%C2%A717).`
+                content: `Trafikkreglene har ikke et eget forbud mot å snu i tunnel. Likevel er det sjelden lov eller trygt:
+
+- **Motorvei og motortrafikkvei:** Det er alltid forbudt å snu og rygge, også i tunnelene.
+- **Andre veier:** Du må ha god nok sikt og være sikker på at det ikke oppstår fare. Du kan heller ikke krysse en sperrelinje.
+
+Har du kjørt feil, fortsetter du ut av tunnelen og snur på et trygt sted.`
+            },
+            {
+                title: 'Er det lov å kjøre forbi i en tunnel?',
+                type: 'text',
+                content: `Ja, det kan være lov. Det er ikke tunnelen som avgjør, men sikten, skiltene og oppmerkingen.
+
+- **Trafikk i begge retninger:** Du kan ikke kjøre forbi hvis det er [skilt om forbikjøring forbudt](/trafikkskilt/forbudsskilt/forbikjoring-forbudt/), hvis du må krysse en sperrelinje, eller hvis sikten er hindret.
+- **To felt i din retning:** Da kan du bruke feltet til venstre når det er fritt og ikke er skiltet forbud.
+
+Er du i tvil, venter du til du er ute. Les mer om [forbikjøring](/laeringsressurser/forbikjoring/).`
+            },
+            {
+                title: 'Før du kjører inn, og hvis det blir kø',
+                type: 'tip',
+                content: `- Kjør aldri inn hvis bommen er nede eller det røde lyset blinker. Da er tunnelen stengt.
+- Sjekk at nærlysene er på, også bak.
+- Hold god avstand, også når køen står stille. Da har du plass til å komme deg unna.
+- Hør på radioen. Der kan det komme beskjeder hvis noe skjer.
+- Legg merke til hvor nødtelefonene og nødutgangene er.`
+            },
+            {
+                title: 'Les mer og kilder',
+                type: 'text',
+                content: `Les også om [stans og parkering](/laeringsressurser/stans-og-parkering/), [bilens lys](/laeringsressurser/bilens-lys/) og [trafikkuhell og førstehjelp](/laeringsressurser/trafikkuhell-forstehjelp/).
+
+- [Statens vegvesen: Tunnelsikkerhet](https://www.vegvesen.no/trafikkinformasjon/trafikksikkerhet/kampanjer/tunnelsikkerhet/)
+- [Statens vegvesen: Brann i tunnel](https://www.vegvesen.no/trafikkinformasjon/trafikksikkerhet/sikker-i-tunnel/brann-i-tunnel/)
+- [Lovdata: Trafikkreglene](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747)`
             }
         ],
         faq: [
             {
-                question: 'Hva gjør du hvis bilen stanser i tunnel?',
-                answer: 'Sett på nødblink, prøv å komme deg til havarilomme hvis mulig, ta på refleksvest hvis du må ut, og bruk nødtelefon der den finnes.'
+                question: 'Hvorfor bør du bruke nødtelefonen og ikke mobilen?',
+                answer: 'Nødtelefonen går rett til Vegtrafikksentralen, og de ser hvor i tunnelen du er. Med mobilen må du forklare det selv.'
             },
             {
-                question: 'Hvorfor bør du bruke nødtelefon i tunnel?',
-                answer: 'Nødtelefonen gir veitrafikksentralen informasjon om hvilken tunnel du er i og hvor i tunnelen du ringer fra.'
+                question: 'Hva gjør du hvis du ikke når en havarilomme?',
+                answer: 'Kjør så langt ut til siden som du kan, og slå på nødblinken. Bruk nærmeste nødtelefon hvis du kan gå dit trygt.'
             },
             {
-                question: 'Er det lov å stanse i tunnel?',
-                answer: 'Det er forbudt å stanse i tunnel hvis det ikke er nødvendig. Ved feil, kø eller ulykke må du stanse så trygt som mulig og varsle.'
-            },
-            {
-                question: 'Har du lov til å stanse i en tunnel?',
-                answer: 'Bare hvis det er nødvendig, for eksempel ved kø, ulykke, motorstopp eller fare. Du skal ikke stanse i tunnel uten grunn.'
-            },
-            {
-                question: 'Hva gjør du ved røyk eller brann i tunnel?',
-                answer: 'Varsle, følg skilt og anvisninger, og kom deg raskt i sikkerhet. Ikke bli sittende og vente hvis røyk eller brann gjør situasjonen farlig.'
-            },
-            {
-                question: 'Hva er en enkel huskeregel ved stans i tunnel?',
-                answer: 'Nødblink, havarilomme hvis mulig og nødtelefon. Deretter følger du anvisninger og vurderer om du må forlate bilen.'
-            },
-            {
-                question: 'Hvorfor bør du lytte til radio i tunnel?',
-                answer: 'Ved hendelser kan det komme viktige meldinger om stengt tunnel, kø, brann eller evakuering.'
+                question: 'Hva betyr rødt blinkende lys foran en tunnel?',
+                answer: 'Tunnelen er stengt. Du skal stanse og vente, også hvis du ikke ser noe galt.'
             }
         ],
         miniQuiz: [
             {
-                question: 'Hva er riktig hvis bilen stanser i tunnel?',
-                options: ['Slå av lysene for å spare strøm', 'Bruke nødblink og varsle via nødtelefon hvis mulig', 'Bli sittende uten å varsle', 'Rygge langt tilbake til åpningen'],
-                correct: 'Bruke nødblink og varsle via nødtelefon hvis mulig',
-                explanation: 'Nødblink gjør bilen synlig, og nødtelefonen gir riktig posisjon til veitrafikksentralen.'
+                question: 'Bilen mister kraft inne i en tunnel, men ruller fortsatt. Du ser en havarilomme 100 meter foran deg. Hva gjør du?',
+                options: ['Jeg stanser med en gang og ringer med mobilen', 'Jeg slår på nødblinken og ruller inn i havarilommen', 'Jeg rygger tilbake til tunnelåpningen', 'Jeg stanser i feltet og setter ut varseltrekanten'],
+                correct: 'Jeg slår på nødblinken og ruller inn i havarilommen',
+                explanation: 'Slå på nødblinken først, så trafikken bak er advart. I havarilommen står bilen utenfor kjørefeltet. Derfra bruker du nødtelefonen.'
             },
             {
-                question: 'Hva bør du gjøre før du kjører inn i tunnel?',
-                options: ['Øke farten', 'Sjekke lys, avstand og trafikken foran', 'Slå av nærlys', 'Ligge tett bak bilen foran'],
-                correct: 'Sjekke lys, avstand og trafikken foran',
-                explanation: 'God avstand og riktig lys er viktig i tunnel.'
+                question: 'Hvorfor bør du bruke nødtelefonen i tunnelen i stedet for mobilen?',
+                options: ['Den kobler deg rett til nærmeste brannstasjon', 'Den stenger tunnelen når du løfter av røret', 'Den er den eneste telefonen som virker i tunneler', 'Den viser Vegtrafikksentralen hvor i tunnelen du er'],
+                correct: 'Den viser Vegtrafikksentralen hvor i tunnelen du er',
+                explanation: 'Nødtelefonen går til Vegtrafikksentralen, som ser hvor du ringer fra. Da kan de sende hjelp til riktig sted og varsle andre.'
             },
             {
-                question: 'Hva betyr rødt lys eller bom før tunnel?',
-                options: ['Kjør hvis du ikke ser andre biler', 'Tunnelen er stengt, du skal ikke kjøre inn', 'Bare lastebiler må stoppe', 'Kjør sakte inn'],
-                correct: 'Tunnelen er stengt, du skal ikke kjøre inn',
-                explanation: 'Rødt lys og bom skal respekteres.'
+                question: 'Du ser røyk foran deg i tunnelen, og bilene foran står fast. Du kan ikke kjøre ut. Hva gjør du?',
+                options: ['Jeg stanser ved siden, slår på nødblinken og går ut av tunnelen', 'Jeg lukker vinduene og venter i bilen på hjelp', 'Jeg blir ved bilen til brannvesenet kommer', 'Jeg kjører nærmere for å se hva som brenner'],
+                correct: 'Jeg stanser ved siden, slår på nødblinken og går ut av tunnelen',
+                explanation: 'Røyk kan spre seg raskt i en tunnel. Kan du ikke kjøre ut, skal du komme deg ut til fots og ikke vente i bilen.'
             },
             {
-                question: 'Har du lov til å stanse i tunnel uten grunn?',
-                options: ['Ja, hvis du bare stanser kort', 'Nei, stans er bare aktuelt når det er nødvendig', 'Ja, hvis nødblink er på', 'Ja, hvis du står nær tunnelåpningen'],
-                correct: 'Nei, stans er bare aktuelt når det er nødvendig',
-                explanation: 'Stans i tunnel er forbudt uten nødvendig grunn. Ved feil, kø eller fare må du varsle og sikre riktig.'
+                question: 'Du oppdager at du har kjørt feil inne i en tunnel på en motortrafikkvei. Hva er riktig?',
+                options: ['Jeg snur hvis det ikke kommer biler', 'Jeg snur i en havarilomme', 'Jeg fortsetter ut av tunnelen og finner et trygt sted å snu', 'Jeg rygger med nødblinken på'],
+                correct: 'Jeg fortsetter ut av tunnelen og finner et trygt sted å snu',
+                explanation: 'Det er forbudt å snu og rygge på motortrafikkvei, også i tunnel. Du må også ut av motortrafikkveien før du kan snu.'
             },
             {
-                question: 'Hvorfor er nødtelefon ofte bedre enn mobiltelefon i tunnel?',
-                options: ['Den gir riktig posisjon til veitrafikksentralen', 'Den gjør bilen raskere', 'Den virker som brannslukker', 'Den åpner alltid bommen automatisk'],
-                correct: 'Den gir riktig posisjon til veitrafikksentralen',
-                explanation: 'Nødtelefonen er knyttet til tunnelen og hjelper veitrafikksentralen å finne riktig sted.'
+                question: 'Det røde lyset blinker foran en tunnel, men bommen er oppe. Hva gjør du?',
+                options: ['Jeg kjører sakte inn med nødblinken på', 'Jeg stanser og venter til lyset slukker', 'Jeg kjører inn hvis bilen foran gjør det', 'Jeg kjører inn, for det er bommen som gjelder'],
+                correct: 'Jeg stanser og venter til lyset slukker',
+                explanation: 'Rødt blinkende lys betyr at tunnelen er stengt. Det gjelder også når bommen ikke har gått ned ennå.'
             }
         ]
     },
@@ -6118,7 +6083,7 @@ Hvis det oppstår kø, hold avstand til bilen foran. Da får nødetater og andre
                 title: 'Er nærlys og kjørelys det samme?',
                 type: 'text',
                 image: { src: '/bilens_lys_hovedbilde.png', alt: 'Frontlykter på en personbil', caption: 'Kjørelys gjør bilen synlig. I mørket trenger du lys som også belyser veien.' },
-                content: 'Nei, ikke helt. Kjørelys er en fellesbetegnelse: nærlys kan brukes som kjørelys. Egne kjørelys (DRL), ofte LED-striper, gjør bilen synlig i dagslys, men erstatter ikke nærlys som belysning av veien i mørket. Baklysene er heller ikke alltid tent med DRL.\n\n### Autolys i tunnel og dårlig sikt\nAutolys er praktisk, men du kan ikke stole blindt på automatikken. Sensoren kan reagere for sent, eller bilen kan ha lys foran uten at baklysene er tent.\n\nDette er spesielt viktig ved:\n\n- tunnel\n- regn\n- snø\n- tåke\n- skumring\n- gråvær\n- mørk vei med mye skygge\n\nEt godt eksempel er når du kjører inn i tunnel på dagtid. Bilen kan se “opplyst” ut foran, men baklysene kan fortsatt være av. Da blir du vanskeligere å se bakfra.\n\nTil teoriprøven bør du huske dette: Føreren har ansvaret, ikke automatikken. Er du usikker, slå på nærlys manuelt.'
+                content: 'Nei, ikke helt. Kjørelys er en fellesbetegnelse: nærlys kan brukes som kjørelys. Egne kjørelys (DRL), ofte LED-striper, gjør bilen synlig i dagslys, men erstatter ikke nærlys som belysning av veien i mørket. Baklysene er heller ikke alltid tent med DRL.\n\n### Autolys i tunnel og dårlig sikt\nAutolys er praktisk, men du kan ikke stole blindt på automatikken. Sensoren kan reagere for sent, eller bilen kan ha lys foran uten at baklysene er tent.\n\nDette er spesielt viktig ved:\n\n- tunnel\n- regn\n- snø\n- tåke\n- skumring\n- gråvær\n- mørk vei med mye skygge\n\nEt godt eksempel er når du kjører inn i tunnel på dagtid. Bilen kan se «opplyst» ut foran, men baklysene kan fortsatt være av. Da blir du vanskeligere å se bakfra.\n\nTil teoriprøven bør du huske dette: Føreren har ansvaret, ikke automatikken. Er du usikker, slå på nærlys manuelt.'
             },
             {
                 title: 'Hvor langt lyser nærlyset?',
@@ -6133,7 +6098,7 @@ Hvis det oppstår kø, hold avstand til bilen foran. Da får nødetater og andre
             {
                 title: 'Når kan du bruke tåkelys?',
                 type: 'text',
-                content: 'Tåkelys foran lyser lavt og bredt. De kan være nyttige ved tåke, kraftig snøvær eller svært dårlig sikt.\n\nDen viktige regelen er enkel: Tåkelys foran skal ikke brukes sammen med nærlys.\n\nPå dagtid kan tåkelys brukes som kjørelys i stedet for nærlys, men ikke som “ekstra lys” sammen med nærlys. Det kan blende og forstyrre andre trafikanter.\n\nKurvelys hjelper bilen å lyse opp svingen ved lav fart. På nyere biler styres dette ofte automatisk. Det er ikke et lys du bruker fritt for å få mer lys i vanlig kjøring.'
+                content: 'Tåkelys foran lyser lavt og bredt. De kan være nyttige ved tåke, kraftig snøvær eller svært dårlig sikt.\n\nDen viktige regelen er enkel: Tåkelys foran skal ikke brukes sammen med nærlys.\n\nPå dagtid kan tåkelys brukes som kjørelys i stedet for nærlys, men ikke som «ekstra lys» sammen med nærlys. Det kan blende og forstyrre andre trafikanter.\n\nKurvelys hjelper bilen å lyse opp svingen ved lav fart. På nyere biler styres dette ofte automatisk. Det er ikke et lys du bruker fritt for å få mer lys i vanlig kjøring.'
             },
             {
                 title: 'Andre lys: baklys, bremselys, blinklys og nødblink',
@@ -6143,7 +6108,7 @@ Hvis det oppstår kø, hold avstand til bilen foran. Da får nødetater og andre
             {
                 title: 'Dette bør du huske om bilens lys',
                 type: 'warning',
-                content: '“Kjørelys er alltid nok.”\n\nFeil. I tunnel, mørke og dårlig sikt må du passe på at også baklysene er tent.\n\n“Tåkelys og nærlys gir ekstra god sikt.”\n\nFeil. Tåkelys foran skal ikke brukes sammen med nærlys.\n\n“Fjernlys er best når det er mørkt.”\n\nBare hvis du ikke blender andre.\n\n“Nødblink betyr at jeg kan stoppe hvor jeg vil.”\n\nFeil. Nødblink varsler fare, men gjør ikke en farlig eller ulovlig stans grei.\n\n“Autolys ordner alt.”\n\nFeil. Du som fører må kontrollere at riktig lys er tent.\n\nØv videre med en [ekspresstest](/quiz?mode=hurtig), og les om [mørkekjøring](/laeringsressurser/lysbruk-morkekjoring/).'
+                content: '«Kjørelys er alltid nok.»\n\nFeil. I tunnel, mørke og dårlig sikt må du passe på at også baklysene er tent.\n\n«Tåkelys og nærlys gir ekstra god sikt.»\n\nFeil. Tåkelys foran skal ikke brukes sammen med nærlys.\n\n«Fjernlys er best når det er mørkt.»\n\nBare hvis du ikke blender andre.\n\n«Nødblink betyr at jeg kan stoppe hvor jeg vil.»\n\nFeil. Nødblink varsler fare, men gjør ikke en farlig eller ulovlig stans grei.\n\n«Autolys ordner alt.»\n\nFeil. Du som fører må kontrollere at riktig lys er tent.\n\nØv videre med en [ekspresstest](/quiz?mode=hurtig), og les om [mørkekjøring](/laeringsressurser/lysbruk-morkekjoring/).'
             }
         ],
         sources: {
@@ -6217,147 +6182,118 @@ Hvis det oppstår kø, hold avstand til bilen foran. Da får nødetater og andre
         id: 'vanlige-feil-teoriproven',
         title: '10 vanlige feil på teoriprøven klasse B',
         icon: '⚠️',
-        shortDescription: 'Se 10 vanlige feil på teoriprøven klasse B. Lær hva du bør øve på.',
+        shortDescription: 'Du kan reglene, men overser skiltet i bakgrunnen eller et lite «ikke» i spørsmålet. Her er ti vanlige teorifeller og tips til hva du bør øve på. Lenger ned finner du [sju eksempler fra våre egne prøver](/laeringsressurser/vanlige-feil-teoriproven/#hva-bommer-folk-pa-hos-teori-test-no).',
         color: 'var(--apple-red)',
         seoTitle: '10 vanlige feil på teoriprøven klasse B | Teori-test.no',
-        seoDescription: '43 % stryker på teoriprøven klasse B hvert år. Se de 10 vanligste feilene: vikeplikt, rundkjøring, skilt og bremselengde – og lær hva du bør øve på.',
+        seoDescription: 'Hvor mange feil kan du ha på teoriprøven? Se 10 vanlige feil i klasse B, hva du bør øve på og eksempler fra våre egne øvingsprøver.',
+        author: 'Teori-test.no-redaksjonen',
+        lastUpdated: '2027-01-04',
         sections: [
             {
-                title: '10 vanlige feil på teoriprøven klasse B',
-                type: 'text',
-                content: 'Mange stryker ikke fordi de aldri har øvd, men fordi de bommer på typiske teorifeller. På teoriprøven klasse B må du forstå reglene i konkrete situasjoner, ikke bare kjenne ordene.\n\nI 2024 ble det gjennomført 218 460 teoriprøver i Norge, og 57 prosent ble bestått, ifølge Statens vegvesen. For klasse B har prøven 45 spørsmål, du får 90 minutter, og du må ha minst 38 riktige. Det betyr at du kan ha maks 7 feil.'
-            },
-            {
-                title: 'Direkte svar',
+                title: 'Kort forklart: Hvor mange feil kan du ha på teoriprøven?',
                 type: 'info',
-                content: 'Vanlige feil på teoriprøven klasse B handler ofte om vikeplikt, rundkjøring, privat vei og parkering, skilt, stopplikt, buss og trikk, bremselengde, følgeavstand, vegoppmerking og lesing av spørsmål. Listen under er basert på typiske teorifeller, Statens vegvesens temalister og research, ikke offisiell feilstatistikk per tema.\n\nPrøven har 45 spørsmål, og du kan ha maks 7 feil. Pris, tid og bestilling står i [alt om teoriprøven](/laeringsressurser/teoriproven-bil/).\n\n![Infografikk med 10 vanlige feil på teoriprøven klasse B, blant annet vikeplikt, rundkjøring, skilt, bremselengde, følgeavstand og lesefeil](/vanlige-feil-teoriproven-infografikk.png)'
+                content: 'Du kan ha **maks 7 feil**. Teoriprøven for klasse B har 45 spørsmål, så du må ha minst 38 riktige på 90 minutter.\n\n- **Reglene som ofte blandes:** vikeplikt og stopplikt, reaksjonslengde og bremselengde.\n- **Det som ofte overses:** skilt i bakgrunnen, linjer i veien og små ord som «ikke» og «må».\n- **Slik blir du bedre:** Øv på situasjoner, og finn ut hvorfor du bommet.\n\nLes mer om [pris, bestilling og gjennomføring av teoriprøven](/laeringsressurser/teoriproven-bil/).'
             },
             {
-                title: 'Kort forklart',
-                type: 'warning',
-                content: 'Dette bør du øve ekstra på:\n\n- vikeplikt i kryss uten skilt\n- rundkjøring, feltvalg og blinklys\n- utkjøring fra privat vei, parkering og bensinstasjon\n- skiltgrupper og prioritetsskilt\n- bremselengde, reaksjonslengde og stoppavstand\n- følgeavstand og fartstilpasning\n- vegoppmerking og feltskifte\n- nøkkelord i spørsmålene, som “ikke”, “alltid”, “kan” og “må”\n\nLes også:\n[Vikeplikt](/laeringsressurser/vikeplikt/), [rundkjøring](/laeringsressurser/rundkjoring/), [skilt](/laeringsressurser/skilt/) og [bremselengde](/laeringsressurser/bremselengde/).'
+                title: 'Hva bør du øve på?',
+                type: 'component',
+                component: 'Feiloversikt',
+                content: 'På teoriprøven må du bruke det du kan i konkrete situasjoner. Du kjenner kanskje høyreregelen, men gjelder den når bilen til høyre kommer fra en bensinstasjon? Velg et tema for å se hva du bør legge merke til.'
             },
             {
-                title: 'Oversikt: 10 vanlige feil og øvetiltak',
-                type: 'table',
-                content: `<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Rang</th><th style="padding: 12px 8px;">Feiltype</th><th style="padding: 12px 8px;">Estimert hyppighet</th><th style="padding: 12px 8px;">Slik øver du</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">1</td><td style="padding: 12px 8px;">Høyreregelen i kryss uten skilt</td><td style="padding: 12px 8px;">Svært høy</td><td style="padding: 12px 8px;">Øv på uregulerte kryss og spør alltid: kommer noen fra høyre?</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">2</td><td style="padding: 12px 8px;">Rundkjøring</td><td style="padding: 12px 8px;">Svært høy</td><td style="padding: 12px 8px;">Del opp øvingen: innkjøring, feltvalg, vikeplikt, blinklys og utkjøring</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">3</td><td style="padding: 12px 8px;">Utkjøring fra privat vei, parkering eller bensinstasjon</td><td style="padding: 12px 8px;">Høy</td><td style="padding: 12px 8px;">Husk hovedregelen: ut fra område betyr ofte vikeplikt</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">4</td><td style="padding: 12px 8px;">Skiltforveksling</td><td style="padding: 12px 8px;">Høy</td><td style="padding: 12px 8px;">Lær skiltgruppene først: fare, forbud, påbud, opplysning og vikeplikt</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">5</td><td style="padding: 12px 8px;">Stopplikt og prioritetsskilt</td><td style="padding: 12px 8px;">Høy</td><td style="padding: 12px 8px;">Tren på forskjellen mellom vikeplikt, stopplikt og forkjørsvei</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">6</td><td style="padding: 12px 8px;">Buss, trikk og særregler</td><td style="padding: 12px 8px;">Middels-høy</td><td style="padding: 12px 8px;">Repeter buss fra holdeplass, trikk og situasjoner der særregler gjelder</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">7</td><td style="padding: 12px 8px;">Bremselengde, reaksjonslengde og stoppavstand</td><td style="padding: 12px 8px;">Høy</td><td style="padding: 12px 8px;">Forstå forskjellen på reaksjon, bremsing og total stoppavstand</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">8</td><td style="padding: 12px 8px;">Følgeavstand og fartstilpasning</td><td style="padding: 12px 8px;">Middels-høy</td><td style="padding: 12px 8px;">Bruk tresekundersregelen og øk avstanden ved dårlig sikt eller glatt vei</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">9</td><td style="padding: 12px 8px;">Vegoppmerking, sperrelinje og feltskifte</td><td style="padding: 12px 8px;">Middels-høy</td><td style="padding: 12px 8px;">Sammenlign sperrelinje, varsellinje, feltpiler og regler for feltskifte</td></tr><tr><td style="padding: 12px 8px;">10</td><td style="padding: 12px 8px;">Leser feil, overser nøkkelord eller gjetter for tidlig</td><td style="padding: 12px 8px;">Middels-høy</td><td style="padding: 12px 8px;">Les spørsmålet to ganger og se etter ord som "ikke", "alltid", "kan" og "må"</td></tr></tbody></table></div>`
-            },
-            {
-                title: '1. Høyreregelen i kryss uten skilt',
+                title: '1. Vikeplikt i kryss uten skilt',
                 type: 'text',
-                content: 'En vanlig feil er å tro at den største eller retteste veien automatisk har prioritet. Det stemmer ikke.\n\nI kryss uten skilt, trafikklys eller oppmerking gjelder høyreregelen. Da skal du vike for trafikk fra høyre, selv om veien du kjører på virker større.\n\n**Hvorfor mange bommer:**\nKandidaten ser på veibredde, retning eller “hvem som virker mest naturlig først”, i stedet for å spørre: finnes det regulering her?\n\n**Slik tenker du riktig:**\nFinn først ut om krysset er regulert. Hvis det ikke er skilt, lys eller oppmerking, sjekk høyre side.'
+                content: 'En vanlig feil er å tro at den største eller retteste veien automatisk har forkjørsrett. I et uregulert kryss mellom to vanlige veier gjelder [høyreregelen](/laeringsressurser/vikeplikt/). Du må vike for trafikk fra høyre, selv om veien du kjører på virker større.\n\n**Se hvor bilen kommer fra.** En bil som kjører ut fra en parkeringsplass, bensinstasjon eller gårdsplass, har vikeplikt for trafikken på veien. Det samme gjelder ved utkjøring fra en gårdsvei eller annen vei som ikke er åpen for alminnelig ferdsel. At veien er privat, avgjør ikke alene hvem som skal vike.'
             },
             {
-                title: '2. Rundkjøring: vikeplikt, feltvalg og blinklys',
+                title: '2. Rundkjøring, feltvalg og blinklys',
                 type: 'text',
-                content: 'Rundkjøring er vanskelig fordi flere regler brukes samtidig. Du må tenke på plassering, vikeplikt, feltvalg, blinklys og andre trafikanter.\n\nSom hovedregel skal du vike for trafikk som allerede er inne i rundkjøringen når du møter [vikepliktskilt](/trafikkskilt/vikeplikt-og-forkjorsskilt/) før innkjøring. Du skal også blinke tydelig når du skal ut.\n\n**Hvorfor mange bommer:**\nDe blander innkjøring, feltvalg og utkjøring i én vurdering. Da blir spørsmålet fort mer komplisert enn det ser ut.\n\n**Slik tenker du riktig:**\nDel rundkjøringen i fire: før innkjøring, inne i rundkjøringen, eventuelt feltskifte, og utkjøring.'
+                content: 'I en [rundkjøring](/laeringsressurser/rundkjoring/) må du tenke på plassering, vikeplikt, feltvalg og blinklys. Det er lett å blande sammen det som skjer på vei inn, og det som skjer på vei ut.\n\n- **Før du kjører inn**, se etter skilt og piler i veibanen. Vikepliktskiltet betyr at du må vike for trafikken i rundkjøringen.\n- **Skal du skifte felt**, må du vike for trafikken i feltet du vil inn i.\n- **Når du skal ut**, blinker du til høyre. Skal du ta første avkjøring, blinker du før du kjører inn.'
             },
             {
-                title: '3. Utkjøring fra privat vei, parkering eller bensinstasjon',
+                title: '3. Stopplikt og vikeplikt',
                 type: 'text',
-                content: 'Mange glemmer at utkjøring fra privat område ofte gir vikeplikt. Det gjelder for eksempel når du kjører ut fra parkeringsplass, bensinstasjon, gårdsplass eller privat vei.\n\n**Hvorfor mange bommer:**\nSituasjonen ser “ledig” ut, og da svarer noen ut fra magefølelse i stedet for regel.\n\n**Slik tenker du riktig:**\nHusk denne regelen: ut fra område = regn med vikeplikt.'
+                content: 'Ved et vanlig vikepliktskilt kan du kjøre videre uten å stanse hvis du har god oversikt og veien er klar. Ved [STOPP-skilt](/trafikkskilt/vikeplikt-og-forkjorsskilt/stopp/) skal du **stanse helt**, selv om du ikke ser andre biler.\n\nStans like foran stopplinjen. Hvis det ikke er noen stopplinje i krysset, stanser du så nær den kryssende veien som mulig.\n\n**Et tips når du øver på skilt** er å se på formen og fargen først. Fareskilt varsler fare, [forbudsskilt](/trafikkskilt/forbudsskilt/) forteller hva som er forbudt, og [påbudsskilt](/trafikkskilt/pabudsskilt/) forteller hva du må gjøre.'
             },
             {
-                title: '4. Forveksler skiltgrupper',
+                title: '4. Buss fra holdeplass',
                 type: 'text',
-                content: 'Skilt handler ikke bare om å pugge enkeltskilt. Du må forstå systemet.\n\nFareskilt varsler fare. [Forbudsskilt](/trafikkskilt/forbudsskilt/) forteller hva som er forbudt. [Påbudsskilt](/trafikkskilt/pabudsskilt/) forteller hva du må gjøre. [Opplysningsskilt](/trafikkskilt/opplysningsskilt/) gir informasjon.\n\n**Hvorfor mange bommer:**\nDe prøver å huske hvert skilt alene, uten å forstå form og farge først.\n\n**Slik tenker du riktig:**\nLær rekkefølgen: form → kategori → betydning. Da blir enkeltskiltene lettere.'
+                content: 'Bussen står på holdeplassen med venstre blinklys på. Må du slippe den ut? Se etter **fartsgrensen** på bildet.\n\nPå vei med fartsgrense 60 km/t eller lavere har du vikeplikt når bussføreren gir tegn om at bussen skal forlate holdeplassen. Bussføreren skal samtidig unngå fare. [Se eksempler med buss fra holdeplass](/laeringsressurser/buss-fra-holdeplass/).'
             },
             {
-                title: '5. Glemmer full stans ved STOPP-skilt',
+                title: '5. Trikk i kryss',
                 type: 'text',
-                content: 'STOPP-skilt betyr at du skal stanse helt. Det gjelder selv om du ikke ser trafikk akkurat der og da.\n\n**Hvorfor mange bommer:**\nDe blander vikeplikt og stopplikt. Ved vikeplikt må du gi plass. Ved stopplikt må du først stanse helt.\n\n**Slik tenker du riktig:**\nSTOPP betyr full stopp først, vurdering etterpå.'
+                content: 'Trikken kommer fra venstre. En vanlig feil er å bruke høyreregelen slik du ville gjort hvis du møtte en bil.\n\nSom bilfører skal du som hovedregel **gi trikken fri vei** og stanse om nødvendig. Se også etter skilt og signaler som regulerer krysset. [Les mer om trikk og vikeplikt](/laeringsressurser/trikk-og-vikeplikt/).'
             },
             {
-                title: '6. Buss og trikk',
+                title: '6. Bremselengde når farten øker',
                 type: 'text',
-                content: 'Buss og trikk har særregler som ofte skaper usikkerhet. Når fartsgrensen er 60 km/t eller lavere, skal du normalt gi buss mulighet til å kjøre ut fra holdeplass når den gir tegn. Det må likevel skje uten fare.\n\nFor trikk må du være ekstra oppmerksom, fordi trikk ofte har prioritet og ikke kan svinge unna slik en bil kan.\n\n**Hvorfor mange bommer:**\nDe svarer enten for absolutt eller for passivt: “bussen kan alltid kjøre” eller “jeg trenger aldri å slippe den ut”.\n\n**Slik tenker du riktig:**\nSe etter fartsgrense, tegn fra bussen og om situasjonen kan løses trygt.'
+                content: 'Bremselengden er strekningen bilen kjører fra du begynner å bremse til den står stille. Mange tror at dobbelt så høy fart gir dobbelt så lang bremselengde.\n\nUnder like forhold gir dobbel fart omtrent **fire ganger så lang bremselengde**. Bruker du 10 meter på å bremse fra 40 km/t, blir det omtrent 40 meter fra 80 km/t. [Prøv bremselengdekalkulatoren](/laeringsressurser/bremselengde/).'
             },
             {
-                title: '7. Bremselengde, reaksjonslengde og stoppavstand',
+                title: '7. Reaksjonstid og stopplengde',
                 type: 'text',
-                content: 'Dette er en klassisk teorifelle. Reaksjonslengde er strekningen bilen kjører mens du oppfatter fare og reagerer. Bremselengde er strekningen bilen bruker på å stoppe etter at du bremser. Stoppavstand er summen av begge.\n\n**Hvorfor mange bommer:**\nDe tror bremselengden øker litt når farten øker. I virkeligheten øker bremselengden kraftig. Dobbel fart kan gi omtrent firedoblet bremselengde under like forhold.\n\n**Slik tenker du riktig:**\nSkille alltid mellom reaksjon, bremsing og total stoppavstand.'
+                content: 'Du ser en hindring og bruker ett sekund på å reagere. I 80 km/t har bilen allerede kjørt omtrent 22 meter før du begynner å bremse.\n\n**Hva spør oppgaven om?** [Reaksjonslengden](/laeringsressurser/reaksjonstid/) er strekningen du kjører mens du reagerer. Skal du finne stopplengden, må du legge sammen reaksjonslengden og bremselengden.'
             },
             {
                 title: '8. Følgeavstand og fartstilpasning',
                 type: 'text',
-                content: 'For kort avstand gir mindre tid til å oppdage fare og reagere. En vanlig huskeregel er tresekundersregelen: Når bilen foran passerer et punkt, bør det gå minst tre sekunder før du passerer samme punkt.\n\n**Hvorfor mange bommer:**\nDe tenker meter i stedet for tid, og glemmer at avstanden må økes ved høy fart, mørke, regn, snø eller glatt vei.\n\n**Slik tenker du riktig:**\nBruk tre sekunder som minimum under gode forhold. Øk avstanden når forholdene blir dårligere.'
+                content: 'For kort avstand gir deg mindre tid til å oppdage fare og reagere. En vanlig huskeregel er **tresekundersregelen**.\n\nVelg et fast punkt, for eksempel et skilt. Når bilen foran passerer skiltet, begynner du å telle. Under gode forhold bør det gå minst tre sekunder før du passerer samme punkt. Øk avstanden når sikten eller veigrepet blir dårligere.'
             },
             {
-                title: '9. Vegoppmerking, sperrelinje og feltskifte',
+                title: '9. Veioppmerking, sperrelinje og feltskifte',
                 type: 'text',
-                content: 'Vegoppmerking kan avgjøre hva du har lov til å gjøre. Sperrelinje, varsellinje, kjørefelt, piler og gangfelt kan endre hele situasjonen.\n\n**Hvorfor mange bommer:**\nDe ser på trafikken, men overser linjene i veien. På teoriprøven er oppmerkingen ofte nøkkelen.\n\n**Slik tenker du riktig:**\nLes veien som et skilt. Spør: Hva forteller linjene meg før jeg velger svar?'
+                content: 'Det er lett å se på bilene og overse linjene i veien. Selv om det er god plass i nabofeltet, kan en sperrelinje hindre deg i å skifte felt.\n\nSe etter piler og linjer i kjørefeltet ditt. Er det en heltrukken og en stiplet linje ved siden av hverandre, må du se hvilken linje som er nærmest deg. [Se forskjellen på sperrelinje, varsellinje og kombinert linje](/laeringsressurser/veimerking/).'
             },
             {
                 title: '10. Leser spørsmålet for fort',
                 type: 'text',
-                content: 'Noen feil skyldes ikke at du mangler kunnskap, men at du svarer for raskt. Teoriprøven bruker ofte små ord som endrer hele betydningen.\n\nSe ekstra nøye etter:\n\n- ikke\n- alltid\n- aldri\n- kan\n- må\n- bør\n- først\n- bare\n\n**Hvorfor mange bommer:**\nDe kjenner igjen temaet og klikker på et svar før de har lest hele situasjonen.\n\n**Slik tenker du riktig:**\nLes spørsmålet to ganger. Finn ut hva situasjonen faktisk spør om, ikke bare hvilket tema den ligner på.'
+                content: 'Noen feil skyldes at du kjenner igjen temaet og svarer før du har lest hele spørsmålet. Små ord som **ikke**, **alltid**, **kan** og **må** kan endre betydningen.\n\n«Når **kan** du stanse?» og «Når **må** du stanse?» kan stå til nøyaktig samme bilde. Les spørsmålet en gang til før du velger svar.'
             },
             {
                 title: 'Hvorfor skjer disse feilene?',
-                type: 'info',
-                content: '![Tekstkort om at de vanskeligste spørsmålene på teoriprøven kombinerer flere regler samtidig](/teoriproven-flere-regler-samtidig.png)\n\nDe vanskeligste spørsmålene på teoriprøven kombinerer ofte flere regler samtidig. Det er derfor vikeplikt, rundkjøring og vegoppmerking kan føles vanskeligere enn rene faktaspørsmål.\n\nEt skiltspørsmål kan handle om ett skilt. En rundkjøring kan derimot handle om skilt, vikeplikt, feltvalg, blinklys, fotgjengere og trafikkflyt samtidig.\n\nDerfor bør du ikke bare pugge regler. Du bør øve på situasjoner.'
+                type: 'component',
+                component: 'FeilSitat',
+                content: 'Et skiltspørsmål kan handle om ett enkelt skilt. I en rundkjøring må du kanskje vurdere vikeplikt, feltvalg, blinklys og fotgjengere i samme oppgave. Start med å finne ut hvor du skal kjøre. Følg så veien gjennom bildet og se hvem du møter underveis.'
+            },
+            {
+                title: 'Hva bommer folk på hos Teori-test.no?',
+                type: 'component',
+                component: 'FeilFraProvene',
+                content: 'To blå skilt med samme pil, en syklist til høyre og en lastebil med to ulike vekter. Her er sju eksempler fra øvingsprøvene våre i desember 2026. Tallene viser andelen feil på hver oppgave.'
             },
             {
                 title: 'Hva bør du prioritere først?',
-                type: 'table',
-                content: `<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Tema</th><th style="padding: 12px 8px;">Hvorfor viktig</th><th style="padding: 12px 8px;">Slik øver du</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Vikeplikt</td><td style="padding: 12px 8px;">Mange spørsmål handler om hvem som skal kjøre først</td><td style="padding: 12px 8px;">Øv på kryss uten skilt og kryss med vikepliktskilt</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Rundkjøring</td><td style="padding: 12px 8px;">Flere regler brukes samtidig</td><td style="padding: 12px 8px;">Del opp i innkjøring, feltvalg og utkjøring</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Skilt</td><td style="padding: 12px 8px;">Skilt styrer mange situasjoner</td><td style="padding: 12px 8px;">Lær form og kategori før enkeltskilt</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Bremselengde</td><td style="padding: 12px 8px;">Fart påvirker risiko kraftig</td><td style="padding: 12px 8px;">Øv på forskjellen mellom reaksjonslengde, bremselengde og stoppavstand</td></tr><tr><td style="padding: 12px 8px;">Vegoppmerking</td><td style="padding: 12px 8px;">Linjer og felt avgjør hva du kan gjøre</td><td style="padding: 12px 8px;">Sammenlign sperrelinje, varsellinje og feltskifte</td></tr></tbody></table></div>`
-            },
-            {
-                title: 'Snart: feilstatistikk fra Teori-test.no',
-                type: 'text',
-                content: 'Etter hvert ønsker vi å vise anonymisert statistikk fra quizene på Teori-test.no. Da kan du se hvilke temaer brukerne faktisk bommer mest på når de øver.\n\nDette vil ikke være offisiell statistikk fra Statens vegvesens teoriprøve, men det kan gjøre øvingen mer presis. Målet er enkelt: hjelpe deg å bruke tiden på det som gir størst effekt.'
-            },
-            {
-                title: 'Klar for å teste deg?',
                 type: 'tip',
-                content: '[Ta en gratis teoriprøve](/quiz/?mode=eksamen)'
-            },
-            {
-                title: 'Kilder og research',
-                type: 'text',
-                content: 'Artikkelen bygger på informasjon fra Statens vegvesen om gjennomføring av teoriprøven, offentlig statistikk om teoriprøver i 2024 og temalister for klasse B.\n\n*Artikkelen er skrevet og redigert av Teori-test.no, med researchbidrag fra Ingrid Johansen.*'
+                content: 'Begynn med feilene som går igjen når du øver. Bommer du ofte på vikeplikt, kan du sammenligne et vanlig kryss med en utkjøring fra en parkeringsplass. Prøv å forklare hvorfor svaret endrer seg.\n\nBruk [skiltguiden](/trafikkskilt/) til å sammenligne skilt du blander, eller [øv på feltvalg og blinklys i rundkjøringer](/laeringsressurser/rundkjoring/).'
             }
         ],
         faq: [
             {
-                question: 'Hva er de vanligste feilene på teoriprøven?',
-                answer: 'Vanlige feil handler ofte om vikeplikt, rundkjøring, skilt, stopplikt, bremselengde, følgeavstand, vegoppmerking og lesing av spørsmål. Det er særlig situasjoner der flere regler må brukes samtidig som skaper problemer.'
+                question: 'Hva er vanlige feil på teoriprøven?',
+                answer: 'Det er lett å forveksle stopplikt og vikeplikt, blande sammen reaksjonslengde og bremselengde eller overse et skilt når flere ting skjer samtidig.'
             },
             {
-                question: 'Hvor mange feil kan man ha på teoriprøven klasse B?',
-                answer: 'Du kan ha maks 7 feil. Teoriprøven klasse B har 45 spørsmål, og du må ha minst 38 riktige for å bestå.'
-            },
-            {
-                question: 'Hva er vanskeligst på teoriprøven?',
-                answer: 'Mange synes vikeplikt, rundkjøring, skilt og bremselengde er vanskeligst. Disse temaene krever ofte at du forstår situasjonen, ikke bare husker en regel.'
-            },
-            {
-                question: 'Hva skjer hvis jeg stryker på teoriprøven?',
-                answer: 'Hvis du stryker, må du vente to uker før du kan ta ny prøve. Bruk ventetiden til å øve målrettet på temaene du fikk problemer med, i stedet for å bare ta tilfeldige prøver.'
+                question: 'Hva skjer hvis jeg stryker på teoriprøven for klasse B?',
+                answer: 'Du må vente to uker før du kan ta en ny prøve, og du må betale på nytt. Bruk ventetiden til å øve på temaene du hadde problemer med.'
             },
             {
                 question: 'Er dette offisiell feilstatistikk fra Statens vegvesen?',
-                answer: 'Nei. Listen er en praktisk oversikt over typiske teorifeller, basert på temalister, offentlig informasjon og research. Når Teori-test.no har nok anonymiserte quizdata, kan artikkelen oppdateres med egne feiltrender.'
+                answer: 'Nei. De ti temaene er en veiledning til hva du kan øve på. Prosentene gjelder bare de sju utvalgte oppgavene på Teori-test.no.'
             }
         ],
         miniQuiz: [
             {
-                question: 'Du kommer til et kryss uten skilt, lys eller oppmerking. En bil kommer fra høyre. Hva er riktig?',
+                question: 'Du kommer til et uregulert kryss mellom to vanlige veier. En bil kommer fra høyre. Hva er riktig?',
                 options: ['Du kjører først hvis din vei virker større', 'Bilen fra høyre skal normalt få kjøre først', 'Den som kjører rett frem har alltid prioritet', 'Den som kommer først til krysset bestemmer'],
                 correct: 'Bilen fra høyre skal normalt få kjøre først',
-                explanation: 'I uregulerte kryss gjelder høyreregelen. Veibredde eller “følelse av hovedvei” avgjør ikke alene.'
+                explanation: 'I uregulerte kryss gjelder høyreregelen. At veien din er bredere, gir deg ikke forkjørsrett.'
             },
             {
                 question: 'Du møter STOPP-skilt, men ser ingen andre trafikanter. Hva må du gjøre?',
                 options: ['Senke farten og kjøre videre hvis det er klart', 'Stanse helt før du vurderer å kjøre videre', 'Bare stanse hvis det kommer trafikk fra høyre', 'Behandle det som vanlig vikepliktskilt'],
                 correct: 'Stanse helt før du vurderer å kjøre videre',
                 explanation: 'STOPP-skilt betyr full stans. Det gjelder også når du ikke ser trafikk.'
-            },
-            {
-                question: 'Hvorfor er rundkjøringer ofte vanskelige på teoriprøven?',
-                options: ['Fordi alle rundkjøringer har samme feltregel', 'Fordi blinklys aldri er nødvendig', 'Fordi vikeplikt, feltvalg, plassering og tegn kan komme samtidig', 'Fordi trafikk inne i rundkjøringen alltid har vikeplikt'],
-                correct: 'Fordi vikeplikt, feltvalg, plassering og tegn kan komme samtidig',
-                explanation: 'Rundkjøring blir vanskelig fordi flere regler må brukes i samme situasjon.'
             },
             {
                 question: 'Hva skjer med bremselengden hvis farten dobles, under like forhold?',
@@ -6369,145 +6305,112 @@ Hvis det oppstår kø, hold avstand til bilen foran. Da får nødetater og andre
                 question: 'Du kjører ut fra en bensinstasjon og inn på en vei. Hva bør du regne med?',
                 options: ['At du normalt har vikeplikt', 'At trafikken på veien alltid har vikeplikt for deg', 'At høyreregelen alltid gir deg prioritet', 'At blinklys gir deg rett til å kjøre først'],
                 correct: 'At du normalt har vikeplikt',
-                explanation: 'Utkjøring fra parkeringsplass, bensinstasjon, privat vei eller lignende er en typisk vikepliktssituasjon.'
+                explanation: 'Når du kjører ut fra en bensinstasjon, har du vikeplikt for trafikken på veien.'
             },
             {
                 question: 'Hva er en vanlig prøvefelle i teorispørsmål?',
-                options: ['At alle svar alltid er like riktige', 'At små ord som “ikke”, “alltid” og “kan” endrer betydningen', 'At spørsmål om skilt aldri handler om situasjon', 'At du bør svare raskest mulig'],
-                correct: 'At små ord som “ikke”, “alltid” og “kan” endrer betydningen',
+                options: ['At alle svar alltid er like riktige', 'At små ord som «ikke», «alltid» og «kan» endrer betydningen', 'At spørsmål om skilt aldri handler om situasjon', 'At du bør svare raskest mulig'],
+                correct: 'At små ord som «ikke», «alltid» og «kan» endrer betydningen',
                 explanation: 'Mange feil skjer fordi kandidaten leser for raskt og overser nøkkelord.'
             }
-        ]
+        ],
+        closingNote: {
+            title: 'Klar for å teste deg?',
+            type: 'tip',
+            content: '[Ta en gratis teoriprøve med 45 spørsmål](/quiz/?mode=eksamen).'
+        },
+        sources: {
+            title: 'Kilder',
+            type: 'text',
+            content: '- [Statens vegvesen – gjennomføring av teoriprøven](https://www.vegvesen.no/forerkort/ta-forerkort/teoriprove/gjennomforing-av-teoriproven/)\n- [Trafikkreglene – avstand, vikeplikt, stans og parkering](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747)\n- [Skiltforskriften – trafikkskilt, veioppmerking og lyssignaler](https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219)\n- [Statens vegvesen – kjøring i rundkjøringer](https://www.vegvesen.no/trafikkinformasjon/trafikksikkerhet/trafikkregler/kjoring-i-rundkjoringer/)\n- [Statens vegvesen – vikeplikt når du sykler](https://www.vegvesen.no/trafikkinformasjon/trafikksikkerhet/trafikkregler/vikeplikt/vikeplikt-for-syklister/)\n- [Norges Trafikkskoleforbund – fart og bremselengde](https://ntsf.no/ta-forerkort/ord-og-begreper/bremselengde)'
+        }
     },
     {
         id: 'glatt-fore',
         title: 'Glatt føre: dette må du kunne til teoriprøven',
         icon: '❄️',
-        shortDescription: 'Glatt føre betyr at bilen har dårligere veigrep enn normalt. Det kan oppstå på snø og is, men også på våt vei, slaps eller underkjølt regn. Lær hvordan du tilpasser kjøringen og unngår vanlige feller.',
+        shortDescription: 'På glatt føre har dekkene dårlig grep. Da trenger du lengre vei for å stoppe, og bilen kan skli når du svinger. Her lærer du hvor det blir glatt, og hvordan du kjører.',
         color: 'var(--apple-blue)',
         seoTitle: 'Glatt føre og glatt kjørebane | Teoriprøven klasse B',
         seoDescription: 'Lær hva glatt føre betyr for fart, bremselengde, ABS, dekk og veigrep. Se vanlige teorifeller og hva du må gjøre på snø, is og våt vei.',
+        author: 'Teori-test.no-redaksjonen',
+        reviewedAgainst: 'Forskrift om bruk av kjøretøy § 1-4 og skiltforskriften § 4 (Lovdata, 29.12.2026)',
+        lastUpdated: '2026-12-29',
         sections: [
             {
-                title: 'Innledning',
-                type: 'text',
-                content: 'Glatt føre betyr at bilen har dårligere veigrep enn normalt. Det kan skje på snø og is, men også på våt vei, slaps, underkjølt regn, løv, grus eller asfalt som ser helt bar ut.\n\nPå teoriprøven må du forstå hvorfor glatt føre gir lengre bremselengde, dårligere styring og større risiko for skrens. Det viktigste er ikke å kunne avansert kjøreteknikk, men å vite hvordan du som fører skal tilpasse fart, avstand og kjøremåte etter føret.\n\n![Bil på snødekket vei i skog, eksempel på glatt føre og redusert veigrep.](/images/glatt-fore-hero.png)\n*Glatt føre krever lavere fart, større avstand og roligere kjøring.*'
-            },
-            {
-                title: 'Kort forklart: Glatt føre',
-                type: 'table',
-                content: '<div style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem;"><table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Tema</th><th style="padding: 12px 8px;">Kort forklart</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Glatt føre</b></td><td style="padding: 12px 8px;">Betyr at veigrepet er redusert. Bilen bruker lengre tid på å stoppe og kan lettere skli.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Fart</b></td><td style="padding: 12px 8px;">Du må senke farten etter forholdene, selv om fartsgrensen på skiltet er høyere.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Avstand</b></td><td style="padding: 12px 8px;">Du må holde vesentlig større avstand til bilen foran (øk 3-sekundersregelen).</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Bremselengde</b></td><td style="padding: 12px 8px;">Kan bli opptil 4 ganger (snø) til 10 ganger (is) lengre enn på tørr asfalt.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>ABS</b></td><td style="padding: 12px 8px;">Hjelper deg å beholde styringskontrollen ved hard bremsing, men gir ikke automatisk kortere bremselengde.</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>Dekk</b></td><td style="padding: 12px 8px;">Som fører har du ansvar for at bilen har tilstrekkelig veigrep etter forholdene.</td></tr></tbody></table></div>'
-            },
-            {
-                title: 'Hva regnes som glatt føre?',
-                type: 'text',
-                content: 'Glatt føre is ikke bare snø og is. Det handler om alle situasjoner der dekkene får dårligere feste mot veibanen. Vanlige former for glatt føre inkluderer:\n- Snø og is\n- Slaps (halvsmeltet snø og vann)\n- Våt asfalt (spesielt rett etter at det har begynt å regne etter en tørrperiode, da oljerester og støv flyter opp)\n- Underkjølt regn (regn som fryser i det sekundet det treffer den kalde veien)\n- Vannplaning (når dekkene mister kontakt med veien og flyter oppå vannet)\n- Løv, grus eller leire på veibanen\n\n**Husk:** Veien kan være ekstremt glatt selv om den ser helt bar og tørr ut (for eksempel underkjølt rim eller svart is).'
-            },
-            {
-                title: 'Hvor blir det ofte glatt først?',
-                type: 'text',
-                content: 'Noen partier av veien er mer utsatt for glatt føre enn andre. Her må du være ekstra forberedt:\n- **Broer og viadukter:** Luften sirkulerer både over og under broen, noe som gjør at kjørebanen her kjøles ned raskere enn veien på bakken.\n- **Skyggepartier:** Sola slipper ikke til i svinger omgitt av skog eller fjellvegger, og rim eller is blir liggende lenge etter at andre steder har tørket opp.\n- **Kryss og rundkjøringer:** Start, stopp og akselerasjon fra mange kjøretøy polerer snøen og isen, slik at det blir ekstremt glatt akkurat der du trenger bremsekraft.'
-            },
-            {
-                title: 'Hvorfor glatt føre ofte overrasker',
+                title: 'Kort forklart',
                 type: 'info',
-                content: 'Glatt føre er farligst når føreren ikke forventer det. Når veien er dekket av snø, kjører de fleste automatisk mer forsiktig. Den største risikoen oppstår ofte når veien ser bar eller bare litt våt ut, men temperaturen ligger rundt null grader.\n\nDa kan små forskjeller i temperatur gjøre at én del av veien har godt grep, mens neste sving, bro eller skyggeparti er isete. Dette kalles ofte **flekkvis glatt føre**. Som fører må du derfor ikke bare vurdere hvordan veien ser ut akkurat der du er, men også hva som kan vente lenger fremme.\n\nEt godt tegn på faglig forståelse er å tenke på **overganger**: fra sol til skygge, fra vanlig vei til bro, fra tørr vei til våt vei, fra spor med bar asfalt til snø/slaps, eller fra rett strekning til kryss og rundkjøring. Det er ofte i slike overganger bilen mister grep.\n\nTil teoriprøven er hovedpoenget dette: **Du skal tilpasse farten etter det dårligste føret du kan møte, ikke bare etter det beste grepet du har akkurat nå.**'
+                content: '- **Fart:** Kjør saktere enn fartsgrensen når føret krever det.\n- **Avstand:** Hold minst 5–6 sekunder til bilen foran på snø og is.\n- **Bremselengde:** Den kan bli omtrent fire ganger så lang på snø og ti ganger så lang på is.\n- **ABS:** Du kan styre mens du bremser hardt, men bilen stopper ikke nødvendigvis raskere.\n- **Ansvar:** Føreren har ansvar for at bilen har godt nok veigrep.\n\n![Bil på snødekket vei i skog, eksempel på glatt føre og redusert veigrep.](/images/glatt-fore-hero.png)'
             },
             {
-                title: 'Glatt føre til ulike årstider',
+                title: 'Når og hvor blir det glatt?',
                 type: 'text',
-                content: 'Mange forbinder glatt føre utelukkende med vinteren, men det kan oppstå hele året:\n- **Vår:** Snøsmelting om dagen renner ut i veibanen og fryser til farlig is (såkalt "svart is") når temperaturen faller om natten.\n- **Sommer:** Kraftig regnvær kan gi vannplaning. På ekstremt varme dager kan asfalten begynne å "blø" (bindemiddelet i asfalten smelter og flyter opp), noe som gir en glatt overflate.\n- **Høst:** Vått løv som faller på veien danner en glatt film som minner om is. Den første frostnatten kommer også ofte overraskende på bilister som ikke har skiftet til vinterdekk.'
-            },
-            {
-                title: 'Hva er vannplaning?',
-                type: 'warning',
-                content: 'Vannplaning skjer når dekket mister direkte kontakt med veibanen fordi det ligger et lag med vann mellom dekket og asfalten. Bilen flyter på vannet, og du får svært dårlig kontroll over styring og bremsing.\n\n**Hovedårsaker til vannplaning:**\n1. **For høy fart:** Dekkets mønster rekker ikke å drenere bort vannet i tide.\n2. **Slitte dekk:** Dårlig mønsterdybde reduserer dekkets evne til å lede vann bort fra kontaktflaten.\n3. **Mye vann i veibanen:** Spesielt i dype hjulspor i asfalten der vannet samler seg.\n\n**Hva gjør du om du opplever vannplaning?**\nSlipp gassen rolig, hold rattet stødig i kjøreretningen og unngå brå bremsing eller brå styring. Når farten synker, vil dekkene gjenvinne veigrepet slik at du får kontroll over bilen igjen.'
-            },
-            {
-                title: 'Fart og bremselengde på glatt føre',
-                type: 'text',
-                content: 'Bremselengden øker med kvadratet av farten. Det betyr at dersom du dobler farten (f.eks. fra 40 til 80 km/t), blir bremselengden **fire ganger** så lang.\n\nPå glatt føre blir denne effekten ekstremt forsterket fordi friksjonen mellom dekk og vei er minimal. Bremselengden kan bli 4 ganger lengre på snø, og opptil 10 ganger lengre på is, sammenlignet med tørr asfalt.\n\n![Illustrasjon av bremselengde på snø, med forskjell mellom 50 km/t og 60 km/t.](/images/glatt-fore-bremselengde.png)\n*På glatt føre kan små fartsøkninger gi merkbart lengre stopplengde. Tallene må forstås som eksempel, ikke en fast regel.*\n\n[Lær mer om forholdet mellom reaksjonstid, bremselengde og stopplengde](/laeringsressurser/bremselengde/)'
-            },
-            {
-                title: 'Sammenligning av bremselengder',
-                type: 'table',
-                content: '<div style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Fart</th><th style="padding: 12px 8px;">Bremselengde på tørr asfalt</th><th style="padding: 12px 8px;">Bremselengde på snø (x4)</th><th style="padding: 12px 8px;">Bremselengde på is (x10)</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>50 km/t</b></td><td style="padding: 12px 8px;" data-label="Tørr asfalt">ca. 12,5 meter</td><td style="padding: 12px 8px;" data-label="På snø">ca. 50 meter</td><td style="padding: 12px 8px;" data-label="På is">ca. 125 meter</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;"><b>60 km/t</b></td><td style="padding: 12px 8px;" data-label="Tørr asfalt">ca. 18 meter</td><td style="padding: 12px 8px;" data-label="På snø">ca. 72 meter</td><td style="padding: 12px 8px;" data-label="På is">ca. 180 meter</td></tr></tbody></table></div>\n\n*Tallene er forenklede eksempler. Faktisk bremselengde avhenger av dekk, fart, føre, temperatur og bil.*'
-            },
-            {
-                title: 'ABS-bremser på glatt føre',
-                type: 'text',
-                content: 'ABS (blokkeringsfrie bremser) er standard på moderne biler. Systemet forhindrer at hjulene låser seg helt når du nødbremser.\n\n**Hva må du kunne til teoriprøven om ABS?**\n- **Styringskontroll:** Det viktigste med ABS er at du beholder evnen til å svinge (styre unna hindringer) mens du bremser maksimalt. Låste forhjul kan ikke svinge bilen.\n- **Riktig bruk:** Tråkk bremsepedalen hardt og bestemt inn, og hold trykket oppe. Du vil merke at pedalen rister, noe som er helt normalt. Du skal **ikke pumpe** bremsen slik man gjorde på gamle biler uten ABS.\n- **Ingen mirakelkur:** ABS opphever ikke fysikkens lover. ABS gir ikke automatisk kortere bremselengde på glatt føre. Hovedpoenget er at du kan beholde styringen under hard bremsing. Du trenger fortsatt lang avstand for å stoppe.\n\n[Les mer om dekk, bremser og styring](/laeringsressurser/dekk-bremser-styring/)'
-            },
-            {
-                title: 'Dekk og veigrep',
-                type: 'text',
-                content: 'Dekkene er bilens eneste kontaktpunkt med veibanen. Du som fører har det juridiske ansvaret for at kjøretøyet har tilstrekkelig veigrep hele året, uavhengig av kalenderdatoer.\n- **Mønsterdybde:**\n  * **Vinterdekk:** Minst **3,0 mm** mønsterdybde (anbefalt 4 mm for sikker kjøring på slaps/snø).\n  * **Sommerdekk:** Minst **1,6 mm** mønsterdybde (anbefalt 3 mm på våt vei for å unngå vannplaning).\n- **Piggdekkregler:** Piggdekk er tillatt fra **1. november** til første søndag etter 2. påskedag i Sør-Norge (i Nord-Norge fra 16. oktober til 30. april). **Viktig felle:** Piggdekk kan brukes utenom disse datoene dersom føret krever det. Føret trumfer alltid datoen! Se alle datoene og kravene i [vinterdekk og piggdekk](/laeringsressurser/vinterdekk-og-piggdekk/).\n- **Piggfrie vinterdekk:** Det er lovlig å bruke piggfrie vinterdekk om sommeren, men gummien er myk og blir glatt på varm asfalt, og bremselengden øker betydelig. Det frarådes derfor sterkt.'
+                content: 'Snø og is er lett å se. Farligere er det når veien ser bar eller våt ut, og temperaturen er rundt null.\n\n- **Broer:** De blir kalde både over og under, så de fryser før resten av veien.\n- **Skygge:** Is og rim blir liggende der sola ikke kommer til.\n- **Kryss og rundkjøringer:** Mange biler bremser og starter der, og da blir snøen blankpolert.\n- **Underkjølt regn:** Regnet fryser når det treffer veien. Isen er gjennomsiktig og vanskelig å se.\n- **Regn etter tørt vær:** Vannet blander seg med støv og olje på asfalten.\n- **Vått løv, grus og leire:** Kan gjøre veien glatt også uten frost.\n\nEn vei kan ha godt grep det ene øyeblikket og være isete i neste sving. Kjør etter det dårligste føret du kan møte.'
             },
             {
                 title: 'Slik kjører du på glatt føre',
                 type: 'tip',
-                content: 'For å unngå ulykker på glatt føre bør du kjøre etter følgende prinsipper:\n1. **Kjør defensivt:** Planlegg kjøringen godt frem i tid. Se langt frem slik at du kan oppdage farer og svinger tidlig.\n2. **Tilpass farten før svingen:** Brems ned mens bilen kjører rett frem. Går du inn i en sving med for høy fart, øker sjansen for skrens betydelig.\n3. **Myke bevegelser:** Unngå brå rattutslag, hard akselerasjon og bråbremsing. Dette kan provosere frem tap av veigrep.\n4. **Øk følgeavstanden:** Bruk tresekundersregelen som et absolutt minimum på tørt føre, men øk avstanden til **5–6 sekunder** eller mer på snø og is.'
+                content: '1. Senk farten før svingen, mens bilen ennå går rett fram.\n2. Hold god avstand til bilen foran.\n3. Brems, styr og gi gass med rolige bevegelser.\n4. Se langt fram, så du rekker å bremse forsiktig.'
             },
             {
-                title: 'Hvis bilen begynner å skli (skrens)',
+                title: 'Bremselengde på snø og is',
+                type: 'table',
+                content: '<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Fart</th><th style="padding: 12px 8px;">Tørr asfalt</th><th style="padding: 12px 8px;">Snø</th><th style="padding: 12px 8px;">Is</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">50 km/t</td><td style="padding: 12px 8px;">Ca. 12,5 meter</td><td style="padding: 12px 8px;">Ca. 50 meter</td><td style="padding: 12px 8px;">Ca. 125 meter</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">60 km/t</td><td style="padding: 12px 8px;">Ca. 18 meter</td><td style="padding: 12px 8px;">Ca. 72 meter</td><td style="padding: 12px 8px;">Ca. 180 meter</td></tr></tbody></table></div><p>Tallene er forenklede eksempler. Dekk, temperatur og føre gir store forskjeller.</p><p>Dobler du farten, blir bremselengden fire ganger så lang. Det gjelder også på glatt føre. <a href="/laeringsressurser/bremselengde/">Les mer om bremselengde og stopplengde</a>.</p>'
+            },
+            {
+                title: 'Bremse med ABS',
                 type: 'text',
-                content: 'Dersom du mister grepet, må du reagere riktig ut fra hva slags skrens bilen får:\n- **Understyring (bilen svinger for lite):** Forhjulene mister grep og bilen vil fortsette rett frem i svingen. Dette skyldes ofte for høy fart inn i svingen eller brått rattutslag. **Handling:** Slipp gasspedalen og rett opp rattet litt til forhjulene gjenvinner grep, før du svinger rolig igjen.\n- **Overstyring (bilen svinger for mye):** Bakhjulene mister grep og bakenden sklir ut til siden. **Handling:** Slipp gassen rolig, hold rattet stødig i kjøreretningen og unngå brå bremsing eller brå styring. Hvis bakenden sklir ut, styrer du forsiktig i den retningen bakenden sklir (motstyring).'
+                content: 'ABS hindrer at hjulene låser seg når du bremser hardt. Derfor kan du styre unna mens du bremser.\n\nTråkk pedalen hardt inn og hold den inne. Det er normalt at den rister. Du skal ikke pumpe. [Les mer om dekk, bremser og styring](/laeringsressurser/dekk-bremser-styring/).'
+            },
+            {
+                title: 'Hva er vannplaning?',
+                type: 'warning',
+                content: 'Når det er mye vann på veien, kan dekkene miste kontakten med asfalten og flyte oppå vannet. Da kan du nesten ikke styre eller bremse. Faren er størst når du kjører fort, har slitte dekk eller kjører i dype hjulspor med vann.\n\n**Dette gjør du:** Slipp gassen, hold rattet rett og vent til dekkene får grep igjen. Ikke brems eller sving brått.'
+            },
+            {
+                title: 'Hvis bilen begynner å skli',
+                type: 'text',
+                content: '**Bilen går rett fram selv om du svinger:** Forhjulene har mistet grepet. Slipp gassen og rett litt opp rattet. Sving rolig igjen når hjulene får feste. Dette kalles understyring.\n\n**Bakenden sklir ut:** Bakhjulene har mistet grepet. Slipp gassen og styr rolig til samme side som bakenden sklir. Rett opp rattet når bilen retter seg. Dette kalles overstyring.'
+            },
+            {
+                title: 'Dekk på vinterføre',
+                type: 'text',
+                content: '- Vinterdekk skal ha minst 3 mm mønster i vinterperioden. Sommerdekk skal ha minst 1,6 mm.\n- Piggdekk er tillatt fra 1. november til og med første søndag etter 2. påskedag.\n- I Nordland, Troms og Finnmark er piggdekk tillatt fra 16. oktober til og med 30. april.\n- Du kan bruke piggdekk utenom disse datoene når føret gjør det nødvendig.\n\nSe årets datoer i artikkelen om [vinterdekk og piggdekk](/laeringsressurser/vinterdekk-og-piggdekk/).'
             },
             {
                 title: 'Fareskilt: Glatt kjørebane',
                 type: 'signs',
-                content: 'Når du kjører i områder der det er spesielt stor fare for glatt vei under visse forhold, vil du møte [fareskiltet](/trafikkskilt/fareskilt/) for glatt kjørebane. Når du ser dette skiltet, skal du umiddelbart senke farten og øke avstanden.',
+                content: 'Skilt 116 varsler om at veien kan være glatt. Senk farten og hold større avstand. Et [underskilt](/trafikkskilt/underskilt/) kan vise hvor lang strekningen er. [Les mer om skilt 116](/trafikkskilt/fareskilt/glatt-kjorebane/).',
                 signs: [
                     {
                         name: 'Fareskilt 116: Glatt kjørebane',
-                        description: 'Varsler om strekning der kjørebanen under spesielle forhold (f.eks. ved frost eller regn) kan være spesielt glatt. Tilpass kjøringen umiddelbart.',
+                        description: 'Varsler om fare for glatt kjørebane på grunn av særlige forhold.',
                         imageUrl: '/signs/fareskilt/skilt-116-glatt-kjorebane.jpg'
                     }
                 ]
             },
             {
-                title: 'Mer om fareskiltet',
+                title: 'Kilder',
                 type: 'text',
-                content: 'Fareskilt 116 settes ofte opp sammen med et [underskilt](/trafikkskilt/underskilt/) som presiserer når eller over hvilken strekning faren gjelder (f.eks. «Gjelder ved væromslag» eller en lengde som «Gjelder over 3 km»).\n\n[Se alle fareskilt og detaljer i skiltguiden](/trafikkskilt/fareskilt/glatt-kjorebane/)'
-            },
-            {
-                title: 'Kilder og regelverk',
-                type: 'text',
-                content: 'For mer detaljert informasjon og formelle regler om veigrep, dekk og kjetting, se følgende offentlige kilder:\n- **Statens vegvesen:** [Krav til dekk og kjetting på bil](https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/dekk-og-kjetting/)\n- **Lovdata:** [Forskrift om bruk av kjøretøy (kapittel 1: hjul, dekk og kjetting)](https://lovdata.no/dokument/SF/forskrift/1990-01-25-92)'
+                content: '- [Lovdata: Forskrift om bruk av kjøretøy § 1-4, hjul og dekk](https://lovdata.no/dokument/SF/forskrift/1990-01-25-92)\n- [Lovdata: Skiltforskriften § 4, skilt 116](https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219/%C2%A74)\n- [Statens vegvesen: Dekk og kjetting](https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/dekk-og-kjetting/)'
             }
         ],
         faq: [
             {
                 question: 'Hva er underkjølt regn?',
-                answer: 'Underkjølt regn er regn som faller som væske, men som fryser umiddelbart til is i det sekundet det treffer en kald veibane eller bilrute. Dette danner et tynt, glassklart islag (ofte kalt svart is) som er ekstremt vanskelig å se, og veien blir såpeglatt på noen få sekunder.'
+                answer: 'Det er regn som fryser når det treffer den kalde veien. Da legger det seg et tynt, gjennomsiktig islag som er vanskelig å se.'
             },
             {
-                question: 'Hva gjør du hvis du får vannplaning?',
-                answer: 'Slipp gassen rolig, hold rattet stødig i kjøreretningen og unngå brå bremsing eller brå styring. Hjulene vil gjenvinne grep når farten synker.'
+                question: 'Stopper biler med firehjulstrekk raskere på glatt føre?',
+                answer: 'Nei. Firehjulstrekk hjelper når du skal i gang eller opp en bakke. Alle biler bremser på alle fire hjulene, så det er dekkene, føret og farten som avgjør hvor langt du bruker på å stoppe.'
             },
             {
-                question: 'Har firehjulstrekk (4WD/AWD) kortere bremselengde på glatt føre?',
-                answer: 'Nei, dette er en vanlig teorifelle. Firehjulstrekk og allhjulsdrift gir bedre fremdrift og grep under akselerasjon, men når du bremser, bremses alle biler på alle fire hjul uansett drivverk. Bremselengden avhenger kun av dekk, veigrep og fart.'
-            },
-            {
-                question: 'Hvem har ansvaret for at bilen har godt nok veigrep?',
-                answer: 'Det er alltid føreren (du) som har det fulle juridiske ansvaret for at kjøretøyet har tilstrekkelig veigrep og er utstyrt etter forholdene (for eksempel ved å ha vinterdekk på vinterføre), uansett om det er sommer eller vinter på kalenderen.'
-            },
-            {
-                question: 'Hva er minstekravet til mønsterdybde på vinterdekk?',
-                answer: 'Lovens minstekrav til mønsterdybde på vinterdekk (både piggdekk og piggfrie) er 3,0 mm. Det anbefales imidlertid å ha minst 4 mm mønsterdybde for å sikre god drenering av slaps og vann.'
-            },
-            {
-                question: 'Når er det tillatt å bruke piggdekk i Sør-Norge?',
-                answer: 'Det er som hovedregel tillatt å kjøre med piggdekk fra 1. november til første søndag etter 2. påskedag. Men reglene sier også at du kan kjøre med piggdekk utenom disse datoene dersom føret gjør det nødvendig. Føret trumfer alltid datoen!'
-            },
-            {
-                question: 'Hva skjer med bremselengden hvis du dobler farten?',
-                answer: 'Bremselengden øker med kvadratet av fartsøkningen. Dobbel fart gir fire ganger så lang bremselengde. På glatt føre (for eksempel på is) vil denne firedoblingen utgjøre en enorm og livsfarlig økning i antall meter.'
+                question: 'Kan du få bot hvis bilen har for dårlig veigrep?',
+                answer: 'Ja. Føreren har ansvar for at bilen har godt nok veigrep, uansett dato. Det gjelder også når du kjører en annens bil.'
             },
             {
                 question: 'Kan man bruke piggfrie vinterdekk om sommeren?',
-                answer: 'Det er formelt lovlig, men frarådes sterkt. Piggfrie vinterdekk har en veldig myk gummi som er laget for kuldegrader. På varm sommerasfalt gir dette dekket vesentlig lengre bremselengde, dårligere sidestabilitet, og det slites ekstremt raskt.'
+                answer: 'Det er lov, men ikke lurt. Gummien er myk, så bremselengden blir lengre på varm asfalt, og dekkene slites fort.'
             }
         ],
         miniQuiz: [
@@ -6571,66 +6474,78 @@ Hvis det oppstår kø, hold avstand til bilen foran. Da får nødetater og andre
 
     {
         id: 'vegtrafikkloven-paragraf-3',
-        title: 'Vegtrafikkloven §3: grunnregelen alle må kunne',
+        title: 'Vegtrafikkloven § 3: grunnregelen alle må kunne',
         icon: '⚖️',
-        shortDescription: 'Forstå hva det betyr å kjøre hensynsfullt, aktpågivende og varsomt, og hvorfor §3 er grunnmuren i trafikkreglene.',
+        shortDescription: 'Forstå hva det betyr å kjøre hensynsfullt, aktpågivende og varsomt, og hvorfor § 3 er grunnmuren i trafikkreglene.',
         color: 'var(--apple-blue)',
-        seoTitle: 'Vegtrafikkloven §3: hensynsfull, aktpågivende og varsom',
-        seoDescription: 'Lær hva Vegtrafikkloven §3 betyr til teoriprøven: hensynsfull, aktpågivende og varsom kjøring, typiske teorifeller og føreransvar.',
+        seoTitle: 'Hva betyr aktpågivende? Vegtrafikkloven § 3 forklart',
+        seoDescription: 'Aktpågivende betyr at du følger godt med og oppdager fare tidlig. Se hva hensynsfull, aktpågivende og varsom betyr i trafikken, med eksempler.',
+        author: 'Teori-test.no-redaksjonen',
+        reviewedAgainst: 'Vegtrafikkloven §§ 3 og 6 (Lovdata, 28.12.2026)',
+        lastUpdated: '2027-01-04',
         sections: [
             {
-                title: 'Vegtrafikkloven §3',
+                title: 'Vegtrafikkloven § 3',
                 type: 'text',
-                content: `Vegtrafikkloven §3 er grunnregelen for all trafikk. På teoriprøven brukes den ofte som bakgrunn for spørsmål om fart, vikeplikt, samspill, barn, eldre, ulykker og farlige situasjoner.
+                content: `Vegtrafikkloven § 3 er grunnregelen for all trafikk. På teoriprøven brukes den ofte som bakgrunn for spørsmål om fart, vikeplikt, samspill, barn, eldre, ulykker og farlige situasjoner.
 
-Poenget er enkelt: Du skal ikke bare følge skilt og regler mekanisk. Du skal også kjøre slik at du ikke skaper fare, skade, unødvendig hinder eller unødvendig ulempe for andre.`
+Du skal kjøre slik at du ikke skaper fare eller skade, og slik at du ikke hindrer eller forstyrrer andre uten grunn. Du skal også ta hensyn til dem som bor eller oppholder seg ved veien. Dette gjelder selv om du følger alle skiltene.`
             },
             {
-                title: 'Kort forklart',
+                title: 'Hva betyr aktpågivende?',
                 type: 'info',
-                content: `Vegtrafikkloven §3 betyr at du alltid skal kjøre hensynsfullt, aktpågivende og varsomt. Hvis en situasjon er uklar, skal du velge den løsningen som gir mest sikkerhet og minst risiko. På teoriprøven er dette ofte grunnen til at "jeg har lov" ikke alltid er riktig svar.`
+                content: `**Aktpågivende betyr at du følger godt med og oppdager fare tidlig.**
+
+Eksempel: Du ser en ball trille ut mellom to parkerte biler. Da regner du med at det kan komme et barn etter. Du slipper gassen og gjør deg klar til å bremse.
+
+Etter § 3 skal du også være hensynsfull og varsom.`
             },
             {
-                title: 'Hva betyr ordene?',
+                title: 'Hensynsfull, aktpågivende og varsom',
                 type: 'table',
                 content: `<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Begrep</th><th style="padding: 12px 8px;">Hva betyr det?</th><th style="padding: 12px 8px;">Eksempel</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Hensynsfull</td><td style="padding: 12px 8px;">Du tar hensyn til andre trafikanter og personer langs veien</td><td style="padding: 12px 8px;">Senke farten ved barn, skole, buss eller fotgjengere</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Aktpågivende</td><td style="padding: 12px 8px;">Du følger med og oppdager risiko tidlig</td><td style="padding: 12px 8px;">Se etter syklister, skilt, lys, kø og sideveier</td></tr><tr><td style="padding: 12px 8px;">Varsom</td><td style="padding: 12px 8px;">Du velger fart og handling med god sikkerhetsmargin</td><td style="padding: 12px 8px;">Vente litt ekstra hvis du er usikker</td></tr></tbody></table></div>`
             },
             {
-                title: 'Slik brukes §3 på teoriprøven',
+                title: 'Kort forklart: § 3',
+                type: 'info',
+                content: `Vegtrafikkloven § 3 betyr at du alltid skal kjøre hensynsfullt, aktpågivende og varsomt. Hvis en situasjon er uklar, skal du velge den løsningen som gir mest sikkerhet og minst risiko. På teoriprøven er dette ofte grunnen til at «jeg har lov» ikke alltid er riktig svar.`
+            },
+            {
+                title: 'Slik brukes § 3 på teoriprøven',
                 type: 'tip',
-                content: `Når to svar virker lovlige, skal du ofte velge det mest trygge og forutsigbare svaret. §3 handler om vurdering, ikke bare pugging.
+                content: `Når to svar virker lovlige, skal du ofte velge det mest trygge og forutsigbare svaret.
 
 Typiske eksempler er at du må senke farten ved dårlig sikt, gi ekstra plass til myke trafikanter, vente hvis du kan bli stående i et kryss, eller avverge fare selv om du egentlig har forkjørsrett.`
             },
             {
-                title: 'Typiske §3-situasjoner',
+                title: 'Typiske § 3-situasjoner',
                 type: 'table',
-                content: `<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Situasjon</th><th style="padding: 12px 8px;">Hva §3 krever</th><th style="padding: 12px 8px;">Riktig tankegang</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Du har forkjørsrett, men en annen trafikant virker usikker</td><td style="padding: 12px 8px;">Du må fortsatt være aktpågivende og kunne avverge fare</td><td style="padding: 12px 8px;">Rett til å kjøre først er ikke det samme som rett til å skape fare</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Fartsgrensen er 80, men sikten er dårlig</td><td style="padding: 12px 8px;">Farten må tilpasses forholdene</td><td style="padding: 12px 8px;">Lovlig fartsgrense er en øvre grense, ikke en garanti for trygg fart</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Barn, eldre eller fotgjengere ved veien</td><td style="padding: 12px 8px;">Du skal vise ekstra hensyn</td><td style="padding: 12px 8px;">Senk farten og gjør deg klar til å stoppe</td></tr><tr><td style="padding: 12px 8px;">Kø på andre siden av krysset</td><td style="padding: 12px 8px;">Du skal ikke hindre eller forstyrre unødig</td><td style="padding: 12px 8px;">Vent hvis du risikerer å bli stående og blokkere</td></tr></tbody></table></div>`
+                content: `<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Situasjon</th><th style="padding: 12px 8px;">Hva § 3 krever</th><th style="padding: 12px 8px;">Riktig tankegang</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Du har forkjørsrett, men en annen trafikant virker usikker</td><td style="padding: 12px 8px;">Du må fortsatt være aktpågivende og kunne avverge fare</td><td style="padding: 12px 8px;">Rett til å kjøre først er ikke det samme som rett til å skape fare</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Fartsgrensen er 80, men sikten er dårlig</td><td style="padding: 12px 8px;">Farten må tilpasses forholdene</td><td style="padding: 12px 8px;">Lovlig fartsgrense er en øvre grense, ikke en garanti for trygg fart</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Barn, eldre eller fotgjengere ved veien</td><td style="padding: 12px 8px;">Du skal vise ekstra hensyn</td><td style="padding: 12px 8px;">Senk farten og gjør deg klar til å stoppe</td></tr><tr><td style="padding: 12px 8px;">Kø på andre siden av krysset</td><td style="padding: 12px 8px;">Du skal ikke hindre eller forstyrre unødig</td><td style="padding: 12px 8px;">Vent hvis du risikerer å bli stående og blokkere</td></tr></tbody></table></div>`
             },
             {
                 title: 'Typiske teorifeller',
                 type: 'warning',
-                content: `En vanlig feil er å tenke at "jeg har rett" er nok. I trafikken har du også ansvar for å hindre farlige situasjoner når du kan gjøre det på en trygg måte.
+                content: `En vanlig feil er å tenke at «jeg har rett» er nok. I trafikken har du også ansvar for å hindre farlige situasjoner når du kan gjøre det på en trygg måte.
 
 En annen felle er å velge høyeste lovlige fart. Fartsgrensen er en øvre grense, ikke en anbefalt fart i alle situasjoner.`
             },
             {
                 title: 'Les mer',
                 type: 'text',
-                content: `Denne grunnregelen henger sammen med [vikeplikt](/laeringsressurser/vikeplikt/), [fartsgrenser](/laeringsressurser/fartsgrenser/), [bremselengde](/laeringsressurser/bremselengde/), [plikter ved ulykke](/laeringsressurser/plikter-ved-ulykke/) og [forsikring og ansvar](/laeringsressurser/forsikring-og-ansvar/). Se også [Vegtrafikkloven på Lovdata](https://lovdata.no/dokument/NL/lov/1965-06-18-4).`
+                content: `Denne grunnregelen henger sammen med [vikeplikt](/laeringsressurser/vikeplikt/), [fartsgrenser](/laeringsressurser/fartsgrenser/), [bremselengde](/laeringsressurser/bremselengde/), [plikter ved ulykke](/laeringsressurser/plikter-ved-ulykke/) og [forsikring og ansvar](/laeringsressurser/forsikring-og-ansvar/). Se også [Vegtrafikkloven på Lovdata](https://lovdata.no/dokument/NL/lov/1965-06-18-4/%C2%A73).`
             }
         ],
         faq: [
             {
-                question: 'Hva betyr Vegtrafikkloven §3?',
+                question: 'Hva betyr Vegtrafikkloven § 3?',
                 answer: 'Den betyr at alle trafikanter skal opptre hensynsfullt, aktpågivende og varsomt, slik at det ikke oppstår fare, skade eller unødvendig hinder.'
             },
             {
-                question: 'Hvorfor er §3 viktig på teoriprøven?',
-                answer: 'Fordi mange spørsmål tester vurdering og ansvar, ikke bare om du kan en enkelt regel utenat.'
+                question: 'Hvorfor er § 3 viktig på teoriprøven?',
+                answer: 'Mange oppgaver viser en situasjon der du må velge den tryggeste løsningen. Da er det ofte § 3 som gir svaret.'
             },
             {
-                question: 'Kan du bryte §3 selv om du følger fartsgrensen?',
+                question: 'Kan du bryte § 3 selv om du følger fartsgrensen?',
                 answer: 'Ja. Hvis farten er for høy for sikt, føre eller trafikkmiljø, kan kjøringen være uforsvarlig selv om du er under fartsgrensen.'
             },
             {
@@ -6648,13 +6563,13 @@ En annen felle er å velge høyeste lovlige fart. Fartsgrensen er en øvre grens
         ],
         miniQuiz: [
             {
-                question: 'Hva er hovedpoenget med Vegtrafikkloven §3?',
+                question: 'Hva er hovedpoenget med Vegtrafikkloven § 3?',
                 options: ['Å kjøre så nær fartsgrensen som mulig', 'Å opptre hensynsfullt, aktpågivende og varsomt', 'Å alltid kjøre først når du har forkjørsrett', 'Å bare følge trafikkskilt'],
                 correct: 'Å opptre hensynsfullt, aktpågivende og varsomt',
-                explanation: '§3 er grunnregelen om ansvar, hensyn og aktsomhet i trafikken.'
+                explanation: '§ 3 er grunnregelen om ansvar, hensyn og aktsomhet i trafikken.'
             },
             {
-                question: 'Du har forkjørsrett, men en syklist virker usikker. Hva passer best med §3?',
+                question: 'Du har forkjørsrett, men en syklist virker usikker. Hva passer best med § 3?',
                 options: ['Holde farten og vise at du har rett', 'Tute og kjøre forbi tett', 'Senke farten og være klar til å avverge fare', 'Lukke øynene for situasjonen'],
                 correct: 'Senke farten og være klar til å avverge fare',
                 explanation: 'Du skal bidra til sikker trafikk selv om du i utgangspunktet har retten på din side.'
@@ -6666,8 +6581,8 @@ En annen felle er å velge høyeste lovlige fart. Fartsgrensen er en øvre grens
                 explanation: 'Fart skal tilpasses sikt, føre, trafikk og risiko.'
             },
             {
-                question: 'Du ser at krysset foran er fullt av kø. Hva passer best med §3?',
-                options: ['Kjøre inn fordi du har grønt lys', 'Vente hvis du kan bli stående og blokkere krysset', 'Tute og presse deg frem', 'Stoppe midt i gangfeltet'],
+                question: 'Du ser at krysset foran er fullt av kø. Hva passer best med § 3?',
+                options: ['Kjøre inn fordi du har grønt lys', 'Vente hvis du kan bli stående og blokkere krysset', 'Tute og presse deg fram', 'Stoppe midt i gangfeltet'],
                 correct: 'Vente hvis du kan bli stående og blokkere krysset',
                 explanation: 'Du skal ikke skape unødvendig hinder eller farlige situasjoner for andre trafikanter.'
             }
@@ -6682,6 +6597,7 @@ En annen felle er å velge høyeste lovlige fart. Fartsgrensen er en øvre grens
         color: 'var(--apple-red)',
         seoTitle: 'Plikter ved ulykke: dette må du gjøre ved trafikkuhell',
         seoDescription: 'Se hva du må gjøre ved trafikkuhell til teoriprøven: stanse, sikre skadested, hjelpe personer og dyr, varsle politiet og oppgi opplysninger.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Plikter ved ulykke',
@@ -6711,12 +6627,12 @@ En annen felle er å velge høyeste lovlige fart. Fartsgrensen er en øvre grens
             {
                 title: 'Typiske teorifeller',
                 type: 'warning',
-                content: `En vanlig felle er å velge "flytte bilen først" uten å vurdere skadde personer eller ny fare. En annen felle er å forlate stedet for tidlig. Ved alvorlig personskade skal de innblandede normalt bli på stedet til politiet kommer, med mindre det er nødvendig å dra.`
+                content: `En vanlig felle er å velge «flytte bilen først» uten å vurdere skadde personer eller ny fare. En annen felle er å forlate stedet for tidlig. Ved alvorlig personskade skal de innblandede normalt bli på stedet til politiet kommer, med mindre det er nødvendig å dra.`
             },
             {
                 title: 'Les mer',
                 type: 'text',
-                content: `Les også om [trafikkuhell og førstehjelp](/laeringsressurser/trafikkuhell-forstehjelp/), [sikkerhetsutstyr](/laeringsressurser/sikkerhetsutstyr/), [stans i tunnel](/laeringsressurser/tunnelsikkerhet/), [Vegtrafikkloven §3](/laeringsressurser/vegtrafikkloven-paragraf-3/) og [Vegtrafikkloven på Lovdata](https://lovdata.no/dokument/NL/lov/1965-06-18-4).`
+                content: `Les også om [trafikkuhell og førstehjelp](/laeringsressurser/trafikkuhell-forstehjelp/), [sikkerhetsutstyr](/laeringsressurser/sikkerhetsutstyr/), [stans i tunnel](/laeringsressurser/tunnelsikkerhet/), [Vegtrafikkloven § 3](/laeringsressurser/vegtrafikkloven-paragraf-3/) og [Vegtrafikkloven på Lovdata](https://lovdata.no/dokument/NL/lov/1965-06-18-4).`
             }
         ],
         faq: [
@@ -6781,11 +6697,12 @@ En annen felle er å velge høyeste lovlige fart. Fartsgrensen er en øvre grens
         color: 'var(--apple-orange)',
         seoTitle: 'Prikker på førerkortet: hvor mange før du mister førerkortet?',
         seoDescription: 'Se hvordan prikker på førerkortet fungerer: 8 prikker, 4-prikk varsel, prøveperiode, hvor lenge prikker varer og hvordan du sjekker egne prikker.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Prikker på førerkortet',
                 type: 'text',
-                content: `Prikkbelastning er et system som gjør at gjentatte eller alvorlige trafikkbrudd får konsekvenser over tid. Mange søker etter "hvor mange prikker før du mister førerkortet", "hvor lenge varer prikker" og "hvordan sjekke prikker". Til teoriprøven bør du forstå hovedregelen, prøveperioden og hvilke typer overtredelser som kan gi prikker.
+                content: `Prikkbelastning er et system som gjør at gjentatte eller alvorlige trafikkbrudd får konsekvenser over tid. Til teoriprøven bør du forstå hovedregelen, prøveperioden og hvilke typer overtredelser som kan gi prikker.
 
 Poenget er ikke å pugge alle beløp og satser. Poenget er å se sammenhengen mellom farlig atferd, bot/forelegg, prikker og mulig tap av førerrett.`
             },
@@ -6844,7 +6761,7 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
             {
                 title: 'Les mer',
                 type: 'text',
-                content: `Dette henger sammen med [bøter og forelegg](/laeringsressurser/boter-og-forelegg/), [førerkortbeslag](/laeringsressurser/forerkortbeslag/), [Vegtrafikkloven §3](/laeringsressurser/vegtrafikkloven-paragraf-3/), [fartsgrenser](/laeringsressurser/fartsgrenser/), [vikeplikt](/laeringsressurser/vikeplikt/) og [barn i bil og sikring](/laeringsressurser/barn-i-bil-og-sikring/). Se også [Statens vegvesen om prikker på førerkortet](https://www.vegvesen.no/forerkort/har-forerkort/prikker/) og [Politiet om prikker i førerkortet](https://www.politiet.no/tjenester/forerkort-prikker-bilskilt/prikker-i-forerkortet).`
+                content: `Dette henger sammen med [bøter og forelegg](/laeringsressurser/boter-og-forelegg/), [førerkortbeslag](/laeringsressurser/forerkortbeslag/), [Vegtrafikkloven § 3](/laeringsressurser/vegtrafikkloven-paragraf-3/), [fartsgrenser](/laeringsressurser/fartsgrenser/), [vikeplikt](/laeringsressurser/vikeplikt/) og [barn i bil og sikring](/laeringsressurser/barn-i-bil-og-sikring/). Se også [Statens vegvesen om prikker på førerkortet](https://www.vegvesen.no/forerkort/har-forerkort/prikker/) og [Politiet om prikker i førerkortet](https://www.politiet.no/tjenester/forerkort-prikker-bilskilt/prikker-i-forerkortet).`
             }
         ],
         faq: [
@@ -6925,71 +6842,71 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
         id: 'forerkortbeslag',
         title: 'Førerkortbeslag: når kan førerkortet bli tatt?',
         icon: '🚓',
-        shortDescription: 'Lær forskjellen på prikker, beslag og tap av førerrett, og hvilke trafikkbrudd som kan føre til førerkortbeslag.',
+        shortDescription: 'Politiet kan ta førerkortet ditt på stedet hvis de mistenker deg for noe som kan koste deg førerretten. Se hva som skal til, hvor fort er for fort, og hva som skjer etterpå.',
         color: 'var(--apple-red)',
         seoTitle: 'Førerkortbeslag: når kan politiet ta førerkortet?',
-        seoDescription: 'Lær når førerkortet kan bli beslaglagt, forskjellen på prikker og beslag, samtykke, tap av førerrett og typiske teorifeller.',
+        seoDescription: 'Se når politiet kan ta førerkortet, hvor fort du må kjøre for å miste det, hva samtykke betyr, og hva 3-ukersfristen går ut på.',
+        author: 'Teori-test.no-redaksjonen',
+        reviewedAgainst: 'Vegtrafikkloven § 33 og tapsforskriften (Lovdata, 29.12.2026)',
+        lastUpdated: '2026-12-29',
         sections: [
-            {
-                title: 'Førerkortbeslag',
-                type: 'text',
-                content: `Førerkortbeslag betyr at førerkortet kan bli tatt midlertidig etter en alvorlig hendelse eller overtredelse. På teoriprøven er det viktig å forstå forskjellen på prikker, forelegg og beslag.`
-            },
             {
                 title: 'Kort forklart',
                 type: 'info',
-                content: `Politiet kan beslaglegge førerkortet midlertidig når det er grunnlag for det, for eksempel ved alvorlig fartsovertredelse, ruspåvirket kjøring, farlig kjøring eller alvorlig trafikkuhell. Saken avgjøres videre etter reglene for tap av førerrett.`
+                content: '- Politiet kan ta førerkortet med en gang. Du trenger ikke å ha prikker fra før.\n- Beslaget er midlertidig. Den endelige avgjørelsen kommer senere.\n- Du kan ikke kjøre mens beslaget gjelder.\n- Sier du nei til beslaget, må saken sendes til tingretten innen tre uker.'
             },
             {
-                title: 'Prikker, forelegg eller beslag?',
+                title: 'Når kan politiet ta førerkortet?',
+                type: 'text',
+                content: 'Politiet må ha god grunn til å mistenke deg for noe straffbart som kan føre til at du mister førerretten. Det kan for eksempel være:\n\n- kjøring i ruspåvirket tilstand\n- svært høy fart\n- farlig forbikjøring\n- kjøring på rødt lys som fører til ulykke eller fare\n- å ligge altfor nær bilen foran\n- å la være å stanse for politikontroll'
+            },
+            {
+                title: 'Hvor fort må du kjøre for å miste førerkortet?',
                 type: 'table',
-                content: `<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Reaksjon</th><th style="padding: 12px 8px;">Hva betyr det?</th><th style="padding: 12px 8px;">Eksempel</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Prikker</td><td style="padding: 12px 8px;">Belastning som samles over tid</td><td style="padding: 12px 8px;">Mobilbruk eller visse fartsovertredelser</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Forelegg</td><td style="padding: 12px 8px;">Straffereaksjon du kan vedta eller ikke vedta</td><td style="padding: 12px 8px;">Bot for en trafikkovertredelse</td></tr><tr><td style="padding: 12px 8px;">Førerkortbeslag</td><td style="padding: 12px 8px;">Midlertidig tap av retten til å kjøre mens saken behandles</td><td style="padding: 12px 8px;">Ruspåvirket eller svært farlig kjøring</td></tr></tbody></table></div>`
+                content: '<p>Fra disse hastighetene mister du normalt førerretten i minst tre måneder:</p><div style="margin-top: 1rem;"><table style="width: 100%; min-width: 0; table-layout: fixed; white-space: normal; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 10px 6px; white-space: normal;">Fartsgrense</th><th style="padding: 10px 6px; white-space: normal;">Mister normalt førerkortet fra</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">30 km/t</td><td style="padding: 10px 6px; white-space: normal;">56 km/t</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">40 km/t</td><td style="padding: 10px 6px; white-space: normal;">66 km/t</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">50 km/t</td><td style="padding: 10px 6px; white-space: normal;">76 km/t</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">60 km/t</td><td style="padding: 10px 6px; white-space: normal;">86 km/t</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">70 km/t</td><td style="padding: 10px 6px; white-space: normal;">106 km/t</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">80 km/t</td><td style="padding: 10px 6px; white-space: normal;">116 km/t</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">90 km/t på motorvei</td><td style="padding: 10px 6px; white-space: normal;">131 km/t</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">100 km/t på motorvei</td><td style="padding: 10px 6px; white-space: normal;">141 km/t</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 10px 6px; white-space: normal; font-weight: 600;">110 km/t på motorvei</td><td style="padding: 10px 6px; white-space: normal;">151 km/t</td></tr></tbody></table></div><p>Jo fortere du kjører, desto lenger er du uten førerkort. På dårlig føre eller i mørket kan grensen være lavere.</p><p>For alkohol går det vanlige skillet ved 0,5 promille, og ved 0,2 promille hvis du har førerkort på prøve. <a href="/laeringsressurser/promille/">Se reglene om promille</a>.</p>'
             },
             {
-                title: 'Samtykke til beslag',
-                type: 'info',
-                content: `Hvis politiet tar førerkortet midlertidig, kan du bli spurt om du samtykker til beslaget. Samtykker du ikke, må spørsmålet om midlertidig tilbakekall og beslag sendes videre til tingretten innen en frist. Til teoriprøven er hovedpoenget at beslag ikke er det samme som endelig dom, men at du ikke kan kjøre mens beslaget gjelder.`
+                title: 'Hva skjer etter at politiet har tatt førerkortet?',
+                type: 'text',
+                content: '1. Du får spørsmål om du samtykker til beslaget.\n2. Sier du ja, gjelder beslaget mens saken behandles.\n3. Sier du nei, må saken sendes til tingretten innen tre uker. Retten avgjør om politiet kan beholde førerkortet.\n4. Til slutt blir det bestemt om du mister førerretten, og hvor lenge.\n\nDu kan ikke kjøre mens du venter, selv om du har sagt nei til beslaget.'
             },
             {
-                title: 'Når skjer beslag direkte?',
+                title: 'Prikker, forelegg og beslag',
                 type: 'table',
-                content: `<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Situasjon</th><th style="padding: 12px 8px;">Hvorfor alvorlig?</th><th style="padding: 12px 8px;">Teoriprøve-poeng</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Ruspåvirket kjøring</td><td style="padding: 12px 8px;">Kraftig økt ulykkesrisiko</td><td style="padding: 12px 8px;">Kan gi beslag direkte, ikke bare prikker</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Svært høy fart</td><td style="padding: 12px 8px;">Kortere reaksjonstid og mye større skadepotensial</td><td style="padding: 12px 8px;">Reaksjonen kan bli strengere enn bot</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Farlig forbikjøring eller aggressiv kjøring</td><td style="padding: 12px 8px;">Kan sette andre direkte i fare</td><td style="padding: 12px 8px;">§3 og føreransvar vurderes tungt</td></tr><tr><td style="padding: 12px 8px;">Alvorlig trafikkuhell</td><td style="padding: 12px 8px;">Saken må avklares før videre kjøring</td><td style="padding: 12px 8px;">Beslag kan brukes mens saken behandles</td></tr></tbody></table></div>`
+                content: '<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Reaksjon</th><th style="padding: 12px 8px;">Hva betyr det?</th><th style="padding: 12px 8px;">Eksempel</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Prikker</td><td style="padding: 12px 8px;">Samles over tid. Åtte prikker på tre år betyr seks måneder uten førerkort.</td><td style="padding: 12px 8px;">Bruk av mobil i hånden</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Forelegg</td><td style="padding: 12px 8px;">En bot som du kan godta eller si nei til.</td><td style="padding: 12px 8px;">Du kjører litt for fort</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px; font-weight: 600;">Beslag</td><td style="padding: 12px 8px;">Politiet tar førerkortet mens saken behandles.</td><td style="padding: 12px 8px;">Kjøring i 80 km/t der grensen er 50</td></tr></tbody></table></div>'
             },
             {
-                title: 'Typiske teorifeller',
+                title: 'Har du førerkort på prøve?',
                 type: 'warning',
-                content: `Ikke tenk at du alltid må få prikker først. Ved alvorlige overtredelser kan førerkortbeslag skje direkte. Beslag handler også om trafikksikkerhet: myndighetene kan hindre videre kjøring når risikoen vurderes som for stor.`
+                content: 'De to første årene med klasse B er en prøveperiode. Mister du førerretten på grunn av kjøringen din i denne tiden, må du ta full førerprøve på nytt. Etterpå får du en ny prøveperiode på to år.'
             },
             {
                 title: 'Les mer',
                 type: 'text',
-                content: `Les også om [prikker på førerkortet](/laeringsressurser/prikker-pa-forerkortet/), [bøter og forelegg](/laeringsressurser/boter-og-forelegg/), [Vegtrafikkloven §3](/laeringsressurser/vegtrafikkloven-paragraf-3/) og [Statens vegvesen om inndratt førerkort](https://www.vegvesen.no/forerkort/har-forerkort/tilbakelevering-av-forerkort/).`
+                content: '- [Prikker på førerkortet](/laeringsressurser/prikker-pa-forerkortet/)\n- [Bøter og forelegg](/laeringsressurser/boter-og-forelegg/)\n- [Fartsgrenser og fartsbøter](/laeringsressurser/fartsgrenser/)'
+            },
+            {
+                title: 'Kilder',
+                type: 'text',
+                content: '- [Lovdata: Vegtrafikkloven § 33, tilbakekall og beslag](https://lovdata.no/dokument/NL/lov/1965-06-18-4/%C2%A733)\n- [Lovdata: Forskrift om tap av retten til å føre motorvogn](https://lovdata.no/dokument/SF/forskrift/2003-12-19-1660)\n- [Statens vegvesen: Inndratt førerkort](https://www.vegvesen.no/forerkort/har-forerkort/tilbakelevering-av-forerkort/)'
             }
         ],
         faq: [
             {
-                question: 'Hva betyr førerkortbeslag?',
-                answer: 'Det betyr at førerkortet tas midlertidig, slik at du ikke kan kjøre mens saken behandles.'
-            },
-            {
-                question: 'Kan førerkortet bli tatt uten at du har 8 prikker?',
-                answer: 'Ja. Ved alvorlige overtredelser kan førerkortbeslag skje direkte.'
-            },
-            {
-                question: 'Er prikker og førerkortbeslag det samme?',
-                answer: 'Nei. Prikker samles over tid, mens beslag er en midlertidig reaksjon i en konkret sak.'
-            },
-            {
-                question: 'Kan ruspåvirket kjøring føre til førerkortbeslag?',
-                answer: 'Ja. Ruspåvirket kjøring er et alvorlig forhold som kan føre til beslag og tap av førerrett.'
-            },
-            {
-                question: 'Er førerkortbeslag en endelig dom?',
-                answer: 'Nei. Beslag er en midlertidig reaksjon mens saken behandles. Den endelige reaksjonen avgjøres senere.'
+                question: 'Kan førerkortet bli tatt uten at du har åtte prikker?',
+                answer: 'Ja. Ved alvorlige brudd kan politiet ta førerkortet med en gang.'
             },
             {
                 question: 'Kan du kjøre mens førerkortet er beslaglagt?',
-                answer: 'Nei. Når førerkortet er beslaglagt og førerretten midlertidig tilbakekalt, kan du ikke kjøre.'
+                answer: 'Nei. Politiet har midlertidig tilbakekalt førerretten din, og du kan ikke kjøre før du har fått den igjen.'
+            },
+            {
+                question: 'Må du samtykke til at politiet tar førerkortet?',
+                answer: 'Nei. Men politiet kan ta det selv om du sier nei. Da må saken sendes til tingretten innen tre uker.'
+            },
+            {
+                question: 'Hvor lenge kan førerkortet være beslaglagt?',
+                answer: 'Loven har ingen fast grense. Beslaget varer normalt mens saken behandles, og tiden avhenger av hvor alvorlig saken er.'
             }
         ],
         miniQuiz: [
@@ -7028,16 +6945,17 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
         color: 'var(--apple-yellow)',
         seoTitle: 'Bøter og forelegg i trafikken: dette må du kunne',
         seoDescription: 'Lær forskjellen på bot, forenklet forelegg, forelegg, prikker og førerkortbeslag til teoriprøven klasse B.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
-            {
-                title: 'Bøter og forelegg',
-                type: 'text',
-                content: `Trafikkovertredelser kan gi ulike reaksjoner. På teoriprøven er det viktigere å forstå systemet enn å pugge alle beløp. Satser kan endre seg, men prinsippene er stabile.`
-            },
             {
                 title: 'Kort forklart',
                 type: 'info',
                 content: `Et forenklet forelegg brukes ved bestemte trafikkovertredelser der saken kan avgjøres enklere. Vedtar du forelegget, aksepterer du reaksjonen. Ikke alle bøter gir prikker, men noen overtredelser kan gi både bot, prikker og i alvorlige tilfeller førerkortbeslag.`
+            },
+            {
+                title: 'Forstå systemet, ikke beløpene',
+                type: 'text',
+                content: `Trafikkovertredelser kan gi ulike reaksjoner. På teoriprøven er det viktigere å forstå systemet enn å pugge alle beløp. Satser kan endre seg, men prinsippene er stabile.`
             },
             {
                 title: 'Begrepene du må skille',
@@ -7052,7 +6970,7 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
             {
                 title: 'Hva skjer når du vedtar et forelegg?',
                 type: 'info',
-                content: `Å vedta et forelegg betyr at du godtar reaksjonen. Da kan saken avsluttes uten vanlig rettssak, men reaksjonen kan fortsatt få konsekvenser, for eksempel prikkbelastning hvis overtredelsen gir prikker. Er du uenig, skal du ikke bare tenke på beløpet, men også på mulige følger for førerretten.`
+                content: `Å vedta et forelegg betyr at du godtar reaksjonen. Da kan saken avsluttes uten vanlig rettssak, men reaksjonen kan fortsatt få konsekvenser, for eksempel prikkbelastning hvis overtredelsen gir prikker. Er du uenig, må du også tenke på hva det kan bety for førerretten.`
             },
             {
                 title: 'Bot, gebyr eller forelegg?',
@@ -7062,7 +6980,7 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
             {
                 title: 'Les mer',
                 type: 'text',
-                content: `Les også [prikker på førerkortet](/laeringsressurser/prikker-pa-forerkortet/), [førerkortbeslag](/laeringsressurser/forerkortbeslag/), [Vegtrafikkloven §3](/laeringsressurser/vegtrafikkloven-paragraf-3/) og [forskrift om forenklet forelegg i vegtrafikksaker på Lovdata](https://lovdata.no/dokument/SF/forskrift/1990-06-29-492).`
+                content: `Les også [prikker på førerkortet](/laeringsressurser/prikker-pa-forerkortet/), [førerkortbeslag](/laeringsressurser/forerkortbeslag/), [Vegtrafikkloven § 3](/laeringsressurser/vegtrafikkloven-paragraf-3/) og [forskrift om forenklet forelegg i vegtrafikksaker på Lovdata](https://lovdata.no/dokument/SF/forskrift/1990-06-29-492).`
             }
         ],
         faq: [
@@ -7127,16 +7045,17 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
         color: 'var(--apple-green)',
         seoTitle: 'Forsikring og ansvar bil: ansvarsforsikring, skade og regress',
         seoDescription: 'Lær hva ansvarsforsikring er, hva den dekker, forskjellen på ansvar og kasko, regress og føreransvar til teoriprøven klasse B.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
-            {
-                title: 'Forsikring og ansvar',
-                type: 'text',
-                content: `Bilforsikring handler ikke bare om penger etter en skade. Det handler også om ansvar. Som fører må du vite at bilen skal være forsikret, at ansvarsforsikring er grunnleggende, og at du fortsatt kan få konsekvenser hvis du kjører uforsvarlig.`
-            },
             {
                 title: 'Kort forklart',
                 type: 'info',
                 content: `Motorvogn som brukes i trafikken skal som hovedregel være forsikret. Ansvarsforsikring dekker skade motorvognen gjør på andre personer, kjøretøy eller eiendom, men dekker normalt ikke skade på din egen bil. Kasko er frivillig tilleggsdekning. Forsikring fritar deg ikke fra føreransvar.`
+            },
+            {
+                title: 'Hva forsikringen gjør, og hva den ikke gjør',
+                type: 'text',
+                content: `Kjører du på en annen bil, betaler forsikringen skaden på den andre bilen. Den betaler ikke boten din, og den gir deg ikke førerkortet tilbake. Derfor må du kunne begge deler: hva forsikringen dekker, og hva du selv har ansvar for.`
             },
             {
                 title: 'Ansvar, delkasko og kasko',
@@ -7156,12 +7075,12 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
             {
                 title: 'Eieransvar og føreransvar',
                 type: 'table',
-                content: `<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Rolle</th><th style="padding: 12px 8px;">Ansvar</th><th style="padding: 12px 8px;">Eksempel</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Eier</td><td style="padding: 12px 8px;">Sørge for at kjøretøyet er registrert og forsikret når det skal være det</td><td style="padding: 12px 8px;">Ikke la registrert bil stå uten ansvarsforsikring</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Fører</td><td style="padding: 12px 8px;">Kjøre forsvarlig og følge trafikkreglene</td><td style="padding: 12px 8px;">Forsikring fritar deg ikke fra §3-ansvar</td></tr><tr><td style="padding: 12px 8px;">Forsikringsselskap</td><td style="padding: 12px 8px;">Behandle skade etter avtale og regelverk</td><td style="padding: 12px 8px;">Kan i alvorlige tilfeller kreve penger tilbake</td></tr></tbody></table></div>`
+                content: `<div class="responsive-theory-table-wrapper" style="margin-top: 1rem;"><table class="responsive-theory-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;"><thead><tr style="background-color: var(--color-surface); border-bottom: 2px solid var(--color-border);"><th style="padding: 12px 8px;">Rolle</th><th style="padding: 12px 8px;">Ansvar</th><th style="padding: 12px 8px;">Eksempel</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Eier</td><td style="padding: 12px 8px;">Sørge for at kjøretøyet er registrert og forsikret når det skal være det</td><td style="padding: 12px 8px;">Ikke la registrert bil stå uten ansvarsforsikring</td></tr><tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 12px 8px;">Fører</td><td style="padding: 12px 8px;">Kjøre forsvarlig og følge trafikkreglene</td><td style="padding: 12px 8px;">Forsikring fritar deg ikke fra § 3-ansvar</td></tr><tr><td style="padding: 12px 8px;">Forsikringsselskap</td><td style="padding: 12px 8px;">Behandle skade etter avtale og regelverk</td><td style="padding: 12px 8px;">Kan i alvorlige tilfeller kreve penger tilbake</td></tr></tbody></table></div>`
             },
             {
                 title: 'Les mer',
                 type: 'text',
-                content: `Dette henger sammen med [Vegtrafikkloven §3](/laeringsressurser/vegtrafikkloven-paragraf-3/), [plikter ved ulykke](/laeringsressurser/plikter-ved-ulykke/), [bøter og forelegg](/laeringsressurser/boter-og-forelegg/), [sikkerhetskontroll](/laeringsressurser/sikkerhetskontroll/), [bilansvarslova på Lovdata](https://lovdata.no/dokument/NL/lov/1961-02-03) og [Trafikkforsikringsforeningen om ansvarsforsikring](https://www.tff.no/tema/forsikring-kjop-salg-avregistrering/ansvarsforsikring).`
+                content: `Dette henger sammen med [Vegtrafikkloven § 3](/laeringsressurser/vegtrafikkloven-paragraf-3/), [plikter ved ulykke](/laeringsressurser/plikter-ved-ulykke/), [bøter og forelegg](/laeringsressurser/boter-og-forelegg/), [sikkerhetskontroll](/laeringsressurser/sikkerhetskontroll/), [bilansvarslova på Lovdata](https://lovdata.no/dokument/NL/lov/1961-02-03) og [Trafikkforsikringsforeningen om ansvarsforsikring](https://www.tff.no/tema/forsikring-kjop-salg-avregistrering/ansvarsforsikring).`
             }
         ],
         faq: [
@@ -7221,20 +7140,21 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
         id: 'teoriprove-gyldig-fravaer',
         title: 'Er teoriprøven gyldig fravær på videregående?',
         icon: '🏫',
-        shortDescription: 'Ja — siden 1. august 2025 teller ikke teoriprøven med i fraværsgrensen. Men det gjelder bare klasse B, og svaret er et annet for vitnemålet ditt. Her er hele regelen med kilder.',
+        shortDescription: 'Ja – siden 1. august 2025 teller ikke teoriprøven med i fraværsgrensen. Men det gjelder bare klasse B, og svaret er et annet for vitnemålet ditt. Her er hele regelen med kilder.',
         color: 'var(--apple-blue)',
         seoTitle: 'Er teoriprøven gyldig fravær? Regelen for videregående',
-        seoDescription: 'Teoriprøven og oppkjøringen er unntatt fraværsgrensen fra 1. august 2025. Se hva som er unntatt, hva som ikke er det, hvordan du dokumenterer det — og hvorfor svaret er annerledes for vitnemålet.',
+        seoDescription: 'Teoriprøven og oppkjøringen er unntatt fraværsgrensen fra 1. august 2025. Se hva som er unntatt, hva som ikke er det, hvordan du dokumenterer det – og hvorfor svaret er annerledes for vitnemålet.',
+        author: 'Teori-test.no-redaksjonen',
         sections: [
             {
                 title: 'Kort forklart',
                 type: 'info',
-                content: 'Kort svar: ja, men bare delvis — og bare for klasse B.\n\n• Fra 1. august 2025 teller ikke teoriprøven med i fraværsgrensen på ti prosent\n• Det samme gjelder oppkjøringen, og rimelig reisetid til og fra\n• Vanlige kjøretimer er ikke unntatt — dem må du legge utenom skoletiden\n• Gjelder kun klasse B. Moped, MC, lastebil og buss er ikke omfattet\n• Vitnemålet følger en annen regel — timene kan bli stående der, forklart lenger ned\n• Fraværet må dokumenteres, og du bør levere dokumentasjonen med en gang'
+                content: 'Kort svar: ja, men bare delvis – og bare for klasse B.\n\n• Fra 1. august 2025 teller ikke teoriprøven med i fraværsgrensen på ti prosent\n• Det samme gjelder oppkjøringen, og rimelig reisetid til og fra\n• Vanlige kjøretimer er ikke unntatt – dem må du legge utenom skoletiden\n• Gjelder kun klasse B. Moped, MC, lastebil og buss er ikke omfattet\n• Vitnemålet følger en annen regel – timene kan bli stående der, forklart lenger ned\n• Fraværet må dokumenteres, og du bør levere dokumentasjonen med en gang'
             },
             {
                 title: 'Hva som faktisk er unntatt',
                 type: 'text',
-                content: 'Utdanningsdirektoratet lister opp nøyaktig hvilke deler av opplæringen til klasse B som kan holdes utenfor fraværsgrensen:\n\n- 4 timer obligatorisk sikkerhetskurs på bane, trinn 3 — det mange kaller [glattkjøring](/laeringsressurser/sikkerhetskurs-pa-bane/)\n- 9 timer av sikkerhetskurs på veg, del 2 og 3 av trinn 4\n- Førerprøven for klasse B — både teoriprøven (se [fakta om teoriprøven](/laeringsressurser/teoriproven-bil/)) og [oppkjøringen](/laeringsressurser/oppkjoring/)\n\nI tillegg dekkes rimelig reisetid, og den ekstra tiden det tar når det sitter to elever i bilen. Udir begrunner det med at trafikkskolens måte å organisere seg på ikke bør avgjøre hvor mye fravær du får.\n\nDet var de to kursene som ble unntatt først. Teoriprøven og oppkjøringen kom til 1. august 2025, og gjaldt fra første skoledag det året.'
+                content: 'Utdanningsdirektoratet lister opp nøyaktig hvilke deler av opplæringen til klasse B som kan holdes utenfor fraværsgrensen:\n\n- 4 timer obligatorisk sikkerhetskurs på bane, trinn 3 – det mange kaller [glattkjøring](/laeringsressurser/sikkerhetskurs-pa-bane/)\n- 9 timer av [sikkerhetskurs på vei](/laeringsressurser/sikkerhetskurs-pa-vei/), del 2 og 3 av trinn 4\n- Førerprøven for klasse B – både teoriprøven (se [fakta om teoriprøven](/laeringsressurser/teoriproven-bil/)) og [oppkjøringen](/laeringsressurser/oppkjoring/)\n\nI tillegg dekkes rimelig reisetid, og den ekstra tiden det tar når det sitter to elever i bilen. Udir begrunner det med at trafikkskolens måte å organisere seg på ikke bør avgjøre hvor mye fravær du får.\n\nDet var de to kursene som ble unntatt først. Teoriprøven og oppkjøringen kom til 1. august 2025, og gjaldt fra første skoledag det året.'
             },
             {
                 title: 'Hva som ikke er unntatt',
@@ -7244,7 +7164,7 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
             {
                 title: 'Fraværsgrensen og vitnemålet er to forskjellige ting',
                 type: 'text',
-                content: 'Når noen spør om teoriprøven er «gyldig fravær», mener de gjerne to ulike ting uten å vite det. Det finnes nemlig to regelsett, og de behandler prøven forskjellig.\n\nFraværsgrensen avgjør om du får karakter i et fag. Går du over ti prosent udokumentert fravær i faget, mister du halvårsvurderingen eller standpunktkarakteren. Her regnes unntakene i timer, og det er ingen øvre grense for hvor mye som kan unntas.\n\nFravær på vitnemålet er et eget system. Der føres fraværet samlet for alle fag, det har ingenting med karakterer å gjøre, og unntakene regnes i dager, ikke timer. Udir sier det rett ut: timefravær hos for eksempel tannlege eller BUP kan ikke unntas der. I tillegg er det tak på ti dager per skoleår.\n\nEn teoriprøve tar halvannen time pluss reise. Den forsvinner altså fra fraværsgrensen, men den er ikke en hel dag, og da er det lite sannsynlig at den kan strykes fra vitnemålet. Grunnene til unntak er de samme i begge regelsett — det er måten de regnes på som skiller.'
+                content: 'Når noen spør om teoriprøven er «gyldig fravær», mener de gjerne to ulike ting uten å vite det. Det finnes nemlig to regelsett, og de behandler prøven forskjellig.\n\nFraværsgrensen avgjør om du får karakter i et fag. Går du over ti prosent udokumentert fravær i faget, mister du halvårsvurderingen eller standpunktkarakteren. Her regnes unntakene i timer, og det er ingen øvre grense for hvor mye som kan unntas.\n\nFravær på vitnemålet er et eget system. Der føres fraværet samlet for alle fag, det har ingenting med karakterer å gjøre, og unntakene regnes i dager, ikke timer. Udir sier det rett ut: timefravær hos for eksempel tannlege eller BUP kan ikke unntas der. I tillegg er det tak på ti dager per skoleår.\n\nEn teoriprøve tar halvannen time pluss reise. Den forsvinner altså fra fraværsgrensen, men den er ikke en hel dag, og da er det lite sannsynlig at den kan strykes fra vitnemålet. Grunnene til unntak er de samme i begge regelsett – det er måten de regnes på som skiller.'
             },
             {
                 title: 'Slik dokumenterer du det',
@@ -7254,13 +7174,13 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
             {
                 title: 'Hvor mye er egentlig ti prosent?',
                 type: 'text',
-                content: 'Grensen regnes per fag, ikke samlet — og det er en klokketime som gjelder, ikke en skoletime.\n\nEt eksempel fra Udir: engelsk på vg1 studieforberedende er 140 klokketimer i året. Ti prosent er 14 klokketimer. Har skolen din 45-minutters økter, blir det 17,5 undervisningstimer. Du kan altså ha 17 timer udokumentert fravær i engelsk, men ved 18 er grensen brutt.\n\nGrensen er 10,0 prosent, og 10,4 kan ikke rundes ned til 10.\n\nRektor kan i spesielle tilfeller la deg få karakter selv med opptil 15 prosent, hvis årsaken gjør det klart urimelig å nekte deg den. Men det er en mulighet rektor har, ikke en rettighet du kan kreve — og du kan ikke klage på et nei.'
+                content: 'Grensen regnes per fag, ikke samlet – og det er en klokketime som gjelder, ikke en skoletime.\n\nEt eksempel fra Udir: engelsk på vg1 studieforberedende er 140 klokketimer i året. Ti prosent er 14 klokketimer. Har skolen din 45-minutters økter, blir det 17,5 undervisningstimer. Du kan altså ha 17 timer udokumentert fravær i engelsk, men ved 18 er grensen brutt.\n\nGrensen er 10,0 prosent, og 10,4 kan ikke rundes ned til 10.\n\nRektor kan i spesielle tilfeller la deg få karakter selv med opptil 15 prosent, hvis årsaken gjør det klart urimelig å nekte deg den. Men det er en mulighet rektor har, ikke en rettighet du kan kreve – og du kan ikke klage på et nei.'
             }
         ],
         sources: {
             title: 'Kilder',
             type: 'text',
-            content: '- **Utdanningsdirektoratet:** [Rundskriv om fraværsgrensen, punkt 3.3.3 – fravær som skyldes obligatorisk trafikkopplæring](https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/rundskriv-om-fravarsgrensen/3.-hva-omfattes-av-fravarsgrensen#3.3-fravar-som-kan-unntas-fravarsgrensen) — hjemmel: opplæringsforskriften § 9-8 andre ledd\n- **Utdanningsdirektoratet:** [Punkt 5.1 – forskjellen på fraværsgrensen og føring av fravær på vitnemålet](https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/rundskriv-om-fravarsgrensen/5.hva-er-skillet-mellom-fravarsgrensen-og-annet-regelverk) — hjemmel: opplæringsforskriften § 9-53\n- **Norges Trafikkskoleforbund:** [Nå får elevene gyldig fravær for førerprøve](https://ntsf.no/aktuelt/nyheter/na-far-elevene-gyldig-fravaer-for-forerprove) (19.08.2025) — om endringen som trådte i kraft 1. august 2025\n- **Østfold fylkeskommune / Malakoff vgs:** [Førerkort og fravær](https://ofk.no/malakoff-vgs/aktuelt/forerkort-og-fravar.132916.aspx) — eksempel på hvordan en fylkeskommune praktiserer dokumentasjonskravet\n\nInnholdet er kontrollert mot Udirs rundskriv 26. juli 2026. Rundskrivet ble sist endret 9. januar 2026.'
+            content: '- **Utdanningsdirektoratet:** [Rundskriv om fraværsgrensen, punkt 3.3.3 – fravær som skyldes obligatorisk trafikkopplæring](https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/rundskriv-om-fravarsgrensen/3.-hva-omfattes-av-fravarsgrensen#3.3-fravar-som-kan-unntas-fravarsgrensen) – hjemmel: opplæringsforskriften § 9-8 andre ledd\n- **Utdanningsdirektoratet:** [Punkt 5.1 – forskjellen på fraværsgrensen og føring av fravær på vitnemålet](https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/rundskriv-om-fravarsgrensen/5.hva-er-skillet-mellom-fravarsgrensen-og-annet-regelverk) – hjemmel: opplæringsforskriften § 9-53\n- **Norges Trafikkskoleforbund:** [Nå får elevene gyldig fravær for førerprøve](https://ntsf.no/aktuelt/nyheter/na-far-elevene-gyldig-fravaer-for-forerprove) (19.08.2025) – om endringen som trådte i kraft 1. august 2025\n- **Østfold fylkeskommune / Malakoff vgs:** [Førerkort og fravær](https://ofk.no/malakoff-vgs/aktuelt/forerkort-og-fravar.132916.aspx) – eksempel på hvordan en fylkeskommune praktiserer dokumentasjonskravet\n\nInnholdet er kontrollert mot Udirs rundskriv 26. juli 2026. Rundskrivet ble sist endret 9. januar 2026.'
         },
         faq: [
             {
@@ -7273,7 +7193,7 @@ En annen vanlig feil er å tro at prikker slettes når boten er betalt. Betaling
             },
             {
                 question: 'Er kjøretimer gyldig fravær?',
-                answer: 'Nei. Vanlige kjøretimer teller med i fraværsgrensen. Bare 4 timer sikkerhetskurs på bane, 9 timer av sikkerhetskurs på veg, teoriprøven og oppkjøringen er unntatt — alt for klasse B.'
+                answer: 'Nei. Vanlige kjøretimer teller med i fraværsgrensen. Bare 4 timer sikkerhetskurs på bane, 9 timer av sikkerhetskurs på vei, teoriprøven og oppkjøringen er unntatt – alt for klasse B.'
             },
             {
                 question: 'Hvordan dokumenterer jeg fravær for teoriprøven?',
@@ -7308,7 +7228,7 @@ export const theoryUtilityPages: TheoryTopic[] = [
             {
                 title: 'Hva du finner her',
                 type: 'text',
-                content: 'Du kan øve så mye du vil, uten å betale eller logge inn.\n\n- over 850 oppgaver med forklaring, de fleste med bilde\n- [hele øvingsprøver](/) med 45 spørsmål, som på den ekte prøven\n- [artikler](/laeringsressurser/) om reglene du må kunne\n- [skiltguide](/trafikkskilt/) med norske trafikkskilt\n- [spill](/laeringsspill/) der du øver på vikeplikt, stopplengde og parkering'
+                content: 'Du kan øve så mye du vil, uten å betale eller logge inn.\n\n- over 900 oppgaver med forklaring, de fleste med bilde\n- [hele øvingsprøver](/) med 45 spørsmål, som på den ekte prøven\n- [artikler](/laeringsressurser/) om reglene du må kunne\n- [skiltguide](/trafikkskilt/) med norske trafikkskilt\n- [spill](/laeringsspill/) der du øver på vikeplikt, stopplengde og parkering'
             },
             {
                 title: 'Slik lager vi innholdet',
@@ -7340,7 +7260,7 @@ export const theoryUtilityPages: TheoryTopic[] = [
             {
                 title: 'Kort oppsummert',
                 type: 'info',
-                content: '• Vi krever **ingen registrering** eller innlogging.\n• Du trenger **ikke** å oppgi navn, e-post eller telefonnummer for å øve.\n• Dine feilsvar i "Fokusmodus" lagres **kun lokalt** i din egen nettleser.\n• Svarene dine på oppgavene lagres **uten navn**, så vi kan gjøre oppgavene bedre.\n• Vil du på topplisten i et læringsspill, lagres **bare kallenavnet du velger og resultatet ditt**.'
+                content: '• Vi krever **ingen registrering** eller innlogging.\n• Du trenger **ikke** å oppgi navn, e-post eller telefonnummer for å øve.\n• Dine feilsvar og din fremgang lagres **kun lokalt** i din egen nettleser.\n• Svarene dine på oppgavene lagres **uten navn**, så vi kan gjøre oppgavene bedre.\n• Vil du på topplisten i et læringsspill, lagres **bare kallenavnet du velger og resultatet ditt**.'
             },
             {
                 title: 'Hva vi samler inn',
@@ -7350,7 +7270,7 @@ export const theoryUtilityPages: TheoryTopic[] = [
             {
                 title: 'Lokal lagring (localStorage)',
                 type: 'tip',
-                content: 'Når du svarer feil på et spørsmål, lagres dette spørsmålet i nettleseren din slik at du kan øve på det i "Fokusmodus". Vi lagrer også resultatene dine og hvilke spørsmål du har svart på, så du kan følge fremgangen og få nye spørsmål. Dette lagres i det som kalles *localStorage*. Denne oversikten ligger bare på enheten din, og vi har ikke tilgang til den. Du kan når som helst slette disse dataene ved å tømme nettleserdataene dine.'
+                content: 'Når du svarer feil på et spørsmål, lagres dette spørsmålet i nettleseren din slik at du kan øve på det senere. Vi lagrer også resultatene dine, hvilke spørsmål du har svart på og når du bør repetere dem, så du kan følge fremgangen og få nye spørsmål. Dette lagres i det som kalles *localStorage*. Denne oversikten ligger bare på enheten din, og vi har ikke tilgang til den. Du kan når som helst slette disse dataene ved å tømme nettleserdataene dine.'
             },
             {
                 title: 'Toppliste i læringsspillene',

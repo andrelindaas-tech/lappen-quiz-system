@@ -1800,3 +1800,20 @@ body.dark-mode .tt-v2-start {
   border-radius: 14px;
   background: var(--tt-surface);
 }
+
+/* Min fremgang på forsiden: én boks med forklaring og eksempel */
+.tt-v2-start .tt-v2-feature-stage { grid-template-columns: 1fr; }
+.tt-v2-start .tt-v2-progress-card { gap: 36px; }
+.tt-v2-fremgang-liste { display: grid; gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; color: var(--tt-muted); font-size: 14px; line-height: 1.5; }
+.tt-v2-fremgang-liste strong { display: block; color: var(--tt-ink); font-size: 15px; font-weight: 650; }
+.tt-v2-bar-row.er-vei .tt-v2-bar-head b, .tt-v2-bar-row.er-mer .tt-v2-bar-head b { color: var(--tt-muted); font-weight: 500; }
+.tt-v2-bar-row.er-vei > i > span { opacity: .65; }
+.tt-v2-bar-row.er-mer > i > span { background: #d58a2b; }
+.tt-v2-fremgang-okt { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--tt-line); }
+.tt-v2-fremgang-okt ul { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.4; }
+.tt-v2-fremgang-okt li { display: grid; grid-template-columns: 1.4em 1fr; }
+.tt-v2-fremgang-okt strong { color: var(--tt-accent-text); }
+@media (max-width: 720px) { .tt-v2-start .tt-v2-progress-card { gap: 24px; } }
+
+/* Mindre luft over overskriften på mobil, også for nye besøkende */
+@media (max-width: 760px) { .tt-v2-start .tt-v2-hero { padding-top: 22px; } }

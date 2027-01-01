@@ -11,8 +11,8 @@ const maal = (...r: QuizRecord[]) => klarMaaler(r, NAA)
 
 describe('Er du klar?', () => {
     it('ber om flere prøver når det er færre enn tre', () => {
-        expect(maal()).toMatchObject({ status: 'start', tekst: 'Ta tre fulle prøver, så ser du om du er klar.', prover: [] })
-        expect(maal(prove(5), prove(5))).toMatchObject({ status: 'start', tekst: 'Ta én full prøve til, så ser du om du er klar.' })
+        expect(maal()).toMatchObject({ status: 'start', tekst: 'Ta tre fulle prøver, så ser du hvordan du ligger an.', prover: [] })
+        expect(maal(prove(5), prove(5))).toMatchObject({ status: 'start', tekst: 'Ta én full prøve til, så ser du hvordan du ligger an.' })
     })
     it('skiller mellom klar, nesten klar og ikke klar', () => {
         expect(maal(prove(6), prove(6), prove(6)).status).toBe('klar')

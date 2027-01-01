@@ -1,4 +1,5 @@
-// Bilens lyder lages i nettleseren. Sensoren bruker maskinens egen norske stemme når den finnes.
+import { instrukslyd } from './instrukslyd'
+
 export function lagLyd() {
     const ac = new AudioContext(), ut = ac.createGain(); ut.gain.value = .9; ut.connect(ac.destination)
     // Egen miks for kupéen, slik at varslene beholder styrken når sensor snakker.
@@ -35,19 +36,32 @@ export function lagLyd() {
     overtone.start()
     const kanaler = [grunntone, summing, vei, dekk, brems, regn]
 
-    // To korte anslag i reléet. Litt mørkere klang når kontakten slipper.
-    function lagRele(hz: number) {
-        const buffer = ac.createBuffer(1, Math.ceil(ac.sampleRate * .045), ac.sampleRate)
+    // Reléets kontakt slår inn og fjærer litt tilbake. Plastkassen demper slaget.
+    function lagRele(paa: boolean) {
+        const buffer = ac.createBuffer(1, Math.ceil(ac.sampleRate * .06), ac.sampleRate)
         const data = buffer.getChannelData(0)
-        for (let i = 0; i < data.length; i++) {
-            const t = i / ac.sampleRate
-            const slag = Math.exp(-t * 210) + (t > .006 ? .32 * Math.exp(-350 * (t - .006)) : 0)
-            const fase = 2 * Math.PI * hz * t
-            data[i] = slag * (.046 * Math.sin(fase) + .023 * Math.sin(2.37 * fase) + .052 * d[i])
+        function slag(start: number, styrke: number, klang: number) {
+            const fra = Math.round(start * ac.sampleRate)
+            let sus = 0
+            const demping = 1 - Math.exp(-2 * Math.PI * 3200 / ac.sampleRate)
+            for (let i = fra; i < data.length; i++) {
+                const t = (i - fra) / ac.sampleRate
+                const fase = 2 * Math.PI * klang * t
+                const anslag = 1 - Math.exp(-t * 8500)
+                const kasse = Math.sin(335 * fase) * Math.exp(-t * 155)
+                    + .88 * Math.sin(796 * fase) * Math.exp(-t * 265)
+                const kontakt = Math.sin(1680 * fase) * Math.exp(-t * 470)
+                    + .65 * Math.sin(2830 * fase) * Math.exp(-t * 680)
+                sus += demping * (d[i] - sus)
+                data[i] += styrke * anslag * (.82 * kasse + kontakt + 3 * sus * Math.exp(-t * 275))
+            }
         }
+        slag(0, .009, 1.32)
+        slag(paa ? .004 : .006, paa ? .031 : .027, paa ? 1 : .83)
+        slag(paa ? .0075 : .011, .011, paa ? .88 : .76)
         return buffer
     }
-    const inn = lagRele(940), utgang = lagRele(680)
+    const inn = lagRele(true), utgang = lagRele(false)
     function rele(paa: boolean) {
         const klikk = ac.createBufferSource()
         klikk.buffer = paa ? inn : utgang
@@ -63,12 +77,66 @@ export function lagLyd() {
     // Sirene med to toner. Styrken følger avstanden til utrykningsbilen.
     const sirene = ac.createOscillator(), sg = ac.createGain(), sf = ac.createBiquadFilter()
     sirene.type = 'square'; sf.type = 'lowpass'; sf.frequency.value = 1300; sg.gain.value = 0; sirene.connect(sf).connect(sg).connect(ut); sirene.start()
-    const stemmer = () => typeof speechSynthesis === 'undefined' ? [] : speechSynthesis.getVoices()
+    // Klokka ved en planovergang: to korte slag i sekundet.
+    let klokkeslag = 0
+    const ding = (styrke: number) => { for (const [f, s] of [[1180, 1], [2790, .4]] as const) klikk(f, styrke * s, .3) }
+    let avspilling: AudioBufferSourceNode | undefined
+    let foresporsel: AbortController | undefined
+    let reserve: SpeechSynthesisUtterance | undefined
+
+    function stoppTale() {
+        foresporsel?.abort()
+        foresporsel = undefined
+        avspilling?.stop()
+        avspilling = undefined
+        if (reserve) speechSynthesis.cancel()
+        reserve = undefined
+    }
+
+    function lesOpp(tekst: string) {
+        if (typeof speechSynthesis === 'undefined') return
+        const stemme = speechSynthesis.getVoices().find(v => /^(nb|no)([-_]|$)/i.test(v.lang))
+        if (!stemme) return
+        const u = new SpeechSynthesisUtterance(tekst)
+        u.voice = stemme
+        u.lang = stemme.lang
+        u.onend = u.onerror = () => { if (reserve === u) reserve = undefined }
+        reserve = u
+        speechSynthesis.speak(u)
+    }
+
+    async function si(tekst: string) {
+        if (dempet) return
+        stoppTale()
+        const fil = instrukslyd.get(tekst)
+        if (!fil) return lesOpp(tekst)
+        const jobb = new AbortController()
+        foresporsel = jobb
+        const frist = setTimeout(() => jobb.abort(), 2000)
+        try {
+            const svar = await fetch(`/lyd/oppkjoring/${fil}.mp3`, { signal: jobb.signal })
+            if (!svar.ok) throw new Error('Mangler instrukslyd')
+            const buffer = await ac.decodeAudioData(await svar.arrayBuffer())
+            if (foresporsel !== jobb) return
+            const kilde = ac.createBufferSource()
+            kilde.buffer = buffer
+            kilde.connect(ut)
+            kilde.onended = () => { if (avspilling === kilde) avspilling = undefined }
+            kilde.start()
+            avspilling = kilde
+        } catch {
+            if (foresporsel === jobb) lesOpp(tekst)
+        } finally {
+            clearTimeout(frist)
+            if (foresporsel === jobb) foresporsel = undefined
+        }
+    }
+
     return {
         regn(paa: boolean) { regn.styrke.setTargetAtTime(paa ? .015 : 0, ac.currentTime, .3) },
         kjor(fart: number, gass: number, bremsetrykk: number, blinker: boolean, blinkPaa: boolean) {
             const t = ac.currentTime
-            const tale = typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking
+            const tale = !!avspilling || (typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking)
             if (tale !== snakker) {
                 snakker = tale
                 kupe.gain.setTargetAtTime(tale ? .45 : 1, t, tale ? .045 : .28)
@@ -101,19 +169,20 @@ export function lagLyd() {
             const t = ac.currentTime
             sirene.frequency.setTargetAtTime(t % 1.1 < .55 ? 440 : 585, t, .012); sg.gain.setTargetAtTime(avstand === null ? 0 : .07 / (1 + avstand / 22), t, .08)
         },
+        klokke(avstand: number | null) { if (avstand === null || ac.currentTime < klokkeslag) return; klokkeslag = ac.currentTime + .5; ding(.09 / (1 + avstand / 25)) },
         varsel(alvorlig: boolean) { klikk(alvorlig ? 300 : 520, .16, .22); setTimeout(() => ac.state !== 'closed' && klikk(alvorlig ? 220 : 430, .14, .3), 130) },
         bra() { klikk(660, .1, .14); setTimeout(() => ac.state !== 'closed' && klikk(880, .1, .22), 100) },
-        si(tekst: string) {
-            if (dempet) return
-            const stemme = stemmer().find(v => /^(nb|no)([-_]|$)/i.test(v.lang)); if (!stemme) return
-            speechSynthesis.cancel()
-            const u = new SpeechSynthesisUtterance(tekst); u.voice = stemme; u.lang = stemme.lang; u.rate = 1.02; speechSynthesis.speak(u)
+        si,
+        stille(paa: boolean) {
+            dempet = paa
+            ut.gain.setTargetAtTime(paa ? 0 : .9, ac.currentTime, .03)
+            if (paa) stoppTale()
         },
-        stille(paa: boolean) { dempet = paa; ut.gain.setTargetAtTime(paa ? 0 : .9, ac.currentTime, .03); if (paa && typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
         pause() {
+            stoppTale()
             for (const kanal of kanaler) kanal.styrke.setTargetAtTime(0, ac.currentTime, .03)
             sg.gain.setTargetAtTime(0, ac.currentTime, .03)
         },
-        lukk() { if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); void ac.close() },
+        lukk() { stoppTale(); void ac.close() },
     }
 }

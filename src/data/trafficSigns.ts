@@ -125,8 +125,8 @@ export const trafficSigns: TrafficSign[] = [
   {
     id: '210',
     code: '210',
-    name: 'Forkjørsvegkryss',
-    displayName: 'Forkjørsvegkryss',
+    name: 'Forkjørskryss',
+    displayName: 'Forkjørskryss',
     slug: 'forkjorsvegkryss',
     category: 'vikeplikt-og-forkjorsskilt',
     imagePath: '/signs/vikeplikt-og-forkjorsskilt/skilt-210-forkjorskryss.jpg',
@@ -142,7 +142,7 @@ export const trafficSigns: TrafficSign[] = [
       { name: 'Statens vegvesen', url: 'https://www.vegvesen.no' },
       { name: 'Lovdata', url: 'https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219' }
     ],
-    aliases: ['forkjørskryss', 'kryss med vikeplikt'],
+    aliases: ['forkjørsvegkryss', 'forkjørsveikryss', 'kryss med vikeplikt'],
     visualDescription: 'Trekantet skilt med spissen opp, rød kant, hvit bunn og et svart symbol som viser en tykk pil rett fram krysset av en tynn tverrlinje.',
   },
   {
@@ -1178,7 +1178,7 @@ export const trafficSigns: TrafficSign[] = [
     confusedWith: ['306.0'],
     sources: [{ name: 'Statens vegvesen', url: 'https://www.vegvesen.no' }],
     aliases: ['motorvogn', 'bil og motorsykkel', 'forbudt for motorvogn'],
-    visualDescription: 'Rundt skilt med rød kant, hvit bunn og et svart symbol av en personbil.',
+    visualDescription: 'Rundt skilt med rød kant, rød skråstrek, hvit bunn og svarte symboler av en bil og en motorsykkel.',
   },
   {
     id: '306.6',

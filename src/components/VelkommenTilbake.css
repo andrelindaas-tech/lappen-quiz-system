@@ -3,28 +3,51 @@
 .tt-v2-container:has(> .tt-velkommen) { display: flow-root; }
 .tt-velkommen {
   margin-top: 20px;
-  padding: 12px 16px;
+  padding: 18px 20px 14px;
+  background: var(--tt-surface);
   border: 1px solid var(--tt-line);
-  border-radius: 10px;
+  border-radius: 12px;
   color: var(--color-text-light);
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 .tt-velkommen p { margin: 0; }
-.tt-velkommen strong { color: var(--color-text); font-weight: 600; overflow-wrap: anywhere; }
-.tt-velkommen-valg { display: flex; flex-wrap: wrap; gap: 0 14px; }
-.tt-velkommen-valg a {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  min-height: 40px;
+.tt-velkommen-topp { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.tt-velkommen .tt-velkommen-hei { margin-bottom: 3px; color: var(--color-text); font-size: 17px; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.tt-velkommen-valg { flex: none; display: flex; align-items: center; gap: 18px; }
+.tt-velkommen-valg a { display: inline-flex; align-items: center; min-height: 42px; color: var(--color-text-light); font-weight: 500; text-decoration: none; }
+.tt-velkommen-valg a:hover { color: var(--color-text); }
+.tt-velkommen-valg .tt-velkommen-knapp,
+.tt-velkommen-valg .tt-velkommen-knapp:hover {
+  padding: 0 16px;
+  border: 1px solid var(--tt-accent);
+  border-radius: 8px;
   color: var(--tt-accent-text, var(--color-primary-dark));
   font-weight: 600;
-  text-decoration: none;
 }
-.tt-velkommen-valg a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.tt-velkommen .tt-tips { max-width: none; font-size: 13px; }
-.tt-velkommen .tt-tips-merke { display: inline-flex; gap: 4px; margin: 0 4px 0 0; font-size: inherit; font-weight: 600; vertical-align: bottom; }
-.tt-velkommen .tt-tips-merke::after { content: ':'; margin-left: -4px; }
-.tt-velkommen .tt-tips-merke svg { width: 14px; height: 14px; }
-.tt-velkommen .tt-tips strong, .tt-velkommen .tt-tips a { font-weight: 600; }
+.tt-velkommen-valg .tt-velkommen-knapp:hover { background: color-mix(in srgb, var(--tt-accent) 9%, transparent); }
+
+/* Tipset ligger stille nederst */
+.tt-velkommen .tt-tips { max-width: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--tt-line); color: var(--color-text-light); font-size: 13px; }
+.tt-velkommen .tt-tips-merke { display: inline-flex; gap: 0; margin: 0 6px 0 0; font-size: 0; vertical-align: -3px; }
+.tt-velkommen .tt-tips-merke svg { width: 15px; height: 15px; }
+.tt-velkommen .tt-tips strong { color: inherit; font-weight: 400; }
+.tt-velkommen .tt-tips a { color: var(--tt-accent-text, var(--color-primary-dark)); font-weight: 500; text-decoration: none; }
+.tt-velkommen .tt-tips a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.tt-velkommen .tt-velkommen-mobil { display: none; }
+/* På mobil: hilsen, siste resultat og knapp i to linjer, og et kort tips under. */
+@media (max-width: 760px) {
+  .tt-velkommen { margin-top: 16px; padding: 12px 14px 10px; }
+  /* Like mye luft under boksen som over. Linjehøyden i teksten under gir de siste pikslene. */
+  .tt-v2-start .tt-v2-container:has(> .tt-velkommen) + .tt-v2-hero { padding-top: 11px; }
+  .tt-velkommen-topp { gap: 12px; }
+  .tt-velkommen .tt-velkommen-pc { display: none; }
+  .tt-velkommen .tt-velkommen-mobil { display: inline; }
+  .tt-velkommen p.tt-velkommen-mobil { display: flex; flex-wrap: wrap; column-gap: 12px; }
+  .tt-velkommen .tt-velkommen-hei { margin: 0; font-size: 16px; line-height: 1.3; }
+  .tt-velkommen p.tt-velkommen-mobil a { margin: -7px 0; padding: 7px 0; color: var(--tt-accent-text, var(--color-primary-dark)); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .tt-velkommen-valg .tt-velkommen-knapp, .tt-velkommen-valg .tt-velkommen-knapp:hover { padding: 0 13px; white-space: nowrap; }
+  .tt-velkommen .tt-tips { margin-top: 10px; padding-top: 9px; }
+  .tt-velkommen .tt-tips-tekst { display: none; }
+}

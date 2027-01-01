@@ -1,5 +1,7 @@
 // Task Layer: Question Data Service
 import { supabase, type Question } from './supabase'
+import { OKT, velgOkt } from '../utils/repetisjon'
+import { getSessionId } from '../utils/session'
 
 /**
  * Databasen trekker også spørsmål som er slått av. Vi ber om noen ekstra, tar bort dem som er av,
@@ -91,44 +93,32 @@ export async function fetchQuestionsByCategory(count: number, category: string):
 }
 
 /**
- * Fetches specific questions by their IDs
- * Used for Fokus mode to practice only incorrect answers
+ * Henter oppgaver eleven har svart på før, til øving på feilsvar.
+ * Databasen gir bare ut oppgaver denne nettleseren har svart på, så ingen kan hente alle etter nummer.
  */
 export async function fetchQuestionsByIds(ids: number[]): Promise<Question[]> {
-  try {
-    if (ids.length === 0) {
-      console.warn('⚠️ No question IDs provided')
-      return []
-    }
+  if (ids.length === 0) return []
+  const { data, error } = await (supabase as any).rpc('get_my_questions', { p_ids: ids.slice(0, 40), p_session: getSessionId() })
+  if (error) throw new Error(`Database feil: ${error.message}`)
+  return shuffleArray((data ?? []) as Question[])
+}
 
-    console.log(`📡 Fetching ${ids.length} specific questions for Fokus mode`)
-
-    // Fetch questions filtered by IDs using RPC
-    const { data, error } = await (supabase as any)
-      .rpc('get_questions_by_ids', { p_ids: ids })
-
-    if (error) {
-      console.error('❌ Supabase query error:', error)
-      throw new Error(`Database feil: ${error.message}`)
-    }
-
-    if (!data || data.length === 0) {
-      throw new Error('Ingen spørsmål funnet. Fokus mode kan ikke lastes.')
-    }
-
-    console.log(`✅ Loaded ${data.length} questions for Fokus mode`)
-
-    // Return shuffled to avoid same order each time
-    return shuffleArray(data)
-
-  } catch (err) {
-    console.error('💥 Question service error:', err)
-
-    if (err instanceof Error) {
-      throw err
-    }
-
-    throw new Error('En ukjent feil oppstod ved lasting av Fokus mode.')
+/**
+ * Dagens økt: repetisjon, svakeste tema og resten. Svikter en av de to første, blir økten fylt opp med andre spørsmål.
+ * «Mangler» er spørsmål til repetisjon som ikke finnes lenger.
+ */
+export async function fetchDagensOkt(klare: number[], tema: string | undefined, sett: Set<number>) {
+  const ider = klare.slice(0, 20)
+  const [funnet, omTema, andre] = await Promise.all([
+    ider.length ? fetchQuestionsByIds(ider).catch(() => null) : null,
+    tema ? fetchQuestionsByCategory(20, tema).catch(() => [] as Question[]) : [],
+    fetchRandomQuestions(OKT.antall * 2, sett),
+  ])
+  const aktive = velgSporsmal(funnet ?? [], ider.length)
+  const repetisjon = ider.flatMap(id => aktive.filter(q => q.id === id))
+  return {
+    okt: shuffleArray(velgOkt(repetisjon, velgSporsmal(omTema, 20, sett), velgSporsmal(andre, 20, sett))),
+    mangler: funnet ? ider.filter(id => !aktive.some(q => q.id === id)) : [],
   }
 }
 

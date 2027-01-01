@@ -42,7 +42,7 @@ export default function KlarMaaler({ results, knapp = true }: { results: QuizRec
             <p className="klar-forklaring"><span aria-hidden="true" />Målet: maks {KLAR.maksFeil} feil, som på den ekte prøven</p>
             {tom && <p className="klar-tomtekst">Her ser du resultatene dine når du har tatt en prøve.</p>}
 
-            {knapp && <Link className="klar-knapp" to="/quiz?mode=eksamen">{prover.length ? 'Ta en ny prøve' : 'Ta en prøve'}</Link>}
+            {knapp && <Link className="klar-knapp" to="/quiz?mode=eksamen">{prover.length ? 'Ta en ny full prøve' : 'Ta en full prøve'} (45 spørsmål)</Link>}
             <p className="klar-note">Måleren er en veiledning og ingen garanti.</p>
         </section>
     )

@@ -4,8 +4,7 @@ import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import Link from './InternalLink'
 import { Helmet } from 'react-helmet-async'
-import { BookOpen, Car, Zap, HelpCircle, Target, ClipboardCheck, TrendingUp } from 'lucide-react'
-import { getStreak } from '../utils/streakStore'
+import { BookOpen, Car, Zap, HelpCircle, Target, ClipboardCheck } from 'lucide-react'
 import {
     getQuizResults,
     getTotals,
@@ -16,8 +15,10 @@ import {
 } from '../utils/progressStore'
 import KlarMaaler from './KlarMaaler'
 import TipsLinje from './TipsLinje'
-import { FOKUS_OKT, getWrongAnswersCount } from '../utils/wrongAnswersStore'
+import { DagensOkt, DetteHarDuLaert, hentOktData, type OktData } from './DagensOkt'
 import { trackEvent } from '../utils/analytics'
+import { tomRepetisjon } from '../utils/repetisjon'
+import { clearWrongAnswers } from '../utils/wrongAnswersStore'
 import { useCountUp } from '../hooks/useCountUp'
 import { pensumArtikkelIds, temaFremgang } from '../data/temaliste'
 
@@ -31,7 +32,7 @@ function typeIcon(name: string) {
     if (n.includes('vikeplikt')) return <Car size={18} strokeWidth={2} />
     if (n.includes('ekspress') || n.includes('hurtig')) return <Zap size={18} strokeWidth={2} />
     if (n.includes('skilt')) return <HelpCircle size={18} strokeWidth={2} />
-    if (n.includes('fokus')) return <Target size={18} strokeWidth={2} />
+    if (n.includes('feilsvar') || n.includes('økt')) return <Target size={18} strokeWidth={2} />
     return <ClipboardCheck size={18} strokeWidth={2} />
 }
 
@@ -56,9 +57,8 @@ export default function MinFremgang() {
     // brukerdata, og klienten må starte med nøyaktig samme HTML for å hydrere trygt.
     const [name, setName] = useState('')
     const [nameInput, setNameInput] = useState('')
-    const [fokusCount, setFokusCount] = useState(0)
+    const [okt, setOkt] = useState<OktData>({ klare: 0, feilsvar: 0, rettet: 0, husket: 0 })
     const [showAll, setShowAll] = useState(false)
-    const [streak, setStreak] = useState({ count: 0, lastDate: '' })
     const [results, setResults] = useState<ReturnType<typeof getQuizResults>>([])
     const [totals, setTotals] = useState({ tests: 0, questions: 0 })
     const [byType, setByType] = useState<ReturnType<typeof getCountsByType>>([])
@@ -68,7 +68,6 @@ export default function MinFremgang() {
     const articleProgress = Math.min(100, Math.round((articlesRead / TOTAL_ARTICLES) * 100))
 
     // Levende tall og linjer (teller mykt opp ved åpning)
-    const animStreak = useCountUp(streak.count)
     const animArticles = useCountUp(articlesRead)
     const animProgress = useCountUp(articleProgress, 900)
     const animTests = useCountUp(totals.tests)
@@ -76,25 +75,30 @@ export default function MinFremgang() {
 
     useEffect(() => {
         const storedName = getDisplayName()
-        const storedStreak = getStreak()
         const storedResults = getQuizResults()
         const storedTotals = getTotals()
         const storedByType = getCountsByType()
         const storedReadIds = getReadArticleIds()
 
         setName(storedName)
-        setStreak(storedStreak)
         setResults(storedResults)
         setTotals(storedTotals)
         setByType(storedByType)
         setReadIds(new Set(storedReadIds))
-        setFokusCount(getWrongAnswersCount())
+        setOkt(hentOktData())
 
         trackEvent('progress_viewed', {
             tests_taken: storedTotals.tests,
             has_name: Boolean(storedName),
         })
     }, [])
+
+    function nullstillFeilsvar() {
+        if (!window.confirm('Vil du slette alle lagrede feilsvar? Resultatene dine blir beholdt.')) return
+        clearWrongAnswers()
+        tomRepetisjon()
+        setOkt(hentOktData())
+    }
 
     function saveName() {
         const trimmed = nameInput.trim()
@@ -134,6 +138,8 @@ export default function MinFremgang() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '13px' }}>
+                <div style={cardStyle}><DagensOkt data={okt} results={results} /></div>
+                {(results.length > 0 || okt.rettet > 0 || okt.husket > 0) && <div style={cardStyle}><DetteHarDuLaert data={okt} results={results} /></div>}
                 <div style={cardStyle}>
                     <KlarMaaler results={results} />
                     <div style={{ marginTop: '16px' }}><TipsLinje sted="min_fremgang" /></div>
@@ -181,73 +187,6 @@ export default function MinFremgang() {
                         </div>
                     </div>
                 )}
-
-                {/* Streak-banner */}
-                <div style={{
-                    background: 'linear-gradient(135deg, rgba(45, 212, 191, 0.14) 0%, rgba(45, 212, 191, 0.05) 100%)',
-                    border: '1px solid rgba(45, 212, 191, 0.28)',
-                    borderRadius: '18px',
-                    padding: '18px 20px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '16px',
-                }}>
-                    <div style={{
-                        flex: 'none', width: '52px', height: '52px', borderRadius: '15px',
-                        backgroundColor: 'rgba(45, 212, 191, 0.16)', color: 'var(--color-primary)',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}>
-                        <TrendingUp size={24} strokeWidth={2.2} />
-                    </div>
-                    <div style={{ flex: 1 }}>
-                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '7px' }}>
-                            <span style={{ fontSize: '2.1rem', fontWeight: 800, lineHeight: 1 }}>{animStreak}</span>
-                            <span style={{ fontSize: '0.9rem', color: 'var(--color-text-light)' }}>
-                                {streak.count === 1 ? 'dag på rad' : 'dager på rad'}
-                            </span>
-                        </div>
-                        <span style={{ fontSize: '0.85rem', color: 'var(--color-primary)', fontWeight: 600 }}>
-                            {streak.count === 0 ? 'Fullfør en prøve i dag for å starte!' : 'Hold den gående! 🔥'}
-                        </span>
-                    </div>
-                </div>
-
-                {/* Fokusmodus — samme språk som kortet på forsiden, kortere */}
-                <div style={{ ...cardStyle, display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
-                    <div style={{
-                        flex: 'none', width: '44px', height: '44px', borderRadius: '13px',
-                        backgroundColor: 'rgba(45, 212, 191, 0.16)', color: 'var(--color-primary)',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}>
-                        <Target size={22} strokeWidth={2.2} />
-                    </div>
-                    <div style={{ flex: 1, minWidth: '180px' }}>
-                        <div style={{ fontSize: '0.9rem', fontWeight: 700, marginBottom: '3px' }}>Fokusmodus</div>
-                        <div style={{ fontSize: '0.85rem', color: 'var(--color-text-light)', lineHeight: 1.45 }}>
-                            {fokusCount > 0
-                                ? 'Øv på spørsmål du har svart feil på tidligere, så du får jobbet bort de svake punktene før prøvedagen.'
-                                : 'Spørsmål du svarer feil på lagres her, så du kan øve bort de svake punktene før prøvedagen.'}
-                        </div>
-                        <div style={{ fontSize: '0.85rem', color: 'var(--color-text-light)', marginTop: '8px' }}>
-                            Lagrede feilsvar:{' '}
-                            <strong style={{ color: fokusCount > 0 ? 'var(--color-primary)' : 'inherit' }}>
-                                {fokusCount} {fokusCount === 1 ? 'spørsmål' : 'spørsmål'}
-                            </strong>{fokusCount > FOKUS_OKT && '. Du øver på ti om gangen.'}
-                        </div>
-                    </div>
-                    {fokusCount > 0 && (
-                        <Link
-                            to="/quiz?mode=fokus"
-                            onClick={() => trackEvent('progress_focus_click', { count: fokusCount })}
-                            style={{
-                                padding: '0.6rem 1.1rem', borderRadius: '10px', background: 'var(--color-primary)',
-                                color: '#fff', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap',
-                            }}
-                        >
-                            Start test ›
-                        </Link>
-                    )}
-                </div>
 
                 {/* Artikler + prøver totalt */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '13px' }}>
@@ -349,30 +288,17 @@ export default function MinFremgang() {
                             ))}
                         </div>
                     </div>
-                ) : (
-                    <div style={{ ...cardStyle, textAlign: 'center', padding: '28px 18px' }}>
-                        <div style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '6px' }}>Ingen prøver ennå</div>
-                        <p style={{ fontSize: '0.85rem', color: 'var(--color-text-light)', margin: '0 0 14px' }}>
-                            Ta din første øvingsprøve, så begynner oversikten å fylle seg.
-                        </p>
-                        <Link
-                            to="/quiz?mode=hurtig"
-                            style={{
-                                display: 'inline-block', padding: '10px 22px', borderRadius: '10px',
-                                backgroundColor: 'var(--color-primary)', color: '#fff',
-                                textDecoration: 'none', fontWeight: 700, fontSize: '0.9rem',
-                            }}
-                        >
-                            Start en ekspresstest →
-                        </Link>
-                    </div>
-                )}
+                ) : null}
 
                 {/* Lokal lagring-notis */}
                 <p style={{ fontSize: '0.75rem', color: 'var(--color-text-light)', textAlign: 'center', lineHeight: 1.5, padding: '0 12px' }}>
                     Fremgangen lagres kun på denne enheten, og du trenger ingen konto.
                     Bytter du til en annen mobil eller PC, starter oversikten på nytt der.
                 </p>
+                {okt.klare > 0 && <button type="button" onClick={nullstillFeilsvar} style={{
+                    minHeight: '44px', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline',
+                    color: 'var(--color-text-light)', fontFamily: 'inherit', fontSize: '0.8rem',
+                }}>Nullstill lagrede feilsvar</button>}
             </div>
 
             </div>

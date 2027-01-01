@@ -3,7 +3,8 @@ import type { Tur } from './simulering'
 
 // Hvert sted på en tur har flere mulige utfall. Det første er standard, og «tomt» betyr at ingenting skjer.
 // Tallet er hvor mye ros en trygg fører får der.
-export type Steder = Record<string, { navn: string, utfall: Record<string, [string, number]> }>
+// bak = en bil som følger etter deg. Den er der i tillegg til det som skjer på stedene.
+export type Steder = Record<string, { navn: string, utfall: Record<string, [string, number]>, bak?: true }>
 export type Utfall = Record<string, string>
 export type Variant = { utfall: Utfall, fro: number, fore?: ForeId }   // fro styrer biltyper, farger og luker. 0 = standard
 
@@ -27,8 +28,8 @@ export function trekkVariant(steder: Steder, forrige?: Utfall, r: () => number =
     let utfall: Utfall = {}
     for (let i = 0; i < 500; i++) {
         utfall = Object.fromEntries(id.map(s => { const u = Object.keys(steder[s].utfall); return [s, u[Math.floor(r() * u.length)]] }))
-        const ro = id.map(s => erRolig(utfall[s])), antall = ro.filter(Boolean).length
-        if (antall >= 2 && antall <= id.length * .4 && !ro.some((x, j) => x && ro[j + 1]) && (!forrige || id.filter(s => utfall[s] !== forrige[s]).length >= endret)) break
+        const ro = id.filter(s => !steder[s].bak).map(s => erRolig(utfall[s])), antall = ro.filter(Boolean).length
+        if (antall >= 2 && antall <= ro.length * .4 && !ro.some((x, j) => x && ro[j + 1]) && (!forrige || id.filter(s => utfall[s] !== forrige[s]).length >= endret)) break
     }
     return { utfall, fro: 1 + Math.floor(r() * 1e9) }
 }

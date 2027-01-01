@@ -23,6 +23,13 @@ export interface TrafficSignGuide {
   sources?: [string, string][];
   consequenceHeading?: string;
   consequenceNote?: string;
+  /** Egen overskrift for «Hvor gjelder regelen?», og skilt som avslutter regelen: [kode, forklaring]. */
+  extentHeading?: string;
+  extentList?: [string, string][];
+  /** Én ekstra regel som fortjener egen overskrift. */
+  extra?: { heading: string; text: string };
+  /** Viser bildene av 206 og 210 side om side. */
+  priorityPair?: boolean;
   supplementary?: { code: string; explanation: string }[];
   answerData?: {
     question: string;
@@ -72,21 +79,66 @@ export const trafficSignGuides: Record<string, TrafficSignGuide> = {
     faq: [['Kan jeg sykle i gågate?', 'Ja, skiltet forbyr motorvogn, ikke sykkel, med mindre det er skiltet noe annet. Som syklist skal du holde gangfart og vike for gående.'], ['Kan jeg kjøre inn for å levere eller hente noe?', 'Bare hvis et underskilt gir lov, for eksempel «Varetransport» med klokkeslett. Står det ikke noe unntak, kan du ikke kjøre inn.'], ['Kan jeg parkere i gågate?', 'Ikke med bil. Parkering er forbudt i gågate (trafikkreglene § 17). Sykkel og el-sparkesykkel kan stanses eller parkeres der, så lenge de ikke er til unødig hinder for andre.'], ['Kan jeg kjøre el-sparkesykkel i gågate?', 'Ja. Små elektriske kjøretøy, som el-sparkesykkel, er unntatt fra forbudet mot motorvogn. Du skal holde gangfart og vike for gående.']], paragraph: 12,
   },
   '206': {
-    updatedAt: '2026-10-18',
-    intro: 'Se hvem som må vente på deg, hvor lenge forkjørsveien gjelder, og når du likevel må vike.',
-    title: 'Skilt 206 Forkjørsveg – hva betyr skiltet?',
-    description: 'Forkjørsveg betyr at du kjører på hovedveien gjennom krysset. Biler fra sideveiene må vente og slippe deg fram. Skiltet gjelder til skilt 208 Slutt på forkjørsveg, eller til et vikeplikt- eller stoppskilt.',
-    answer: 'Du kjører på hovedveien, og den er forkjørsvei. Biler som kommer fra sideveiene, må vente og slippe deg fram. Du skal derfor ikke vike for biler fra høyre i kryssene. Skiltet gjelder til skilt 208 Slutt på forkjørsveg, eller til du møter skilt 202 Vikeplikt eller 204 Stopp.',
-    scenario: 'Du kjører rett fram gjennom et kryss på forkjørsveien. Den røde og den hvite bilen kommer fra sideveier med vikepliktskilt og vikelinje. De må vente til du har kjørt forbi. Du holder farten, men følger med på om noen ikke stanser.',
-    points: ['Skilt 206 viser at veien du kjører på, er forkjørsvei.', 'Den røde bilen har vikepliktskilt og må vente på deg.', 'Den hvite bilen må også vente. Følg likevel med, for den kan overse deg.'],
-    misconception: 'Forkjørsvei betyr ikke at du alltid kjører først. Svinger du til venstre, må du vike for møtende. Du må også slippe fram gående i gangfelt.',
-    steps: ['Hold jevn fart gjennom krysset når det er trygt.', 'Se etter biler fra sideveiene som kommer fort eller ikke ser ut til å stanse.', 'Skal du svinge til venstre, vik for møtende kjørende.', 'Slipp fram gående i gangfelt, også på forkjørsvei.'],
-    places: ['Ved starten av en vei med forkjørsrett, ofte en hovedvei gjennom et område.', 'Foran et enkelt kryss der det skal være tydelig at trafikken på din vei har forkjørsrett.'],
-    extent: 'Forkjørsveien gjelder til skilt 208 Slutt på forkjørsveg, eller til et vikepliktskilt (202) eller stoppskilt (204) gjelder for deg.',
-    comparisons: [['202', 'Vikeplikt: du skal vike for kryssende trafikk. Det er motsatt av forkjørsvei.'], ['204', 'Stopp: du skal stanse helt og vike for kryssende trafikk.']],
-    consequence: 'Skiltet pålegger ikke deg noe du kan bryte. Plikten ligger hos dem i sideveiene: Brudd på vikeplikt ved skilt 202 eller 204 med bil har et forenklet forelegg på 10 750 kr og gir tre prikker, seks i prøveperioden.',
+    updatedAt: '2026-12-27', sourceDate: '27. desember 2026',
+    title: 'Hva er en forkjørsvei? Skilt 206 og reglene som gjelder',
+    description: 'På forkjørsvei har trafikken fra sideveiene vikeplikt for deg. Se når forkjørsveien slutter, hva du fortsatt må vike for, og når du ikke kan parkere.',
+    heading: 'Forkjørsvei (skilt 206 Forkjørsveg)',
+    intro: 'På en forkjørsvei har de som kommer fra sideveiene, vikeplikt for deg. Det gjelder i alle kryss til forkjørsveien slutter.',
+    answer: 'Du skal ikke vike for biler fra høyre i kryssene. Alle som kommer fra sideveier eller kryssende veier, har vikepliktskilt eller stoppskilt. Svinger du til venstre, må du fortsatt vike for møtende.',
+    scenario: 'Du kjører den røde bilen på forkjørsvei. Begge sideveiene har vikepliktskilt, så både den blå og den hvite bilen må vente på deg.',
+    points: ['Skilt 206 står på høyre side: Du er på forkjørsvei.', 'Første kryss: Den blå bilen har vikeplikt.', 'Neste kryss: Den hvite bilen har også vikeplikt. Forkjørsveien gjelder fortsatt.'],
+    misconception: 'Forkjørsvei betyr ikke at du alltid kjører først. Du må vike for møtende når du svinger til venstre, og for gående i gangfelt. Du må også være klar til å bremse hvis noen overser vikeplikten sin.',
+    steps: ['Se etter biler i sideveiene, og om de ser ut til å stoppe.', 'Skal du svinge til venstre, vik for møtende.', 'Slipp fram gående i gangfelt.', 'Følg med på skiltene, så du får med deg når forkjørsveien slutter.'],
+    places: ['På hovedveier med flere kryss etter hverandre, både på landet og i byer.', 'Skal bare ett kryss ha forkjørsrett, brukes skilt 210 Forkjørskryss.'],
+    extentHeading: 'Når slutter forkjørsveien?',
+    extent: 'Et kryss avslutter ikke forkjørsveien. Den varer til du møter ett av disse skiltene:',
+    extentList: [['208', 'Etter skiltet gjelder høyreregelen, hvis ikke skilt eller trafikklys sier noe annet.'], ['202', 'Nå er det du som har vikeplikt.'], ['204', 'Du må stoppe helt og vike.']],
+    extra: { heading: 'Kan du parkere på forkjørsvei?', text: 'Ikke i kjørebanen når fartsgrensen er høyere enn 50 km/t. Er fartsgrensen 50 eller lavere, gjelder de vanlige reglene og skiltene for parkering.' },
+    priorityPair: true,
+    comparisons: [['208', 'Forkjørsveien er slutt. Se etter hva som gjelder i neste kryss.'], ['202', 'Du har vikeplikt for trafikken på veien du skal inn på eller krysse.']],
+    consequence: 'Parkerer du i kjørebanen på forkjørsvei med fartsgrense over 50 km/t, bryter du trafikkreglene. Du kan også bli straffet hvis du ikke viker for møtende når du svinger. De som kommer fra sideveien og ikke viker for deg, kan få 10 750 kr i forelegg og tre prikker. I prøveperioden er det seks prikker.',
     articles: [['vikeplikt', 'Vikeplikt og hvem som kjører først'], ['veimerking', 'Vikelinjen i sideveien']],
-    faq: [['Gjelder høyreregelen på forkjørsvei?', 'Nei. Biler fra sideveiene må vente på deg, så du skal ikke vike for trafikk fra høyre.'], ['Må jeg vike for møtende når jeg svinger til venstre fra forkjørsveien?', 'Ja. Forkjørsveien betyr at bilene fra sideveiene må vente på deg, men ikke at møtende må det. Svinger du til venstre, må du vike for dem som kommer mot deg.'], ['Hvor lenge gjelder forkjørsveien?', 'Til skilt 208 Slutt på forkjørsveg, eller til et vikepliktskilt eller stoppskilt gjelder for deg.'], ['Kan jeg parkere på forkjørsvei?', 'Ikke i kjørebanen når fartsgrensen er høyere enn 50 km/t. Da er det forbudt å parkere i kjørebanen på forkjørsvei (trafikkreglene § 17). Ellers gjelder de vanlige reglene for stans og parkering.']], paragraph: 6,
+    faq: [['Gjelder høyreregelen på forkjørsvei?', 'Nei, ikke i kryssene langs forkjørsveien. Der har de som kommer fra sideveien, vikeplikt for deg.'], ['Hva er forskjellen på forkjørsvei og forkjørskryss?', 'Skilt 206 Forkjørsveg gjelder videre gjennom alle kryss til det blir opphevet. Skilt 210 Forkjørskryss gjelder bare krysset det varsler om.'], ['Heter det forkjørsvei eller forkjørsveg?', 'Begge deler er riktig. Det offisielle navnet på skiltet er «Forkjørsveg».']], paragraph: 6,
+    sources: [['Skiltforskriften § 6, skilt 202–210', 'https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219/%C2%A76'], ['Trafikkreglene § 7, vikeplikt', 'https://lovdata.no/dokument/SF/forskrift/1986-03-21-747/%C2%A77'], ['Trafikkreglene § 17, parkering på forkjørsvei', 'https://lovdata.no/dokument/SF/forskrift/1986-03-21-747/%C2%A717'], ['Forenklet forelegg § 1', 'https://lovdata.no/dokument/SF/forskrift/1990-06-29-492/%C2%A71']],
+  },
+  '210': {
+    updatedAt: '2026-12-27', sourceDate: '27. desember 2026',
+    title: 'Forkjørskryss (skilt 210) – forskjellen fra forkjørsvei',
+    description: 'Skilt 210 varsler om et kryss der trafikken fra sideveien har vikeplikt for deg. Det gjelder bare dette krysset, ikke de neste.',
+    heading: 'Forkjørskryss (skilt 210)',
+    intro: 'Skiltet varsler om et farlig kryss der de som kommer fra sideveien, har vikeplikt for deg. Det gjelder bare dette ene krysset.',
+    answer: 'I krysset skiltet varsler om, skal du ikke vike for biler fra høyre. I neste kryss gjelder høyreregelen igjen, hvis ikke skilt eller trafikklys sier noe annet.',
+    scenario: 'Du kjører den røde bilen. I det første krysset har den blå bilen vikeplikt. I det neste er det ingen vikepliktskilt, så der må du vike for den hvite bilen.',
+    points: ['Skilt 210 varsler om det første krysset.', 'Den blå bilen har vikepliktskilt og må vente på deg.', 'Den hvite bilen kommer fra høyre i et kryss uten skilt. Der må du vente.'],
+    misconception: 'Mange tror at skilt 210 gjør veien til forkjørsvei. Det gjør det ikke. Forkjørsvei har den gule ruten, skilt 206.',
+    steps: ['Senk farten hvis sikten er dårlig. Skiltet er et varsel om at krysset er farlig.', 'Se etter biler fra sideveien, og vær klar til å bremse.', 'Skal du svinge til venstre, vik for møtende.', 'Se etter nye skilt før neste kryss.'],
+    places: ['Foran enkeltkryss på veier som ikke er forkjørsvei.', 'Ofte der krysset er vanskelig å se i tide.'],
+    extent: 'Bare i krysset det varsler om. Kommer det flere kryss, må du se etter hva som gjelder i hvert av dem.',
+    priorityPair: true,
+    comparisons: [['206', 'Forkjørsvei: gjelder i alle kryss til den blir opphevet.'], ['202', 'Vikeplikt: Det er du som skal vike.']],
+    consequence: 'Viker du ikke for den som kommer fra høyre i neste kryss, kan du få 10 750 kr i forelegg og tre prikker. I prøveperioden er det seks prikker. Det samme gjelder den som ikke viker for deg i forkjørskrysset.',
+    articles: [['vikeplikt', 'Vikeplikt og hvem som kjører først'], ['skilt', 'Trafikkskilt og skiltregler']],
+    faq: [['Hva er forskjellen på skilt 124 og skilt 210?', 'Begge varsler om et farlig kryss. Ved skilt 124 gjelder høyreregelen. Ved skilt 210 har de som kommer fra sideveien, vikeplikt for deg.'], ['Kan sideveien ha stoppskilt i stedet for vikepliktskilt?', 'Ja. Trafikken fra sideveien har enten skilt 202 Vikeplikt eller skilt 204 Stopp.']], paragraph: 6,
+    sources: [['Skiltforskriften § 6, skilt 202–210', 'https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219/%C2%A76'], ['Trafikkreglene § 7, vikeplikt', 'https://lovdata.no/dokument/SF/forskrift/1986-03-21-747/%C2%A77'], ['Forenklet forelegg § 1', 'https://lovdata.no/dokument/SF/forskrift/1990-06-29-492/%C2%A71']],
+  },
+  '306.1': {
+    updatedAt: '2026-12-27', sourceDate: '27. desember 2026',
+    title: 'Forbudt for motorvogn (skilt 306.1) – hva er en motorvogn?',
+    description: 'En motorvogn er et kjøretøy som drives av motor, som bil, motorsykkel, moped og traktor. Se hvem skilt 306.1 gjelder for, og hvem som kan kjøre forbi.',
+    heading: 'Forbudt for motorvogn (skilt 306.1)',
+    intro: 'Skiltet betyr at du ikke kan kjøre videre med bil, motorsykkel, moped eller andre motorvogner. Sykkel og el-sparkesykkel kan kjøre forbi.',
+    answer: 'En motorvogn er et kjøretøy som drives fram med motor. Bil, motorsykkel, moped, traktor, buss og lastebil er motorvogner, også når de går på strøm. El-sparkesykkel er en liten elektrisk motorvogn og er unntatt fra forbudet. En vanlig elsykkel regnes som sykkel.',
+    scenario: 'Du kjører den røde bilen og må stoppe før skiltet. Syklisten kan fortsette, for en sykkel er ikke en motorvogn.',
+    points: ['Skilt 306.1 står på høyre side av veien.', 'Bilen er en motorvogn og kan ikke kjøre videre.', 'Syklisten og den gående kan fortsette.'],
+    misconception: 'Skiltet viser en bil og en motorsykkel, men forbudet gjelder også for moped, traktor og andre motorvogner.',
+    steps: ['Les skiltet før du svinger inn på veien.', 'Se etter underskilt. Det kan gi unntak, for eksempel for kjøring til eiendommene.', 'Kjører du motorvogn uten unntak, finn en annen vei.'],
+    places: ['Ved veier og gater som er stengt for gjennomkjøring med bil.', 'Ved veier i friluftsområder og boligområder der bare syklende og gående skal fram.'],
+    extent: 'Forbudet gjelder fra skiltet og fram til nærmeste kryss, i den retningen du kjører.',
+    comparisons: [['306.0', 'Forbudt for alle kjøretøy: Her kan du heller ikke sykle.'], ['302', 'Innkjøring forbudt: Ingen kjøretøy kan kjøre inn fra denne siden, men trafikk kan komme ut.']],
+    consequence: 'Kjører du bil forbi skiltet uten unntak, er forelegget 8 650 kr. Bruddet gir ikke prikker i seg selv.',
+    articles: [['skilt', 'Lær forskjellen på skiltgruppene']],
+    faq: [['Er moped en motorvogn?', 'Ja. En moped drives av motor og kan ikke kjøre forbi skiltet.'], ['Er elsykkel en motorvogn?', 'Nei, ikke når motoren er på høyst 250 watt og hjelpen stopper ved 25 km/t. Da regnes den som sykkel. En kraftigere elsykkel kan være en motorvogn.'], ['Kan jeg kjøre elbil forbi skilt 306.1?', 'Nei. En elbil er også en motorvogn. Da må et underskilt gi unntak.']], paragraph: 8,
+    sources: [['Skiltforskriften § 8, skilt 302–306', 'https://lovdata.no/dokument/SF/forskrift/2005-10-07-1219/%C2%A78'], ['Vegtrafikkloven § 2, hva en motorvogn er', 'https://lovdata.no/dokument/NL/lov/1965-06-18-4/%C2%A72'], ['Forskrift om krav til sykkel § 2, elsykkel', 'https://lovdata.no/dokument/SF/forskrift/1990-02-19-119/%C2%A72'], ['Forenklet forelegg § 1', 'https://lovdata.no/dokument/SF/forskrift/1990-06-29-492/%C2%A71']],
   },
   '370': {
     updatedAt: '2026-10-07', sourceDate: '7. oktober 2026',
@@ -249,9 +301,10 @@ export const trafficSignGuides: Record<string, TrafficSignGuide> = {
     faq: [['Kan jeg rygge for å snu i stedet?', 'Du kan ikke omgå vendingsforbudet ved å dele vendingen opp i rygging og framoverkjøring.'], ['Er det alltid lov å snu etter første kryss?', 'Nei. Den særskilte skiltreguleringen er avsluttet, men vending må fortsatt kunne skje uten fare eller skade og uten unødig hindring eller forstyrrelse.']], paragraph: 8,
   },
   '204': {
-    intro: 'Se hvor du skal stanse, hva du gjør ved dårlig sikt, og forskjellen fra vanlig vikeplikt.',
-    title: 'Skilt 204 Stopp – hva betyr skiltet?',
-    description: 'Stoppskilt krever full stans før stopplinjen og vikeplikt for kryssende trafikk. Skiltet brukes også foran planoverganger, der du må stanse og slippe fram tog og sporvogn.',
+    heading: 'Stopp (skilt 204)',
+    intro: 'Stopp (skilt 204) betyr at du skal stanse helt før stopplinjen eller krysset, og deretter vike for trafikken på veien du skal inn på eller krysse.',
+    title: 'Stoppskilt – hvor skal du stoppe, og hvor lenge?',
+    description: 'Stans helt før stopplinjen, eller så nær krysset som mulig hvis linjen mangler. Du må ikke stå i tre sekunder, men hjulene skal stå helt stille.',
     answer: 'Du skal stanse helt før og inntil stopplinjen. Mangler den, stanser du så nær den kryssende veien eller planovergangen som mulig. Du har også vikeplikt for kjørende fra begge sider, og ved en planovergang for tog og sporvogn.',
     scenario: 'Du nærmer deg et T-kryss med stopplinje. Selv om du ikke ser noen biler, skal hjulene stå helt stille før du fortsetter.',
     points: ['Stans helt før og inntil stopplinjen.', 'Se til begge sider og vik for den kryssende trafikken.', 'Kjør først når du har en trygg luke. Den oransje pilen viser veien videre etter at du har veket.'],

@@ -6,8 +6,14 @@ import type { TrafficSignCategory } from '../../data/trafficSignCategories';
 import type { TrafficSignGuide as Guide } from '../../data/trafficSignGuides';
 import { trackEvent } from '../../utils/analytics';
 import SignPairRules from './SignPairRules';
+import MotorvognOppgave from './MotorvognOppgave';
 import './TrafficSignGuide.css';
 import { signTitleTest, signTestTitle, signTestDescription } from '../../data/trafficSignTitleTest';
+
+const priorityScenes = [
+  { code: '206', image: '/images/sign-situations/skilt-206-forkjorsveg-situasjon.webp', alt: 'Forkjørsvei med to kryss. Begge sideveiene har vikepliktskilt.', text: 'Du har forkjørsrett i begge kryssene.' },
+  { code: '210', image: '/images/sign-situations/skilt-210-forkjorsvegkryss-situasjon.webp', alt: 'Samme vei med skilt 210. Bare den første sideveien har vikepliktskilt.', text: 'Du har forkjørsrett bare i det første krysset. I det neste gjelder høyreregelen.' },
+];
 
 export default function TrafficSignGuide({ sign, category, guide }: { sign: TrafficSign; category: TrafficSignCategory; guide: Guide }) {
   const name = sign.displayName || sign.name;
@@ -87,6 +93,7 @@ export default function TrafficSignGuide({ sign, category, guide }: { sign: Traf
           <img src={illustration} alt={guide.scenario} width="1200" height="1200" />
         </div>
       </div>}</section>
+    {sign.code === '306.1' && <MotorvognOppgave />}
     {answerData ? <section className="sign-guide-answer-data" aria-labelledby="sign-answer-data-title">
       <h2 id="sign-answer-data-title">Dette bommer flest på</h2>
       <p><strong>Omtrent 1 av 4 svarte feil.</strong> I uttrekket fra Teori-test.no var {answerData.incorrect} av {answerData.total} registrerte førstesvar feil ({percent(answerData.incorrect, answerData.total)} %).</p>
@@ -100,11 +107,18 @@ export default function TrafficSignGuide({ sign, category, guide }: { sign: Traf
     </section> : <aside className="sign-guide-trap"><h2>Vanlig misforståelse</h2><p>{guide.misconception}</p></aside>}
     <section><h2>Slik gjør du det</h2><ol>{guide.steps.map(p => <li key={p}>{p}</li>)}</ol></section>
     <section><h2>Hvor møter du skiltet?</h2><ul>{guide.places.map(p => <li key={p}>{p}</li>)}</ul></section>
-    <section><h2>Hvor gjelder regelen?</h2><p>{guide.extent}</p></section>
+    <section><h2>{guide.extentHeading || 'Hvor gjelder regelen?'}</h2><p>{guide.extent}</p>{guide.extentList && <ul className="sign-guide-extent">{guide.extentList.map(([code, text]) => {
+      const end = trafficSigns.find(s => s.code === code);
+      return end && <li key={code}><img src={end.imagePath} alt="" width="52" height="52" loading="lazy" /><span><Link to={`/trafikkskilt/${end.category}/${end.slug}/`}>{code} {end.displayName || end.name}</Link><br />{text}</span></li>;
+    })}</ul>}</section>
+    {guide.extra && <section><h2>{guide.extra.heading}</h2><p>{guide.extra.text}</p></section>}
     {guide.supplementary && <section><h2>Underskilt du bør kjenne</h2>{guide.supplementary.map(({ code, explanation }) => {
       const supplement = trafficSigns.find(s => s.code === code);
       return supplement && <p key={code}><Link to={`/trafikkskilt/${supplement.category}/${supplement.slug}/`}>{code} {supplement.name}</Link>: {explanation}</p>;
     })}</section>}
+    {guide.priorityPair && <section><h2>Forkjørsvei eller forkjørskryss?</h2><p>Samme vei, men ulike skilt. Se på det andre krysset.</p><div className="sign-guide-pair">{priorityScenes.map(({ code, image, alt, text }) => <figure key={code}>
+      <img src={image} alt={alt} width="1200" height="1200" loading="lazy" />
+      <figcaption><strong>Skilt {code}:</strong> {text}</figcaption></figure>)}</div></section>}
     <section><h2>Skill dette fra andre skilt</h2><SignPairRules sign={sign} /><div className="sign-guide-comparisons">{guide.comparisons.map(([code, distinction]) => {
       const other = trafficSigns.find(s => s.code === code);
       return other && <Link key={code} to={`/trafikkskilt/${other.category}/${other.slug}/`}><img src={other.imagePath} alt={`Skilt ${code} ${other.name}`} width="64" height="64" loading="lazy" /><span><strong>{code} {other.displayName || other.name}</strong><span>{distinction}</span></span></Link>;

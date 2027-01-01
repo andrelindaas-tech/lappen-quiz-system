@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import { ArrowLeft, ArrowRight, Check, CircleAlert, CircleParking, Eye, Flag, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react'
 import Link from '../InternalLink'
 import { createGameAnalytics } from '../../utils/gameAnalytics'
-import { holdTab, trykk, useMobil } from './betjening'
+import { holdTab, trykk, useHeltBilde, useMobil, useUtenMarkering } from './betjening'
 import { alvornavn, temanavn } from './felles'
 import { lagLyd } from './lyd'
 import { tegnOversikt } from './oversikt'
@@ -45,6 +45,8 @@ function Kjoring({ id, hjelp: nivaa, tilPause, ferdig, omigjen, tilbake }: { id:
     const [raad, setRaad] = useState(''), [beskjed, setBeskjed] = useState<{ id: number, slag: 'feil' | 'bra', tekst: string } | null>(null), [inngrep, setInngrep] = useState<Observasjon | null>(null)
     const levende = useRef({ pause }); levende.current = { pause }
 
+    useUtenMarkering()
+    useHeltBilde()
     useEffect(() => { document.body.classList.add('ok-laas'); return () => document.body.classList.remove('ok-laas') }, [])
     useEffect(() => {
         let borte = false, v: Verden | undefined

@@ -1,0 +1,45 @@
+/* «Bruk Teori-test.no som en app» på forsiden (AppPaHjemskjermen.tsx) */
+.tt-app { padding-top: 56px; }
+.tt-app-innhold {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+}
+.tt-v2-start .tt-app h2 { margin: 0; font-size: 40px; line-height: 1.15; text-wrap: balance; }
+.tt-app-tekst > p:not(.tt-v2-eyebrow) {
+  max-width: 440px;
+  margin: 14px 0 22px;
+  color: var(--tt-muted);
+  font-size: 15px;
+  line-height: 24px;
+}
+.tt-app-installer { min-height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--tt-accent); color: #061d1a; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.tt-app summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--tt-line-strong);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.tt-app summary::-webkit-details-marker { display: none; }
+.tt-app summary:focus-visible { outline: 2px solid var(--tt-accent); outline-offset: 2px; }
+.tt-app dl { max-width: 440px; margin: 18px 0 0; font-size: 14px; line-height: 22px; }
+.tt-app dt { font-weight: 700; }
+.tt-app dd { margin: 2px 0 14px; color: var(--tt-muted); }
+.tt-app img { display: block; width: 100%; max-width: 440px; height: auto; margin-inline: auto; }
+
+@media (max-width: 760px) {
+  .tt-app { padding-top: 40px; }
+  .tt-app-innhold { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .tt-v2-start .tt-app h2 { font-size: 30px; }
+  .tt-app img { max-width: 340px; }
+}
+
+/* Har brukeren allerede siden på hjemskjermen, trengs ikke forklaringen. */
+@media (display-mode: standalone) { .tt-app { display: none; } }

@@ -4,7 +4,7 @@ import NotFound from './NotFound'
 import { useParams, useSearchParams } from 'react-router-dom'
 import Link from './InternalLink'
 import { Helmet } from 'react-helmet-async'
-import { fetchRandomQuestions, fetchQuestionsByCategory, fetchQuestionsByIds } from '../services/questionService'
+import { fetchDagensOkt, fetchRandomQuestions, fetchQuestionsByCategory, fetchQuestionsByIds } from '../services/questionService'
 import { QuizEngine } from '../logic/quizEngine'
 import type { Question } from '../services/supabase'
 import type { QuizMode } from '../types/quiz.types'
@@ -14,11 +14,13 @@ import ResultScreen from './ResultScreen'
 import ReviewMode from './ReviewMode'
 import Timer from './Timer'
 import { useImagePrefetch } from '../hooks/useImagePrefetch'
-import { FOKUS_OKT, getWrongAnswers, removeWrongAnswer, moveWrongAnswerLast, addWrongAnswers, getWrongAnswersCount, velgFokusOkt } from '../utils/wrongAnswersStore'
+import { FOKUS_OKT, getWrongAnswers, getWrongAnswersCount, velgFokusOkt } from '../utils/wrongAnswersStore'
+import { getKlare, ikkeFunnet, OKT, registrerSvar } from '../utils/repetisjon'
+import { svakesteTema } from '../utils/nesteSteg'
 import { logQuizAnswer } from "../services/supabase";
 import { getSessionId } from "../utils/session";
 import { trackEvent } from '../utils/analytics'
-import { getSeenQuestionIds, markQuestionSeen, recordQuizResult } from '../utils/progressStore'
+import { getQuizResults, getSeenQuestionIds, markQuestionSeen, recordQuizResult } from '../utils/progressStore'
 
 interface QuizContainerProps {
     onReturnHome: () => void
@@ -27,7 +29,7 @@ interface QuizContainerProps {
 
 // Gyldige temaquiz-URL-er. Ruta godtok tidligere hvilken som helst streng, så Google
 // rakk å indeksere /quiz/fareskilt, /quiz/underskilt, /quiz/forbudsskilt og
-// /quiz/fart_og_plassering — alle på posisjon 35–64 med null klikk. Ukjente kategorier
+// /quiz/fart_og_plassering – alle på posisjon 35–64 med null klikk. Ukjente kategorier
 // gir nå en ekte 404 med noindex i stedet for en tom side som svarer 200.
 const GYLDIGE_QUIZ_KATEGORIER = ['vikeplikt', 'skilt', 'fartsregler', 'veimerking'] as const
 
@@ -47,27 +49,31 @@ const QUIZ_SEO: Record<QuizSeoKey, QuizSeoMetadata> = {
         title: 'Gratis øvingsprøve klasse B – 45 spørsmål på 90 minutter',
         description: 'Ta en gratis øvingsprøve for klasse B med samme format som hos Statens vegvesen: 45 spørsmål, 90 minutter og maks 7 feil. Fasit og forklaring på hvert svar.',
         heading: 'Øvingsprøve for klasse B',
-        intro: 'Velg full prøve, ekspresstest eller en tematest. Du får fasit med forklaring på hvert svar.',
+        intro: 'Du får 45 spørsmål og kan ha maks 7 feil. Etter hvert svar får du fasit og en forklaring.',
     },
     vikeplikt: {
         title: 'Vikeplikt-quiz – Øv til teoriprøven | Teori-test.no',
         description: 'Test kunnskapene dine om vikeplikt med 10 målrettede spørsmål. Gratis øving til teoriprøven for førerkort klasse B.',
         heading: 'Vikeplikt-quiz',
+        intro: 'Test deg på 10 spørsmål om vikeplikt. Du får fasit og forklaring på hvert spørsmål.',
     },
     skilt: {
-        title: 'Skilt-quiz – Test deg på trafikkskilt | Teori-test.no',
-        description: 'Test deg på trafikkskilt med 10 spørsmål — gratis og uten registrering. Øv på fareskilt, forbudsskilt og vikepliktskilt til teoriprøven klasse B.',
-        heading: 'Skilt-quiz',
+        title: 'Trafikkskilt-quiz – gratis skilttest med 10 spørsmål',
+        description: 'Hvor godt kan du trafikkskiltene? Test deg med 10 tilfeldige spørsmål om skilt, med fasit og forklaringer. Gratis og uten registrering.',
+        heading: 'Quiz om trafikkskilt',
+        intro: 'Test deg på 10 spørsmål om norske trafikkskilt. Du får fasit og forklaring på hvert spørsmål.',
     },
     fartsregler: {
         title: 'Fartsregler-quiz – fart og plassering | Teori-test.no',
         description: 'Test deg på fartsgrenser, fartstilpasning, plassering, reaksjonstid og bremselengde. Gratis quiz for teoriprøven klasse B med fasit og forklaringer.',
         heading: 'Fartsregler-quiz: fart og plassering',
+        intro: 'Test deg på 15 spørsmål om fart, plassering og bremselengde. Du får fasit og forklaring på hvert spørsmål.',
     },
     veimerking: {
         title: 'Veimerking-quiz – linjer og oppmerking | Teori-test.no',
         description: 'Test hva sperrelinje, varsellinje, vikelinje og annen vegoppmerking betyr. Gratis quiz for teoriprøven klasse B med fasit og forklaringer.',
         heading: 'Veimerking-quiz',
+        intro: 'Test deg på 15 spørsmål om linjer og oppmerking. Du får fasit og forklaring på hvert spørsmål.',
     },
 }
 
@@ -97,7 +103,7 @@ function QuizPageHeader({ seo, showIntro = false }: { seo: QuizSeoMetadata; show
 const QUIZ_INFO: Record<string, { tittel: string; tekst: string; lenker: { to: string; navn: string }[] }> = {
     skilt: {
         tittel: 'Om skilt-testen',
-        tekst: 'Testen henter ti tilfeldige spørsmål om norske trafikkskilt — fareskilt, forbudsskilt, påbudsskilt og opplysningsskilt. Du får forklaring på hvert svar, og du kan ta testen så mange ganger du vil. Vil du lese deg opp først, finner du alle 250 skiltene med bilde og forklaring i skiltguiden.',
+        tekst: 'Testen henter ti tilfeldige spørsmål om norske trafikkskilt – fareskilt, forbudsskilt, påbudsskilt og opplysningsskilt. Du får forklaring på hvert svar, og du kan ta testen så mange ganger du vil. Vil du lese deg opp først, finner du alle 250 skiltene med bilde og forklaring i skiltguiden.',
         lenker: [
             { to: '/trafikkskilt', navn: 'Skiltguiden – alle 250 skilt' },
             { to: '/trafikkskilt/skiltnummer', navn: 'Slå opp skilt på nummer' },
@@ -157,7 +163,8 @@ function QuizInfo({ kategori }: { kategori?: string }) {
                 <li style={{ marginBottom: '0.25rem' }}><strong>Full prøve:</strong> 45 spørsmål og maks 7 feil, med valgfri tidtaker på 90 minutter.</li>
                 <li style={{ marginBottom: '0.25rem' }}><strong>Ekspresstest:</strong> 10 tilfeldige spørsmål og maks 2 feil, når du bare har noen minutter.</li>
                 <li style={{ marginBottom: '0.25rem' }}><strong>Tematester:</strong> 10 spørsmål om skilt eller vikeplikt.</li>
-                <li style={{ marginBottom: '0.25rem' }}><strong>Fokusmodus:</strong> bare spørsmålene du har svart feil på tidligere, inntil ti om gangen.</li>
+                <li style={{ marginBottom: '0.25rem' }}><strong>Feilsvarene dine:</strong> bare spørsmålene du har svart feil på tidligere, inntil ti om gangen.</li>
+                <li style={{ marginBottom: '0.25rem' }}><strong>Øvingsøkt:</strong> 10 spørsmål med tidligere feilsvar, det svakeste temaet ditt og noen andre spørsmål. Du finner den i <Link to="/min-fremgang/">Min fremgang</Link>.</li>
             </ul>
             <p style={{ margin: '0 0 0.8rem' }}>Etter hvert svar får du fasit og en forklaring på hvorfor svaret er riktig eller feil. Etter testen får du en temaoversikt. Når du har besvart minst tre spørsmål i et tema og har feilsvar der, kan du få forslag til repetisjon. Prøvene er gratis, og du kan øve uten å lage konto.</p>
             <p style={{ margin: '0 0 0.8rem' }}>Vil du vite mer om formatet, kan du lese om <Link to="/laeringsressurser/teoritentamen/">gratis teoritentamen</Link> eller se <Link to="/laeringsressurser/teoriproven-bil/">pris, tid og krav for teoriprøven</Link> hos Statens vegvesen.</p>
@@ -213,19 +220,9 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
                 maxErrors: 2,
                 description: '10 spørsmål - Maks 2 feil'
             }
-        } else if (modeParam === 'eksamen') {
-            return {
-                name: 'Full prøve',
-                questionCount: 45,
-                maxErrors: 7,
-                description: '45 spørsmål - Maks 7 feil',
-                timeLimitMinutes: 90,
-                useTimer: timerParam,
-                isExamMode: true
-            }
         } else if (modeParam === 'fokus') {
             return {
-                name: 'Fokusmodus',
+                name: 'Feilsvar',
                 questionCount: Math.min(FOKUS_OKT, getWrongAnswersCount()),
                 maxErrors: 0,
                 description: 'Øv på feil du har gjort',
@@ -233,12 +230,25 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
             }
         }
 
-        // Fallback for direct /quiz with no params
+        if (modeParam === 'okt') {
+            return {
+                name: OKT.navn,
+                questionCount: OKT.antall,
+                maxErrors: 2,
+                description: 'Repetisjon og andre spørsmål',
+                isDagensOkt: true
+            }
+        }
+
+        // Direktebesøk på /quiz/ og lenker med mode=eksamen starter samme fullprøve.
         return {
-            name: 'Øvingsprøve',
-            questionCount: 15,
-            maxErrors: 3,
-            description: 'Blandet prøve'
+            name: 'Full prøve',
+            questionCount: 45,
+            maxErrors: 7,
+            description: '45 spørsmål - Maks 7 feil',
+            timeLimitMinutes: 90,
+            useTimer: timerParam,
+            isExamMode: true
         }
     })()
 
@@ -254,6 +264,8 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
     const [showTimeWarning, setShowTimeWarning] = useState(false)
     const completionRecorded = useRef(false)
     const settFor = useRef(0)
+    // Øvingsøkt: spørsmål som var feilsvar, og spørsmål som var rettet tidligere, da økten startet
+    const foer = useRef({ feil: new Set<number>(), rettet: new Set<number>() })
 
     // 🚀 Prefetch next question's image for instant loading
     useImagePrefetch(questions, currentIndex, SUPABASE_URL)
@@ -276,20 +288,27 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
                 // Bare de første: økten er kort, og databasen svarer på et begrenset antall om gangen.
                 const wrongIds = getWrongAnswers().slice(0, 40)
                 if (wrongIds.length === 0) {
-                    setError('Ingen feil å øve på i Fokusmodus')
+                    setError('Du har ingen lagrede feilsvar å øve på nå.')
                     setLoading(false)
                     return
                 }
                 // Databasen svarer også med spørsmål som er slått av. De skal ikke vises.
                 const funnet = (await fetchQuestionsByIds(wrongIds)).filter(q => (q as { is_active?: boolean }).is_active !== false)
                 const { okt, mangler } = velgFokusOkt(wrongIds, funnet)
-                mangler.forEach(removeWrongAnswer)
+                mangler.forEach(id => ikkeFunnet(id))
                 data = okt
                 if (okt.length === 0) {
-                    setError('Ingen feil å øve på i Fokusmodus')
+                    setError('Du har ingen lagrede feilsvar å øve på nå.')
                     setLoading(false)
                     return
                 }
+            } else if (mode.isDagensOkt) {
+                const klare = getKlare()
+                const { okt, mangler } = await fetchDagensOkt(klare, svakesteTema(getQuizResults())?.id, getSeenQuestionIds())
+                mangler.forEach(id => ikkeFunnet(id))
+                const feil = new Set(getWrongAnswers())
+                foer.current = { feil, rettet: new Set(klare.filter(id => !feil.has(id))) }
+                data = okt
             } else if (mode.category) {
                 // Category filter (path param)
                 data = await fetchQuestionsByCategory(mode.questionCount, mode.category)
@@ -333,10 +352,8 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
             sessionId: getSessionId(),
         });
 
-        // Riktig svar fjerner spørsmålet fra feilsvarene, også i vanlige prøver.
-        if (answer === currentQuestion.correct_answer) {
-            if (getWrongAnswers().includes(currentQuestion.id)) removeWrongAnswer(currentQuestion.id)
-        } else if (mode.isFokusMode) moveWrongAnswerLast(currentQuestion.id)
+        // Feilsvar lagres med en gang. Riktig svar på et gammelt feilsvar flytter det til repetisjon, også i vanlige prøver.
+        registrerSvar(currentQuestion.id, answer === currentQuestion.correct_answer)
 
         if (currentIndex < questions.length - 1) {
             setCurrentIndex(prev => prev + 1)
@@ -355,7 +372,7 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
                 time_taken_seconds: elapsed,
             })
             trackEvent('test_completed', {
-                test_type: publicCategory || (mode.isExamMode ? 'eksamen' : mode.isFokusMode ? 'fokus' : modeParam === 'hurtig' ? 'hurtig' : 'blandet'),
+                test_type: publicCategory || (mode.isExamMode ? 'eksamen' : mode.isFokusMode ? 'fokus' : mode.isDagensOkt ? 'okt' : modeParam === 'hurtig' ? 'hurtig' : 'blandet'),
                 score: finalResult.correctCount,
                 question_count: questions.length,
                 passed: finalResult.passed,
@@ -414,9 +431,10 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
         title: 'Ekspresstest – 10 spørsmål | Teori-test.no',
         heading: 'Ekspresstest – 10 spørsmål',
         description: 'Ta en gratis ekspresstest med 10 spørsmål for klasse B. Maks 2 feil for å bestå øvingstesten. Du får fasit og forklaringer.',
-    } : QUIZ_SEO[seoKey]
+    } : seoKey === 'root' && modeParam === 'okt' ? { ...QUIZ_SEO.root, heading: 'Øvingsøkt' } : seoKey === 'root' && modeParam === 'fokus' ? { ...QUIZ_SEO.root, heading: 'Øv på feilsvarene dine' } : QUIZ_SEO[seoKey]
     const canonicalUrl = `https://teori-test.no/quiz${publicCategory ? `/${publicCategory}` : ''}/`
-    const showRootIntro = !publicCategory && !modeParam
+    // Introen vises bare ved første spørsmål, så den ikke tar plass resten av quizen.
+    const showRootIntro = !modeParam && currentIndex === 0 && !showResults
 
     if (ukjentKategori) return <NotFound />
 
@@ -425,7 +443,7 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
             <div className="container">
                 <QuizDocumentHead seo={quizSeo} canonicalUrl={canonicalUrl} />
                 <QuizPageHeader seo={quizSeo} showIntro={showRootIntro} />
-                <div className="loading">
+                <div className="loading" data-nosnippet="">
                     Laster spørsmål...
                 </div>
                 <QuizReading kategori={rawCategory} />
@@ -471,14 +489,6 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
             result.timeTaken = timeTaken
         }
 
-        if (!mode.isFokusMode) {
-            const incorrectIds = engine.getIncorrectAnswerIds()
-            if (incorrectIds.length > 0) {
-                addWrongAnswers(incorrectIds)
-                console.log(`➕ Added ${incorrectIds.length} incorrect answers to Fokus mode`)
-            }
-        }
-
         return (
             <div className="container">
                 <QuizDocumentHead seo={quizSeo} canonicalUrl={canonicalUrl} />
@@ -487,6 +497,10 @@ export default function QuizContainer({ onReturnHome, onQuizComplete }: QuizCont
                     result={result}
                     mode={mode}
                     fokusIgjen={mode.isFokusMode ? getWrongAnswersCount() : undefined}
+                    okt={mode.isDagensOkt ? {
+                        rettet: questions.filter(q => foer.current.feil.has(q.id) && engine.isAnswerCorrect(q.id, questions)).length,
+                        husket: questions.filter(q => foer.current.rettet.has(q.id) && engine.isAnswerCorrect(q.id, questions)).length,
+                    } : undefined}
                     onRestart={handleRestart}
                     onReview={handleShowReview}
                     onReturnHome={onReturnHome}

@@ -1,5 +1,6 @@
 import { Bane } from './bane'
 import { forfra, kmt, vikeLenke } from './felles'
+import type { Punkt } from './bane'
 import type { Aktor, AktorType, Blikk, Lystilstand, Motor, Vikested } from './simulering'
 
 // Situasjoner som brukes i flere turer. Hver av dem gir tilbake det turen skal kjøre for hvert steg.
@@ -166,6 +167,40 @@ export function sperrer(k: Motor, v: { id: string, s: number, iVeien: () => bool
     }
 }
 
+// Er det fri vei gjennom et punkt for en bil som ikke er spilleren?
+export const friVei = (k: Motor, bane: Bane, punkt: Punkt, sek = 3.4) => !k.aktorer.some(b => {
+    if (b.slutt || b.lengde <= 1 || b.bane === bane || Math.abs(b.x - punkt[0]) + Math.abs(b.y - punkt[1]) > 120) return false
+    const n = b.bane.naermest(...punkt), igjen = n.s - b.s
+    return Math.abs(n.avvik) < 2.4 && igjen > -b.lengde / 2 - 2 && igjen < Math.max(b.v < .3 ? 5 : 9, b.v * sek + 4)
+})
+
+// En bil som kommer inn bak deg, følger etter en strekning og kjører sin egen vei videre. Den påvirker ikke vurderingen.
+// fra = der du er når den kommer. start = hvor på sin egen bane den begynner. venter = står og venter til du har passert.
+export function bakbil(k: Motor, v: { id: string, utfall: string, fra: number, bane: () => Bane, start: (b: Bane) => number, porter?: (b: Bane) => Aktor['porter'], venter?: () => boolean, blink?: { side: 'v' | 'h', fra: number, til: number }, farge?: number }): Situasjon {
+    if (v.utfall === 'ingen') return {}
+    const tett = v.utfall === 'tett'
+    let a: Aktor | undefined, siden = -1, ute = false
+    return { manus: () => {
+        k.en('bak-' + v.id, k.bil.s >= v.fra, () => {
+            const bane = v.bane(), s = Math.max(0, v.start(bane)), p = bane.ved(s)
+            // Ligger det alt en bil der, er det trafikk nok bak deg.
+            if (k.aktorer.some(b => !b.slutt && b.lengde > 1 && Math.hypot(b.x - p.x, b.y - p.y) < 16)) return
+            a = k.sett(k.bil_(v.fra > 700 ? 1 : 0), bane, s, 8, { v: v.venter ? 0 : 8, bak: tett ? .6 : 1.4 * k.fore.avstand, aks: tett ? 2.8 : 2.4, porter: v.porter?.(bane), venter: v.venter && (() => !ute), ...v.farge && { farge: v.farge } })
+        })
+        if (!a || a.slutt) return
+        ute ||= !v.venter?.()
+        const { bil } = k, n = k.rute.naermest(a.x, a.y, bil.s - 60, 75), luke = bil.s - n.s, felles = Math.abs(n.avvik) < 1.2 && luke > 0 && luke < 75
+        const fart = (felles ? k.grenseVed(n.s) : k.grenseVed(bil.s)) / kmt * Math.min(1, k.fore.trygg)
+        // Den tar deg igjen når den er langt bak, og holder ellers fartsgrensen. Den utålmodige vil litt fortere.
+        if (luke > 0) a.maal = !felles || luke > 40 ? Math.max(fart, Math.min(fart * 1.3, bil.v + 6)) : fart * (tett ? 1.08 : 1)
+        if (v.blink) a.blink = a.s > v.blink.fra && a.s < v.blink.til ? v.blink.side : null
+        const naer = felles && bil.v > 5 && luke - a.lengde / 2 - forfra < bil.v * (tett ? 1.1 : 2.4) + 4
+        siden = naer ? siden < 0 ? k.t : siden : -1
+        if (siden >= 0 && k.t - siden > 1.5 && !k.utlost.has('baktips-' + tett) && k.tipsNaa(tett ? 'Bilen bak ligger tett. Hold farten din, og brems mykt og tidlig.' : 'Du har fått en bil bak deg. Se i speilet før du bremser.')) k.utlost.add('baktips-' + tett)
+        if (Math.hypot(a.x - bil.x, a.y - bil.y) > 260) a.slutt = true
+    } }
+}
+
 // Avstanden til en trafikant foran, målt i sekunder. Vurderes så lenge aktiv() er sann.
 export function avstandTil(k: Motor, v: { id: string, hvem: () => Aktor | undefined, aktiv: () => boolean, sekunder: number, tittel: string, forklaring: string, bra: string }): Situasjon {
     let siden = -1, naer = false
@@ -228,7 +263,9 @@ export function bussUt(k: Motor, v: { s: number, bane: Bane, fart: number, sving
     buss.venter = () => {
         const f = k.front()
         sluppet ||= !kjorer && tid > 1.7 && (f < bak - 1 && (bil.v <= 3 || bil.v < 6 && f < bak - 8) || f < midten && bil.v < .5)
-        kjorer ||= sluppet || tid > 1.7 && (tid > 60 || bil.s > v.s + 25)
+        // Kjørte du forbi, venter den også på bilen bak deg.
+        const bakDeg = k.aktorer.some(a => a.bak && !a.slutt && a.bane.naermest(bil.x, bil.y).s > a.s && Math.hypot(a.x - buss.x, a.y - buss.y) < 32)
+        kjorer ||= sluppet || tid > 1.7 && (tid > 60 || bil.s > v.s + 25 && !bakDeg)
         return !kjorer
     }
     return {
@@ -271,4 +308,39 @@ export function ballOgBarn(k: Motor, v: { s: number, midt: number, y: number, fr
         stengt: () => k.utlost.has('ball') && (h ? barn.x < v.midt + 5.2 : barn.x > v.midt - .5),
         stopp: () => k.utlost.has('ball') && !over() && k.front() < v.s ? [v.s - 5] : [],
     }
+}
+
+// Planovergang med bom og rødt blink. s = stopplinja, forbi = der bakenden er klar av sporet.
+export function planovergang(k: Motor, v: { s: number, forbi: number, utfall: string, bane: Bane, motBane: Bane }) {
+    const nordover = Math.round(k.t) % 2 === 0 && k.bil_(0) !== 'elbil', bane = nordover ? v.bane : v.motBane
+    let tid = -1, forrige = 0, tog: Aktor | undefined, toget = false, borte = -1, staatt = 0, kjorer = false
+    const punkt = bane.naermest(v.bane.ved(0).x, 200).s
+    const rodt = () => tid >= 0 && (borte < 0 || tid - borte < 5.5)
+    const over = {
+        ko: [] as Aktor[],
+        stengt: rodt,
+        koKjorer: () => kjorer,
+        bom: () => ({ nede: tid < 0 ? 0 : borte < 0 ? Math.min(1, Math.max(0, (tid - 3) / 5)) : Math.max(0, 1 - Math.max(0, tid - borte - 1) / 4), blinker: rodt() }),
+        manus: () => {
+            const dt = k.t - forrige; forrige = k.t
+            if (v.utfall === 'tog') k.en('bom', k.front() > v.s - 82 - k.fore.meter * 1.5, () => { tid = 0 })
+            if (tid >= 0) tid += dt
+            k.en('toget', tid > 7, () => { tog = k.sett('tog', bane, Math.max(26, punkt - 175), 24, { folger: false }) })
+            if (tog && !toget && tog.s - tog.lengde / 2 > punkt + 6) { toget = true; borte = tid }
+            if (tog && !tog.slutt && tog.s > bane.lengde - 28) tog.slutt = true
+            // Køen løsner når du har ventet litt foran sporet.
+            if (v.utfall === 'ko' && k.front() > v.s - 16 && k.bil.v < 1) staatt += dt
+            if (staatt > 3.5 || k.t > 400) kjorer = true
+            for (const a of over.ko) if (kjorer && a.v > .5) a.bremser = false
+        },
+        vurder: () => k.en('over', k.front() > v.s + 1.2, () => {
+            const fullt = over.ko.some(a => !a.slutt && k.rute.naermest(a.x, a.y).s - a.lengde / 2 < v.forbi + 4.6 && Math.abs(a.y - 201.65) < 2.5)
+            if (rodt()) k.noter({ id: 'planovergang', tema: 'vikeplikt', alvor: 'kritisk', tittel: 'Du kjørte mot rødt lys ved planovergangen', forklaring: 'Rødt blink betyr stopp, også før bommen er nede. Toget kan ikke stanse for deg. Vent bak linja til bommen er oppe og det røde lyset har sluknet.', lenke: '/laeringsressurser/planovergang-regler/' })
+            else if (fullt) k.noter({ id: 'sporet', tema: 'hensyn', alvor: 'alvorlig', tittel: 'Du kjørte ut på sporet uten plass på den andre siden', forklaring: 'Er det kø bak planovergangen, må du vente foran sporet til det er plass til hele bilen din. Ellers kan du bli stående på skinnene.', lenke: '/laeringsressurser/planovergang-regler/' })
+            else if (v.utfall === 'tog') k.ros('Du stanset ved planovergangen og ventet til toget var forbi.')
+            else if (v.utfall === 'ko') k.ros('Du ventet med å kjøre over sporet til det var plass.')
+        }),
+        stopp: () => k.front() < v.s + 1.2 && (rodt() || over.ko.some(a => !a.slutt && k.rute.naermest(a.x, a.y).s - a.lengde / 2 < v.forbi + 5.4 && Math.abs(a.y - 201.65) < 2.5)) ? [v.s] : [],
+    }
+    return over
 }

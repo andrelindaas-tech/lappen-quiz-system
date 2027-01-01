@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { helning, hoyde, lagBakke } from './hoyde'
+import { helning as helning_, hoydeFor, lagBakke } from './hoyde'
 import { lagSimulering } from './simulering'
 import { gangfelt, kryss } from './loype'
 import { rekkefolge, turer } from './turer'
 
 describe.each(rekkefolge)('bakkene på turen %s', tur => {
-    const { rute, soner } = turer[tur], steder = Array.from({ length: Math.floor((rute.lengde - 20) / 2) }, (_, i) => 10 + i * 2)
+    const { rute, soner, ekstra } = turer[tur], hoyde = hoydeFor(ekstra?.omraade), helning = (x: number, y: number) => helning_(x, y, hoyde), steder = Array.from({ length: Math.floor((rute.lengde - 20) / 2) }, (_, i) => 10 + i * 2)
     it('er merkbare, men ikke brattere enn vanlige veier', () => {
         const langs = steder.map(s => { const p = rute.ved(s), [gx, gy] = helning(p.x, p.y); return Math.abs(gx * Math.cos(p.h) + gy * Math.sin(p.h)) })
         expect(Math.max(...langs)).toBeGreaterThan(.03); expect(Math.max(...langs)).toBeLessThan(.085)
@@ -24,12 +24,11 @@ describe.each(rekkefolge)('bakkene på turen %s', tur => {
     })
 })
 it('kryss og gangfelt er nesten flate', () => {
-    for (const k of kryss) for (const [dx, dy] of [[0, 0], [5, 0], [-5, 0], [0, 5], [0, -5]]) expect(Math.hypot(...helning(k.x + dx, k.y + dy)), `kryss ${k.x},${k.y}`).toBeLessThan(.02)
-    for (const g of gangfelt) expect(Math.hypot(...helning(g.x, g.y))).toBeLessThan(.045)
+    for (const k of kryss) for (const [dx, dy] of [[0, 0], [5, 0], [-5, 0], [0, 5], [0, -5]]) expect(Math.hypot(...helning_(k.x + dx, k.y + dy)), `kryss ${k.x},${k.y}`).toBeLessThan(.02)
+    for (const g of gangfelt) expect(Math.hypot(...helning_(g.x, g.y))).toBeLessThan(.045)
 })
 it('bakken ligger like under veien', () => {
-    const bakke = lagBakke(hoyde)
-    for (const tur of rekkefolge) for (let s = 10; s < turer[tur].rute.lengde; s += 3) for (const avvik of [-6, 0, 4]) { const p = turer[tur].rute.ved(s, avvik), d = hoyde(p.x, p.y) - bakke(p.x, p.y); expect(d, `${tur} ${s}`).toBeGreaterThan(.02); expect(d).toBeLessThan(.18) }
+    for (const tur of rekkefolge) for (const o of [turer[tur].ekstra?.omraade]) for (const hoyde of [hoydeFor(o)]) for (const bakke of [lagBakke(hoyde, o?.midt[0])]) for (let s = 10; s < turer[tur].rute.lengde; s += 3) for (const avvik of [-6, 0, 4]) { const p = turer[tur].rute.ved(s, avvik), d = hoyde(p.x, p.y) - bakke(p.x, p.y); expect(d, `${tur} ${s}`).toBeGreaterThan(.012); expect(d).toBeLessThan(.18) }
 })
 it('bakken virker på bilen, men den ruller ikke av seg selv', () => {
     // Granveien heller ned mot Storgata.

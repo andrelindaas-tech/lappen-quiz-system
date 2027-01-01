@@ -4,7 +4,7 @@ import type { Steder } from './variant'
 import { felt, lagSkilt, ost, vest, type Sone } from './loype'
 import { armpunkt, feltVed, gjennom } from './rundkjoring'
 import type { Aktor, Instruks, Manover, Motor, Opplegg, Tips, Tur } from './simulering'
-import { ambulanse, ballOgBarn, blikksjekk, bussUt, fraHoyre, gangfelt, hoyreregel, samle, speilsjekk, sperrer, stans } from './situasjoner'
+import { ambulanse, bakbil, ballOgBarn, blikksjekk, bussUt, fraHoyre, friVei, gangfelt, hoyreregel, samle, speilsjekk, sperrer, stans } from './situasjoner'
 
 // Fra Storgata forbi skolen, ut på landeveien med veiarbeid, og tilbake på Elveveien.
 const forbiArbeid: Punkt[] = avrundet([[-90, 700 - felt], [106, 700 - felt, 45], [122, 701.5, 45], [172, 701.5, 45], [189, 700 - felt, 45], [300, 700 - felt]])
@@ -102,6 +102,8 @@ const utfallSkolen: Steder = {
     hoyre: { navn: 'Tilbake i krysset uten skilt', utfall: { bil: ['Bil fra høyre', 1], to: ['To biler fra høyre', 1], syklist: ['Syklist fra høyre', 1], tomt: ['Ingen', 1] } },
     ball: { navn: 'Skoleveien tilbake', utfall: { hoyre: ['Ball fra høyre', 1], venstre: ['Ball fra venstre', 1], tomt: ['Ingen ball', 0] } },
     storgata: { navn: 'Venstresving ut på Storgata', utfall: { begge: ['Trafikk fra begge sider', 1], venstre: ['Trafikk fra venstre', 1], hoyre: ['Trafikk fra høyre', 1], tomt: ['Ingen', 1] } },
+    bakby: { navn: 'Bak deg på Skoleveien', bak: true, utfall: { bil: ['En bil bak deg', 0], ingen: ['Ingen bil bak', 0] } },
+    bakland: { navn: 'Bak deg på landeveien', bak: true, utfall: { tett: ['En bil tett bak deg', 0], bil: ['En bil bak deg', 0], ingen: ['Ingen bil bak', 0] } },
 }
 
 function lag(k: Motor): Opplegg {
@@ -195,6 +197,7 @@ function lag(k: Motor): Opplegg {
         })
         // Bilen fra venstre har vikeplikt for deg og for syklisten foran deg, og venter.
         en('fravenstre', s > steder.kryssNord - 75, () => {
+            if (utfall.bakby !== 'ingen') return   // da svinger den inn bak deg i stedet
             const b = linje([-250, 440 - felt], [300, 440 - felt])
             sett('hatch', b, b.naermest(-150, 440 - felt).s, 8, { porter: [{ s: b.naermest(-105.4, 440 - felt).s, stengt: () => bil.s < steder.kryssNord + 6 || !!syklist && !syklist.slutt && syklist.y > 415 && syklist.x < -80 }] })
         })
@@ -238,7 +241,22 @@ function lag(k: Motor): Opplegg {
         en('motslutt', s > steder.paStorgata, () => { const b = linje([380, 200 + felt], [-619, 200 + felt]); for (const d of [0, 32, 110]) sett(bil_(d), b, 210 - d, 13) })
     }
 
+    const syklistVed = () => !!syklist && !syklist.slutt && syklist.y > 415 && syklist.x < -80
     const felles = samle(
+        // Bilen fra venstre slipper deg fram, svinger inn bak deg og følger deg forbi skolen.
+        bakbil(k, {
+            id: 'by', utfall: utfall.bakby, fra: steder.kryssNord - 75, bane: () => linje([-250, 440 - felt], [-100 + felt, 440 - felt, 7.5], [-100 + felt, 700 + felt, 7.5], [-410, 700 + felt]), start: b => b.naermest(-150, 440 - felt).s,
+            porter: b => [
+                { s: b.naermest(-105.4, 440 - felt).s, stengt: () => bil.s < steder.kryssNord + 6 || syklistVed() || !friVei(k, b, [-100 + felt, 440 + felt], 3) },
+                { s: b.naermest(-100 + felt, 602.4).s, stengt: () => barn?.stengt() ?? false },
+                { s: b.naermest(-100 + felt, 694.6).s, stengt: () => !friVei(k, b, [-100 + felt, 700 - felt]) || !friVei(k, b, [-103, 700 + felt]) },
+            ], blink: { side: 'v', fra: 372, til: 418 },
+        }),
+        // Kommer fra vest på landeveien, venter ved veiarbeidet som du, og kjører rett fram i rundkjøringen.
+        bakbil(k, {
+            id: 'land', utfall: utfall.bakland, fra: pa(-62, 700 - felt), bane: () => new Bane([[-410, 700 - felt], ...forbiArbeid, ...bue(300, 600, 100 - felt, 90, 0).slice(1), ...gjennom('n', 's'), [400 - felt, 215]]), start: b => b.naermest(bil.x - 125, 700 - felt).s,
+            porter: b => [{ s: b.naermest(...armpunkt('n', 16.2, 3.4)).s, stengt: () => !friVei(k, b, armpunkt('n', 9.7, 5.2), 3) }],
+        }),
         utrykning, ...barn ? [barn] : [], buss, ...ball ? [ball] : [],
         sperrer(k, {
             id: 'sykkelfelt', s: steder.levering, iVeien: iFeltet, maksFart: 5, avstand: 7, tittel: 'Du ga ikke syklisten plass',
@@ -266,7 +284,7 @@ function lag(k: Motor): Opplegg {
 
 const kjegler = [[108, 696.9], [112, 698], [116, 699.1], [121, 699.75], [127, 699.8], [133, 699.8], [139, 699.8], [145, 699.8], [151, 699.8], [157, 699.8], [163, 699.8], [169, 699.75], [174, 699.1], [178, 698], [182, 696.9]]
 export const turSkolen: Tur = {
-    id: 'skolen', navn: 'Skolen og veiarbeidet', tekst: 'Lang rett strekning, sperret sykkelfelt, gangfelt ved skolen, veiarbeid på landeveien, buss på Elveveien og venstresving ut på Storgata.',
+    id: 'skolen', navn: 'Skolen og veiarbeidet', tekst: 'Sykkelfelt, gangfelt ved skolen, veiarbeid og buss.',
     rute, startS, soner, instrukser, tips, antallBra: 14, lag, steder: utfallSkolen,
     ekstra: {
         fortau: [{ x0: -126.6, x1: -106.9, y0: 592, y1: 620 }],

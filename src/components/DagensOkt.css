@@ -1,0 +1,50 @@
+.okt { text-align: left; color: var(--color-text); }
+.okt h2 { margin: 0; color: var(--color-text-light); font-size: 14px; font-weight: 600; }
+.okt .okt-stor { margin: 4px 0 0; font-size: 20px; font-weight: 750; line-height: 1.25; letter-spacing: -.01em; }
+.okt .okt-tekst { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+.okt .okt-note { margin: 8px 0 0; color: var(--color-text-light); font-size: 13px; line-height: 1.5; }
+.okt-knapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: 10px;
+  color: #061d1a;
+  background: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+.okt-knapp:hover { background: var(--color-primary-dark); }
+.okt-lenke {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-bottom: -10px;
+  color: var(--color-text-light);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.okt-topp { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.okt-topp svg { flex: none; color: var(--color-primary); }
+.okt .okt-tekst a { color: var(--color-primary); font-weight: 600; }
+.okt-temaer { display: grid; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+.okt-temaer li { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; font-size: 15px; line-height: 1.35; }
+.okt-temaer li > span:nth-child(2) { color: var(--color-text-light); font-size: 14px; }
+.okt-temaer li.er-godt > span:nth-child(2) { color: var(--color-primary); font-weight: 600; }
+.okt-temaer i { grid-column: 1 / -1; height: 6px; overflow: hidden; border-radius: 6px; background: var(--color-bg-secondary); }
+.okt-temaer b { display: block; height: 100%; border-radius: 6px; background: var(--color-primary); }
+.okt-temaer .er-vei b { opacity: .65; }
+.okt-temaer .er-mer b { background: #d58a2b; }
+.okt-vis { width: 100%; margin: 4px 0 -6px; border: 0; background: none; font-family: inherit; text-decoration: underline; cursor: pointer; }
+
+.okt-deler { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; }
+.okt-deler li { display: grid; grid-template-columns: 1.4em 1fr; }
+.okt-deler strong { color: var(--color-primary); font-weight: 750; }
+
+.okt-vis { gap: 4px; text-decoration: none; }
+.okt-vis svg { transition: transform .2s ease; }
+.okt-vis[aria-expanded='true'] svg { transform: rotate(180deg); }
