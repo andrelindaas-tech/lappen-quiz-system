@@ -45,7 +45,7 @@ const FANER: Fane[] = [
     },
     {
         id: '3d', fane: '3D', label: '3D og interaktivt', title: 'Utforsk bilen',
-        image: '/images/forside/bilens-lys.webp', alt: 'Frontlykten på en bil i 3D',
+        image: '/images/forside/bilens-lys-3d.webp', alt: 'Hvit stasjonsvogn i 3D med nærlysene på',
         text: 'Se bilen fra alle kanter, og prøv lysene og motorrommet selv.',
         punkter: [
             'Lysbruk går igjen på teoriprøven. I 3D slår du lysene av og på og ser forskjellen mellom dem.',

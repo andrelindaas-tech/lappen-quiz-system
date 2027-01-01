@@ -1,5 +1,4 @@
 import defaultWebApplication from './data/defaultWebApplication.json'
-import situationImages from './data/trafficSignSituationImages.json'
 import { TrafficSignLookPage, TrafficSignNumberIndex } from './components/traffic-signs/TrafficSignLookPage'
 // Main App Component
 import { useState, useEffect, useCallback, Suspense, lazy, startTransition, useRef } from 'react'
@@ -22,6 +21,7 @@ const TrafficSignBank = lazy(() => import('./components/traffic-signs/TrafficSig
 const TrafficSignCategoryPage = lazy(() => import('./components/traffic-signs/TrafficSignCategoryPage'))
 const TrafficSignDetailPage = lazy(() => import('./components/traffic-signs/TrafficSignDetailPage'))
 const MinFremgang = lazy(() => import('./components/MinFremgang'))
+const Ovelogg = lazy(() => import('./components/Ovelogg'))
 const NotFound = lazy(() => import('./components/NotFound'))
 const QuestionsIndex = lazy(() => import('./components/QuestionsIndex'))
 const QuestionPage = lazy(() => import('./components/QuestionPage'))
@@ -176,7 +176,7 @@ export default function App() {
                 <meta property="og:image:height" content="630" />
                 <meta property="og:image:alt" content="Teori-test.no – Gratis øvingsprøve for førerkort klasse B" />
                 <meta name="twitter:image" content="https://teori-test.no/og-image.png" />
-                {!location.pathname.startsWith('/laeringsressurser/veimerking') && !(location.pathname.startsWith('/trafikkskilt/') && Object.entries(situationImages).some(([code, image]) => location.pathname.replace(/\/$/, '').endsWith('/' + image.split('/').pop()!.replace('skilt-' + code + '-', '').replace('-situasjon.webp', '')))) && <script type="application/ld+json">{JSON.stringify(defaultWebApplication)}</script>}
+                {!/^\/(laeringsressurser|trafikkskilt)\//.test(location.pathname) && <script type="application/ld+json">{JSON.stringify(defaultWebApplication)}</script>}
                 {/* Netlify 301-redirecter alle mappebaserte URL-er til versjonen med skråstrek — canonical må matche */}
                 <link rel="canonical" href={"https://teori-test.no" + (location.pathname.endsWith('/') ? location.pathname : location.pathname + '/')} />
                 <meta property="og:url" content={"https://teori-test.no" + (location.pathname.endsWith('/') ? location.pathname : location.pathname + '/')} />
@@ -262,6 +262,7 @@ export default function App() {
                         <Route path="/trafikkskilt/:categorySlug" element={<TrafficSignCategoryPage />} />
                         <Route path="/trafikkskilt/:categorySlug/:signSlug" element={<TrafficSignDetailPage />} />
                         <Route path="/min-fremgang" element={<MinFremgang />} />
+                        <Route path="/ovelogg-7k4m" element={<Ovelogg />} />
                         <Route path="/sporsmal" element={<QuestionsIndex />} />
                         <Route path="/sporsmal/:slug" element={<QuestionPage />} />
                         {/* Fallback route: ekte 404 med noindex (unngår soft-404) */}
@@ -288,7 +289,7 @@ export default function App() {
 
                         {/* Copyright & Disclaimer */}
                         <p className="footer-copyright-and-disclaimer">
-                            © 2026 Teori-test.no. Oppgaver, tekster og bilder kan ikke kopieres eller brukes videre uten avtale.
+                            © 2027 Teori-test.no. Oppgaver, tekster og bilder kan ikke kopieres eller brukes videre uten avtale.
                             <br />
                             En uavhengig læringsressurs, ikke tilknyttet Statens vegvesen.
                         </p>

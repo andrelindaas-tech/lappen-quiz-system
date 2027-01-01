@@ -45,7 +45,7 @@ export default function TipsLinje({ sted }: { sted: 'forside' | 'min_fremgang' |
     return (
         <p className="tt-tips">
             <span className="tt-tips-merke"><Lightbulb size={16} aria-hidden="true" /> Tips</span>
-            <strong>{tips.sporsmal}</strong> {tips.tekst} <Link to={tips.to} onClick={apne}>{tips.lenke}</Link>
+            <strong>{tips.sporsmal}</strong> <span className="tt-tips-tekst">{tips.tekst} </span><Link to={tips.to} onClick={apne}>{tips.lenke}</Link>
         </p>
     )
 }

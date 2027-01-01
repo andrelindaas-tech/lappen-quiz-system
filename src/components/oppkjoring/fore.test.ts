@@ -19,12 +19,12 @@ function bremselengde(fore: ForeId) {
     return sim.bil.s - fra
 }
 describe('føre', () => {
-    it('bremselengden er omtrent dobbelt så lang i regn og fire ganger så lang på snø', () => {
+    it('bremselengden er omtrent dobbelt så lang i regn og tre ganger så lang på snø', () => {
         const sol = bremselengde('sol')
         expect(sol).toBeGreaterThan(10); expect(sol).toBeLessThan(15)
         expect(bremselengde('skumring')).toBeCloseTo(sol, 5)
         expect(bremselengde('regn') / sol).toBeGreaterThan(1.85); expect(bremselengde('regn') / sol).toBeLessThan(2.15)
-        expect(bremselengde('vinter') / sol).toBeGreaterThan(3.6); expect(bremselengde('vinter') / sol).toBeLessThan(4.2)
+        expect(bremselengde('vinter') / sol).toBeGreaterThan(2.5); expect(bremselengde('vinter') / sol).toBeLessThan(3.1)
     })
     it('fartsgrensen kan være for fort på snø, men ikke på tørr vei', () => {
         const id = (fore: ForeId) => {
@@ -43,7 +43,7 @@ describe('føre', () => {
     })
     it('litt for fort i en glatt sving går bra, men mye for fort er alvorlig', () => {
         const sving = (v: number) => kjor((sim, k) => { if (sim.bil.s < steder.svingStorgata - 12 || sim.bil.s > steder.svingStorgata + 14) return k; sim.bil.v = v; return { gass: 0, brems: 0, ratt: 0 } }, { tilS: steder.gangfelt - 30, variant: { ...variant('vinter'), utfall: { storgata: 'tomt' } } }).sim.observasjoner.find(o => o.id === 'fart-sving')?.alvor
-        expect([4.1, 4.9, 7].map(sving)).toEqual([undefined, 'merknad', 'alvorlig'])   // 15, 18 og 25 km/t der grepet holder til 13
+        expect([4.9, 5.9, 8.4].map(sving)).toEqual([undefined, 'merknad', 'alvorlig'])   // 18, 21 og 30 km/t der grepet holder til 16
     })
     it('gir et råd om føret i starten, unntatt når det er tørt og lyst', () => {
         for (const f of forerekke) {

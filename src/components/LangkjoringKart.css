@@ -1,0 +1,45 @@
+.langkjoring-kart figure { margin: 1rem 0; }
+.langkjoring-kart svg { display: block; width: 100%; border-radius: var(--radius-lg); }
+.langkjoring-kart figcaption,
+.langkjoring-kart small { display: block; font-size: .9rem; color: var(--color-text-light); }
+.langkjoring-kart figcaption { margin-top: .4rem; }
+.langkjoring-kart fieldset { margin: 0; padding: 0; border: none; min-width: 0; }
+.langkjoring-kart legend { padding: 0; font-weight: 700; }
+.langkjoring-kart label {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: .65rem;
+    margin-top: .55rem;
+    padding: .75rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    line-height: 1.4;
+    cursor: pointer;
+}
+.langkjoring-kart input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--color-primary); }
+.langkjoring-kart label:has(:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.langkjoring-kart label:has(:checked) { background: var(--color-primary-soft); border-color: var(--color-primary); }
+.langkjoring-kart .langkjoring-bokstav {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-weight: 700;
+    color: white;
+}
+.langkjoring-kart output {
+    display: block;
+    margin: .75rem 0;
+    padding: .85rem;
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-md);
+}
+.langkjoring-kart output strong { display: block; font-size: 1.1rem; }
+.langkjoring-kart summary { padding: .6rem 0; cursor: pointer; font-weight: 600; }
+.langkjoring-kart summary::marker { color: var(--color-primary); }
+@media (max-width: 480px) {
+    .langkjoring-kart label { gap: .4rem; padding: .6rem .45rem; }
+    .langkjoring-kart label > strong { font-size: .9rem; }
+}

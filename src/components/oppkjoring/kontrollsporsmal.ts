@@ -35,8 +35,8 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         hvorfor: 'Lampen skal være slukket når du kjører. Lyser den da, må du stanse på et trygt sted.',
         oppfolging: {
             sporsmal: 'Hva betyr det at bilen har tokrets bremsesystem?',
-            svar: ['At det er to kretser, så du har noe bremsevirkning hvis den ene svikter', 'At fotbremsen og parkeringsbremsen virker samtidig', 'At bilen har to bremsepedaler'],
-            riktig: 0, forklaring: 'Svikter én krets, kan du fortsatt bremse med den andre, men bremselengden blir lengre. Lamper og oppstart varierer mellom biler, så øv på skolebilen.',
+            svar: ['At du fortsatt kan bremse hvis den ene kretsen svikter', 'At fotbremsen har én krets og parkeringsbremsen en annen', 'At den andre kretsen kobles inn når ABS slår til'],
+            riktig: 0, forklaring: 'Fotbremsen har to kretser. Svikter den ene, bremser du med den andre, men bremselengden blir lengre. Lamper og oppstart varierer mellom biler, så øv på skolebilen.',
         },
     },
     {
@@ -47,8 +47,8 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         hvorfor: 'Du trenger ikke å kjøre. Du kjenner forskjellen når motoren starter.',
         oppfolging: {
             sporsmal: 'Hva merker du hvis servoen slutter å virke mens du kjører?',
-            svar: ['Rattet blir tungt å dreie', 'Hjulene slutter å følge rattet', 'Rattet dreier av seg selv'],
-            riktig: 0, forklaring: 'Du kan fortsatt styre, men det blir tungt, særlig i lav fart. Stans på et trygt sted og få bilen undersøkt.',
+            svar: ['Rattet blir tungt å dreie', 'Rattet får mer slark', 'Bilen trekker til den ene siden'],
+            riktig: 0, forklaring: 'Du kan fortsatt styre, men det blir tungt, særlig i lav fart. Stans på et trygt sted og få bilen undersøkt. Slark i rattet eller en bil som trekker til siden, tyder på andre feil.',
         },
     },
     {
@@ -59,8 +59,8 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         hvorfor: 'Det røde lyset du ser da, er baklysene. Bremselysene tennes først når du trykker på bremsen.',
         oppfolging: {
             sporsmal: 'Hvorfor er det farlig om bremselysene ikke virker?',
-            svar: ['Bilen bruker lengre tid på å stoppe', 'Bilen bak ser ikke at du bremser', 'ABS slås av når lysene er borte'],
-            riktig: 1, forklaring: 'De som kjører bak deg, får ikke varsel om at du bremser. Du kan bli påkjørt bakfra. Husk å sjekke det øverste bremselyset også.',
+            svar: ['Bremsene virker dårligere', 'Bilen bak ser ikke at du bremser', 'Baklysene slukker når du bremser'],
+            riktig: 1, forklaring: 'Bremsene og baklysene virker som før, men de som kjører bak deg, får ikke varsel om at du bremser. Du kan bli påkjørt bakfra. Husk å sjekke det øverste bremselyset også.',
         },
     },
     {
@@ -70,9 +70,9 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         feilsteg: 'Slår på fjernlyset, så lyset synes bedre',
         hvorfor: 'Fjernlyset er et annet lys. Du må se på nærlyset for å vite om det er riktig innstilt.',
         oppfolging: {
-            sporsmal: 'Hva er problemet hvis nærlyset er stilt for høyt?',
-            svar: ['Du ser kortere framover', 'Baklysene slukker', 'Du blender dem som kommer mot deg'],
-            riktig: 2, forklaring: 'For høyt lys blender andre, og for lavt lys gir deg kort sikt. Tung last bak kan også få lyset til å peke for høyt.',
+            sporsmal: 'Du får tung last bak i bilen. Hva kan skje med nærlyset?',
+            svar: ['Det peker for lavt, så du ser kortere', 'Det blir svakere, så du synes dårligere', 'Det peker for høyt, så du blender andre'],
+            riktig: 2, forklaring: 'Tung last bak løfter fronten på bilen, og da peker lyset høyere. Mange biler har en bryter for lyshøyden, og noen stiller den inn selv.',
         },
     },
     {
@@ -83,8 +83,8 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         hvorfor: 'Du skal måle i hovedrillene. Det er de som leder bort vannet.',
         oppfolging: {
             sporsmal: 'Dekket er mest slitt på begge kantene. Hva er den vanligste årsaken?',
-            svar: ['For høyt lufttrykk', 'For lavt lufttrykk', 'For mye spylervæske'],
-            riktig: 1, forklaring: 'Med for lite luft bæres bilen av kantene på dekket. Med for mye luft slites midten mest. Kravet til mønster er minst 3 mm i vinterperioden og 1,6 mm ellers.',
+            svar: ['For høyt lufttrykk', 'For lavt lufttrykk', 'Feil hjulstilling'],
+            riktig: 1, forklaring: 'Med for lite luft bæres bilen av kantene på dekket. Med for mye luft slites midten mest. Feil hjulstilling sliter oftest bare den ene kanten. Kravet til mønster er minst 3 mm i vinterperioden og 1,6 mm ellers.',
         },
     },
     {
@@ -95,7 +95,7 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         hvorfor: 'Den er til kjølevæske eller bremsevæske. Se etter symbolet med vindusrute og vannstråle.',
         oppfolging: {
             sporsmal: 'Spyleren virker, men viskerne lager striper på ruten. Hva er den vanligste årsaken?',
-            svar: ['Viskerbladene er slitte eller skitne', 'Det er for lite kjølevæske', 'Varmeapparatet står på for høyt'],
+            svar: ['Viskerbladene er slitte eller skitne', 'Viskerne går for sakte', 'Viskermotoren er slitt'],
             riktig: 0, forklaring: 'Tørk av viskerbladene først. Er gummien slitt eller sprukket, må de byttes. Striper gir dårlig sikt, særlig i mørket og mot sola.',
         },
     },
@@ -107,8 +107,8 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         hvorfor: 'Da holder du den fuktige luften inne i bilen, og det kan bli mer dugg.',
         oppfolging: {
             sporsmal: 'Når er det nyttig å bruke resirkulering?',
-            svar: ['En kort stund, for eksempel i en tunnel med dårlig luft', 'Hele tiden om vinteren', 'Når det er mange i bilen'],
-            riktig: 0, forklaring: 'Resirkulering holder eksos og dårlig luft ute. Slå det av etterpå, ellers kan rutene dugge og luften bli dårlig.',
+            svar: ['En kort stund i en tunnel med mye eksos', 'På langtur om vinteren, for å holde på varmen', 'Når det er mange i bilen og lufta blir tung'],
+            riktig: 0, forklaring: 'Resirkulering stenger lufta utenfra ute, også eksos. Slå det av etterpå, ellers kan rutene dugge og luften bli dårlig.',
         },
     },
     {
@@ -119,7 +119,7 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         hvorfor: 'Vesten skal ligge der du når den fra førersetet, så du har den på før du går ut i trafikken.',
         oppfolging: {
             sporsmal: 'Bilen står rett etter en bakketopp. Hvor setter du trekanten?',
-            svar: ['Rett bak bilen, så alle ser hva den gjelder', 'På taket av bilen', 'Før bakketoppen, så andre får varsel i tide'],
+            svar: ['Like bak bilen, så alle ser hvilken bil det gjelder', 'Mellom toppen og bilen, så den ikke blir påkjørt', 'Før bakketoppen, så de som kommer, får varsel i tide'],
             riktig: 2, forklaring: 'De som kommer, må se trekanten tidsnok til å senke farten. Derfor må den stå lenger unna ved høy fart, i sving og ved bakketopp.',
         },
     },
@@ -131,7 +131,7 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         hvorfor: 'Beltet skal ikke smøres. Glir det dårlig, må det undersøkes.',
         oppfolging: {
             sporsmal: 'Beltet henger slakt og trekkes ikke inn. Hvorfor er det farlig?',
-            svar: ['Du kastes lenger fram før beltet holder deg igjen', 'Airbagen slås automatisk av', 'Bilen får ikke startet'],
+            svar: ['Du kastes lenger fram før beltet holder igjen', 'Airbagen løses ikke ut når beltet er slakt', 'Beltevarsleren slutter å virke'],
             riktig: 0, forklaring: 'Et slakt belte holder deg ikke på plass tidsnok i en kollisjon. Beltet må virke før noen sitter på den plassen.',
         },
     },
@@ -143,7 +143,7 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         hvorfor: 'Pilene viser ikke sikkert at alle lampene utenpå bilen virker.',
         oppfolging: {
             sporsmal: 'Når bruker du nødblink?',
-            svar: ['Når bilen har stanset og kan være til fare for andre', 'Når du vil stå kort der det er forbudt å stanse', 'Når du vil takke bilen bak'],
+            svar: ['Når bilen har stanset og kan være til fare for andre', 'Når du må stå et øyeblikk der det er forbudt å stanse', 'Når du kjører sakte og leter etter en parkeringsplass'],
             riktig: 0, forklaring: 'Nødblink varsler om fare, for eksempel ved motorstopp eller en ulykke. Det gir deg ikke lov til å stanse der det er forbudt.',
         },
     },
@@ -155,8 +155,8 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         hvorfor: 'Olje har skvettet oppover pinnen. Den må tørkes av før du kan stole på nivået.',
         oppfolging: {
             sporsmal: 'Den røde oljelampen lyser mens du kjører. Hva gjør du?',
-            svar: ['Kjører rolig til nærmeste verksted', 'Stanser på et trygt sted og slår av motoren med en gang', 'Fyller olje neste gang jeg tanker'],
-            riktig: 1, forklaring: 'Motoren kan bli ødelagt på kort tid. Noen biler viser oljenivået på skjermen. En elbil har ikke motorolje, så der forklarer du kontrollen muntlig.',
+            svar: ['Kjører rolig til nærmeste verksted', 'Stanser på et trygt sted og slår av motoren', 'Kjører hjem og sjekker oljenivået der'],
+            riktig: 1, forklaring: 'Stans med en gang det er trygt. Motoren kan bli ødelagt på kort tid. Noen biler viser oljenivået på skjermen. En elbil har ikke motorolje, så der forklarer du kontrollen muntlig.',
         },
     },
     {
@@ -166,9 +166,9 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         feilsteg: 'Trykker på rattet der airbagen sitter',
         hvorfor: 'Airbagen skal ikke prøves. Lampen sier fra hvis systemet har en feil.',
         oppfolging: {
-            sporsmal: 'Lampen lyser mens du kjører. Hva betyr det?',
-            svar: ['Airbagen er klar til bruk', 'En passasjer har ikke på seg bilbelte', 'Det er feil i systemet, og airbagen løses kanskje ikke ut'],
-            riktig: 2, forklaring: 'Få bilen undersøkt så snart som mulig. Bilbeltene kan også virke dårligere, fordi beltestrammerne er en del av det samme systemet.',
+            sporsmal: 'Airbaglampen lyser mens du kjører. Hva betyr det?',
+            svar: ['Airbagen er slått på og klar til bruk', 'Airbagen på passasjersiden er slått av', 'Airbagen virker kanskje ikke i en kollisjon'],
+            riktig: 2, forklaring: 'Det er en feil i systemet. Få bilen undersøkt så snart som mulig. Avslått airbag på passasjersiden har en egen lampe. Bilbeltene kan også virke dårligere, fordi beltestrammerne er en del av det samme systemet.',
         },
     },
     {
@@ -179,7 +179,7 @@ export const kontrolloppgaver: Kontrolloppgave[] = [
         hvorfor: 'Tåkelyset bak er sterkt og blender dem som kjører bak deg når sikten er god.',
         oppfolging: {
             sporsmal: 'Kan du bruke tåkelys foran sammen med nærlys?',
-            svar: ['Ja, når det er mørkt', 'Nei, ikke på bil', 'Ja, hele året'],
+            svar: ['Ja, når det er tåke eller tett snøvær', 'Nei, ikke på bil', 'Ja, når vegen er mørk og svingete'],
             riktig: 1, forklaring: 'Trafikkreglene sier at kurve- og tåkelys ikke kan brukes sammen med nærlys. Ikke alle biler har tåkelys foran.',
         },
     },
@@ -197,6 +197,15 @@ export function trekkSporsmal(brukt: number[], tilfeldig = Math.random) {
 /** Er stegene riktige? Rekkefølgen teller bare når oppgaven krever det. */
 export function riktigUtfort(o: Kontrolloppgave, valgt: string[]) {
     return valgt.length === o.steg.length && o.steg.every((s, i) => o.rekkefolge ? valgt[i] === s : valgt.includes(s))
+}
+
+/** Stokker, men lar det merkede forslaget aldri stå på samme plass to ganger på rad. */
+export function stokkUlikt<T>(liste: T[], merket: T, forrige: number, tilfeldig = Math.random): T[] {
+    const ut = stokk(liste, tilfeldig), i = ut.indexOf(merket)
+    if (i !== forrige) return ut
+    const j = (i + 1 + Math.floor(tilfeldig() * (ut.length - 1))) % ut.length;
+    [ut[i], ut[j]] = [ut[j], ut[i]]
+    return ut
 }
 
 export function stokk<T>(liste: T[], tilfeldig = Math.random): T[] {

@@ -50,6 +50,8 @@ import MintCarLights from './MintCarLights'
 import ForklaringsFilm from './ForklaringsFilm'
 import MorkekjoringSjekk from './MorkekjoringSjekk'
 import OvelseskjoringSjekk from './OvelseskjoringSjekk'
+import LangkjoringKart from './LangkjoringKart'
+import { Feiloversikt, FeilSitat, FeilFraProvene } from './VanligeFeil'
 import Kontaktskjema from './Kontaktskjema'
 
 // Stabil anker-id fra seksjonstittel (gir Google mulighet til «Hopp til»-lenker i søkeresultatet)
@@ -216,6 +218,7 @@ const getTopicIcon = (id: string, iconFromData: string) => {
         case 'myndighetspyramiden':
             return <Layers {...iconProps} />
         case 'veimerking':
+        case 'sikkerhetskurs-pa-vei':
         case 'feltvalg-fletting-kollektivfelt':
             return <Route {...iconProps} />
         case 'reaksjonstid':
@@ -356,7 +359,7 @@ export default function TheoryTopic({ topic, onBack }: TheoryTopicProps) {
                         </details>
                     ) : (
                     <section className={`theory-section theory-section-${section.type}`}>
-                        <h2 className="theory-section-title" id={sectionAnchorId(section.title)}>{section.title}</h2>
+                        {section.title && <h2 className="theory-section-title" id={sectionAnchorId(section.title)}>{section.title}</h2>}
 
                         {section.type === 'pyramid' ? (
                             <div className="theory-section-content">
@@ -431,6 +434,14 @@ export default function TheoryTopic({ topic, onBack }: TheoryTopicProps) {
                                 {section.component === 'RundkjoringDemo' && <RundkjoringDemo />}
                                 {section.component === 'AutomatVsManuellSammenligning' && <AutomatVsManuellSammenligning />}
                                 {section.component === 'VognkortEksempel' && <VognkortEksempel />}
+                                {section.component === 'LangkjoringKart' && <LangkjoringKart />}
+                                {section.component === 'Feiloversikt' && (
+                                    <Feiloversikt ankre={topic.sections
+                                        .filter(s => /^\d+\. /.test(s.title))
+                                        .map(s => sectionAnchorId(s.title))} />
+                                )}
+                                {section.component === 'FeilSitat' && <FeilSitat />}
+                                {section.component === 'FeilFraProvene' && <FeilFraProvene />}
                                 {section.component === 'TilhengerKalkulator' && <TilhengerKalkulator />}
                                 {section.component === 'Kontaktskjema' && <Kontaktskjema />}
                                 {section.component === 'ArticlePractice:bus' && <ArticlePractice topic="bus" />}

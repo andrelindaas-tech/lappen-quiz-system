@@ -22,6 +22,7 @@ function bygg(valg: Byvalg): By {
     flate.setAttribute('role', 'img'); flate.setAttribute('aria-label', 'Utsikt fra førerplassen')
     const by: By = { nokkel: nokkel(valg), flate, bort: false, brukt: false, verden: Promise.resolve(null) }
     hentModeller().catch(() => { /* lagVerden melder fra om feilen */ })
+    if (valg.ekstra?.modeller) hentModeller(valg.ekstra.modeller).catch(() => { /* lagVerden melder fra om feilen */ })
     by.verden = import('./verden').then(m => by.bort ? null : m.lagVerden(flate, { enkel: enkel(), ekstra: valg.ekstra, fore: valg.variant?.fore, avbrutt: () => by.bort }))
         .then(v => { if (v && by.bort) { v.fjern(); return null } return v })
     return by

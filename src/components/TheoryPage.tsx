@@ -1,7 +1,7 @@
 // Teori-siden — Oversikt over alle emner
 import { useParams, useNavigate } from 'react-router-dom'
 import Link from './InternalLink'
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState, useMemo, type MouseEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { 
     Shield, 
@@ -70,7 +70,7 @@ const articleCategorySections = [
     {
         title: 'Trafikanter og samspill',
         description: 'Forstå samspill, øvelseskjøring, miljø, barn i bil og forberedelse til prøvene.',
-        ids: ['ovingskjoring', 'trafikalt-grunnkurs', 'morkekjoring', 'sikkerhetskurs-pa-bane', 'barn-i-bil-og-sikring', 'miljo', 'oppkjoring', 'tips-eksamen', 'stroket-teoriproven', 'vanlige-feil-teoriproven']
+        ids: ['ovingskjoring', 'trafikalt-grunnkurs', 'morkekjoring', 'sikkerhetskurs-pa-bane', 'sikkerhetskurs-pa-vei', 'barn-i-bil-og-sikring', 'miljo', 'oppkjoring', 'tips-eksamen', 'stroket-teoriproven', 'vanlige-feil-teoriproven']
     },
     {
         title: 'Sikkerhet og førstehjelp',
@@ -84,7 +84,7 @@ const articleCategorySections = [
     },
     {
         title: 'Lover og ansvar',
-        description: 'Forstå føreransvar, §3, prikker, forelegg, førerkortbeslag og forsikring.',
+        description: 'Forstå føreransvar, § 3, prikker, forelegg, førerkortbeslag og forsikring.',
         ids: ['vegtrafikkloven-paragraf-3', 'plikter-ved-ulykke', 'prikker-pa-forerkortet', 'forerkortbeslag', 'boter-og-forelegg', 'forsikring-og-ansvar', 'myndighetspyramiden']
     }
 ]
@@ -127,6 +127,7 @@ const getTopicIcon = (id: string) => {
         case 'trafikalt-grunnkurs':
         case 'sikkerhetskurs-pa-bane':
             return <GraduationCap size={24} strokeWidth={1.8} />
+        case 'sikkerhetskurs-pa-vei':
         case 'motorvei-regler':
             return <Route size={24} strokeWidth={1.8} />
         case 'varsellamper-i-bilen':
@@ -151,6 +152,11 @@ const getTopicIcon = (id: string) => {
         default:
             return <BookOpen size={24} strokeWidth={1.8} />
     }
+}
+
+/** Kortet åpner artikkelen når du trykker på det. Lenker i teksten skal gå dit de selv peker. */
+const slippLenkerGjennom = (e: MouseEvent<HTMLElement>) => {
+    if ((e.target as HTMLElement).closest('a')) e.stopPropagation()
 }
 
 export default function TheoryPage() {
@@ -395,7 +401,7 @@ export default function TheoryPage() {
                                                         {getTopicIcon(article.id)}
                                                     </div>
                                                     <h3 className="theory-card-title"><Link to={`/laeringsressurser/${article.id}`} style={{ color: 'inherit', textDecoration: 'none' }} onClick={(e) => e.stopPropagation()}>{article.title}</Link></h3>
-                                                    <p className="theory-card-desc">{parseInlineLinks(article.shortDescription)}</p>
+                                                    <p className="theory-card-desc" onClick={slippLenkerGjennom}>{parseInlineLinks(article.shortDescription)}</p>
                                                     <span className="theory-card-badge">
                                                         Se temakart <ArrowRight size={14} style={{ marginLeft: '4px' }} />
                                                     </span>
@@ -423,7 +429,7 @@ export default function TheoryPage() {
                                                         {getTopicIcon(item.id)}
                                                     </div>
                                                     <h3 className="theory-card-title"><Link to={`/laeringsressurser/${item.id}`} style={{ color: 'inherit', textDecoration: 'none' }} onClick={(e) => e.stopPropagation()}>{item.title}</Link></h3>
-                                                    <p className="theory-card-desc">{parseInlineLinks(item.shortDescription)}</p>
+                                                    <p className="theory-card-desc" onClick={slippLenkerGjennom}>{parseInlineLinks(item.shortDescription)}</p>
                                                     <span className="theory-card-badge">
                                                         Les mer <ArrowRight size={14} style={{ marginLeft: '4px' }} />
                                                     </span>
@@ -453,7 +459,7 @@ export default function TheoryPage() {
                                                         {getTopicIcon(topic.id)}
                                                     </div>
                                                     <h2 className="theory-card-title"><Link to={`/laeringsressurser/${topic.id}`} style={{ color: 'inherit', textDecoration: 'none' }} onClick={(e) => e.stopPropagation()}>{topic.title}</Link></h2>
-                                                    <p className="theory-card-desc">{parseInlineLinks(topic.shortDescription)}</p>
+                                                    <p className="theory-card-desc" onClick={slippLenkerGjennom}>{parseInlineLinks(topic.shortDescription)}</p>
                                                     <span className="theory-card-badge">
                                                         Les mer <ArrowRight size={14} style={{ marginLeft: '4px' }} />
                                                     </span>
@@ -481,7 +487,7 @@ export default function TheoryPage() {
                                                     {getTopicIcon(article.id)}
                                                 </div>
                                                 <h3 className="theory-card-title"><Link to={`/laeringsressurser/${article.id}`} style={{ color: 'inherit', textDecoration: 'none' }} onClick={(e) => e.stopPropagation()}>{article.title}</Link></h3>
-                                                <p className="theory-card-desc">{parseInlineLinks(article.shortDescription)}</p>
+                                                <p className="theory-card-desc" onClick={slippLenkerGjennom}>{parseInlineLinks(article.shortDescription)}</p>
                                                 <span className="theory-card-badge">
                                                     Les artikkel <ArrowRight size={14} style={{ marginLeft: '4px' }} />
                                                 </span>

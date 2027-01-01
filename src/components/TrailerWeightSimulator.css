@@ -24,7 +24,6 @@
 .trailer-sim-visual {
     width: 100%;
     max-width: 600px;
-    height: 150px;
     background-color: var(--color-bg-secondary);
     border-radius: var(--radius-lg);
     display: flex;
@@ -34,54 +33,6 @@
     position: relative;
     overflow: hidden;
     transition: background-color 0.3s ease;
-}
-
-.sim-svg-car,
-.sim-svg-trailer {
-    transition: fill 0.3s ease, stroke 0.3s ease;
-}
-
-/* Legal vs Illegal State Colors */
-.trailer-sim-visual.legal .sim-svg-car,
-.trailer-sim-visual.legal .sim-svg-trailer,
-.trailer-sim-visual.legal .sim-svg-towbar {
-    fill: transparent;
-    stroke: var(--color-success);
-}
-
-.trailer-sim-visual.illegal .sim-svg-trailer,
-.trailer-sim-visual.illegal .sim-svg-towbar {
-    fill: transparent;
-    stroke: var(--color-error);
-}
-
-.sim-image-car {
-    width: 200px;
-    height: 80px;
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center bottom;
-    mask-position: center bottom;
-    transition: background-color 0.3s ease;
-}
-
-.trailer-sim-visual.legal .sim-image-car {
-    background-color: var(--color-success);
-}
-
-.trailer-sim-visual.illegal .sim-image-car {
-    background-color: var(--color-error);
-}
-
-.sim-svg-wheel {
-    fill: transparent;
-    stroke: var(--color-text);
-}
-
-.sim-svg-wheel-hub {
-    fill: var(--color-text);
 }
 
 /* Details Section */
@@ -212,4 +163,10 @@
 body.dark-mode .trailer-sim-slider::-webkit-slider-thumb, body.dark-mode .trailer-sim-slider::-moz-range-thumb {
     background: var(--color-accent-glow);
     box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+@media (max-width: 520px) {
+    .trailer-sim-container { padding: 18px 12px; border-width: 1px; }
+    .trailer-sim-visual { padding: 14px 4px; }
+    .trailer-sim-explanation-box, .trailer-sim-controls { padding: 16px; }
 }

@@ -1,7 +1,7 @@
 import { avrundet, Bane, type Punkt } from './bane'
 import { forfra, kmt, vikeLenke } from './felles'
 import { avstandsrad, forer, maksBrems, type Fore } from './fore'
-import { helning } from './hoyde'
+import { helning, hoydeFor } from './hoyde'
 import type { Ekstra } from './landskap'
 import type { Sone } from './loype'
 import { turer, type TurId } from './turer'
@@ -13,7 +13,7 @@ export type Observasjon = { id: string, tema: Tema, alvor: Alvor, tittel: string
 export type Side = 'v' | 'h'
 export type Blikk = Side | 'm' | 'b'  // m = innvendig speil, b = bakover over skulderen
 export type Kontroll = { gass: number, brems: number, ratt: number }
-export type AktorType = 'hatch' | 'vogn' | 'elbil' | 'buss' | 'syklist' | 'voksen' | 'barn' | 'elg' | 'ball' | 'ambulanse' | 'varebil'
+export type AktorType = 'hatch' | 'vogn' | 'elbil' | 'buss' | 'syklist' | 'voksen' | 'barn' | 'elg' | 'ball' | 'ambulanse' | 'varebil' | 'tog' | 'traktor' | 'sau'
 export type Instruks = { s: number, tekst: string, kort: string, pil: 'rett' | 'hoyre' | 'venstre' | 'rundt' | 'stans' }
 export type Melding =
     | { type: 'instruks', tekst: string, kort: string, pil: Instruks['pil'] }
@@ -28,12 +28,13 @@ export type Aktor = {
     lengde: number, bredde: number, aks: number
     x: number, y: number, h: number, blink: Side | 'n' | null, bremser: boolean  // 'n' = nødblink
     venter?: () => boolean                       // står stille så lenge denne er sann
-    porter?: { s: number, stengt: () => boolean }[]  // stopplinjer
+    porter?: { s: number, stengt: () => boolean, slipper?: boolean }[]  // stopplinjer. slipper = den som står der, slipper spilleren fram
     synk?: { spillerS: number, egenS: number, forsprang: number, slipp: number }
     folger: boolean                              // holder avstand til andre på samme linje
     slutt?: boolean
     rygger?: boolean
     sperret: number                              // sekunder den har stått fast bak spilleren
+    bak?: number                                 // følger etter spilleren med så mange sekunders avstand
     z?: number                                   // høyden på bakken der den går
 }
 
@@ -46,7 +47,7 @@ export type Vikested = {
 }
 
 const mal: Record<AktorType, [number, number]> = {
-    hatch: [4.1, 1.85], vogn: [4.9, 1.85], elbil: [4.75, 1.92], buss: [12, 2.55], syklist: [1.8, .6], voksen: [.5, .6], barn: [.45, .5], elg: [2.6, .7], ball: [.3, .3], ambulanse: [5.5, 2], varebil: [5.5, 1.96],
+    hatch: [4.1, 1.85], vogn: [4.9, 1.85], elbil: [4.75, 1.92], buss: [12, 2.55], syklist: [1.8, .6], voksen: [.5, .6], barn: [.45, .5], elg: [2.6, .7], ball: [.3, .3], ambulanse: [5.5, 2], varebil: [5.5, 1.96], tog: [51, 2.9], traktor: [4.2, 2.4], sau: [1.3, .6],
 }
 const halvBredde = .9
 
@@ -63,23 +64,29 @@ export type Opplegg = {
     styrLys?: (dt: number) => void
     sirene?: () => number | null                  // avstanden til et utrykningskjøretøy
     fortsettVed?: (o: Observasjon) => number | null
+    kanForbi?: () => boolean                      // her kan bilen skifte til venstre felt og kjøre forbi når du blinker
+    bom?: () => Bomtilstand                       // bommene ved en planovergang
+    uskiltet?: () => boolean                      // her gjelder ingen skiltet fartsgrense, for eksempel i et gatetun
+    tilBom?: () => number                         // avstanden til bommen, for klokka
 }
 export type Tips = { s: number, tekst: string, nar?: (u: Utfall) => boolean }
 export type Tur = {
     id: TurId, navn: string, tekst: string, rute: Bane, startS: number, soner: Sone[], instrukser: Instruks[], tips: Tips[]
     steder: Steder                                // stedene der det som skjer, varierer fra gang til gang
     ekstra?: Ekstra                               // det turen legger til i landskapet
+    vanskelig?: boolean                           // merkes på startsiden
     antallBra: number                             // ros til en trygg fører når alle steder har standard utfall
     lag: (k: Motor) => Opplegg
 }
 export type Bil = { x: number, y: number, h: number, v: number, s: number, avvik: number, ratt: number, aks: number, blink: Side | null, bremser: boolean, dump: number }
+export type Bomtilstand = { nede: number, blinker: boolean }   // nede = 0 til 1
 export type Lystilstand = 'rod' | 'rodgul' | 'gronn' | 'gul'
 
 export type Simulering = ReturnType<typeof lagSimulering>
 
 export function lagSimulering(valg: { styrehjelp: boolean, utenSpeil?: boolean, tur?: TurId, variant?: Variant }) {
     const tur = turer[valg.tur ?? 'sentrum'], { rute, startS, instrukser, tips } = tur
-    const fore = forer[valg.variant?.fore ?? 'sol'], glatt = fore.grep < 1
+    const terreng = hoydeFor(tur.ekstra?.omraade), fore = forer[valg.variant?.fore ?? 'sol'], glatt = fore.grep < 1
     const utfall: Utfall = { ...standard(tur.steder), ...valg.variant?.utfall }, fro = valg.variant?.fro ?? 0, r = tall(fro), forskyv = fro % 24
     const grenseVed = (s: number) => tur.soner.reduce((g, z) => z.s <= s ? z.grense : g, tur.soner[0].grense)
     const start = rute.ved(startS)
@@ -161,11 +168,12 @@ export function lagSimulering(valg: { styrehjelp: boolean, utenSpeil?: boolean, 
             let aks = maal > a.v ? a.aks * (1 - a.v / Math.max(maal, .1) * .6) : Math.max(-Math.min(3, maksBrems * fore.grep), (maal - a.v) * 1.5)
             if (a.venter?.()) { a.v = 0; aks = 0; maal = 0 }
             if (a.folger && maal > 0) {
-                let fri = Infinity, foranV = 0, hinder: Aktor | 'spiller' | undefined
+                let fri = Infinity, foranV = 0, hinder: Aktor | 'spiller' | undefined, viker = false
                 const sjekk = (x: number, y: number, h: number, v: number, lengde: number, bredde: number, hvem: Aktor | 'spiller') => {
                     if (Math.abs(x - a.x) + Math.abs(y - a.y) > 60) return
                     const n = a.bane.naermest(x, y, a.s, 60)
-                    if (n.s <= a.s + .3 || Math.abs(n.avvik) > (a.bredde + bredde) / 2 + .15) return
+                    // Den som følger etter deg, holder luka åpen også når du er ute i det andre feltet.
+                    if (n.s <= a.s + .3 || Math.abs(n.avvik) > (a.bredde + bredde) / 2 + (a.bak && hvem === 'spiller' ? 2.6 : .15)) return
                     const luke = n.s - a.s - (a.lengde + lengde) / 2
                     if (luke < fri) { fri = luke; foranV = Math.max(0, v * Math.cos(h - a.h)); hinder = hvem }
                 }
@@ -174,18 +182,19 @@ export function lagSimulering(valg: { styrehjelp: boolean, utenSpeil?: boolean, 
                 for (const p of a.porter ?? []) {
                     const luke = p.s - a.s - a.lengde / 2
                     // Har bilen kommet for nær til å stanse mykt, kjører den videre.
-                    if (luke > -.3 && luke < fri && p.stengt() && luke > a.v * a.v / 9 - 1) { fri = luke; foranV = 0; hinder = undefined }
+                    if (luke > -.3 && luke < fri && p.stengt() && luke > a.v * a.v / 9 - 1) { fri = luke; foranV = 0; hinder = undefined; viker = !!p.slipper }
                 }
                 // Den som står og venter på spilleren, har sluppet spilleren fram. Det samme har de som står bak i køen.
-                const slipperFram = hinder === 'spiller' ? bil.v < .3 || a.sperret > 1.5 : hinder !== undefined && hinder.sperret > 1.5
+                const slipperFram = viker && !hinder || hinder === 'spiller' ? bil.v < .3 || a.sperret > 1.5 : hinder !== undefined && hinder.sperret > 1.5
                 a.sperret = a.v < .2 && slipperFram ? a.sperret + dt : 0
                 if (fri < Infinity) {
-                    const onsket = 1.8 + a.v * 1.15 + a.v * (a.v - foranV) / 5.5
+                    const onsket = 1.8 + a.v * (a.bak ?? 1.15) + a.v * (a.v - foranV) / 5.5
                     aks = Math.min(aks, a.aks * (1 - (a.v / Math.max(maal, .1)) ** 4 - (Math.max(0, onsket) / Math.max(.3, fri)) ** 2))
                 }
             }
             aks = Math.max(-8, aks)
             if (a.folger) a.v = Math.max(0, a.v + aks * dt)
+            if (a.bak) holdBak(a)
             a.bremser = aks < -.7 || (a.v < .1 && a.folger && a.type !== 'syklist')
             if (a.type === 'ball' && a.s > 9) a.v = Math.max(0, a.v - 1.1 * dt)
             // Gående stopper hvis bilen allerede står i veien.
@@ -200,6 +209,12 @@ export function lagSimulering(valg: { styrehjelp: boolean, utenSpeil?: boolean, 
             }
             Object.assign(a, a.bane.ved(a.s)); if (a.rygger) a.h += Math.PI
         }
+    }
+
+    // Bilen bak deg kjører aldri på deg, uansett hvor brått du bremser.
+    function holdBak(a: Aktor) {
+        const n = a.bane.naermest(bil.x, bil.y, a.s, 20), luke = n.s - a.s - a.lengde / 2 - forfra
+        if (n.s > a.s && Math.abs(n.avvik) < 2.2 && luke < 1.2) a.v = Math.min(a.v, luke < .7 ? 0 : bil.v)
     }
 
     // Tid til aktøren er ved konfliktpunktet. null = har passert.
@@ -268,7 +283,7 @@ export function lagSimulering(valg: { styrehjelp: boolean, utenSpeil?: boolean, 
         } else svingSiden = -1
 
         // Avstand til bilen foran
-        const foran = aktorer.filter(a => !a.slutt && a.folger && a.v > 2).map(a => ({ a, n: rute.naermest(a.x, a.y, bil.s + 15, 25) })).filter(({ a, n }) => Math.abs(n.avvik) < 1 && n.s > bil.s && Math.cos(a.h - bil.h) > .8)
+        const foran = aktorer.filter(a => !a.slutt && a.folger && a.v > 2).map(a => ({ a, n: rute.naermest(a.x, a.y, bil.s + 15, 25) })).filter(({ a, n }) => Math.abs(n.avvik) < 1 && bil.avvik > -1.5 && n.s > bil.s && Math.cos(a.h - bil.h) > .8)
         const luke = Math.min(...foran.map(({ a, n }) => n.s - bil.s - forfra - a.lengde / 2))
         if (bil.v > 6 && luke < bil.v * .9 * fore.avstand) {
             if (tettSiden < 0) tettSiden = t
@@ -295,10 +310,11 @@ export function lagSimulering(valg: { styrehjelp: boolean, utenSpeil?: boolean, 
                 const dx = ax - bil.x, dy = ay - bil.y
                 const langs = Math.abs(dx * Math.cos(bil.h) + dy * Math.sin(bil.h)) - forfra, tvers = Math.abs(dx * Math.sin(bil.h) - dy * Math.cos(bil.h)) - halvBredde
                 if (Math.hypot(Math.max(0, langs), Math.max(0, tvers)) > r) continue
+                if (a.bak && dx * Math.cos(bil.h) + dy * Math.sin(bil.h) < 0) continue
                 // Ros som viste seg å være feil, trekkes tilbake.
                 const omtalt = { barn: 'barn', syklist: 'syklisten', elg: 'elgen', voksen: 'fotgjenger', hatch: a.rygger ? 'rygget' : undefined }[a.type as string]
                 if (omtalt) for (let i = bra.length - 1; i >= 0; i--) if (bra[i].includes(omtalt)) bra.splice(i, 1)
-                const hvem = { hatch: 'en bil', vogn: 'en bil', elbil: 'en bil', buss: 'bussen', syklist: 'syklisten', voksen: 'fotgjengeren', barn: 'barnet', elg: 'elgen', ball: '', ambulanse: 'ambulansen', varebil: 'den parkerte bilen' }[a.type]
+                const hvem = { hatch: 'en bil', vogn: 'en bil', elbil: 'en bil', buss: 'bussen', syklist: 'syklisten', voksen: 'fotgjengeren', barn: 'barnet', elg: 'elgen', ball: '', ambulanse: 'ambulansen', varebil: 'den parkerte bilen', tog: 'toget', traktor: 'traktoren', sau: 'sauene' }[a.type]
                 noter({ id: 'sammenstot-' + a.id, tema: a.type === 'elg' || a.type === 'barn' ? 'hensyn' : 'vikeplikt', alvor: 'kritisk', tittel: `Du holdt på å kjøre på ${hvem}`, forklaring: 'Sensor bremset for å unngå sammenstøt. Hold farten så lav at du kan stoppe på den veien du ser er fri.', lenke: vikeLenke })
                 if (a.folger) a.slutt = true
                 else a.s = a.bane.lengde
@@ -318,14 +334,16 @@ export function lagSimulering(valg: { styrehjelp: boolean, utenSpeil?: boolean, 
         const drag = Math.min(3.3, maksBrems * fore.grep * 1.4) * pedal.gass * (1 - bil.v / 48) * (bil.v > 14 ? 14 / bil.v * .6 + .4 : 1)
         const motstand = bil.v > .05 ? .22 + .0011 * bil.v * bil.v + (pedal.gass < .05 ? .45 * fore.grep : 0) : 0
         // Bakkene: tyngden trekker bilen nedover. Når den står stille uten gass, holder den seg selv.
-        const [gx, gy] = helning(bil.x, bil.y), tyngde = bil.v < .3 && pedal.gass < .05 ? 0 : 9.81 * (gx * Math.cos(bil.h) + gy * Math.sin(bil.h))
+        const [gx, gy] = helning(bil.x, bil.y, terreng), tyngde = bil.v < .3 && pedal.gass < .05 ? 0 : 9.81 * (gx * Math.cos(bil.h) + gy * Math.sin(bil.h))
         const gammel = bil.v
         bil.v = Math.max(0, bil.v + (drag - motstand - tyngde - pedal.brems * maksBrems * fore.grep) * dt)
         bil.aks += ((bil.v - gammel) / dt - bil.aks) * Math.min(1, dt * 8)
         bil.bremser = k.brems > .05
         if (valg.styrehjelp) {
-            const onsket = bil.blink === 'h' && (opplegg.tilSiden?.() || sisteInstruks() && bil.v < 11 && bil.s > opplegg.stans.fra) ? .68 : 0
-            bil.avvik += Math.max(-.55 * dt, Math.min(.55 * dt, onsket - bil.avvik)) * Math.min(1, bil.v / 3)
+            const onsket = bil.blink === 'h' && (opplegg.tilSiden?.() || sisteInstruks() && bil.v < 11 && bil.s > opplegg.stans.fra) ? .68 : bil.blink === 'v' && opplegg.kanForbi?.() || bil.avvik < -1.6 && bil.blink !== 'h' && opplegg.kanForbi?.() ? -3.4 : 0
+            // Feltskifte går raskere enn å legge seg mot kanten.
+            const sideveis = (bil.avvik < -.1 || onsket < 0 ? 1.5 : .55) * dt
+            bil.avvik += Math.max(-sideveis, Math.min(sideveis, (onsket - bil.avvik) * (onsket < 0 || bil.avvik < -.1 ? .08 : 1))) * Math.min(1, bil.v / 3)
             const kr = rute.krumning(bil.s + 1.2)
             // For fort inn i svingen på glatt vei: bilen glir mot yttersiden.
             const glir = glatt ? bil.v * bil.v * Math.abs(kr) / (maksBrems * fore.grep) - 1 : 0
@@ -353,7 +371,7 @@ export function lagSimulering(valg: { styrehjelp: boolean, utenSpeil?: boolean, 
             noter({ id: 'utenfor', tema: 'plassering', alvor: 'alvorlig', tittel: 'Du kom bort fra ruta', forklaring: 'Vi satte bilen tilbake i kjørefeltet. Senk farten før svingen, og se dit du skal.' }, 5)
             tilbake(Math.max(startS, bil.s - 3)); return
         }
-        const ute = !iSving && (bil.avvik < -1.15 || bil.avvik > 1.5) && !((sisteInstruks() || opplegg.tilSiden?.()) && bil.avvik > 0)
+        const ute = !iSving && !(bil.avvik < 0 && opplegg.kanForbi?.()) && (bil.avvik < -1.15 || bil.avvik > 1.5) && !((sisteInstruks() || opplegg.tilSiden?.()) && bil.avvik > 0)
         if (!ute) { utenforSiden = -1; return }
         if (utenforSiden < 0) utenforSiden = t
         if (t - utenforSiden > 1) noter(bil.avvik < 0
@@ -363,6 +381,11 @@ export function lagSimulering(valg: { styrehjelp: boolean, utenSpeil?: boolean, 
     function tilbake(s: number) {
         const p = rute.ved(s)
         Object.assign(bil, p, { s, v: 0, avvik: 0, ratt: 0, aks: 0 }); pedal.gass = pedal.brems = 0
+        // Gi plass hvis bilen bak står der du blir satt tilbake.
+        for (const a of aktorer) if (a.bak && !a.slutt) {
+            const n = a.bane.naermest(bil.x, bil.y, a.s, 20)
+            if (Math.abs(n.avvik) < 3 && Math.abs(n.s - a.s) < 7) { a.s = Math.max(0, n.s - 8); a.v = 0; Object.assign(a, a.bane.ved(a.s)) }
+        }
     }
 
     // ---------- Hvor en trygg fører må vente akkurat nå ----------
@@ -374,16 +397,21 @@ export function lagSimulering(valg: { styrehjelp: boolean, utenSpeil?: boolean, 
     }
     const maaVente = () => stoppesteder().some(s => s > front() - 1 && s < front() + 12)
 
+    // Et tips som ikke hører til et fast sted. Det venter når et annet tips nettopp er vist eller snart kommer.
+    const tipsNaa = (tekst: string) => {
+        if (tips.some(x => bil.s > x.s - bil.v * 3 - 10 && bil.s < x.s + 60 && (x.nar?.(utfall) ?? true))) return false
+        ko.push({ type: 'tips', tekst }); return true
+    }
     const sisteInstruks = () => utlost.has('i' + (instrukser.length - 1))
     const motor: Motor = {
-        fore, utfall, utenSpeil: !!valg.utenSpeil, rute, bil, aktorer, lys, front, en, noter, ros, sett, linje, bil_, nyttVikested, motes, etter, nyligSett, utlost, rapportert, sisteInstruks, avslutt,
+        fore, utfall, utenSpeil: !!valg.utenSpeil, rute, bil, aktorer, lys, front, en, noter, ros, sett, linje, bil_, nyttVikested, motes, etter, nyligSett, utlost, rapportert, sisteInstruks, avslutt, grenseVed, tipsNaa,
         pa: (x: number, y: number) => rute.naermest(x, y).s, get t() { return t }, get ferdig() { return ferdig }, sisteBlikk: (b: Blikk) => sisteBlikk[b],
     }
     const opplegg: Opplegg = tur.lag(motor)
 
     return {
         tur, fore, utfall, opplegg, grenseVed, bil, aktorer, lys, observasjoner, bra, vikesteder, valg, pedal, stoppesteder, front,
-        get t() { return t }, get ferdig() { return ferdig }, get inngrep() { return inngrep },
+        get t() { return t }, get ferdig() { return ferdig }, get inngrep() { return inngrep }, get bom() { return opplegg.bom?.() },
         blink(side: Side) {
             bil.blink = bil.blink === side ? null : side
             blinkSiden = t
@@ -427,6 +455,7 @@ export type Motor = {
     etter: (v: Vikested, foran: Aktor, avstand: number, mer?: Partial<Aktor>) => Aktor
     utenSpeil: boolean, nyligSett: (b: Blikk, sek?: number, meter?: number) => boolean, sisteBlikk: (b: Blikk) => { t: number, s: number }
     utlost: Set<string>, rapportert: Map<string, number>, sisteInstruks: () => boolean, avslutt: () => void, pa: (x: number, y: number) => number
+    grenseVed: (s: number) => number, tipsNaa: (tekst: string) => boolean
     readonly t: number, readonly ferdig: boolean
 }
 

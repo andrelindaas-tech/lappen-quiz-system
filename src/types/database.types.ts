@@ -59,9 +59,10 @@ export interface Database {
         }
         Returns: Database['public']['Tables']['questions']['Row'][]
       }
-      get_questions_by_ids: {
+      get_my_questions: {
         Args: {
           p_ids: number[]
+          p_session: string
         }
         Returns: Database['public']['Tables']['questions']['Row'][]
       }

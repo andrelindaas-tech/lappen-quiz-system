@@ -5,7 +5,7 @@ import { avstandsrad } from './fore'
 import type { Steder } from './variant'
 import { armpunkt, gjennom } from './rundkjoring'
 import type { Aktor, Instruks, Manover, Motor, Opplegg, Tips, Tur } from './simulering'
-import { avstandTil, ballOgBarn, blikksjekk, fartshump, fraHoyre, hoyreregel, lyskryss, lysplan, rundtBlikk, samle, speilsjekk, sperrer, stanserVed, stans, stoppskilt } from './situasjoner'
+import { avstandTil, bakbil, ballOgBarn, blikksjekk, fartshump, fraHoyre, friVei, hoyreregel, lyskryss, lysplan, rundtBlikk, samle, speilsjekk, sperrer, stanserVed, stans, stoppskilt } from './situasjoner'
 
 // Gjennom lyskrysset, til venstre i rundkjøringen og hjem gjennom boliggatene.
 const rute = new Bane([
@@ -88,6 +88,8 @@ const utfallBolig: Steder = {
     stopp: { navn: 'Stoppskiltet', utfall: { begge: ['Trafikk fra begge sider', 1], venstre: ['Trafikk fra venstre', 1], hoyre: ['Trafikk fra høyre', 1], tomt: ['Ingen', 1] } },
     rygger: { navn: 'Granveien', utfall: { rygger: ['Bil rygger ut', 1], ball: ['Ball og barn', 1], tomt: ['Ingenting', 0] } },
     hoyre: { navn: 'Høyreregelen i Bjørkeveien', utfall: { bil: ['Bil fra høyre', 1], to: ['To biler fra høyre', 1], syklist: ['Syklist fra høyre', 1], tomt: ['Ingen', 1] } },
+    bakelv: { navn: 'Bak deg på Elveveien', bak: true, utfall: { bil: ['En bil bak deg', 0], ingen: ['Ingen bil bak', 0] } },
+    bakby: { navn: 'Bak deg på Sjøveien', bak: true, utfall: { bil: ['En bil bak deg', 0], ingen: ['Ingen bil bak', 0] } },
 }
 
 function lag(k: Motor): Opplegg {
@@ -203,6 +205,16 @@ function lag(k: Motor): Opplegg {
     }
 
     const felles = samle(
+        // Kommer rett gjennom rundkjøringen og svinger av ved Skoleveien.
+        bakbil(k, {
+            id: 'elv', utfall: utfall.bakelv, fra: steder.avkjoring + 18, bane: () => new Bane([[590, 440 + felt], ...gjennom('o', 'v'), ...avrundet([[338, 440 + felt], [-100 + felt, 440 + felt, 9], [-100 + felt, 690]])]), start: b => b.naermest(462, 440 + felt).s,
+            porter: b => [{ s: b.naermest(...armpunkt('o', 16.2, 3.4)).s, stengt: () => !friVei(k, b, armpunkt('o', 9.7, 5.2), 3) }], blink: { side: 'h', fra: 635, til: 692 },
+        }),
+        // Kommer rett fram på Sjøveien etter at du har svingt, og tar til høyre ved stoppskiltet.
+        bakbil(k, {
+            id: 'by', utfall: utfall.bakby, fra: steder.svingSjo + 22, bane: () => linje([-260 - felt, 558], [-260 - felt, 200 + felt, 7], [-619, 200 + felt]), start: b => b.naermest(-260 - felt, bil.y + 72).s,
+            porter: b => { const s = b.naermest(-260 - felt, 205.4).s; return [stanserVed(() => k.aktorer.find(a => a.bane === b)!, s), { s, stengt: () => !friVei(k, b, [-268, 200 + felt]) }] }, blink: { side: 'h', fra: 310, til: 366 },
+        }),
         lyset, stopp, fartshump(k, steder.hump), ...utfall.rygger === 'ball' ? [ballOgBarn(k, { s: pa(-felt, 150), midt: 0, y: 150, fra: 'h' })] : [], blikksjekk(k, { id: 'rundkjoring', linje: viRund.linje, ...rundtBlikk }),
         avstandTil(k, {
             id: 'syklistavstand', hvem: () => syklist, aktiv: () => !!syklist && syklist.y < 340, sekunder: 1, tittel: 'Du lå for tett på syklisten',
@@ -238,6 +250,6 @@ function lag(k: Motor): Opplegg {
 }
 
 export const turBolig: Tur = {
-    id: 'bolig', navn: 'Rundkjøring og boliggater', tekst: 'Lyskryss, venstre i rundkjøringen, parkert bil i feltet ditt, stoppskilt og boliggater med høyreregel.',
+    id: 'bolig', navn: 'Rundkjøring og boliggater', tekst: 'Lyskryss, rundkjøring, stoppskilt og høyreregel.',
     rute, startS, soner, instrukser, tips, antallBra: 12, lag, steder: utfallBolig,
 }

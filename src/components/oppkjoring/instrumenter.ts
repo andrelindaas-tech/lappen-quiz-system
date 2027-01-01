@@ -1,5 +1,6 @@
 import type { Bane } from './bane'
-import { svingen, veier } from './loype'
+import { byen, veibane, type Kart } from './kart'
+import { svingen } from './loype'
 import { rundkjoring } from './rundkjoring'
 import { mal } from './bilmaal'
 import { tilBoks, type Rygging } from './rygging'
@@ -10,7 +11,7 @@ const skrift = '"IBM Plex Sans Variable", system-ui, sans-serif'
 const lys = '#eef4f3', dempet = '#8ea3a6', teal = '#3fd0bd'
 const lagLerret = (b: number, h: number) => { const l = document.createElement('canvas'); l.width = b; l.height = h; return l }
 
-export function lagInstrumenter() {
+export function lagInstrumenter({ veier }: Kart = byen) {
     const panel = lagLerret(1024, 256), midt = lagLerret(384, 616), p = panel.getContext('2d')!, m = midt.getContext('2d')!
     const tekst = (c: CanvasRenderingContext2D, t: string, x: number, y: number, px: number, farge: string, hvor: CanvasTextAlign = 'center', vekt = 600) => { c.fillStyle = farge; c.font = `${vekt} ${px}px ${skrift}`; c.textAlign = hvor; c.fillText(t, x, y) }
     let sistPanel = '', sistKart = -1
@@ -32,8 +33,8 @@ export function lagInstrumenter() {
         }
         tekst(p, km, 176, 190, 44, lys); tekst(p, 'km kjørt', 176, 222, 25, dempet, 'center', 500)
         if (d.grense !== null) {
-            p.beginPath(); p.arc(848, 178, 44, 0, 7); p.fillStyle = '#d92b1b'; p.fill(); p.beginPath(); p.arc(848, 178, 34, 0, 7); p.fillStyle = '#fff'; p.fill()
-            tekst(p, String(d.grense), 848, 194, 43, '#111', 'center', 700)
+            p.beginPath(); p.arc(822, 180, 66, 0, 7); p.fillStyle = '#d92b1b'; p.fill(); p.beginPath(); p.arc(822, 180, 52, 0, 7); p.fillStyle = '#fff'; p.fill()
+            tekst(p, String(d.grense), 822, 205, 70, '#111', 'center', 700)
         }
         return true
     }
@@ -48,7 +49,7 @@ export function lagInstrumenter() {
         m.lineCap = m.lineJoin = 'round'
         const veinett = () => {
             m.beginPath()
-            for (const v of veier) { m.moveTo(...v.a); m.lineTo(...v.b) }
+            for (const v of veier) if (v.slag !== 'bane') { m.moveTo(...v.a); if (v.bue) { const b = veibane(v); for (let s = 8; s < b.lengde; s += 8) { const p = b.ved(s); m.lineTo(p.x, p.y) } } m.lineTo(...v.b) }
             m.moveTo(svingen.x + svingen.r, svingen.y); m.arc(svingen.x, svingen.y, svingen.r, 0, Math.PI / 2)
             for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { m.moveTo(rundkjoring.x + x * rundkjoring.felt, rundkjoring.y + y * rundkjoring.felt); m.lineTo(rundkjoring.x + x * rundkjoring.arm, rundkjoring.y + y * rundkjoring.arm) }
             m.moveTo(rundkjoring.x + rundkjoring.felt, rundkjoring.y); m.arc(rundkjoring.x, rundkjoring.y, rundkjoring.felt, 0, 7); m.stroke()

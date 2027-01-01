@@ -4,13 +4,13 @@ import { rekkefolge, turer } from './turer'
 import { antallBra, erRolig, standard, tall, trekkVariant, type Utfall } from './variant'
 
 describe.each(rekkefolge)('trekning av varianter for %s', tur => {
-    const { steder, tips } = turer[tur], id = Object.keys(steder)
+    const { steder, tips } = turer[tur], id = Object.keys(steder), fast = id.filter(s => !steder[s].bak)
     it('gir aldri samme tur to ganger på rad, og alltid nok å gjøre', () => {
         const r = tall(42), sett = Object.fromEntries(id.map(s => [s, new Set<string>()]))
         let forrige: Utfall | undefined
         for (let i = 0; i < 400; i++) {
-            const { utfall } = trekkVariant(steder, forrige, r), ro = id.map(s => erRolig(utfall[s])), tomme = ro.filter(Boolean).length
-            expect(tomme).toBeGreaterThanOrEqual(2); expect(tomme).toBeLessThanOrEqual(id.length * .4)
+            const { utfall } = trekkVariant(steder, forrige, r), ro = fast.map(s => erRolig(utfall[s])), tomme = ro.filter(Boolean).length
+            expect(tomme).toBeGreaterThanOrEqual(2); expect(tomme).toBeLessThanOrEqual(fast.length * .4)
             expect(ro.some((x, j) => x && ro[j + 1]), 'to rolige steder på rad').toBe(false)
             if (forrige) expect(id.filter(s => utfall[s] !== forrige![s]).length).toBeGreaterThanOrEqual(Math.ceil(id.length / 3))
             id.forEach(s => sett[s].add(utfall[s])); forrige = utfall

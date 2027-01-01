@@ -126,7 +126,7 @@ ${fig('04-to-kjorebaner.svg', 'To kjørebaner skilt av en fysisk midtdeler med r
             type: 'text',
             content: `Nei, ikke helt. Ordet **veibane** (vegbane) brukes i Statens vegvesens håndbøker og er videre enn kjørebane: det tar også med skulderen. Har veien asfaltert skulder, er veibanen derfor bredere enn kjørebanen.
 
-I trafikkreglene og på teoriprøven er det **kjørebane**, **kjørefelt** og **vegskulder** du må kunne.`
+I trafikkreglene og på teoriprøven er det **kjørebane**, **kjørefelt** og **veiskulder** du må kunne.`
         },
         {
             title: 'Derfor betyr begrepene noe',
@@ -135,7 +135,7 @@ I trafikkreglene og på teoriprøven er det **kjørebane**, **kjørefelt** og **
 
 **Fra skulderen inn på kjørebanen.** Kjører du fra veiskulderen inn på kjørebanen, har du vikeplikt for annen trafikk ([trafikkreglene § 7 nr. 4](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747#%C2%A77)). Det gjelder for eksempel når du har stanset på skulderen og skal kjøre videre.
 
-**Syklende på skulderen når du svinger.** Når du svinger, har du vikeplikt for syklende som skal rett fram, både i kjørebanen og på skulderen ved siden av ([§ 7 nr. 3](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747#%C2%A77)). Sjekk speil og blindsone før du svinger til høyre.
+**Syklende på skulderen når du svinger.** Når du svinger, har du vikeplikt for syklende som skal rett frem, både i kjørebanen og på skulderen ved siden av ([§ 7 nr. 3](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747#%C2%A77)). Sjekk speil og blindsone før du svinger til høyre.
 
 **Syklende og gående bruker skulderen.** Syklende kan bruke høyre skulder ([§ 5](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747#%C2%A75)). Gående skal bruke gangvei, fortau eller skulderen ([§ 19](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747#%C2%A719)). Hold god avstand når du passerer dem.
 
@@ -205,10 +205,10 @@ I trafikkreglene og på teoriprøven er det **kjørebane**, **kjørefelt** og **
             explanation: 'Den som kjører fra skulderen inn på kjørebanen, har vikeplikt (trafikkreglene § 7 nr. 4). Blinklys gir deg ingen rett.'
         },
         {
-            question: 'Du skal svinge til høyre. En syklist på skulderen skal rett fram. Hvem har vikeplikt?',
+            question: 'Du skal svinge til høyre. En syklist på skulderen skal rett frem. Hvem har vikeplikt?',
             options: ['Syklisten', 'Du', 'Den som kommer først', 'Ingen, skulderen er ikke kjørebane'],
             correct: 'Du',
-            explanation: 'Ved sving har du vikeplikt for syklende som skal rett fram, også når de sykler på skulderen.'
+            explanation: 'Ved sving har du vikeplikt for syklende som skal rett frem, også når de sykler på skulderen.'
         },
         {
             question: 'Du kjører på forkjørsvei med fartsgrense 60 km/t. Kan du parkere i kjørebanen?',

@@ -4,6 +4,7 @@
 // Endring: navnet først i tittel og H1, vanlig skrivemåte («vei») i tillegg til den offisielle («veg»),
 // og første setning på siden svarer på hva skiltet betyr. Faktaene er kontrollert mot
 // skiltforskriften og trafikkreglene 1.11.2026.
+// 204, 306.1 og 532 er tatt ut av testen og har egne titler i trafficSignGuides.ts (se README).
 
 export interface SignTitleTest {
   /** Navnet slik folk søker, med skiltnummer, for eksempel «Enveiskjøring (skilt 526 Envegskjøring)». */
@@ -14,7 +15,6 @@ export interface SignTitleTest {
 
 export const signTitleTest: Record<string, SignTitleTest> = {
   '302': { name: 'Innkjøring forbudt (skilt 302)', lead: 'Innkjøring forbudt (skilt 302) betyr at du ikke har lov til å kjøre forbi skiltet. Sykling og el-sparkesykkel på fortau kan likevel være lov.' },
-  '204': { name: 'Stopp (skilt 204)', lead: 'Stopp (skilt 204) betyr at du skal stanse helt før stopplinjen eller krysset, og deretter vike for trafikken på veien du skal inn på eller krysse.' },
   '366': { name: 'Fartsgrensesone (skilt 366)', lead: 'Fartsgrensesone (skilt 366) betyr at fartsgrensen på skiltet gjelder i hele området, også etter veikryss, helt til sonen slutter.' },
   '555': { name: 'Havarilomme (skilt 555)', lead: 'Havarilomme (skilt 555) viser en utvidelse av veien eller tunnelen der du kan stanse ved havari eller en annen nødsituasjon.' },
   '202': { name: 'Vikeplikt (skilt 202)', lead: 'Vikeplikt (skilt 202) betyr at du skal vike for kjørende fra begge sider på veien du kjører inn på eller krysser.' },
@@ -24,7 +24,6 @@ export const signTitleTest: Record<string, SignTitleTest> = {
   '335': { name: 'Forbikjøringsforbud for lastebil (skilt 335)', lead: 'Forbikjøringsforbud for lastebil (skilt 335) betyr at lastebil over 3500 kg tillatt totalvekt ikke kan kjøre forbi motorvogn med flere enn to hjul.' },
   '640.10': { name: 'Severdighet (skilt 640.10)', lead: 'Severdighet (skilt 640.10) viser vei til et kulturminne, et historisk sted eller en annen severdighet.' },
   '370': { name: 'Stans forbudt (skilt 370)', lead: 'Stans forbudt (skilt 370) betyr at du ikke kan stanse på den siden av veien der skiltet står, heller ikke for å slippe av noen.' },
-  '306.1': { name: 'Forbudt for motorvogn (skilt 306.1)', lead: 'Forbudt for motorvogn (skilt 306.1) betyr at du ikke kan kjøre motorvogn forbi skiltet. Liten elektrisk motorvogn, som el-sparkesykkel, er unntatt.' },
   '540': { name: 'Gatetun (skilt 540)', lead: 'Gatetun (skilt 540) betyr at du kjører inn i et område der du skal kjøre i gangfart og har vikeplikt for gående.' },
   '330.2': { name: 'Svingforbud til venstre (skilt 330.2)', lead: 'Svingforbud til venstre (skilt 330.2) betyr at du ikke kan svinge til venstre i krysset ved skiltet, eller i første kryss etter det.' },
   '822.1': { name: 'Forløp av forkjørsvei (underskilt 822.1)', lead: 'Forløp av forkjørsvei (underskilt 822.1) viser hvordan forkjørsveien går gjennom krysset når den svinger.' },

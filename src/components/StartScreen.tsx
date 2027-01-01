@@ -1,17 +1,15 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Link from './InternalLink'
 import { Helmet } from 'react-helmet-async'
-import { ChevronDown, ChevronRight, RefreshCw, Check } from 'lucide-react'
-import { clearWrongAnswers, FOKUS_OKT, getWrongAnswersCount } from '../utils/wrongAnswersStore'
+import { ChevronDown, ChevronRight, Check } from 'lucide-react'
 import './StartScreenV2.css'
 import HeroSignCollage from './HeroSignCollage'
 import { forProvenArtikler } from './BeforeTheoryTest'
 import MerEnnSporsmal from './MerEnnSporsmal'
-import HjemskjermLinje from './HjemskjermLinje'
+import AppPaHjemskjermen from './AppPaHjemskjermen'
 import VelkommenTilbake from './VelkommenTilbake'
 import { Ikon, type IkonNavn } from './ForsideIkoner'
-import { pensumArtikkelIds } from '../data/temaliste'
 
 // Forsiden følger utkastet «teori-test-forside-A» (desember 2026), med rettelser som er avtalt med Andre.
 
@@ -30,17 +28,19 @@ const PROOF = [
 ]
 
 // Eksempel på Min fremgang. Artikler teller mot artiklene i temalisten, som på Min fremgang-siden.
+// Eksempelet på forsiden bruker de samme ordene som Min fremgang.
 const demoProgress = {
     correct: 32,
     total: 45,
-    tests: 4,
-    questions: 110,
-    articles: 14,
-    totalArticles: pensumArtikkelIds.length,
     scores: [
-        { label: 'Skilt', score: 64 },
-        { label: 'Bremselengde', score: 70 },
-        { label: 'Vikeplikt', score: 78 },
+        { label: 'Vikeplikt', score: 92, niva: 'Sitter godt', kode: 'godt' },
+        { label: 'Bremselengde', score: 74, niva: 'På god vei', kode: 'vei' },
+        { label: 'Skilt', score: 58, niva: 'Øv litt mer', kode: 'mer' },
+    ],
+    okt: [
+        { antall: 3, tekst: 'du har bommet på før' },
+        { antall: 3, tekst: 'om skilt, det svakeste temaet' },
+        { antall: 4, tekst: 'blandet fra pensum' },
     ],
 }
 
@@ -93,13 +93,8 @@ const faqItems: FaqItem[] = [
 
 export default function StartScreen() {
     const navigate = useNavigate()
-    const [fokusCount, setFokusCount] = useState(0)
     const [useTimerForFull, setUseTimerForFull] = useState(false)
     const [activeFaq, setActiveFaq] = useState<number | null>(null)
-
-    useEffect(() => {
-        setFokusCount(getWrongAnswersCount())
-    }, [])
 
     // Nettstedets navn for Google (vises over søkeresultatet). Bare på forsiden, slik Google anbefaler.
     const websiteJsonLd = {
@@ -141,26 +136,20 @@ export default function StartScreen() {
         navigate(`/quiz?mode=eksamen${useTimerForFull ? '&timer=true' : ''}`)
     }
 
-    const clearFokus = () => {
-        if (!window.confirm('Er du sikker på at du vil nullstille alle lagrede feilsvar i fokusmodus?')) return
-        clearWrongAnswers()
-        setFokusCount(0)
-    }
-
     return (
         <div className="tt-v2-start">
             <Helmet>
                 <title>Gratis teoriprøve klasse B – 45 spørsmål og fasit | Teori-test.no</title>
-                <meta name="description" content="Ta en gratis teoriprøve for bil (klasse B) med 45 spørsmål og fasit. Øv med over 850 oppgaver og forklaringer på alle svar. Ingen registrering." />
+                <meta name="description" content="Ta en gratis teoriprøve for bil (klasse B) med 45 spørsmål og fasit. Øv med over 900 oppgaver og forklaringer på alle svar. Ingen registrering." />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://teori-test.no/" />
                 <meta property="og:title" content="Gratis teoriprøve klasse B – 45 spørsmål og fasit | Teori-test.no" />
-                <meta property="og:description" content="Ta en gratis teoriprøve for bil (klasse B) med 45 spørsmål og fasit. Øv med over 850 oppgaver og forklaringer på alle svar. Ingen registrering." />
+                <meta property="og:description" content="Ta en gratis teoriprøve for bil (klasse B) med 45 spørsmål og fasit. Øv med over 900 oppgaver og forklaringer på alle svar. Ingen registrering." />
                 <meta property="og:image" content="https://teori-test.no/og-image.png" />
                 <meta property="og:image:alt" content="Teori-test.no – gratis teoriprøve for klasse B" />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="Gratis teoriprøve klasse B – 45 spørsmål og fasit | Teori-test.no" />
-                <meta name="twitter:description" content="Ta en gratis teoriprøve for bil (klasse B) med 45 spørsmål og fasit. Øv med over 850 oppgaver og forklaringer på alle svar. Ingen registrering." />
+                <meta name="twitter:description" content="Ta en gratis teoriprøve for bil (klasse B) med 45 spørsmål og fasit. Øv med over 900 oppgaver og forklaringer på alle svar. Ingen registrering." />
                 <meta name="twitter:image" content="https://teori-test.no/og-image.png" />
                 <meta name="twitter:image:alt" content="Teori-test.no – gratis teoriprøve for klasse B" />
                 <script type="application/ld+json">{JSON.stringify(websiteJsonLd)}</script>
@@ -168,7 +157,7 @@ export default function StartScreen() {
                 <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
             </Helmet>
 
-            <div className="tt-v2-container"><VelkommenTilbake medTid={useTimerForFull} /></div>
+            <div className="tt-v2-container"><VelkommenTilbake /></div>
 
             {/* Hero */}
             <section className="tt-v2-hero tt-v2-container">
@@ -176,7 +165,7 @@ export default function StartScreen() {
                     <p className="tt-v2-eyebrow">Klasse B · Førerkort</p>
                     <h1>Gratis teoriprøve for bil – 45 spørsmål med fasit</h1>
                     <p className="tt-v2-lead">
-                        Teori-test.no er laget for deg som snart skal ta teoriprøven for klasse B. Her kan du øve gratis med over 850 teorioppgaver og ta en full teoriprøve med 45 spørsmål. Oppgavene dekker alt fra fartsgrenser og vikeplikt til veimerking og trafikkskilt, med forklaring på alle spørsmål og egne illustrasjoner av norske trafikksituasjoner. Du finner også interaktive læringsartikler, filmer og simulatorer. Du trenger ikke å registrere deg, betale eller laste ned noe.
+                        Teori-test.no er laget for deg som snart skal ta teoriprøven for klasse B. Her kan du øve gratis med over 900 teorioppgaver og ta en full teoriprøve med 45 spørsmål. Oppgavene dekker alt fra fartsgrenser og vikeplikt til veimerking og trafikkskilt, med forklaring på alle spørsmål og egne illustrasjoner av norske trafikksituasjoner. Du finner også interaktive læringsartikler, filmer og simulatorer. Du trenger ikke å registrere deg, betale eller laste ned noe.
                     </p>
                     <div className="tt-v2-assurances" aria-label="Kort fakta">
                         <span>Ingen registrering</span>
@@ -189,7 +178,6 @@ export default function StartScreen() {
                         </button>
                         <a className="tt-v2-button tt-v2-button-tertiary tt-v2-button-stor" href="#prover">Se prøvetypene</a>
                     </div>
-                    <HjemskjermLinje />
                 </div>
 
                 <HeroSignCollage />
@@ -294,24 +282,26 @@ export default function StartScreen() {
                 </div>
             </section>
 
-            {/* Min fremgang og Fokusmodus */}
-            <section className="tt-v2-feature-stage tt-v2-container" id="fremgang" aria-label="Min fremgang og Fokusmodus">
+            {/* Min fremgang */}
+            <section className="tt-v2-feature-stage tt-v2-container" id="fremgang" aria-labelledby="fremgang-tittel">
                 <article className="tt-v2-feature-card tt-v2-progress-card">
                     <div className="tt-v2-feature-copy">
                         <p className="tt-v2-eyebrow">Min fremgang</p>
-                        <h2>Få oversikt over svake områder</h2>
-                        <p>Etter full prøve ser du hvilke temaer du bør øve mer på – og hvor du står nå.</p>
+                        <h2 id="fremgang-tittel">Bruk tiden på det du ikke kan ennå</h2>
+                        <p>Min fremgang er din egen oversikt. Den husker hva du får til og hva du bommer på, så du ser hva du bør øve på.</p>
+                        <ul className="tt-v2-fremgang-liste">
+                            <li><strong>Korte økter tilpasset deg</strong> Vi blander spørsmål du har bommet på, det svakeste temaet ditt og resten av pensum.</li>
+                            <li><strong>Se hva du kan</strong> Følg med på hvilke temaer som sitter, og hvilke du bør øve mer på.</li>
+                            <li><strong>Er du klar?</strong> Se om du holder deg innenfor feilgrensen på de siste fulle prøvene.</li>
+                        </ul>
                         <div className="tt-v2-feature-actions">
-                            <Link className="tt-v2-button tt-v2-button-primary" to="/quiz/skilt">
-                                Øv på skilt <ChevronRight size={14} aria-hidden="true" />
-                            </Link>
-                            <Link className="tt-v2-text-link" to="/min-fremgang">
-                                Min fremgang <ChevronRight size={14} aria-hidden="true" />
+                            <Link className="tt-v2-button tt-v2-button-primary" to="/min-fremgang/">
+                                Åpne Min fremgang <ChevronRight size={14} aria-hidden="true" />
                             </Link>
                         </div>
                     </div>
 
-                    <div className="tt-v2-progress-visual" aria-label="Eksempel på fremgangsoversikt">
+                    <div className="tt-v2-progress-visual" role="group" aria-label="Eksempel på Min fremgang">
                         <div className="tt-v2-progress-meta">
                             <div>
                                 <span className="tt-v2-progress-eksempel">Eksempel</span>
@@ -319,49 +309,22 @@ export default function StartScreen() {
                             </div>
                             <strong>{demoProgress.correct} <small>/ {demoProgress.total} riktige</small></strong>
                         </div>
-                        <p className="tt-v2-progress-feil">
-                            {demoProgress.total - demoProgress.correct} feil – grensen for bestått er 7
-                        </p>
                         <div className="tt-v2-bar-list">
-                            <span className="tt-v2-bar-list-tittel">Temaer, svakest først</span>
+                            <span className="tt-v2-bar-list-tittel">Dette har du lært</span>
                             {demoProgress.scores.map((item) => (
-                                <div className="tt-v2-bar-row" key={item.label}>
-                                    <div className="tt-v2-bar-head"><span>{item.label}</span><b>{item.score} %</b></div>
+                                <div className={`tt-v2-bar-row er-${item.kode}`} key={item.label}>
+                                    <div className="tt-v2-bar-head"><span>{item.label}</span><b>{item.niva}</b></div>
                                     <i><span style={{ width: `${item.score}%` }} /></i>
                                 </div>
                             ))}
                         </div>
-                        <dl className="tt-v2-progress-activity" aria-label="Aktivitet totalt">
-                            <div><dt>Prøver</dt><dd><strong>{demoProgress.tests}</strong> totalt</dd></div>
-                            <div><dt>Spørsmål</dt><dd><strong>{demoProgress.questions}</strong> svart på</dd></div>
-                            <div><dt>Artikler</dt><dd><strong>{demoProgress.articles}</strong> / {demoProgress.totalArticles}</dd></div>
-                        </dl>
-                    </div>
-                </article>
-
-                <article className="tt-v2-feature-card tt-v2-focus-card">
-                    <div className="tt-v2-focus-symbol" aria-hidden="true"><i /><i /><i /></div>
-                    <p className="tt-v2-eyebrow">Fokusmodus</p>
-                    <h2>Tren videre på spørsmålene du faktisk bommer på.</h2>
-                    <p>Feilsvarene dine lagres anonymt i nettleseren din, slik at du kan luke ut de svake punktene før prøvedagen.</p>
-                    {fokusCount > 0 && (
-                        <p className="tt-v2-focus-count">Lagrede feilsvar: <strong>{fokusCount} spørsmål</strong>{fokusCount > FOKUS_OKT && '. Du øver på ti om gangen.'}</p>
-                    )}
-                    {fokusCount > 0 ? (
-                        <div className="tt-v2-focus-actions">
-                            <button className="tt-v2-button tt-v2-button-secondary" type="button" onClick={() => navigate('/quiz?mode=fokus')}>
-                                Start test <ChevronRight size={14} aria-hidden="true" />
-                            </button>
-                            <button className="tt-v2-reset-button" type="button" onClick={clearFokus}>
-                                <RefreshCw size={14} aria-hidden="true" /> Nullstill
-                            </button>
+                        <div className="tt-v2-fremgang-okt">
+                            <span className="tt-v2-bar-list-tittel">Neste økt: 10 spørsmål</span>
+                            <ul>
+                                {demoProgress.okt.map((del) => <li key={del.tekst}><strong>{del.antall}</strong> {del.tekst}</li>)}
+                            </ul>
                         </div>
-                    ) : (
-                        <p className="tt-v2-focus-tom">
-                            Ta en prøve først, så samler vi feilsvarene dine her.{' '}
-                            <Link className="tt-v2-text-link" to="/quiz?mode=hurtig">Start en ekspresstest <ChevronRight size={14} aria-hidden="true" /></Link>
-                        </p>
-                    )}
+                    </div>
                 </article>
             </section>
 
@@ -434,6 +397,8 @@ export default function StartScreen() {
                     <MerEnnSporsmal />
                 </div>
             </section>
+
+            <AppPaHjemskjermen />
 
             {/* Fakta om prøven */}
             <section className="tt-v2-container tt-v2-fakta-seksjon" aria-label="Fakta om teoriprøven">

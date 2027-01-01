@@ -4,7 +4,7 @@ import { felt, instrukser, pa, rute, soner, startS, steder, tips } from './loype
 import type { Steder } from './variant'
 import { armpunkt, gjennom } from './rundkjoring'
 import type { Aktor, Manover, Motor, Opplegg, Tur } from './simulering'
-import { ballOgBarn, blikksjekk, bussUt, fartshump, fraHoyre, gangfelt, hoyreregel, lyskryss, lysplan, rundtBlikk, samle, speilsjekk, stans, stanserVed, type Situasjon } from './situasjoner'
+import { bakbil, ballOgBarn, blikksjekk, bussUt, fartshump, fraHoyre, gangfelt, hoyreregel, lyskryss, lysplan, rundtBlikk, samle, speilsjekk, stans, stanserVed, type Situasjon } from './situasjoner'
 
 const manovrer: Manover[] = [
     { id: 'ut', s: steder.ut, slutt: steder.iFelt, blink: 'v', blikk: 'v', hva: 'før du kjørte ut fra kanten', blikkTekst: 'Se i speilet og over venstre skulder før du kjører ut. En bil eller syklist kan ligge i blindsonen.' },
@@ -32,6 +32,8 @@ const utfallSentrum: Steder = {
     syklist: { navn: 'Høyresving over sykkelfeltet', utfall: { syklist: ['Syklist i blindsonen', 1], tomt: ['Ingen', 1] } },
     sjo: { navn: 'Enden av Parkveien', utfall: { tomt: ['Ingen', 1], bil: ['Bil fra høyre', 1] } },
     stopp: { navn: 'Stoppskiltet', utfall: { to: ['To biler', 1], en: ['Én bil', 1], ko: ['Tre biler', 1], tomt: ['Ingen', 1] } },
+    bakby: { navn: 'Bak deg på Storgata', bak: true, utfall: { bil: ['En bil bak deg', 0], ingen: ['Ingen bil bak', 0] } },
+    bakland: { navn: 'Bak deg på landeveien', bak: true, utfall: { tett: ['En bil tett bak deg', 0], bil: ['En bil bak deg', 0], ingen: ['Ingen bil bak', 0] } },
 }
 
 function lag(k: Motor): Opplegg {
@@ -186,6 +188,15 @@ function lag(k: Motor): Opplegg {
     }
 
     const felles = samle(
+        bakbil(k, {
+            id: 'by', utfall: utfall.bakby, fra: pa(40, 200 - felt), bane: () => linje([-300, 200 - felt], [300 - felt, 200 - felt, 9], [300 - felt, 40]), start: b => b.naermest(bil.x - 115, 200 - felt).s,
+            porter: b => [stoppForGaaende(b, 86, 200 - felt)], blink: { side: 'h', fra: 545, til: 608 },
+        }),
+        // Kjører rett fram på landeveien når du svinger inn på Skoleveien.
+        bakbil(k, {
+            id: 'land', utfall: utfall.bakland, fra: steder.landevei + 125, bane: () => new Bane([[400 + felt, 470], [400 + felt, 600], ...bue(300, 600, 100 + felt, 0, 90), [300, 700 + felt], [-410, 700 + felt]]),
+            start: () => bil.s - 110 - steder.landevei,
+        }),
         gaaende, lyset, bussUt(k, { s: steder.buss, bane: linje([168, 195.1], [181, 195.1], [201, 200 - felt], [300 - felt, 200 - felt, 9], [300 - felt, 40]), fart: 11.5, svinger: [95, 148], utfall: utfall.buss }), fartshump(k, steder.hump), ...utfall.ball === 'tomt' ? [] : [ballOgBarn(k, { s: steder.ball, midt: -100, y: 560, fra: utfall.ball === 'venstre' ? 'v' : 'h' })], blikksjekk(k, { id: 'hoyre', linje: viHoyre.linje, blikk: 'h', ...hoyreregel }), blikksjekk(k, { id: 'rundkjoring', linje: viRundkjoring.linje, ...rundtBlikk }),
         speilsjekk(k, { s: steder.rundkjoring - 25, fra: steder.svingStorgata }, { s: steder.svingSkolen - 45, fra: steder.landevei }),
         stans(k, {
@@ -225,6 +236,6 @@ function lag(k: Motor): Opplegg {
 }
 
 export const turSentrum: Tur = {
-    id: 'sentrum', navn: 'Byen og landeveien', tekst: 'Vikepliktskilt, bussholdeplass, venstresving i lyskryss, rundkjøring og landevei med elgfare.',
+    id: 'sentrum', navn: 'Byen og landeveien', tekst: 'Vikepliktskilt, lyskryss, rundkjøring og elgfare.',
     rute, startS, soner, instrukser, tips, antallBra: 16, lag, steder: utfallSentrum,
 }

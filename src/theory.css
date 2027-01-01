@@ -509,6 +509,15 @@ body.dark-mode .theory-section-example {
     font-size: var(--font-size-sm);
     margin: 0;
     line-height: 1.5;
+    white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+    .theory-signs-grid { gap: 0.75rem; }
+    .theory-sign-item { gap: 0.85rem; padding: 0.85rem; }
+    .theory-sign-visual { width: 56px; height: 56px; padding: 4px; }
+    .theory-sign-svg, .theory-sign-img { width: 46px; height: 46px; }
+    .theory-sign-item-link::after { font-size: 1.1rem; }
 }
 
 /* ===== Bremselengde-kalkulator ===== */
@@ -1238,3 +1247,18 @@ body.dark-mode .sign-pair-rule {
     border-color: rgba(45, 212, 191, 0.28);
 }
 body.dark-mode .sign-pair-or { color: #5eead4; }
+
+/* Skiltpar i motorveiartikkelen */
+.motorvei-skiltpar { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 420px; margin: 1rem 0; }
+.motorvei-skilt { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; font-weight: 600; }
+.motorvei-skilt img { width: 100%; max-width: 130px; height: 130px; object-fit: contain; }
+
+/* Tre typer gult lys */
+.gult-lys-rad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1rem; }
+.gult-lys-kort { display: flex; gap: 0.9rem; align-items: center; }
+.gult-lys-kort p { margin: 0.25rem 0 0; font-size: 0.95rem; line-height: 1.5; }
+.gult-lys-figur { width: 48px; height: 120px; flex: none; }
+.gult-lys-blink { animation: gult-lys-blink 1.2s steps(1) infinite; }
+@keyframes gult-lys-blink { 50% { fill: #4b5563; } }
+@media (max-width: 700px) { .gult-lys-rad { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .gult-lys-blink { animation: none; } }

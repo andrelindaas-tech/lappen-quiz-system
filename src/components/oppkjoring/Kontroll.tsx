@@ -1,17 +1,21 @@
 // Sikkerhetskontrollen før turen: du viser stegene, og så spør sensor hva det betyr.
 import { useEffect, useRef, useState } from 'react'
 import { CarFront, Check, X } from 'lucide-react'
-import { kontrolloppgaver, riktigUtfort, stokk } from './kontrollsporsmal'
+import { kontrolloppgaver, riktigUtfort, stokkUlikt } from './kontrollsporsmal'
+
+// Hvor det feile forslaget og det riktige svaret sto sist, så de ikke står på samme plass igjen.
+const sist = { feilsteg: -1, riktig: -1 }
 
 export default function Kontroll({ nr, svart, videre, nyOppgave }: { nr: number, svart: (riktig: boolean) => void, videre: () => void, nyOppgave: () => void }) {
     const o = kontrolloppgaver[nr]
-    const [forslag] = useState(() => stokk([...o.steg, o.feilsteg]))
-    const [svarrekke] = useState(() => stokk(o.oppfolging.svar.map((_, i) => i)))
+    const [forslag] = useState(() => stokkUlikt([...o.steg, o.feilsteg], o.feilsteg, sist.feilsteg))
+    const [svarrekke] = useState(() => stokkUlikt(o.oppfolging.svar.map((_, i) => i), o.oppfolging.riktig, sist.riktig))
     const [valgt, setValgt] = useState<string[]>([])
     const [vist, setVist] = useState(false)
     const [svar, setSvar] = useState<number | null>(null)
     const fasit = useRef<HTMLDivElement>(null), slutt = useRef<HTMLDivElement>(null)
     const utfort = riktigUtfort(o, valgt)
+    useEffect(() => { sist.feilsteg = forslag.indexOf(o.feilsteg); sist.riktig = svarrekke.indexOf(o.oppfolging.riktig) }, [o, forslag, svarrekke])
     useEffect(() => { if (vist) fasit.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [vist])
     useEffect(() => { if (svar !== null) slutt.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [svar])
 

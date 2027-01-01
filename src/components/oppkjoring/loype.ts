@@ -5,7 +5,8 @@ import { armer, armpunkt, gjennom, innover, kantVed, oyTil } from './rundkjoring
 // Halv feltbredde fra midten av veien til midten av kjørefeltet.
 export const felt = 1.65
 
-export type Vei = { id: string, a: Punkt, b: Punkt, halv: number, fortau: boolean | -1, midt?: 'stiplet' | 'varsel', kant?: boolean, sykkel?: boolean }
+// bue: veien svinger og følger disse punktene fra a til b. slag: jernbane eller gatetun. fri: så langt fra endene det ikke skal være fortau og linjer.
+export type Vei = { id: string, a: Punkt, b: Punkt, halv: number, fortau: boolean | -1, midt?: 'stiplet' | 'varsel', kant?: boolean, sykkel?: boolean, bue?: Punkt[], slag?: 'bane' | 'tun', fri?: [number, number] }
 
 // fortau: -1 betyr bare på sørsiden.
 export const veier: Vei[] = [
@@ -111,7 +112,7 @@ export const soner: Sone[] = [
 ]
 export const grenseVed = (s: number) => soner.reduce((g, z) => z.s <= s ? z.grense : g, 30)
 
-export type Skilt = { bilde: string, form: 'trekant' | 'trekant-ned' | 'rund' | 'atte' | 'rute' | 'firkant', b: number, x: number, y: number, h: number, z?: number }
+export type Skilt = { bilde: string, form: 'trekant' | 'trekant-ned' | 'rund' | 'atte' | 'rute' | 'firkant' | 'kors', b: number, x: number, y: number, h: number, z?: number }
 const mappe = '/signs/'
 const typer = {
     202: ['vikeplikt-og-forkjorsskilt/skilt-202-vikeplikt.jpg', 'trekant-ned', .9],
@@ -132,6 +133,13 @@ const typer = {
     142: ['fareskilt/skilt-142-barn.jpg', 'trekant', .95],
     109: ['fareskilt/skilt-109-fartshump.jpg', 'trekant', .95],
     146: ['fareskilt/skilt-146-1-elg.jpg', 'trekant', .95],
+    100: ['fareskilt/skilt-100-1-farlig-sving-til-hoyre.jpg', 'trekant', .95],
+    106: ['fareskilt/skilt-106-1-smalere-veg-begge-sider.jpg', 'trekant', .95],
+    134: ['fareskilt/skilt-134-planovergang-med-bom.jpg', 'trekant', .95],
+    138: ['fareskilt/skilt-138-1-jernbanespor-enkeltsporet.jpg', 'kors', 1.2],
+    524: ['opplysningsskilt/skilt-524-moteplass.jpg', 'firkant', .7],
+    540: ['opplysningsskilt/skilt-540-gatetun.jpg', 'firkant', .75],
+    542: ['opplysningsskilt/skilt-542-slutt-pa-gatetun.jpg', 'firkant', .75],
 } as const
 type Nr = keyof typeof typer
 export const lagSkilt = (nr: Nr, x: number, y: number, h: number, z?: number): Skilt => {

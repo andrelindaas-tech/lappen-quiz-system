@@ -1,0 +1,24 @@
+.bt { display: block; width: 100%; max-width: 520px; height: auto; margin-inline: auto; }
+.bt-lakk { fill: #12857a; }
+.bt-speil { stroke: #0b5f57; stroke-width: 1; }
+.bt-skygge { fill: #0b5f57; opacity: .55; }
+.bt-rute { fill: #25343f; }
+.bt-glans { fill: #fff; opacity: .14; }
+.bt-linje { fill: none; stroke: #0a554e; stroke-width: 1.3; stroke-linecap: round; }
+.bt-detalj { fill: #0a3f3a; }
+.bt-mork { fill: #17212a; }
+.bt-frontlys { fill: #eef7ff; stroke: #0a554e; stroke-width: .8; }
+.bt-baklys { fill: #d43d3d; }
+.bt-dekk { fill: #1d2730; }
+.bt-felg { fill: #c9d2d8; }
+.bt-eike { fill: #7d8b95; }
+.bt-stang { fill: none; stroke: #55636e; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.bt-kasse { fill: #f4f6f7; stroke: #8b99a3; stroke-width: 1.6; stroke-linejoin: round; }
+.bt-kasselinje { fill: none; stroke: #b4bfc7; stroke-width: 1.4; }
+.bt-stripe { fill: #12857a; opacity: .85; }
+.bt-vei { fill: none; stroke: var(--color-border); stroke-width: 2; stroke-linecap: round; }
+.bt-bakkeskygge { fill: #0f172a; opacity: .13; }
+body.dark-mode .bt-lakk { fill: #1fa595; }
+body.dark-mode .bt-dekk { fill: #0a0f14; stroke: #4a5863; stroke-width: 1; }
+body.dark-mode .bt-stang { stroke: #8b99a3; }
+body.dark-mode .bt-kasse { fill: #dfe5e8; }
